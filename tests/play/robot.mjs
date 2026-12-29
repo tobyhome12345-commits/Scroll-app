@@ -4,6 +4,8 @@ import { serve } from '../../tools/serve.mjs';
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function open({ w = 412, h = 915, dpr = 1, fresh = true, out = 'tests/out', tweaks, css, level = 'tutorial', opts = {}, progress, settings } = {}) {
+  // Straight into level 1? Then somebody has already taught them everything.
+  if (level === 'next-week') progress = Object.assign({ tutorial: true, acts: {}, found: {}, endings: {}, best: {}, beaten: {}, learned: Object.fromEntries('scroll fight find strikes decoys loading notice cute hands rewind sleepy hard death'.split(' ').map(k => [k, 1])) }, progress);
   settings = Object.assign({ mode: 'easy' }, settings);   // the old players only know how to stay
   const srv = await serve(), browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: true, isMobile: true, bypassCSP: true });

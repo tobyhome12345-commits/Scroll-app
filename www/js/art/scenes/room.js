@@ -116,6 +116,21 @@ export default {
     },
     fg(P, o) { P.at(80, 706, 0.8, -0.5, () => { P.dark(poly(-20, -44, 30, -46, 32, 56, -18, 58), 0.3); phone(P, 0, 0, 1, { down: true }); }); },
   },
+  // Only for beating Death Wish. It has run out of ideas.
+  'end-death': {
+    bg(P, o) {
+      const C = P.C; P.fill(C.t('teal', 0.08)); for (let i = 0; i < 11; i++) P.flat(poly(i * 40 - 12, -60, i * 40 + 5, -60, i * 40 + 5, 660, i * 40 - 12, 660), C.t('teal', 0.2), 0.7); P.light('60,-60! 360,-60! 420,900! -20,900!', 0.14, C.t('gold', 0.7));
+      windowBox(P, 52, 176, 296, 380, { h: 1, v: 1, up: 24, frame: 'cream' }, () => { P.flat('0,100! 400,100! 400,600! 0,600!', C.t('gold', 0.4)); P.flat('0,100! 400,100! 400,300 250,322 120,300 0,326', C.t('pink', 0.16)); P.oval(116, 424, 40, 40, C.t('gold', 0.05), { ink: 0 }); cloud(P, 262, 244, 0.7); roofs(P, 562, { seed: 23, s: 0.95, x0: 20, color: C.t('red', 0.02), win: 'gold', lit: 0.2 }); });
+      P.shape('8,150! 66,150 74,300 52,470 10,520!', 'red', { shade: 8 }); P.shape('392,150! 334,150 326,300 348,470 390,520!', 'red', { shade: 8 }); P.limb('-10,150 410,147', [8, 8], 'gold', { ink: 2.6 });
+      P.shape('-10,592! 410,586! 410,628! -10,634!', 'cream', { shade: [0, 7], ink: 4 }); P.flat('-10,634! 410,628! 410,900! -10,900!', C.t('teal', -0.12)); P.dark('-10,634! 410,628! 410,652! -10,658!', 0.25);
+    },
+    live(P, t, v, o) {
+      const C = P.C, k = v.k === undefined ? 1 : v.k, up = ease(seg(k, 0.12, 0.4)), ok = k > 0.72; P.dark('74,590 150,578 226,588 236,600 150,608 70,602', 0.28); soup(P, 146, 596, 1.24, { t, pose: 'loaf', lid: ok ? 0.75 : 0.35, look: [5, 2] });
+      const x = 294 - ease(seg(k, 0.72, 0.92)) * 34, sad = !ok; P.dark([x - 34, 594, x, 588, x + 36, 594, x, 601], 0.28); mo(P, x, 596, 0.44, { t, mood: sad ? 'sad' : 'happy', look: sad ? [-3, 5] : [-5, 0], armL: 0, armR: 0.9, tilt: S(t * 1.6) * 0.03 });
+      const fx = x + 41, fy = 562, a = lerp(1.5, 0.12, up) + S(t * 3) * 0.05 * up; P.at(fx, fy, 1, a, () => { P.limb('0,10 0,-86', [4.6, 4.6], 'wood', { ink: 2.2 }); const w = S(t * 5) * 5, z = S(t * 5 + 1.4) * 6; P.shape([2, -84, 26, -88 + w, 58, -82 + z, 55, -62 + z, 58, -46 + z, 28, -52 + w, 2, -48], 'white', { ink: 2.8, shade: 3 }); P.stroke([20, -78 + w * 0.7, 22, -58 + w * 0.7], 1.5, C.t('stone', 0.1)); });
+    },
+    fg(P, o) { P.at(196, 676, 0.62, 1.4, () => { P.dark(poly(-20, -44, 30, -46, 32, 56, -18, 58), 0.3); phone(P, 0, 0, 1, { down: true }); }); },
+  },
 };
 // You, from behind. Never a face: it's you.
 // Your shadow on the wall by the window. It should do what you do.

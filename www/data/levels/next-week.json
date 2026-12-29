@@ -97,6 +97,7 @@
   "endings": {
     "shadow": { "scene": "end-a", "title": "YOU, NEXT WEEK", "lines": ["You let go. It took ten seconds, and nothing bad happened.", "The hoodie on the chair stood up, stretched, and was you again.", "Next week is yours now. Nobody has posted it yet.", "On the bed the phone lights up, once. juno.and.co has a new post. So who is making those?"] },
     "juno": { "scene": "end-b", "title": "JUNO, OUTSIDE", "lines": ["You let go. It took ten seconds, and nothing bad happened.", "Then you went and knocked on Juno's door, for the first time in three years.", "\"Took you long enough,\" says Juno. She's taller. Gerald is enormous.", "She looks at the wall beside you. \"That shadow's waving at me,\" she says. \"Whose is it?\""] },
-    "true": { "scene": "end-true", "title": "NO NEW POSTS", "lines": ["You let go. It took ten seconds, and nothing bad happened.", "Juno was on the pier, exactly where she said she'd be. Everyone was.", "You have two shadows now. One of them is a week older, and very glad to be here.", "Nobody took a picture."] }
+    "true": { "scene": "end-true", "title": "NO NEW POSTS", "lines": ["You let go. It took ten seconds, and nothing bad happened.", "Juno was on the pier, exactly where she said she'd be. Everyone was.", "You have two shadows now. One of them is a week older, and very glad to be here.", "Nobody took a picture."] },
+    "death": {"scene": "end-death", "title": "IT GIVES UP", "lines": ["Early in the morning, something taps on your window. It's about the size of a bun.", "\"ok,\" says more. \"i did everything. i did the shadows. i LIED in the COMMENTS.\"", "\"nobody ever just looks at things. what do i do now?\"", "Soup thinks about it for a long time. Then he budges up and makes some room."]}
   }
 }

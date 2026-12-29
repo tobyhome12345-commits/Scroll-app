@@ -9,7 +9,7 @@ export const quirks = {
   // A shop's OPEN sign, from the inside.
   nepo: { bg(P) { P.stroke('74,170 98,150 124,170', 2); P.shape(poly(62, 170, 136, 167, 137, 202, 63, 205), 'red', { ink: 3, shade: 4 }); P.letters('OPEN', 100, 195, 25, 'cream', { mirror: true }); } },
   // The night window of a bus is a mirror.
-  r47: { bg(P) { P.g.save(); P.g.globalAlpha *= 0.62; P.letters('47', 236, 268, 40, 'gold', { mirror: true }); P.g.restore(); } },
+  r47: { fg(P) { P.g.save(); P.g.globalAlpha *= 0.7; P.letters('47', 326, 322, 44, 'gold', { mirror: true }); P.g.restore(); } },
   // The moon, out in the daytime.
   daymoon: { bg(P) { const C = P.C; P.g.save(); P.g.globalAlpha *= 0.8; P.clip([300, 118, 320, 126, 327, 144, 320, 162, 300, 169, 281, 162, 274, 144, 281, 126], () => { P.oval(300, 144, 25, 25, 'white', { ink: 0 }); for (const [x, y, r] of [[291, 136, 5], [306, 150, 6], [308, 132, 3]]) P.dot(x, y, r, C.t('sage', 0.45)); P.oval(320, 134, 22, 27, C.t('sage', 0.56), { ink: 0 }); }); P.g.restore(); } },
   // Two lamps, two shadows.
