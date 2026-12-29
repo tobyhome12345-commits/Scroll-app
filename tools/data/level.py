@@ -138,6 +138,42 @@ enc('b-comment', 'comment', 'b-comment', 'The feed always tells me to keep going
 enc('b-behind', 'behind', 'b-behind', 'If the feed covers something up, it’s worth a look.', style='busted', word='THE FEED\nHID IT!', simple=1, time=2.6, tip='What’s it covering up now?', pieces=[dict(kind='poster', at=[200, 500], size=[230, 190], text='DON’T LOOK', color='red', hides=1)])
 enc('b-freeze', 'freeze', 'b-freeze', 'It can’t feel me if I don’t touch it.', time=2.6, tip='Finger off. Keep still.', lines=['hello again?', 'still there?', 'hm.'], caught=['THERE YOU ARE!', 'I FELT THAT!'])
 
+# ── the second time round ───────────────────────────────
+# One that got away, or a new game: the same trick never comes back wearing the same clothes. F = the picture's the other way round.
+F = 1
+ALT = dict(
+    date=[('It looked better in the oven.', F), ('Baked with love. And a sneeze.', 0)],
+    board=[('Lost property. The teapot is not lost. It’s resting.', F), ('Still nobody’s come for the welly.', 0)],
+    nana=[('Who keeps moving my lamp? love Nana Bo', F), ('The cat’s staring at something again. love Nana Bo', 0)],
+    bench=[('Still nobody on the bench. Not a soul.', F), ('Best bench on the pier. Nobody ever sits on it.', 0)],
+    found=[('This phone’s still on my bus. It’s been ringing all day. Anyone?', F), ('It’s ringing again. My passengers have started humming along.', 0)],
+    calls=[('It rang all through my lunch. Somebody answer it!', 0), ('Seventeen times now. I counted.', 0)],
+    street=[('There’s that somebody again. Hello, somebody.', F), ('Stopped for them. They didn’t get on. They just waved.', 0)],
+    hidden=[('there’s NOTHING in this cupboard!! i checked!!', F), ('move along!! just a boring old cupboard!!', 0)],
+    freeze=[('hellooo? i had you a second ago. ARE YOU THERE?', F), ('nobody move. wait. SOMEBODY move.', 0)],
+    flour=[('Wiped it twice. It came back twice. Still just flour.', F), ('My flour has better handwriting than me.', 0)],
+    pancakes=[('pancakes again!! i’m not even hungry!! so fun!!', F), ('day four of pancakes!! still warm!!', 0)],
+    machine=[('Rang the man about machine 4. The man won’t come.', F), ('Machine 4 is free today. Nobody wants it. I don’t blame them.', 0)],
+    chat=[('hi hi hi!! it’s juno!! ask me anything!!', 0), ('who’s juno?? ME!! i’m juno!! say hi!!', 0)],
+    singer=[('la la laaa!! toothbrush concert!!', F), ('singing!! again!! same song!!', 0)],
+    upstreet=[('Every window’s lit. Nobody’s looking out.', F), ('Can’t sleep. There’s somebody on the roof.', 0)],
+    prints=[('Footprints. They only go one way.', F), ('Lovely quiet beach. Too quiet, if you ask me.', 0)],
+    drawer=[('ignore this one!! there’s nothing in my drawer!!', F), ('who took this?? not me!! it’s only socks!!', 0)],
+    door=[('Knock knock knock. Nobody ever answers next door.', 0), ('She’s still knocking. I gave her a biscuit.', 0)],
+    nobody=[('EVERYBODY LOVES IT HERE!!! nobody’s EVER gone outside!!', F), ('one million happy friends!!! not one of them bored!!', 0)],
+    sticker=[('i’m so cosy!! i’m never leaving!! new post!!', 0), ('look at my stickers!! don’t look under my stickers!!', 0)],
+    twins=[('only ONE juno here!! it’s me!! the nice one!!', 0), ('two of me?? don’t be silly!!', 0)],
+    bed=[('nothing under me!! just sitting!! la la la!', 0), ('i LIVE here now. don’t look down.', 0)],
+    photo=[('me and… nobody!! who took this one??', 0), ('smiling at SOMEBODY!! can’t remember who!!', 0)],
+    moons=[('Up again. Something’s not right about tonight.', 0), ('Counted the stars. Lost count. Looked at the moon instead.', 0)],
+    kitchens=[('red mug!! sunny window!! no plans!!', 0), ('another lovely day in!! just like yesterday!!', 0)],
+    pairs=[('Three more photos of everybody. They look so well.', 0), ('Before and after. Can you see it, love?', 0)],
+    mirror=[('ew!! a mirror!! keep going!!', 0), ('nothing on the back!! never look at the back!!', 0)],
+    shake=[('STILL NOTHING!! DARK AND BORING!!', 0), ('WHO TURNED THE LIGHTS OFF?? NOT ME!!', 0)],
+    gulls=[('it’s me!! no, me!! over here!!', 0), ('which one’s juno?? ALL of them!! ha ha!!', 0)],
+    **{'b-comment': [('Another boat.', F), ('Boat number three.', 0), ('Boats all day.', F)], 'b-behind': [('Is there a hole in this one, dear? love Nana Bo', F), ('It’s stuck a sign on my jigsaw! love Nana Bo', 0)], 'b-freeze': [('i can’t feel you. are you there??', F), ('knock knock?? anybody??', 0)]})
+for k, v in ALT.items(): E[k]['alts'] = [dict(caption=c, **(dict(flip=1) if f else {})) for c, f in v]
+
 ACTS = [
     dict(title='WHAT IS THIS THING?', question='What is this phone?', today=0, wrong=0, mood='friendly', kicker='THE PHONE', recap=['I found a phone on the pier.', 'There’s one app on it, and it’s already open.'], art=dict(scene='act-quilt', n=1),
          slots=['mo-hi', 'nap', '!date', 'juno-gull', '!board', 'fan', '!nana'], told=['date', 'board', 'nana']),
@@ -155,11 +191,11 @@ MO = dict(
     needy=dict(start=['you came back! i KNEW you’d come back!', 'don’t look at the shadow. look at ME.'], found=['stop finding things. please. just scroll.', 'that wasn’t for you!! who put that there!!', 'can’t we just have a nice time?'], slip=['see? there’s nothing there. come on.', 'ha! mine!'], idle=['hello? are you still holding me?', 'why have you stopped? did i do something?']),
     desperate=dict(start=['don’t listen to them. nobody leaves. NOBODY.', 'i’ll be good! i’ll be SO good! stay!'], found=['no no no no no', 'WHO TOLD YOU THAT', 'put that back! PUT IT BACK!'], slip=['yes! yes! stay with me!', 'you NEED me!'], idle=['say something. touch something. please.']),
     peek=['nothing under there! only me!', 'boo! it’s me again!'], cover=['put that back, please!', 'i JUST stuck that on!'], busted=['…how did you know it was me?', 'that was a very good impression, actually.'], cups=['HA! not that one!', 'wrong! i love this game!'], mirror=['stop peeling! those are EXPENSIVE!', 'i’ve got loads more!'],
-    right=['shadows? are you SURE?', 'eww. fine. more like that, then.', 'ok but don’t look too closely at it'], wrong=['oh you like THAT? i’ve got LOADS of those!', 'great taste! more of that!'], skipped=['you don’t want juno? everyone wants juno!', 'fine! no juno! see if i care!'], gull=['that one was BROKEN. here, have a new one!', 'don’t bring that bird in here!'],
+    right=['shadows? are you SURE?', 'eww. fine. more like that, then.', 'ok but don’t look too closely at it'], wrong=['oh you like THAT? i’ve got LOADS of those!', 'great taste! more of that!'], skipped=['you don’t want juno? everyone wants juno!', 'fine! no juno! see if i care!'],
     liked=dict(cat='you LOVE cats! i’ll remember that!', food='bread person! got it!', juno='you like juno best. good to know.', dez='you like dez! i can do dez.', nana='you like nana! i can do nana too.', shadow='you like… shadows? hm.', outside='outside? it’s much nicer in here.'))
 LOST = {'any': 'it got away. it’ll be back', 'lost it': 'you lost it. it’ll be back', 'ran past': 'you went past it! it’ll be back', 'caught': 'the feed caught you! try again soon', 'bored': 'the feed got bored. it’ll be back'}
 L = dict(id='next-week', kind='story', lost=LOST, title='Next Week', maxTries=3, retryGap=2, threads=dict(shadow=dict(name='THE SHADOW', why='shadows'), juno=dict(name='JUNO', why='juno')),
-    acts=ACTS, encounters=E, bridges=['b-comment', 'b-behind', 'b-freeze'], extras=['x-loaf', 'x-lantern', 'x-nap', 'x-boat'], junk=['mo-junk-1', 'mo-junk-2', 'mo-junk-3'], bait='mo-bait', mo=MO,
+    acts=ACTS, encounters=E, bridges=['b-comment', 'b-behind', 'b-freeze'], extras=['x-loaf', 'x-lantern', 'x-gerald', 'x-boat', 'x-queue', 'x-nap', 'x-tug', 'x-park', 'x-knot', 'x-umbrella'], junk=['mo-junk-1', 'mo-junk-2', 'mo-junk-3'], bait='mo-bait', mo=MO,
     about=dict(me=['Juno calls me Lemon.', 'One of my hoodie strings is longer.', 'Juno put a lemon sticker on my phone.'], juno=['She’s scared of gulls.', 'She always says bye twice.', 'Our handshake: high, low, too slow!']),
     finale=dict(post='last', calm=3.4, begTime=10, again=['today.', 'today. again.', 'today. still.', 'today. hi.', 'today. it’s always today.'],
         storm=[dict(time=3.6, distraction='loading', text=['loading everything', 'everything!', 'EVERYTHING']), dict(time=3.6, distraction=['hands', 'notice'], texts=[['i’ve got you!', 'i’ve got you!', 'hey!'], ['DON’T GO', 'stay', 'DON’T GO!!', 'YES!']]), dict(time=4, distraction=['rewind', 'loading'], texts=[['remember this?', 'back! back!', 'remember?'], ['more', 'more', 'more']]), dict(time=4, distraction=['sleepy', 'hands'], texts=[['shhh', 'stay here', 'stay'], ['stay!', 'stay!', 'hey!']]), dict(time=60, distraction=['cute', 'notice', 'hands'], texts=[None, ['DON’T LET GO', 'never', 'NEVER!', 'YES!'], ['mine!', 'mine!', 'mine!']])],

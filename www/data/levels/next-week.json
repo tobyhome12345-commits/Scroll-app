@@ -253,7 +253,16 @@
    "word": "IT HASN’T\nHAPPENED YET",
    "time": 3.6,
    "tip": "Something’s wrong here. Read the date. Then press and hold it.",
-   "hint1": "The little red tag. Press it and keep holding."
+   "hint1": "The little red tag. Press it and keep holding.",
+   "alts": [
+    {
+     "caption": "It looked better in the oven.",
+     "flip": 1
+    },
+    {
+     "caption": "Baked with love. And a sneeze."
+    }
+   ]
   },
   "board": {
    "type": "behind",
@@ -279,6 +288,15 @@
      "tilt": -0.06,
      "hides": 1,
      "face": false
+    }
+   ],
+   "alts": [
+    {
+     "caption": "Lost property. The teapot is not lost. It’s resting.",
+     "flip": 1
+    },
+    {
+     "caption": "Still nobody’s come for the welly."
     }
    ]
   },
@@ -315,7 +333,16 @@
       "all done! let go"
      ]
     }
-   }
+   },
+   "alts": [
+    {
+     "caption": "Who keeps moving my lamp? love Nana Bo",
+     "flip": 1
+    },
+    {
+     "caption": "The cat’s staring at something again. love Nana Bo"
+    }
+   ]
   },
   "bench": {
    "type": "rewind",
@@ -335,6 +362,15 @@
      "when": 0.2,
      "wide": 0.07,
      "say": "just a gull"
+    }
+   ],
+   "alts": [
+    {
+     "caption": "Still nobody on the bench. Not a soul.",
+     "flip": 1
+    },
+    {
+     "caption": "Best bench on the pier. Nobody ever sits on it."
     }
    ]
   },
@@ -425,6 +461,15 @@
        "Has anybody looked on the back?"
       ]
      ]
+    }
+   ],
+   "alts": [
+    {
+     "caption": "This phone’s still on my bus. It’s been ringing all day. Anyone?",
+     "flip": 1
+    },
+    {
+     "caption": "It’s ringing again. My passengers have started humming along."
     }
    ]
   },
@@ -584,6 +629,14 @@
       "row": 2
      }
     }
+   ],
+   "alts": [
+    {
+     "caption": "It rang all through my lunch. Somebody answer it!"
+    },
+    {
+     "caption": "Seventeen times now. I counted."
+    }
    ]
   },
   "photo": {
@@ -610,7 +663,15 @@
      }
     ],
     "tricks": []
-   }
+   },
+   "alts": [
+    {
+     "caption": "me and… nobody!! who took this one??"
+    },
+    {
+     "caption": "smiling at SOMEBODY!! can’t remember who!!"
+    }
+   ]
   },
   "mirror": {
    "type": "mirror",
@@ -619,7 +680,15 @@
    "must": 1,
    "time": 5,
    "tip": "I never looked on the BACK! The feed’s stuck things all over it. Peel them off, fast!",
-   "tip2": "A LEMON! Press it and don’t let go!"
+   "tip2": "A LEMON! Press it and don’t let go!",
+   "alts": [
+    {
+     "caption": "ew!! a mirror!! keep going!!"
+    },
+    {
+     "caption": "nothing on the back!! never look at the back!!"
+    }
+   ]
   },
   "street": {
    "type": "chase",
@@ -633,7 +702,16 @@
    "time": 4,
    "word": "FOLLOW\nME",
    "tip": "The shadow’s tied a string to your thumb. Follow it! Scroll down with it.",
-   "tip2": "Not too slow, not too fast."
+   "tip2": "Not too slow, not too fast.",
+   "alts": [
+    {
+     "caption": "There’s that somebody again. Hello, somebody.",
+     "flip": 1
+    },
+    {
+     "caption": "Stopped for them. They didn’t get on. They just waved."
+    }
+   ]
   },
   "moons": {
    "type": "hold",
@@ -679,7 +757,15 @@
       "YES! SCROLL!"
      ]
     }
-   }
+   },
+   "alts": [
+    {
+     "caption": "Up again. Something’s not right about tonight."
+    },
+    {
+     "caption": "Counted the stars. Lost count. Looked at the moon instead."
+    }
+   ]
   },
   "hidden": {
    "type": "steer",
@@ -716,7 +802,16 @@
     ]
    },
    "tip": "The feed’s hiding a post about shadows. Tap the heart if there’s a shadow in it. Skip the rest!",
-   "tip2": "It shows you more of whatever you like."
+   "tip2": "It shows you more of whatever you like.",
+   "alts": [
+    {
+     "caption": "there’s NOTHING in this cupboard!! i checked!!",
+     "flip": 1
+    },
+    {
+     "caption": "move along!! just a boring old cupboard!!"
+    }
+   ]
   },
   "freeze": {
    "type": "freeze",
@@ -735,6 +830,15 @@
     "THERE YOU ARE!",
     "I FELT THAT!",
     "GOTCHA!"
+   ],
+   "alts": [
+    {
+     "caption": "hellooo? i had you a second ago. ARE YOU THERE?",
+     "flip": 1
+    },
+    {
+     "caption": "nobody move. wait. SOMEBODY move."
+    }
    ]
   },
   "flour": {
@@ -796,6 +900,15 @@
       "say": "just the counter"
      }
     ]
+   ],
+   "alts": [
+    {
+     "caption": "Wiped it twice. It came back twice. Still just flour.",
+     "flip": 1
+    },
+    {
+     "caption": "My flour has better handwriting than me."
+    }
    ]
   },
   "pancakes": {
@@ -845,6 +958,15 @@
       ]
      ]
     }
+   ],
+   "alts": [
+    {
+     "caption": "pancakes again!! i’m not even hungry!! so fun!!",
+     "flip": 1
+    },
+    {
+     "caption": "day four of pancakes!! still warm!!"
+    }
    ]
   },
   "machine": {
@@ -862,7 +984,16 @@
    "time": 4.2,
    "clue": "Act 2. Something’s going round and round in machine 4.",
    "tip": "What’s in machine 4? Wind it to the right moment. The feed will try to push past it!",
-   "hint1": "Hold it at the bit where you can see the strings."
+   "hint1": "Hold it at the bit where you can see the strings.",
+   "alts": [
+    {
+     "caption": "Rang the man about machine 4. The man won’t come.",
+     "flip": 1
+    },
+    {
+     "caption": "Machine 4 is free today. Nobody wants it. I don’t blame them."
+    }
+   ]
   },
   "shake": {
    "type": "shake",
@@ -876,6 +1007,14 @@
     "WHO’S THERE?",
     "I SAW A HAND!",
     "NO SHAKING HANDS!"
+   ],
+   "alts": [
+    {
+     "caption": "STILL NOTHING!! DARK AND BORING!!"
+    },
+    {
+     "caption": "WHO TURNED THE LIGHTS OFF?? NOT ME!!"
+    }
    ]
   },
   "kitchens": {
@@ -1116,6 +1255,14 @@
       }
      ]
     }
+   ],
+   "alts": [
+    {
+     "caption": "red mug!! sunny window!! no plans!!"
+    },
+    {
+     "caption": "another lovely day in!! just like yesterday!!"
+    }
    ]
   },
   "chat": {
@@ -1171,6 +1318,14 @@
      "thanks": "bye!! bye!! see??",
      "chat": "you can see me right now!!"
     }
+   ],
+   "alts": [
+    {
+     "caption": "hi hi hi!! it’s juno!! ask me anything!!"
+    },
+    {
+     "caption": "who’s juno?? ME!! i’m juno!! say hi!!"
+    }
    ]
   },
   "singer": {
@@ -1210,7 +1365,16 @@
       "hey!"
      ]
     }
-   }
+   },
+   "alts": [
+    {
+     "caption": "la la laaa!! toothbrush concert!!",
+     "flip": 1
+    },
+    {
+     "caption": "singing!! again!! same song!!"
+    }
+   ]
   },
   "upstreet": {
    "type": "chase",
@@ -1225,7 +1389,16 @@
    "time": 4.6,
    "word": "SHE’S IN\nHERE",
    "tip": "The shadow’s going back UP the feed! Pull the posts down. Don’t let the feed catch you!",
-   "tip2": "Faster than the fluffy one. Not faster than the shadow."
+   "tip2": "Faster than the fluffy one. Not faster than the shadow.",
+   "alts": [
+    {
+     "caption": "Every window’s lit. Nobody’s looking out.",
+     "flip": 1
+    },
+    {
+     "caption": "Can’t sleep. There’s somebody on the roof."
+    }
+   ]
   },
   "prints": {
    "type": "rewind",
@@ -1238,7 +1411,16 @@
    "bar": 646,
    "time": 4,
    "tip": "Somebody walked down this beach and never walked back. Wind it and see why.",
-   "hint1": "Stop it when the feed grabs them."
+   "hint1": "Stop it when the feed grabs them.",
+   "alts": [
+    {
+     "caption": "Footprints. They only go one way.",
+     "flip": 1
+    },
+    {
+     "caption": "Lovely quiet beach. Too quiet, if you ask me."
+    }
+   ]
   },
   "drawer": {
    "type": "behind",
@@ -1312,6 +1494,15 @@
       "face": false
      }
     ]
+   ],
+   "alts": [
+    {
+     "caption": "ignore this one!! there’s nothing in my drawer!!",
+     "flip": 1
+    },
+    {
+     "caption": "who took this?? not me!! it’s only socks!!"
+    }
    ]
   },
   "door": {
@@ -1355,7 +1546,15 @@
     ]
    },
    "tip": "Fake Junos everywhere! Skip every one, fast. Tap the heart on anything else.",
-   "tip2": "Don’t stop for Juno. That’s how it keeps you."
+   "tip2": "Don’t stop for Juno. That’s how it keeps you.",
+   "alts": [
+    {
+     "caption": "Knock knock knock. Nobody ever answers next door."
+    },
+    {
+     "caption": "She’s still knocking. I gave her a biscuit."
+    }
+   ]
   },
   "gulls": {
    "type": "gulls",
@@ -1365,7 +1564,15 @@
    "time": 5.6,
    "tip": "One of these is the REAL Juno! What’s she scared of? Drag the gull over them.",
    "tip2": "She flinched! Hold the gull right there.",
-   "tip3": "Juno always says bye twice. Hold the real one."
+   "tip3": "Juno always says bye twice. Hold the real one.",
+   "alts": [
+    {
+     "caption": "it’s me!! no, me!! over here!!"
+    },
+    {
+     "caption": "which one’s juno?? ALL of them!! ha ha!!"
+    }
+   ]
   },
   "nobody": {
    "type": "comment",
@@ -1415,6 +1622,15 @@
       ]
      ]
     }
+   ],
+   "alts": [
+    {
+     "caption": "EVERYBODY LOVES IT HERE!!! nobody’s EVER gone outside!!",
+     "flip": 1
+    },
+    {
+     "caption": "one million happy friends!!! not one of them bored!!"
+    }
    ]
   },
   "sticker": {
@@ -1444,7 +1660,15 @@
    ],
    "tip": "Juno left you a note! Watch where it goes…",
    "pick": "Which sticker is it under? Pull it off.",
-   "hint1": "Pull one off and see."
+   "hint1": "Pull one off and see.",
+   "alts": [
+    {
+     "caption": "i’m so cosy!! i’m never leaving!! new post!!"
+    },
+    {
+     "caption": "look at my stickers!! don’t look under my stickers!!"
+    }
+   ]
   },
   "pairs": {
    "type": "compare",
@@ -1517,6 +1741,14 @@
       "why": "so did Dez"
      }
     ]
+   ],
+   "alts": [
+    {
+     "caption": "Three more photos of everybody. They look so well."
+    },
+    {
+     "caption": "Before and after. Can you see it, love?"
+    }
    ]
   },
   "twins": {
@@ -1568,6 +1800,14 @@
       "death": "Bye. See you."
      }
     }
+   ],
+   "alts": [
+    {
+     "caption": "only ONE juno here!! it’s me!! the nice one!!"
+    },
+    {
+     "caption": "two of me?? don’t be silly!!"
+    }
    ]
   },
   "bed": {
@@ -1590,6 +1830,14 @@
     "HANDS OFF THAT!",
     "WHAT’S THAT?",
     "PUT IT BACK!"
+   ],
+   "alts": [
+    {
+     "caption": "nothing under me!! just sitting!! la la la!"
+    },
+    {
+     "caption": "i LIVE here now. don’t look down."
+    }
    ]
   },
   "b-comment": {
@@ -1662,6 +1910,19 @@
       ]
      ]
     }
+   ],
+   "alts": [
+    {
+     "caption": "Another boat.",
+     "flip": 1
+    },
+    {
+     "caption": "Boat number three."
+    },
+    {
+     "caption": "Boats all day.",
+     "flip": 1
+    }
    ]
   },
   "b-behind": {
@@ -1688,6 +1949,15 @@
      "color": "red",
      "hides": 1
     }
+   ],
+   "alts": [
+    {
+     "caption": "Is there a hole in this one, dear? love Nana Bo",
+     "flip": 1
+    },
+    {
+     "caption": "It’s stuck a sign on my jigsaw! love Nana Bo"
+    }
    ]
   },
   "b-freeze": {
@@ -1704,6 +1974,15 @@
    "caught": [
     "THERE YOU ARE!",
     "I FELT THAT!"
+   ],
+   "alts": [
+    {
+     "caption": "i can’t feel you. are you there??",
+     "flip": 1
+    },
+    {
+     "caption": "knock knock?? anybody??"
+    }
    ]
   }
  },
@@ -1715,8 +1994,14 @@
  "extras": [
   "x-loaf",
   "x-lantern",
+  "x-gerald",
+  "x-boat",
+  "x-queue",
   "x-nap",
-  "x-boat"
+  "x-tug",
+  "x-park",
+  "x-knot",
+  "x-umbrella"
  ],
  "junk": [
   "mo-junk-1",
@@ -1810,10 +2095,6 @@
   "skipped": [
    "you don’t want juno? everyone wants juno!",
    "fine! no juno! see if i care!"
-  ],
-  "gull": [
-   "that one was BROKEN. here, have a new one!",
-   "don’t bring that bird in here!"
   ],
   "liked": {
    "cat": "you LOVE cats! i’ll remember that!",

@@ -7,6 +7,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Easy, wins everything · Medium, loses a third | 7 | 9 | 7 | 5 | 7 | 8 | 6 | 7 |
 | 2 | Hard, likes the shadow · Death Wish, likes nothing | 7 | 8 | 7 | 8 | 8 | 8 | 7 | 8 |
+| 3 | Medium, misses nearly everything · Easy, misses a third | 8 | 9 | 7 | 7 | 7 | 9 | 7 | 8 |
 
 ## Round 1
 
@@ -49,3 +50,20 @@ one never does. "Like" always means the heart. The usernames stopped changing
 letters (it looked like a clue and wasn't). 4:10 is when you're meeting Juno. The
 phone in the endings has its lemon on. Juno climbs out of the phone instead of
 turning up at the door.
+
+## Round 3
+
+This was the round for people who are *struggling*. The first two rounds were
+played too well to notice any of this.
+
+**Why those scores.** The story still made sense after losing nearly everything
+(8). But the losing player sat through 130 posts, with the same ladder joke five
+times (pacing 7), and swiping away from one post broke the game for a moment
+(fair 7, touch 7). The new beach and endings pull their weight (art 9).
+
+**The 5 weakest, all fixed**
+1. A clue you missed came back looking exactly the same. Now it's mirrored, and its owner has something new to say about it. Every encounter has at least three looks.
+2. The quiet posts in between repeated badly. There are ten now instead of four, never one you've just seen, and every one has new words each time. On paper, over 40 games: a so-so player saw the same words again **27 times per game before, 1.5 now**. A struggling player: 100 before, 10 now. Someone who finds everything: 0.
+3. Losing made the game longer and longer. Small clues now come back once, not twice (178 posts down to 138). The eight big ones still get three goes.
+4. **Crash:** swiping away from the sticker shuffle stopped the next post from waking up. New robot test: mess up every encounter, then walk off halfway.
+5. Messages landed on top of tips, and shouts hid behind both. They queue now. The new test measures for overlaps too, and finds none.

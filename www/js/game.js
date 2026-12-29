@@ -151,7 +151,7 @@ export class Game {
   // Death wish. Right back to the start of the act.
   fall() { const e = this.entry, i = this.scroller.index; this.note('fall', e.id); this.unplay(); if (e.live) this.feed.lose(e, i); this.haul = { t: -0.75, down: true, from: this.scroller.pos }; this.shout('BACK TO THE START', 2.2); }
   updateHaul(dt) {
-    const H = this.haul, sc = this.scroller; if (this.shoutT && this.time > this.shoutT) { this.shoutT = 0; this.begEl.style.opacity = '0'; } if (!H) return; H.t += dt;
+    const H = this.haul, sc = this.scroller; if (this.shoutT && this.time > this.shoutT) { this.shoutT = 0; this.begEl.style.opacity = '0'; } if ((this.stackN = (this.stackN || 0) + 1) % 5 === 0) this.stack(); if (!H) return; H.t += dt;
     if (H.down) {
       if (H.t < 0) return; if (!H.go) { H.go = true; sc.mode = 'held'; sc.snap = null; sound.lose(-1); haptics.send([60, 40, 90, 40, 140], [.8, 0, .9, 0, 1]); }
       const k = Math.min(1, H.t / 0.8); sc.pos = Math.max(-0.4, H.from - 1.7 * k * k); if (k < 1) return;
@@ -168,7 +168,7 @@ export class Game {
   post(e) { return e.kind === 'card' ? { user: '', caption: '', likes: 0, mood: 'act' } : this.feed.post(e); }
   onTarget(i, from) {
     const old = this.feed.entries[from]; if (old && this.arrived !== null && this.posts[old.id] && old.kind !== 'steer') this.feed.algo.left(this.posts[old.id].tags, old.revealed || old.kind !== 'normal' ? 1.5 : this.since, old.liked);
-    if (this.play && this.play.left) this.play.left(this.since, i - from); this.unplay(); this.calmDown(); this.unview(); this.toastEl.classList.remove('on'); this.hint(''); this.darkV = 0; this.arrived = i; this.since = 0; this.idle = 0; this.feed.stats.posts++; this.feed.ensure(i);
+    if (this.play && this.play.away) this.play.away(this.since, i - from); this.unplay(); this.calmDown(); this.unview(); this.toastEl.classList.remove('on'); this.hint(''); this.darkV = 0; this.arrived = i; this.since = 0; this.idle = 0; this.feed.stats.posts++; this.feed.ensure(i);
     // Walked properly away from a secret without solving it? Another one's on its way (but you can still turn round).
     this.feed.entries.forEach((e, k) => { if (e.live && !e.practice && i - k >= 2) { this.note('missed', e.id); this.feed.lose(e, i, this.haul ? 'dragged' : 'walked'); this.redraw(e); } });
     this.music();
@@ -198,7 +198,14 @@ export class Game {
   // The feed's own logo reacts. It's the closest thing it has to a face.
   name(w, hot) { this.markW = w; logo(this.mark, w, hot, this.feed && !this.ended && this.entry ? this.wrongOf(this.entry) : 0); }
   say(word, secs = 1.6) { this.said = this.time + secs; this.name(word, true); }
-  toast(s, ms = 1700, low = 0) { text(this.toastEl, s); this.toastEl.classList.toggle('low', !!low); this.toastEl.classList.add('on'); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toastEl.classList.remove('on'), ms); }
+  // Tips, the feed's pop-up, big shouts and little messages all want the top of the screen. They queue: each sits under the one before.
+  stack() {
+    const on = this.toastEl.classList.contains('on'); if (!this.shoutT && !on) return; let y = 0;
+    for (const el of [this.stripEl, this.mo.el, this.tipEl]) if (el && (el === this.stripEl ? el.childNodes.length : el.classList.contains('on') && !el.classList.contains('low'))) y = Math.max(y, el.offsetTop + el.offsetHeight);
+    if (this.shoutT) { const top = Math.max(this.H * 0.17, y + 12); this.begEl.style.top = top + 'px'; y = Math.max(y, top + this.begEl.offsetHeight); }
+    if (on) this.toastEl.style.top = y && !this.toastEl.classList.contains('low') ? y + 26 + 'px' : '';
+  }
+  toast(s, ms = 1700, low = 0) { text(this.toastEl, s); this.toastEl.classList.toggle('low', !!low); this.toastEl.classList.add('on'); this.stack(); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toastEl.classList.remove('on'), ms); }
   // The feed pops up in person. (Not while you're in the middle of something.)
   pipe(s, secs) { if (!s) return; this.mo.say(this.fill(s), secs); this.moAt = this.time + 9; }
   // It has something to say about whatever just happened. kind: see "mo" in the level.
@@ -259,7 +266,7 @@ export class Game {
   // ── the last post ────────────────────────────────────
   onBeg(on) { this.begLine = -1; if (on) { this.begs = (this.begs || 0) + 1; this.say('...', 11); sound.begin(); haptics.stop(); } else { this.begEl.style.opacity = '0'; sound.begOff(); } }
   onOver() { this.note('let go', this.entry.id); this.feed.won = true; this.scroller.locked = true; this.overT = 0.001; this.name(''); this.said = 0; sound.letGo(); haptics.thud(0.5, 200); }
-  shout(s, secs, you) { this.begEl.className = you ? 'you' : ''; text(this.begEl, s); this.begEl.style.opacity = '1'; this.shoutT = this.time + secs; }
+  shout(s, secs, you) { this.begEl.className = you ? 'you' : ''; text(this.begEl, s); this.begEl.style.opacity = '1'; this.shoutT = this.time + secs; this.stack(); }
   begging(dt) {
     const s = this.stay, F = this.level.finale; if (!s.def) return;
     if (s.state === 'beg') {

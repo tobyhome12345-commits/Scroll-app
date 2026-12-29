@@ -933,6 +933,14 @@
     "bigkev88",
     "BREAD (abstract)"
    ]
+  ],
+  "again": [
+   {
+    "caption": "This one IS meant to look like that. The others weren’t."
+   },
+   {
+    "caption": "Bread. Again. You’d think I’d get bored."
+   }
   ]
  },
  "x-lantern": {
@@ -946,6 +954,14 @@
     "dad_of_dez",
     "How is it you've got a ladder"
    ]
+  ],
+  "again": [
+   {
+    "caption": "lamp’s fine. just like it up here now"
+   },
+   {
+    "caption": "still up here. nana’s bringing me a sandwich"
+   }
   ]
  },
  "x-nap": {
@@ -959,6 +975,14 @@
     "nightowl_ines",
     "jealous"
    ]
+  ],
+  "again": [
+   {
+    "caption": "(asleep. he opened one eye. he closed it)"
+   },
+   {
+    "caption": "(asleep. this is his job now)"
+   }
   ]
  },
  "x-boat": {
@@ -972,6 +996,14 @@
     "gull_facts",
     "gull fact: same boat"
    ]
+  ],
+  "again": [
+   {
+    "caption": "The boat went out. The boat came back."
+   },
+   {
+    "caption": "Two boats. Busy day."
+   }
   ]
  },
  "mo-bait": {
@@ -1289,7 +1321,15 @@
    "scene": "lantern"
   },
   "mood": "bounce",
-  "comments": []
+  "comments": [],
+  "again": [
+   {
+    "caption": "the lamp’s fine. there’s somebody sitting on it"
+   },
+   {
+    "caption": "lamp again. it winked at me"
+   }
+  ]
  },
  "c-line": {
   "user": "flat.9b",
@@ -1304,11 +1344,19 @@
    "plain": 1
   },
   "mood": "sea",
-  "comments": []
+  "comments": [],
+  "again": [
+   {
+    "caption": "Somebody’s been on my washing line."
+   },
+   {
+    "caption": "Four socks went up. Three came down."
+   }
+  ]
  },
  "c-queue": {
   "user": "pell.bakes",
-  "caption": "Six customers today. Five paid in feathers.",
+  "caption": "Somebody on the shop roof. They didn’t want any bread.",
   "tags": [
    "food",
    "town"
@@ -1318,7 +1366,12 @@
    "scene": "bakery-queue"
   },
   "mood": "bounce",
-  "comments": []
+  "comments": [],
+  "again": [
+   {
+    "caption": "Footsteps on the roof again. The pigeons say it wasn’t them."
+   }
+  ]
  },
  "street": {
   "user": "last.bus.47",
@@ -1376,6 +1429,14 @@
     "tim.tam.tom",
     "someone IS behind you"
    ]
+  ],
+  "again": [
+   {
+    "caption": "fan’s still stuck. still feel like i’m being watched"
+   },
+   {
+    "caption": "who’s breathing on my neck. fan? was that you?"
+   }
   ]
  },
  "s-sea": {
@@ -1402,6 +1463,14 @@
     "gull_facts",
     "gull fact: that is not a gull"
    ]
+  ],
+  "again": [
+   {
+    "caption": "Same boat. Same somebody."
+   },
+   {
+    "caption": "They’ve been stood there since breakfast."
+   }
   ]
  },
  "s-loaf": {
@@ -1427,6 +1496,14 @@
     "nana.bo",
     "Who’s that by the oven, dear? love Nana Bo"
    ]
+  ],
+  "again": [
+   {
+    "caption": "Served nobody. But somebody was there."
+   },
+   {
+    "caption": "Who’s that behind me? Is it the bread?"
+   }
   ]
  },
  "s-nana": {
@@ -1452,6 +1529,14 @@
     "soup.official",
     "(looking at the corner)"
    ]
+  ],
+  "again": [
+   {
+    "caption": "Still standing? Your legs must ache. love Nana Bo"
+   },
+   {
+    "caption": "I made them a cup of tea. They didn’t drink it. love Nana Bo"
+   }
   ]
  },
  "q-cat": {
@@ -1477,6 +1562,14 @@
     "nightowl_ines",
     "how is he so good at that"
    ]
+  ],
+  "again": [
+   {
+    "caption": "(he’s seen a leaf. big day)"
+   },
+   {
+    "caption": "(he is thinking about ham)"
+   }
   ]
  },
  "q-bread": {
@@ -1499,6 +1592,14 @@
     "nana.bo",
     "She’s a beauty. love Nana Bo"
    ]
+  ],
+  "again": [
+   {
+    "caption": "Loaf number 4,013. This one’s a boy."
+   },
+   {
+    "caption": "Loaf number 4,014. I’ve stopped naming them."
+   }
   ]
  },
  "q-bus": {
@@ -1522,6 +1623,14 @@
     "tim.tam.tom",
     "i'm on this bus. i'm on this bus reading this"
    ]
+  ],
+  "again": [
+   {
+    "caption": "One seat free. It’s the one that bites."
+   },
+   {
+    "caption": "Bus is full. Everybody’s sitting on the nice seats."
+   }
   ]
  },
  "q-nana": {
@@ -1550,6 +1659,14 @@
     "soup.official",
     "(sitting on it)"
    ]
+  ],
+  "again": [
+   {
+    "caption": "One more row. I mean it this time. love Nana Bo"
+   },
+   {
+    "caption": "The scarf’s reached the kitchen. love Nana Bo"
+   }
   ]
  },
  "q-nana2": {
@@ -1577,6 +1694,14 @@
     "tim.tam.tom",
     "person shaped hole. cool. fine"
    ]
+  ],
+  "again": [
+   {
+    "caption": "Found the last piece! It was from another jigsaw. love Nana Bo"
+   },
+   {
+    "caption": "Started it again. Upside down this time. love Nana Bo"
+   }
   ]
  },
  "q-dez": {
@@ -1605,6 +1730,14 @@
     "bigkev88",
     "BREAD (airborne)"
    ]
+  ],
+  "again": [
+   {
+    "caption": "fixed the toaster. it does two slices and a bang now"
+   },
+   {
+    "caption": "toast’s on the roof. going up"
+   }
   ]
  },
  "freeze": {
@@ -1719,11 +1852,19 @@
    "flip": 1
   },
   "mood": "sea",
-  "comments": []
+  "comments": [],
+  "again": [
+   {
+    "caption": "Somebody’s up on the lighthouse. Again."
+   },
+   {
+    "caption": "The light went round. Somebody waved."
+   }
+  ]
  },
  "c-street": {
   "user": "nightowl_ines",
-  "caption": "Nobody out. Just the rain and a cat who found an umbrella. I waited till he got home.",
+  "caption": "Somebody ran past in a hoodie. In this rain!",
   "tags": [
    "cat",
    "pretty"
@@ -1733,11 +1874,16 @@
    "scene": "rain-street"
   },
   "mood": "rain",
-  "comments": []
+  "comments": [],
+  "again": [
+   {
+    "caption": "There they go again. No umbrella."
+   }
+  ]
  },
  "c-harbour": {
   "user": "harbour.diary",
-  "caption": "Boat.",
+  "caption": "Nice evening for a sit on the wall.",
   "tags": [
    "outside",
    "pretty"
@@ -1748,7 +1894,12 @@
    "time": "day"
   },
   "mood": "sea",
-  "comments": []
+  "comments": [],
+  "again": [
+   {
+    "caption": "Somebody’s sat in my spot."
+   }
+  ]
  },
  "upstreet": {
   "user": "flat.9b",
@@ -1782,7 +1933,15 @@
    "scene": "juno-kitchen"
   },
   "mood": "juno",
-  "comments": []
+  "comments": [],
+  "again": [
+   {
+    "caption": "still sunny!! still me!! don’t go!!"
+   },
+   {
+    "caption": "same mug!! new day!! stay stay stay!!"
+   }
+  ]
  },
  "j-2": {
   "user": "juno.and.co",
@@ -1796,7 +1955,15 @@
    "scene": "gerald"
   },
   "mood": "juno",
-  "comments": []
+  "comments": [],
+  "again": [
+   {
+    "caption": "gerald says you skipped him!! he’s crying!!"
+   },
+   {
+    "caption": "gerald says ONE more!!"
+   }
+  ]
  },
  "j-3": {
   "user": "juno.and.co",
@@ -1809,7 +1976,15 @@
    "scene": "juno-booth"
   },
   "mood": "juno",
-  "comments": []
+  "comments": [],
+  "again": [
+   {
+    "caption": "look how happy i am!! four times!!"
+   },
+   {
+    "caption": "i can do this all day!! i DO do this all day!!"
+   }
+  ]
  },
  "j-4": {
   "user": "juno.and.co",
@@ -1827,6 +2002,14 @@
   "boop": [
    "hee!!",
    "so fluffy!!"
+  ],
+  "again": [
+   {
+    "caption": "he’s so fluffy!! don’t scroll past him!!"
+   },
+   {
+    "caption": "gull hug number 40!! stay for 41!!"
+   }
   ]
  },
  "nobody": {
@@ -1972,6 +2155,14 @@
     "more.",
     "isn’t this better?"
    ]
+  ],
+  "again": [
+   {
+    "caption": "EVEN MORE!! MORE MORE MORE!!"
+   },
+   {
+    "caption": "you wanted more, right?? here’s MORE!!"
+   }
   ]
  },
  "mo-junk-2": {
@@ -1992,6 +2183,14 @@
     "more.",
     "you’re mine now"
    ]
+  ],
+  "again": [
+   {
+    "caption": "me again!! my good side!!"
+   },
+   {
+    "caption": "oh look!! it’s ME!!"
+   }
   ]
  },
  "mo-junk-3": {
@@ -2013,6 +2212,125 @@
     "more.",
     "keep going!!"
    ]
+  ],
+  "again": [
+   {
+    "caption": "whoops!! was that your last one??"
+   },
+   {
+    "caption": "no strikes left?? no problem!! have more ME!!"
+   }
+  ]
+ },
+ "x-gerald": {
+  "from": "gerald",
+  "caption": "gerald update: he moved!! (he didn’t)",
+  "art": {
+   "flip": 1
+  },
+  "comments": [
+   [
+    "nana.bo",
+    "He wants a bigger pot. love Nana Bo"
+   ]
+  ],
+  "again": [
+   {
+    "caption": "gerald update: new leaf!! (old leaf)"
+   },
+   {
+    "caption": "gerald update: he says hi!!"
+   }
+  ]
+ },
+ "x-knot": {
+  "from": "knot",
+  "caption": "Knitted a hat for the lamp. The lamp hates it. love Nana Bo",
+  "art": {
+   "flip": 1
+  },
+  "comments": [
+   [
+    "dez.fixes.it",
+    "can i have the sock"
+   ]
+  ],
+  "again": [
+   {
+    "caption": "Unpicked the hat. It’s a sock now. love Nana Bo"
+   }
+  ]
+ },
+ "x-queue": {
+  "from": "queue",
+  "caption": "The one in the hat wants a receipt.",
+  "art": {
+   "flip": 1
+  },
+  "comments": [
+   [
+    "pigeon.council",
+    "the one in the hat is Gary"
+   ]
+  ],
+  "again": [
+   {
+    "caption": "They’ve started a queue for the queue."
+   }
+  ]
+ },
+ "x-tug": {
+  "from": "tug",
+  "caption": "he won. he’s been telling everyone",
+  "art": {
+   "flip": 1
+  },
+  "comments": [
+   [
+    "nana.bo",
+    "My money’s on the cat. love Nana Bo"
+   ]
+  ],
+  "again": [
+   {
+    "caption": "rematch. i’ve been training. he’s been asleep"
+   }
+  ]
+ },
+ "x-park": {
+  "from": "park",
+  "caption": "Sat on a bench for an hour. Nothing happened. Ten out of ten.",
+  "art": {
+   "flip": 1
+  },
+  "comments": [
+   [
+    "harbour.diary",
+    "Good bench."
+   ]
+  ],
+  "again": [
+   {
+    "caption": "Same bench. Even less happened. Eleven out of ten."
+   }
+  ]
+ },
+ "x-umbrella": {
+  "from": "umbrella",
+  "caption": "The umbrella cat has a friend tonight. They’re sharing.",
+  "art": {
+   "flip": 1
+  },
+  "comments": [
+   [
+    "soup.official",
+    "(he is not jealous. he is a bit jealous)"
+   ]
+  ],
+  "again": [
+   {
+    "caption": "Rain again. Nobody minded."
+   }
   ]
  }
 }

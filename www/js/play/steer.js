@@ -22,6 +22,6 @@ export class Steer extends Play {
     const k = this.since / (this.wanted ? P.linger : P.linger * (this.easy ? 2.6 : 1.9)); if (this.chip) this.chip.style.setProperty('--k', Math.min(1, k)); if (k >= 1) { this.lin = 1; this.chip.classList.add('full'); if (this.wanted) this.mark(1); else { this.mark(-1); this.G.muse('wrong'); } }
   }
   // Scrolled on. Skipping what you don't want counts too, in the twist.
-  left(since, dir) { if (this.done || !this.row || dir < 0) return; if (this.anti && !this.wanted && !this.lin && !this.score && since < cfg.play.skip + 0.8) { this.mark(1); this.G.muse('skipped'); } const s = this.F.at.steer; if (s && s.n > 9 && s.got < this.F.need(this.enc.id) && !this.easy) this.F.unsteer(this.e, this.c.index + 1); }
+  away(since, dir) { if (this.done || !this.row || dir < 0) return; if (this.anti && !this.wanted && !this.lin && !this.score && since < cfg.play.skip + 0.8) { this.mark(1); this.G.muse('skipped'); } const s = this.F.at.steer; if (s && s.n > 9 && s.got < this.F.need(this.enc.id) && !this.easy) this.F.unsteer(this.e, this.c.index + 1); }
   tip() { if (this.done || this.got || this.e.kind === 'secret') return ''; if (this.e.n === 0 || this.easy && this.stuck > 5) return this.enc.tip; return this.e.n === 1 && this.isNew ? this.enc.tip2 || '' : ''; }
 }

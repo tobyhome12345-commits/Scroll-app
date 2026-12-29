@@ -66,7 +66,8 @@ export class Story {
     const key = (e.mode || '') + e.id + '*' + (e.enc || '') + (e.v || 0) + (e.pick || 0); if (this.worn[key]) return this.worn[key];
     if (e.kind === 'secret') {
       const L = (this.level.hunts || {})[enc.id], set = L && (L[m] || L.medium || L.easy), v = set ? set[(e.v || 0) % set.length] : null, look = enc.looks && enc.looks[(e.v || 0) % enc.looks.length];
-      return this.worn[key] = Object.assign(dress(p, enc.look, look, L && L.all, v), { truth: { user: 'my notes', caption: enc.fact } });
+      const n = (e.v || 0) % ((enc.alts || []).length + 1), alt = n ? enc.alts[n - 1] : null, wear = alt && { caption: alt.caption, art: alt.flip ? { flip: p.art.flip ? 0 : 1 } : {} };
+      return this.worn[key] = Object.assign(dress(p, enc.look, look, wear, L && L.all, v), { truth: { user: 'my notes', caption: enc.fact } });
     }
     if (e.pick) return this.worn[key] = dress(p, p.again[(e.pick - 1) % p.again.length]);
     const k = (this.level.looks || {})[e.id]; if (!k || e.kind !== 'normal') return p; const d = cfg[m].decoys; return this.worn[key] = dress(p, k.all, d > 0 && k.hard, d > 1 && k.death);
@@ -90,7 +91,9 @@ export class Story {
   // Which thread is the player more interested in right now?
   lean() { const s = this.algo.score('shadow'), j = this.algo.score('juno'); return Math.abs(s - j) > 0.05 ? (s > j ? 'shadow' : 'juno') : (this.at.act + this.run) % 2 ? 'juno' : 'shadow'; }
   ensure(i) { while (this.entries.length <= i) this.entries.push(this.decide()); return true; }
-  decide() { const u = copy(this.at), e = this.step(); e.u = u; e.mode = this.mode; if (e.day === undefined) e.day = 7 - this.level.acts[e.act].today; this.count++; return e; }
+  // Nobody says the same thing twice: a post that comes round again (or in a new game) has something new to say.
+  reword(e) { const A = (this.posts[e.id] || {}).again; if (!A || !['normal', 'run', 'steer'].includes(e.kind)) return; const n = this.entries.filter(o => o.id === e.id).length, k = (this.run + n) % (A.length + 1); if (n) e.again = true; if (k) e.pick = k; }
+  decide() { const u = copy(this.at), e = this.step(); this.reword(e); e.u = u; e.mode = this.mode; if (e.day === undefined) e.day = 7 - this.level.acts[e.act].today; this.count++; return e; }
 
   // An act's posts in the order they'll come. {mix: […]} is shuffled on every
   // playthrough but the first; a list inside it stays together.
@@ -105,6 +108,8 @@ export class Story {
   }
   nextAct(a) { do a++; while (this.only && a < this.level.acts.length - 1 && !this.slots(a).length); return a; }
   type(id) { return this.level.encounters[id].type; }
+  // How many times a post comes round before it's gone: three for a big clue, two for the rest.
+  goes(id) { return this.level.encounters[id].key ? this.level.maxTries : Math.min(2, this.level.maxTries); }
 
   step() {
     const at = this.at, acts = this.level.acts, E = this.level.encounters;
@@ -120,7 +125,7 @@ export class Story {
       let s = slots[at.slot], why;
       if (s === undefined) { if (at.wait.length) return this.settle(after); at.act = this.nextAct(at.act); at.slot = -1; continue; }
       if (typeof s !== 'string') { const t = this.lean(); if (this.algo.score(t) >= 1) why = this.level.threads[t].why; s = s[t]; }
-      if (s[0] !== '!') { at.slot++; at.wait.forEach(w => w.n--); const e = { id: s, kind: 'normal', act: at.act }, A = this.posts[s].again; if (A && this.run) e.pick = 1 + (this.run - 1) % A.length; if (why) e.why = why; return e; }
+      if (s[0] !== '!') { at.slot++; at.wait.forEach(w => w.n--); const e = { id: s, kind: 'normal', act: at.act }; if (why) e.why = why; return e; }
       const id = s.slice(1), b = E[id]; if (this.state[id].result && !b.must) { at.slot++; continue; }
       if (b.must && at.wait.length) return this.settle(after);              // loose ends first
       if (b.type === at.type) return after ? this.filler() : this.bridge(b.type);
@@ -153,7 +158,10 @@ export class Story {
 
   // Breathers. First a few new ones, then the feed repeats itself (and says so).
   filler() {
-    const at = this.at, X = this.level.extras; at.wait.forEach(w => w.n--); const near = this.entries.slice(-6).map(e => e.id), n = at.extra++, id = X.map((x, i) => X[(n + i) % X.length]).find(x => !near.includes(x)) || X[n % X.length]; return { id, kind: 'normal', act: at.act, again: this.entries.some(e => e.id === id) };
+    const at = this.at, X = this.level.extras, look = id => { const p = this.posts[id]; return p && p.art && p.art.scene; }; at.wait.forEach(w => w.n--);
+    // Never a picture you've only just seen; then whichever you've seen least; then it's got something new to say.
+    const near = this.entries.slice(-9).map(e => look(e.id)), seen = id => this.entries.filter(e => e.id === id).length, turn = i => (i - at.extra % X.length + X.length) % X.length;
+    const id = X.map((x, i) => [x, near.includes(look(x)) ? 1 : 0, seen(x), turn(i)]).sort((p, q) => p[1] - q[1] || p[2] - q[2] || p[3] - q[3])[0][0]; at.extra++; return { id, kind: 'normal', act: at.act };
   }
 
   // ── fights ───────────────────────────────────────────
@@ -178,16 +186,16 @@ export class Story {
   lose(e, here, how) {
     if (!e.live) return; this.redecideAfter(here); e.live = false; e.lost = true; if (e.practice) return; const st = this.state[e.enc]; e.walked = how === 'walked'; st.turn++; st.tries++; e.walkTry = e.walked; this.stats.slips++;
     if (this.enc(e).must || this.level.bridges.includes(e.enc)) { if (this.enc(e).must) this.at.wait.unshift({ id: e.enc, n: 1 }); return; }
-    if (st.tries >= this.level.maxTries) st.result = 'missed'; else this.at.wait.push({ id: e.enc, n: this.level.retryGap });
+    if (st.tries >= this.goes(e.enc)) st.result = 'missed'; else this.at.wait.push({ id: e.enc, n: this.level.retryGap });
   }
   // Out of strikes: a few of the feed's own posts, then back to the story.
   drag(e, here) { this.redecideAfter(here); if (e.live) this.lose(e, here, 'dragged'); this.at.junk = cfg.search.drift; }
   // Given up on training the feed for now.
-  unsteer(e, here) { this.redecideAfter(here); const s = this.at.steer; if (!s) return; this.at.steer = null; const st = this.state[s.id]; st.tries++; st.turn++; this.stats.slips++; if (st.tries >= this.level.maxTries) st.result = 'missed'; else this.at.wait.push({ id: s.id, n: this.level.retryGap }); }
+  unsteer(e, here) { this.redecideAfter(here); const s = this.at.steer; if (!s) return; this.at.steer = null; const st = this.state[s.id]; st.tries++; st.turn++; this.stats.slips++; if (st.tries >= this.goes(s.id)) st.result = 'missed'; else this.at.wait.push({ id: s.id, n: this.level.retryGap }); }
   // Lost sight of the shadow halfway through a run.
   quit(e, here) {
     while (this.entries.length - 1 > here) { this.entries.pop(); this.count--; } const id = e.enc, st = this.state[id]; for (const o of this.entries) if (o.enc === id) { o.over = true; if (o.kind === 'secret' && o.live) { o.live = false; o.lost = true; } }
-    this.at.run = null; this.at.wait = this.at.wait.filter(w => w.id !== id); st.tries++; st.turn++; this.stats.slips++; if (st.tries >= this.level.maxTries) st.result = 'missed'; else this.at.wait.push({ id, n: this.level.retryGap });
+    this.at.run = null; this.at.wait = this.at.wait.filter(w => w.id !== id); st.tries++; st.turn++; this.stats.slips++; if (st.tries >= this.goes(id)) st.result = 'missed'; else this.at.wait.push({ id, n: this.level.retryGap });
   }
   // Death Wish: back to this act's card, everything in it hidden again
   // (what you've written down stays written down).

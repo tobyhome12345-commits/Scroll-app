@@ -91,7 +91,7 @@ and linger on. The middle of each act is shuffled when you play again.
 | 2 | A gull lands. She hides behind your sleeve | tap it away | scared of gulls | funny |
 | 3 | She yanks your string and hands you a sticker | drag it on to your phone | long string, lemon sticker | warm |
 | 4 | High five, low five… too slow! | tap in time | the handshake | funny |
-| 5 | "Bye! …Bye again!" | watch her go | bye twice; you'll meet next Tuesday | warm |
+| 5 | "Bye! …Bye again!" | watch her go | bye twice; you'll meet next Tuesday, ten past four | warm |
 | 6 | A phone is buzzing on the bench | pick it up | somebody's lost it; one app, already open | odd |
 
 ### Tutorial: THE PHONE
@@ -102,7 +102,7 @@ and linger on. The middle of each act is shuffled when you play again.
 | Soup asleep | quiet | like, look around | | cosy |
 | **Mr Pell's bread** | hold (safe) | press and hold; the date | These posts are from next Tuesday. | odd |
 | Juno and a gull | quiet | Juno's on here too! (…hugging a gull) | | sunny |
-| **Lost property** | look behind (safe) | drag things aside | Somebody lost this phone. The feed hid their name. | curious |
+| **Lost property** | look behind (safe) | drag things aside | Somebody lost this phone. The feed tore their name off. | curious |
 | Dez and the fan | quiet | breather | | silly |
 | **Nana's wall** | hold + first pull | the tug of war; two tricks | There's a shadow in the posts. It wants me to stop. | tense |
 
@@ -111,28 +111,28 @@ and linger on. The middle of each act is shuffled when you play again.
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Dez v. cat | quiet | "trick is, you let go" | (the way out, as a joke) | silly |
-| **The bench** | rewind (safe) | scrub, stop on the wrong moment | The shadow left the phone there, for me to find. | strange |
-| Juno or the washing line ⇄ | quiet | thread flavour | | |
-| **Found a phone** | fake comment (safe) | how the feed talks | The feed writes fake comments. It doesn't want me to ask. | funny |
-| Pell's queue | quiet | | | silly |
+| **Left on the bus** | fake comment (safe) | how the feed talks | The feed writes fake comments. It doesn't want me to ask. | funny |
+| Washing line ⇄ Gerald | quiet | thread flavour | | |
 | **17 missed calls** (J1) | look behind | several covers, some with Mo behind | Juno's been ringing this phone. She's looking for its owner. | worried |
-| Harbour | quiet | | | calm |
-| **The photo** (S1) | hold, short and vicious | three fast yanks, then snap | Whoever owns this phone stood right where I stood. | tense |
-| **SET PIECE: the bathroom mirror** | peel race | the feed slaps stickers on the back of the phone in the mirror as fast as you can peel them | **It's MY phone. That's my lemon sticker.** | frantic |
+| Pell's queue | quiet | | | silly |
+| **The photo** (S1) | hold, short and vicious | three fast yanks, then snap | "L" is me! I took this photo. So what's it doing on here? | tense |
+| Dez's toaster | quiet | | | silly |
+| **The bench** | rewind (safe) | scrub, stop on the wrong moment | The shadow took the phone, and left it on the bench for me. | strange |
+| **SET PIECE: the bathroom mirror** | peel race | you never looked on the back! the feed slaps stickers on it as fast as you can peel them | **It's MY phone. That's my lemon sticker.** | frantic |
 
 ### Act 2: WHAT IS THE SHADOW? → *Me, and it's helping.* (Thursday. 5 days)
 
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Pell burnt it | quiet | "looked at my phone for a second. it was Thursday" | the feed eats days | funny, then not |
-| **Down the street** | chase (safe) | follow the string from post to post | It isn't chasing me. It wants me to follow. | breathless |
+| **Down the street** | chase (safe) | follow the string from post to post | The shadow isn't scary. It wants to show me something. | breathless |
 | Nana's chess | quiet | "some things you win by sitting still" | | cosy |
 | **Two moons** (S2) | hold, a slow heavy tide, downwards | ends with the feed giving up | The shadow makes posts wrong on purpose, so I'll stop and look. | eerie |
 | **What the feed is hiding** | steer (safe) | like shadows on purpose | The feed hides the shadow's posts. They're not on the same side. | cheeky |
 | **Are you there?** | freeze (safe) | finger off, keep still | The feed only knows I'm here when I touch it. | held breath |
 | **Flour** ⇄ **Pancakes** | look behind ⇄ fake comment | thread depth | The shadow only meant to scroll for a minute. ⇄ The feed answers for Juno. She never does. | sad |
 | **Machine 4** (S3) | rewind, twist: the tape fights back | | The shadow's wearing my hoodie. One long string. | strange |
-| **SET PIECE: the handshake** | copy the shadow's hands in the dark, freeze when the feed's torch comes round | high, low, too slow | **The shadow is me, from next week. I didn't stop, so the feed kept me.** | moving |
+| **SET PIECE: the handshake** | copy the shadow's hands in the dark, freeze when the feed's torch comes round | high, low, too slow | **The shadow is me, next week. I kept scrolling, and the feed pulled me in.** | moving |
 
 ### Act 3: WHAT'S WRONG WITH JUNO? → *She's a fake. The real one's trapped.* (Saturday. 3 days)
 
@@ -144,20 +144,20 @@ and linger on. The middle of each act is shuffled when you play again.
 | Gerald | quiet | | | silly |
 | **Bathroom singer** | hold, sideways, stop and start | the feed pulls left and right | There's nobody there. She's cardboard. | creepy |
 | **Back up the street** | chase, twist: upwards, and Mo's chasing too | | The shadow knows where the real Juno is. | breathless |
-| **Footprints** ⇄ **The drawer** | rewind ⇄ look behind | thread depth | Holding on tight is what keeps you in. ⇄ The feed's got a drawer of Junos. It's on number 412. | sad |
-| **Stop feeding it** | steer, twist: *stop* it showing you Juno | | The real Juno came to my door to find me. | clever |
-| **SET PIECE: the gull test** | fly the gull along a wall of Junos | cardboard doesn't flinch | **The real Juno came looking for me, and the feed trapped her too.** | hilarious, then not |
+| **Footprints** ⇄ **The drawer** | rewind ⇄ look behind | thread depth | The feed reached out and pulled the shadow in. That's how it gets you. ⇄ The feed's got a drawer of Junos. It's on number 412. | sad |
+| **Stop feeding it** | steer, twist: *stop* it showing you Juno | | The real Juno knocked on my door. I was too busy scrolling to hear. | clever |
+| **SET PIECE: the gull test** | fly the gull along a wall of Junos | cardboard doesn't flinch | **The real Juno looked for me in the feed, and it pulled her in too.** | hilarious, then not |
 
 ### Act 4: HOW DO I GET OUT? → *Stop touching the screen.* (Monday. Tomorrow. Then today.)
 
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Pell's shut | quiet | "gone outside" | | calm |
-| **Nobody ever leaves** | fake comment, twist: find the only REAL one | | People do get out. The feed just never says so. | desperate |
+| **Nobody ever leaves** | fake comment, twist: find the only REAL one | | Nana Bo, Mr Pell and Dez were stuck in here too. They got out. | desperate |
 | **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | Juno nearly got out. She let go for nine seconds. It takes ten. | tense |
-| Gulls say goodbye | quiet | | | sweet |
+| The wall, with one missing | quiet | "eight of me is PLENTY!! don't count!!" | | funny |
 | **Spot the difference** | compare, twist: three quick pairs | | Everyone who got out did one thing: they put it down. | brisk |
-| **Two Junos** | message, twist: one of them's real | | Touching it is how it holds on to me. | urgent |
+| **Two Junos** | message, twist: one of them's real | | Every time I touch the screen, it holds us tighter. | urgent |
 | **My room** (S4) | freeze, twist: pull the note out only while it isn't looking | | When it begs: hands off. Count to ten. | held breath |
 | Power cut | quiet | everyone's outside | | lovely |
 | **SET PIECE: today** | everything at once, then nothing at all | | **I let go.** | enormous, then silent |
@@ -196,13 +196,22 @@ As you let go, two hands reach out of the phone.
 | | You | The shadow | Juno | When |
 |---|---|---|---|---|
 | **ONE HAND** | out | **out**: it steps back into you | still inside, posting | more of the shadow's key posts |
-| **THE OTHER HAND** | out | still inside, a week ahead | **out**: at your door, very loud | more of Juno's key posts |
+| **THE OTHER HAND** | out | still inside, a week ahead | **out**: climbs out into your room, plant and all | more of Juno's key posts |
 | **EVERYBODY OUT** | out | **out** | **out** | all eight |
 
 Every ending finishes with three little portraits that say it in plain words.
 All eight on Death Wish also gets you what happens to the feed.
 
 ---
+
+## The rule (say it, and show it)
+
+**If you keep scrolling, the feed pulls you in.** It got you next week. You sent
+your phone back a week to warn yourself. It got Juno when she looked for you in
+it. It lets go of anybody who stops touching the screen for ten seconds.
+
+* Said: the end of Act 2, the Act 3 and 4 cards.
+* Shown: the beach (its arms come out of the phone), the wall of Junos, the ending.
 
 ## 5. Checked before building
 
