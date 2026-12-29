@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:"Londrina Solid";font-weight:400;src:url(/fonts/londrina-solid-latin-400-normal.woff2)}@font-face{font-family:"Londrina Solid";font-weight:900;src:url(/fonts/londrina-solid-latin-900-normal.woff2)}
+@font-face{font-family:"Shantell Sans";font-weight:500;src:url(/fonts/shantell-sans-latin-500-normal.woff2)}@font-face{font-family:"Shantell Sans";font-weight:700;src:url(/fonts/shantell-sans-latin-700-normal.woff2)}
+body{margin:0;background:#201a20}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import * as ink from '/js/art/ink.js'; import * as cast from '/js/art/cast.js';
+await Promise.all(['400 20px "Londrina Solid"','900 20px "Londrina Solid"','500 20px "Shantell Sans"','700 20px "Shantell Sans"'].map(f=>document.fonts.load(f)));
+window.ink=ink; window.cast=cast; window.ready=true;
+</script>

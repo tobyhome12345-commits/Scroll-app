@@ -1,0 +1,41 @@
+// Puts a post on screen. Each post is three sheets, like cut paper:
+//   bg   (still, drawn once)   live (moves, redrawn on twos)   fg (still, drawn once)
+// Suspicious posts also have a reveal: their own animation, drawn on the live
+// sheet using pictures of the other two.
+import { Ink, W, H } from './ink.js';
+import { scenes } from './scenes/index.js';
+
+export const OVER = 1.1; // the front sheet is a little taller, so it can slide
+const fit = (g, w, h) => { const k = Math.max(w / W, h / H), dx = (w - W * k) / 2, dy = (h - H * k) * (h / k < H ? 0.42 : 0); g.setTransform(k, 0, 0, k, dx, dy); return { k, dx, dy }; };
+const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+export class Stage {
+  constructor(bg, live, fg) { this.bg = bg; this.live = live; this.fg = fg; this.under = null; this.jobs = []; this.ready = false; this.wrong = 0; }
+  size(w, h) { for (const [c, k] of [[this.bg, 1], [this.live, 1], [this.fg, OVER]]) { const H2 = Math.round(h * k); if (c.width !== w || c.height !== H2) { c.width = w; c.height = H2; } } this.under = null; this.w = w; this.h = h; }
+  // art: {scene, …options}. Drawing happens bit by bit, see work().
+  set(art, wrong = 0) {
+    this.art = art || {}; this.wrong = wrong; this.def = scenes[this.art.scene]; if (!this.def) throw new Error('no scene ' + this.art.scene); this.ready = false; this.under = null; this.memo = {};
+    this.jobs = ['bg', 'fg']; if (this.def.under) this.jobs.push('under');
+  }
+  ink(c, h) { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const P = new Ink(g, this.wrong); this.f = fit(g, c.width, h || c.height); if (this.art.flip) { g.translate(W, 0); g.scale(-1, 1); P.flip = -1; } return P; }
+  bake(what) {
+    const o = this.art, D = this.def;
+    if (what === 'bg') { const P = this.ink(this.bg); P.fill('cream'); D.bg(P, o, this); this.night(P, o); P.grain(); }
+    if (what === 'fg') { const g = this.fg.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.fg.width, this.fg.height); if (D.fg) { const P = this.ink(this.fg, this.h); D.fg(P, o, this); P.grain(); } }
+    if (what === 'under') { this.under = canvas(this.w, this.h); const P = this.ink(this.under); P.fill('ink'); D.under(P, o, this); P.grain(); }
+  }
+  night() {}
+  // Do one piece of the still drawing. Returns true while there's more to do.
+  work() { const j = this.jobs.shift(); if (!j) return false; this.bake(j); if (j === 'fg') this.ready = true; return this.jobs.length > 0; }
+  finish() { while (this.work()); }
+  // v: {wake, reach, r (reveal 0..1), grip:[x,y]}
+  paint(t, v = {}) {
+    while (!this.ready) this.work(); if (v.r > 0 && this.jobs.length) this.finish();
+    const g = this.live.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, this.w, this.h);
+    const P = this.ink(this.live), D = this.def; P.boil = v.still ? 0 : Math.floor(t * 5) % 3; P.K = this.f.k;
+    const reveal = v.r > 0 && D.reveal; this.fg.style.visibility = reveal && !D.keepFg ? 'hidden' : 'visible';
+    if (reveal) D.reveal(P, t, v.r, v, this.art, this); else if (D.live) D.live(P, t, v, this.art, this);
+  }
+  // Pictures of the finished sheets, for reveals. Drawn in scene coordinates.
+  pic(P, which, dx = 0, dy = 0) { const c = this[which], g = P.g, f = this.f; if (!c) return; const fl = this.art.flip; g.save(); if (fl) { g.translate(W, 0); g.scale(-1, 1); } g.drawImage(c, -f.dx / f.k + (fl ? -dx : dx), -f.dy / f.k + dy, c.width / f.k, c.height / f.k); g.restore(); }
+}

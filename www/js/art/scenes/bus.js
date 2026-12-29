@@ -1,0 +1,68 @@
+// The last 47: what the driver sees.
+import { lerp, rnd, seg, ease, out, clamp01, W, H } from '../ink.js';
+import { shadow, hand } from '../cast.js';
+import { rain, roofs, sign } from '../props.js';
+const S = Math.sin;
+
+function street(P, o) {
+  const C = P.C, off = o.off; P.fill('night'); P.brush(null, C.t('navy', 0.12), { n: 20, a: -0.25, len: 220, w: 22, alpha: 0.5, seed: 3, box: [0, 0, 400, 330] });
+  roofs(P, 330, { seed: 21, s: 1.25, color: C.t('navy', 0.06), win: 'gold', lit: off ? 0 : 0.3 }); roofs(P, 402, { seed: 12, s: 1.35, color: C.t('navy', -0.35), win: 'gold', lit: off ? 0 : 0.22 });
+  P.flat('-10,470! 410,452! 410,900! -10,900!', C.t('navy', -0.5)); P.flat('-10,470! 410,452! 410,494! -10,520!', C.t('stone', -0.45)); P.stroke('-10,520 200,506 410,494', 3.4);
+  // Shelter: glass box, strip light, bench, somebody else's advert
+  if (!off) { P.light('92,222! 318,214! 392,520! 60,540!', 0.17, C.t('gold', 0.5)); }
+  P.shape('96,246! 306,238! 308,470! 98,482!', off ? C.t('navy', -0.25) : C.t('sage', 0.12), { ink: 3.6 }); if (!off) { P.flat('100,250! 304,242! 304,300! 100,340!', 'white', 0.45); P.dark('98,440! 308,428! 308,470! 98,482!', 0.35); }
+  P.stroke('170,244 171,478', 3, 'ink', { flat: true }); P.stroke('240,242 241,474', 3, 'ink', { flat: true });
+  P.shape('248,262! 300,260! 301,404! 249,408!', off ? C.t('gold', -0.7) : 'gold', { ink: 3 }); P.at(275, 330, 0.62, 0, () => { P.shape('0,-44 34,-6! 15,-6! 15,32! -15,32! -15,-6! -34,-6!', off ? C.t('red', -0.7) : 'red', { ink: 4 }); if (!off) { P.dot(-7, 6, 3.4, 'ink'); P.dot(7, 6, 3.4, 'ink'); P.stroke('-8,16 0,21 8,16', 3.4); } }); P.letters('more.', 275, 384, 21, off ? C.t('cream', -0.7) : 'ink'); 
+  P.shape('112,428! 232,422! 234,434! 112,441!', off ? C.t('brown', -0.6) : 'red', { shade: [0, 4], ink: 3 }); P.stroke('126,440 126,472', 4, 'ink', { flat: true }); P.stroke('220,434 221,468', 4, 'ink', { flat: true });
+  P.shape('78,214! 326,204! 330,236! 74,248!', off ? 'ink' : C.t('teal', -0.2), { shade: [0, 8], ink: 4 }); if (!off) P.flat('100,240! 300,232! 300,240! 100,249!', C.t('gold', 0.7)); P.shape('92,246! 100,246! 100,520! 92,522!', C.t('ink', 0.12), { ink: 2 }); P.shape('306,238! 314,238! 314,506! 306,507!', C.t('ink', 0.12), { ink: 2 });
+  P.stroke('350,506 350,250', 6, 'ink', { flat: true }); P.shape('330,214! 372,212! 373,258! 331,260!', off ? C.t('red', -0.7) : 'red', { shade: 5, ink: 3.6 }); P.letters('47', 351, 250, 34, off ? C.t('cream', -0.6) : 'cream', { weight: 900 }); 
+  // Wet road, reflections, our own headlights
+  if (!off) { for (let i = 0; i < 9; i++) P.flat(`${100 + i * 23},${536 + rnd(i) * 26} ${114 + i * 23},${538 + rnd(i) * 26} ${112 + i * 23},${570 + rnd(i + 4) * 70} ${102 + i * 23},${566 + rnd(i + 4) * 70}`, i > 5 && i < 8 ? 'gold' : C.t('sage', 0.2), 0.34); P.flat('60,900! 130,600 210,572 300,590 420,900!', C.t('gold', 0.4), 0.2); }
+  P.brush('-10,520! 410,496! 410,900! -10,900!', C.t('sage', -0.1), { n: 26, a: -0.03, len: 110, w: 3.4, alpha: 0.3, seed: 8, box: [0, 530, 400, 200] });
+}
+function dash(P, o = {}) {
+  const C = P.C; // windscreen pillars, dashboard, wheel, and the driver's two hands
+  P.shape('-20,-40! 30,-40! 12,300 2,640! -20,640!', 'ink', { ink: 0 }); P.shape('420,-40! 384,-40! 396,320 402,640! 420,640!', 'ink', { ink: 0 }); P.shape('-20,-60! 420,-60! 420,52 300,40 200,37 100,40 -20,52!', 'ink', { ink: 0 }); P.stroke('8,54 100,44 200,41 300,44 392,54', 2.2, C.t('navy', 0.2));
+  P.shape('-20,640 90,618 200,612 310,618 420,640! 420,1000! -20,1000!', C.t('navy', -0.45), { ink: 4 }); P.stroke('0,646 100,626 200,620 300,626 400,646', 3, C.t('navy', 0.3));
+}
+function wheel(P, t, o = {}) {
+  const C = P.C, a = S(t * 0.9) * 0.05; P.at(200, 830, 1, a, () => { P.limb('-150,40 -138,-70 -70,-140 0,-156 70,-140 138,-70 150,40', [21, 21, 21], 'ink', { ink: 3, line: C.t('navy', 0.35) }); P.stroke('-120,-70 -64,-122 0,-138', 2.4, C.t('navy', 0.3));
+    if (o.hands !== false) for (const k of [-1, 1]) { P.limb([k * 190, 120, k * 168, 30, k * 122, -74], [74, 62, 44], 'navy', { shade: 9, cut: true, ink: 3.6, line: C.ink }); P.limb([k * 134, -58, k * 120, -80], [48, 46], C.t('gold', -0.1), { cut: 2, ink: 3 }); P.at(k * 108, -100, [k * 1.5, 1.5], -0.9, () => { P.shape('-10,-14 8,-17 17,-8 17,9 8,16 -11,13', C.skinM, { shade: 4, ink: 2.6 }); for (const y of [-8, 0, 8]) P.stroke([4, y - 1, 16, y], 1.8); }); } });
+}
+function passenger(P, t) { // the pigeon on the dashboard, nodding
+  const C = P.C, n = S(t * 3.1) * 2.4; P.dark('296,640 340,632 372,640 340,648', 0.4); P.shape('300,640 294,612 306,594 330,592 352,606 372,628 350,640', C.t('stone', 0.1), { shade: 6 }); P.stroke('320,618 340,614 358,626', 2.4); P.shape([302, 600 + n, 296, 578 + n, 306, 562 + n, 322, 562 + n, 330, 576 + n, 328, 600], C.t('stone', -0.1), { shade: 5 }); P.shape([297, 574 + n, 284, 579 + n, 298, 584 + n], 'gold', { ink: 2.4 }); P.dot(309, 574 + n, 3.4, 'gold'); P.dot(309, 574 + n, 1.8, 'ink'); P.shape([300, 562 + n, 300, 550 + n, 324, 549 + n, 325, 562 + n], 'red', { ink: 2.6 }); P.stroke([294, 563 + n, 312, 565 + n, 332, 562 + n], 3.6);
+}
+const wiperAt = a => [200 + Math.cos(a) * 262, 640 + S(a) * 262 * 1.9];
+function wiper(P, a) { const x = 196, y = 634, L = 560, X = x + Math.cos(a) * L * 0.42, Y = y + S(a) * L * 0.86; P.stroke([x, y, lerp(x, X, 0.55), lerp(y, Y, 0.55)], 8, 'ink', { flat: true }); P.stroke([lerp(x, X, 0.4), lerp(y, Y, 0.4), X, Y], 6, 'ink', { flat: true }); P.stroke([lerp(x, X, 0.42) - 5, lerp(y, Y, 0.42), X - 5, Y], 2, P.C.t('sage', -0.2), { flat: true }); }
+// The area of glass a wiper has just passed over
+const swept = (a0, a1) => { const p = [196, 640]; for (let i = 0; i <= 12; i++) { const a = lerp(a0, a1, i / 12); p.push(196 + Math.cos(a) * 620, 640 + S(a) * 900); } return p; };
+const L = -2.75, R = -0.35;
+
+export default {
+  'bus-stop': {
+    bg(P, o) { street(P, o); },
+    live(P, t, v, o) {
+      const wk = v.wake || 0; if (o.shadow !== false && !v.gone) P.clip('98,246! 306,238! 420,470! 420,620! 40,620! 60,480!', () => { shadow(P, 206, 512, 0.62, { t, wake: Math.max(0, wk * 1.2 - 0.3), wave: v.reach || 0, solid: 0.5 + 0.38 * wk, color: P.C.t('navy', -0.5) }); });
+      const sp = 1 - 0.75 * wk; P.clip('-10,40! 410,40! 410,640! -10,640!', () => rain(P, t, { n: 46, box: [0, 30, 400, 610], len: 30, speed: 1.5 * sp + 0.05, a: 0.5 }));
+      const a = lerp(L, R, 0.5 - 0.5 * Math.cos(t * 1.7 * sp)); wiper(P, a);
+    },
+    fg(P, o) { dash(P); wheel(P, 0); passenger(P, 0); },
+    // Every pass of the wiper wipes away a bit more of what the feed painted.
+    under(P, o) { street(P, Object.assign({}, o, { off: true })); P.light('-40,900! 60,560 200,512 340,560 440,900!', 0.2, P.C.t('gold', 0.3)); },
+    reveal(P, t, k, v, o, S_) {
+      const C = P.C, g = P.g, a1 = seg(k, 0.02, 0.24), a2 = seg(k, 0.3, 0.5), a3 = seg(k, 0.56, 0.76); let A = L;
+      if (k < 0.24) A = lerp(L, R, ease(a1)); else if (k < 0.3) A = R; else if (k < 0.5) A = lerp(R, L, ease(a2)); else if (k < 0.56) A = L; else if (k < 0.76) A = lerp(L, R, ease(a3)); else A = R;
+      const near = [[206, 512, 0.62], [204, 640, 1.18], [202, 1010, 2.25]], who = i => { const [x, y, s] = near[i]; shadow(P, x, y, s, { t: t, wake: 1, solid: 0.97, multiply: false, wave: i === 1 ? 1 : 0, color: '#16141f' }); if (i === 2) press(P, seg(k, 0.6, 0.72)); };
+      const still = i => { S_.pic(P, 'under'); if (i > 0) P.wash('ink', 0.1 * i); who(i); rainStill(P, i); };
+      S_.pic(P, 'bg'); shadow(P, 206, 512, 0.62, { t, wake: 1, solid: 0.8, color: C.t('navy', -0.5) }); rainStill(P, 0);
+      if (k > 0.02) { a1 < 1 ? P.clip(swept(L, A), () => still(0)) : still(0); } if (k > 0.3) { a2 < 1 ? P.clip(swept(A, R), () => still(1)) : still(1); } if (k > 0.56) { a3 < 1 ? P.clip(swept(L, A), () => still(2)) : still(2); }
+      if (k > 0.76) { const w = seg(k, 0.78, 0.96); P.flat('20,60 200,40 380,60 392,300 372,300 200,232 30,300 8,200', C.t('sage', 0.3), 0.16 * w); P.letters('YOU\nSTOPPED', 200, 128, 86, 'cream', { write: w, lead: 0.86 }); if (k > 0.94) P.letters('nobody ever does', 200, 244, 26, C.t('sage', 0.3), { write: seg(k, 0.94, 1) }); }
+      if (k < 0.8) wiper(P, A); S_.pic(P, 'fg');
+    },
+  },
+};
+// Two long hands, flat against the windscreen.
+function press(P, k) {
+  const c = '#16141f'; for (const s of [-1, 1]) P.at(200 + s * 142, 372 + (1 - k) * 60, [s, 1], 0.12, () => { P.limb([-60, 190, -20, 110, 0, 40], [44, 34, 30], c, { ink: 0 }); P.shape('-26,44 -30,8 -18,-10 14,-12 28,6 24,42 0,56', c, { ink: 0 }); for (const [x, y, X, Y] of [[-18, 0, -34, -58], [-6, -6, -10, -80], [8, -6, 14, -78], [20, 2, 38, -58]]) P.limb([x, y, (x + X) / 2, (y + Y) / 2 + 2, X, Y], [14, 11, 12], c, { ink: 0 }); P.limb([-22, 30, -46, 10, -56, -8], [14, 11, 11], c, { ink: 0 }); P.g.save(); P.g.globalAlpha *= 0.32; P.oval(0, 22, 20, 22, 'sage', { ink: 0 }); for (const [x, y] of [[-34, -56], [-10, -78], [14, -76], [38, -56], [-55, -6]]) P.oval(x, y, 5, 6, 'sage', { ink: 0 }); P.g.restore(); });
+}
+function rainStill(P, i) { rain(P, 0.37 + i * 0.1, { n: 46, box: [0, 30, 400, 610], len: 7, w: 3, slant: 0.02, a: 0.5 }); }

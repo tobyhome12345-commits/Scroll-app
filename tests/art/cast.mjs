@@ -1,0 +1,5 @@
+// Look at the cast up close: node tests/art/cast.mjs out.png "<js using P, cast, ink>" [w h]
+import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright'); import { serve } from '../../tools/serve.mjs';
+const [out, code, w = 800, h = 600] = process.argv.slice(2); const s = await serve(), b = await chromium.launch(), p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 2 }); p.on('pageerror', e => console.log(e.stack)); p.on('console', m => console.log(m.text()));
+await p.goto(s.url + '/tests/art/studio.html'); await p.waitForFunction('window.ready'); await p.evaluate(([code, w, h]) => { const c = document.querySelector('#c'); c.width = w * 2; c.height = h * 2; c.style.width = w + 'px'; const g = c.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); const P = new ink.Ink(g, 0); const t0 = performance.now(); new Function('P', 'cast', 'ink', 'g', code)(P, cast, ink, g); P.grain(); console.log('ms', (performance.now() - t0).toFixed(1)); }, [code, +w, +h]);
+await p.screenshot({ path: out }); await b.close(); s.close();

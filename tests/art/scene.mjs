@@ -1,0 +1,9 @@
+// Draw scenes on their own. node tests/art/scene.mjs out.png cols width '<json list of {scene,…, _t, _v}>' [w h]
+import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright'); import { serve } from '../../tools/serve.mjs';
+const [out, cols, width, list, w = 412, h = 915] = process.argv.slice(2); const L = JSON.parse(list), s = await serve(), b = await chromium.launch(), rows = Math.ceil(L.length / +cols), k = +width / +w, W = (+width + 8) * +cols, HH = (Math.round(+h * k) + 8) * rows;
+const p = await b.newPage({ viewport: { width: W, height: HH } }); p.on('pageerror', e => console.log(e.stack)); p.on('console', m => console.log(m.text()));
+await p.goto(s.url + '/tests/art/studio.html'); await p.waitForFunction('window.ready');
+await p.evaluate(async ([L, cols, width, w, h, k]) => { const { Stage } = await import('/js/art/stage.js'); const c = document.querySelector('#c'); c.width = innerWidth; c.height = innerHeight; const g = c.getContext('2d'); g.fillStyle = '#201a20'; g.fillRect(0, 0, c.width, c.height);
+  L.forEach((a, i) => { const mk = () => document.createElement('canvas'), st = new Stage(mk(), mk(), mk()), q = 2; st.size(w * q, h * q); const t0 = performance.now(); try { st.set(a, a._wrong || 0); st.finish(); const t1 = performance.now(); st.paint(a._t || 1.3, a._v || {}); const t2 = performance.now(); if (t1 - t0 > 70 || t2 - t1 > 16) console.log(a.scene, 'bake', (t1 - t0).toFixed(0), 'live', (t2 - t1).toFixed(0)); } catch (e) { console.log(a.scene, e.stack); return; }
+    const x = (i % cols) * (width + 8), y = Math.floor(i / cols) * (Math.round(h * k) + 8); for (const n of ['bg', 'live', 'fg']) if (st[n].style.visibility !== 'hidden') g.drawImage(st[n], x, y, width, st[n].height / (h * q) * h * k); g.fillStyle = '#201a20'; g.fillRect(x, y + Math.round(h * k), width, 100); }); }, [L, +cols, +width, +w, +h, k]);
+await p.screenshot({ path: out }); await b.close(); s.close();
