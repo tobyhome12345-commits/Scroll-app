@@ -1,6 +1,6 @@
 {
   "name": "dont-scroll",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Don't Scroll: a horror-ish comedy game about a feed that really wants you to keep swiping.",
   "type": "module",
