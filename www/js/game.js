@@ -188,7 +188,8 @@ export class Game {
     if (e.kind === 'card') { sound.act(e.act); haptics.send([30, 90, 50], [.5, 0, .8]); save.reach(this.level.id, e.act); if (e.act > 1) this.toast('progress saved'); this.begs = 0; this.fresh = true; }
     if (c.play && !c.play.done && c.play !== this.play) { this.play = c.play; this.play.begun = true; this.play.begin(); this.note('play', e.enc); }
     else if (e.kind === 'secret' && e.live && e.type === 'chase') this.won(e, [200, 480]);   // (closed the app just as you caught up with it)
-    while (F.remarks.length) this.pipe(F.remarks.shift(), 5); if (this.fresh && e.kind === 'normal') { this.fresh = false; this.muse('start'); }
+    if (e.kind !== 'normal' && this.mo.on) this.mo.hide(true);
+    while (F.remarks.length) this.pipe(F.remarks.shift(), 5); if (this.fresh && e.kind === 'normal' && e.id !== 'mo-hi') { this.fresh = false; this.muse('start'); }
   }
   // Which kind of encounter is on this card, if any? (Made early, so it's all there as the post slides in.)
   wants(e) { return e.kind === 'secret' ? e.live && e.type !== 'chase' : e.kind === 'run' ? e.k === 0 && !e.over : e.kind === 'steer' && !e.over; }
@@ -240,7 +241,7 @@ export class Game {
   }
   onRevealed() {
     const e = this.entry, b = this.enc(e), c = this.cardFor(this.scroller.index), F = this.feed; c.el.classList.add('true'); c.el.classList.remove('busy', 'tense'); c.write(1); this.scroller.locked = false; haptics.thud(cfg.buzz.reveal * 0.6, 60); sound.scribble(); this.idle = 0; this.note('revealed', e.enc);
-    this.badge(true); if (b.key) this.toast(`big clue ${Object.keys(F.found).length} of ${F.keys.length}`, 2200, 1); this.moAt = Math.min(this.moAt, this.time + 1.2); this.after = this.time + 2.4;
+    this.badge(true); if (b.key) { e.big = [Object.keys(F.found).length, F.keys.length]; c.clue(); } this.moAt = Math.min(this.moAt, this.time + 1.2); this.after = this.time + 2.4;
   }
   // It got away (not a tug of war: those end in onLost).
   flunk(e, how) {

@@ -31,7 +31,7 @@ export async function open({ w = 412, h = 915, dpr = 1, out = 'tests/out', tweak
   R.shot = async name => { await page.screenshot({ path: (name.includes('/') ? name : `${out}/${name}`) + '.png' }); };
   R.s = () => page.evaluate(() => {
     const g = game, s = g.stay, f = s.fight, F = g.feed, sc = g.scroller, e = F && F.entries[sc.index], p = g.play; if (g.ended || !e) return { ended: true };
-    return { i: sc.index, pos: sc.pos, mode: sc.mode, id: e.id, kind: e.kind, enc: e.enc, type: e.type || e.kind, act: e.act, live: !!e.live, revealed: !!e.revealed, over: !!e.over, state: s.state, y: f ? f.y : 0, x: f ? f.x : 0, dir: f ? f.dir : 0, grip: s.grip, held: !!(f && f.held), axis: s.opts && s.opts.axis, play: p && !p.done ? p.constructor.name : null, haul: !!g.haul, strikes: F.strikes, tip: g.hintS || '', got: p && p.got, count: F.count };
+    return { i: sc.index, pos: sc.pos, mode: sc.mode, id: e.id, kind: e.kind, enc: e.enc, type: e.type || e.kind, act: e.act, live: !!e.live, revealed: !!e.revealed, over: !!e.over, state: s.state, y: f ? f.y : 0, x: f ? f.x : 0, dir: f ? f.dir : 0, grip: s.grip, held: !!(f && f.held), axis: s.opts && s.opts.axis, play: p && !p.done ? p.constructor.name : null, haul: !!g.haul, strikes: F.strikes, tip: g.hintS || '', tags: (F.posts[e.id] || {}).tags, got: p && p.got, count: F.count };
   });
   // Picture → glass
   R.glass = (x, y) => page.evaluate(([x, y]) => { const p = game.glassAt(x, y); return [Math.max(4, Math.min(game.W - 4, p[0])), Math.max(4, Math.min(game.H - 4, p[1]))]; }, [x, y]);
@@ -119,7 +119,7 @@ export async function attempt(R, name, o = {}) { try { await solve[name](R, o); 
 
 // Play on until something says stop. style: 'good' | 'mixed' (loses some) | 'bad' (walks past everything it can)
 // see: {post(s), before(s), during(s), after(s), card(s)} are for taking pictures.
-export async function playOn(R, { style = 'good', dwell = 500, see = {}, stop, maxMs = 900000, rand = Math.random, like = 0.2, minStay = {} } = {}) {
+export async function playOn(R, { style = 'good', dwell = 500, see = {}, stop, maxMs = 900000, rand = Math.random, like = 0.2, love = 'none' } = {}) {
   const t0 = performance.now(), trail = []; let last = -1, stuckAt = 0, same = 0;
   while (performance.now() - t0 < maxMs) {
     await R.settled(); let s = await R.s(); if (s.ended) return { why: 'ended', trail }; if (s.haul) { await sleep(120); continue; }
@@ -133,7 +133,7 @@ export async function playOn(R, { style = 'good', dwell = 500, see = {}, stop, m
       const t1 = performance.now(); while (performance.now() - t1 < 14000) { const n = await R.s(); if (n.ended || !['turn', 'reveal', 'truth'].includes(n.state)) break; if (see.reveal) await see.reveal(n); await sleep(120); } const n = await R.s(); if (n.revealed) { if (see.after) await see.after(n); await sleep(dwell * 0.6); }
       continue;
     }
-    if (rand() < like && s.kind === 'normal') { const b = await R.box('.like'); if (b) await R.tap(b[0], b[1]); } await sleep(dwell); await R.swipe(); await sleep(50);
+    if ((love === 'none' ? rand() < like : (s.tags || []).includes(love)) && s.kind === 'normal') { const b = await R.box('.like'); if (b) await R.tap(b[0], b[1]); } await sleep(dwell); await R.swipe(); await sleep(50);
   }
   return { why: 'time', trail };
 }

@@ -197,7 +197,7 @@ export default {
     fg() {},
     reveal(P, t, k, v, o, St) {
       const C = P.C, z = ease(seg(k, 0.02, 0.34)), g = P.g, s = lerp(1, 1.8, z); g.save(); g.translate(200, 420); g.scale(s, s); g.translate(-200, -lerp(420, 380, z)); St.pic(P, 'bg'); St.def.live(P, t, {}, o, St); g.restore();
-      if (k > 0.3) { const q = seg(k, 0.3, 0.4); P.wash('ink', 0.35 * q); const pic = ease(seg(k, 0.32, 0.46)); P.at(lerp(-240, 104, pic), 640, 1, -0.09, () => { P.shape(poly(-92, -104, 92, -106, 94, 116, -90, 118), 'white', { ink: 4, shade: 6 }); const d = poly(-78, -90, 78, -92, 78, 66, -78, 68); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => { P.flat(poly(-80, 20, 80, 18, 80, 90, -80, 90), C.t('teal', 0.1)); juno(P, 8, 34, 0.86, { eyes: 1, t: 1, mood: 'grin', armsFront: () => lemon(P, 48, 14, 0.52, 0.1) }); }); P.letters('a lemon for a Lemon', 0, 100, 21, 'ink'); }); }
+      if (k > 0.3) { const q = seg(k, 0.3, 0.4); P.wash('ink', 0.12 * q); const pic = ease(seg(k, 0.32, 0.46)); P.at(lerp(-240, 104, pic), 640, 1, -0.09, () => { P.shape(poly(-92, -104, 92, -106, 94, 116, -90, 118), 'white', { ink: 4, shade: 6 }); const d = poly(-78, -90, 78, -92, 78, 66, -78, 68); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => { P.flat(poly(-80, 20, 80, 18, 80, 90, -80, 90), C.t('teal', 0.1)); juno(P, 8, 34, 0.86, { eyes: 1, t: 1, mood: 'grin', armsFront: () => lemon(P, 48, 14, 0.52, 0.1) }); }); P.letters('a lemon for a Lemon', 0, 100, 21, 'ink'); }); }
       const w = seg(k, 0.5, 0.74); if (w > 0) P.letters('IT’S\nMINE.', 200, 196, 132, 'cream', { write: w, edge: 16, weight: 900, lead: 0.86 });
     },
   },

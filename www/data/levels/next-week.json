@@ -253,7 +253,7 @@
    "style": "dates",
    "twist": "date",
    "safe": 1,
-   "word": "IT ISN’T\n{DAY} YET",
+   "word": "IT HASN’T\nHAPPENED YET",
    "time": 3.6,
    "tip": "Something’s wrong here. Read the date. Then press and hold it.",
    "hint1": "The little red tag. Press it and keep holding."
@@ -1730,7 +1730,7 @@
  "mo": {
   "friendly": {
    "start": [
-    "hi!! i’m more! i’m the feed! swipe up, i’ve got SO much to show you!",
+    "see? isn’t this nice? and there’s SO much more!",
     "new posts! all for you! no need to read them properly!"
    ],
    "found": [
@@ -1964,11 +1964,20 @@
  "endings": {
   "shadow": {
    "scene": "end-a",
-   "first": {
-    "scene": "hands",
-    "grab": "shadow"
-   },
    "title": "ONE HAND",
+   "pics": [
+    {
+     "scene": "hands",
+     "grab": "shadow"
+    },
+    "end-a",
+    "end-a",
+    {
+     "scene": "portrait",
+     "who": "juno",
+     "out": 0
+    }
+   ],
    "lines": [
     "I let go, and counted to ten. Two hands came out of the phone. I only had time to grab one.",
     "It was the shadow’s. It stepped out, stretched, and was just… me again.",
@@ -1983,11 +1992,20 @@
   },
   "juno": {
    "scene": "end-b",
-   "first": {
-    "scene": "hands",
-    "grab": "juno"
-   },
    "title": "THE OTHER HAND",
+   "pics": [
+    {
+     "scene": "hands",
+     "grab": "juno"
+    },
+    "end-b",
+    "end-b",
+    {
+     "scene": "portrait",
+     "who": "shadow",
+     "out": 0
+    }
+   ],
    "lines": [
     "I let go, and counted to ten. Two hands came out of the phone. I only had time to grab one.",
     "It was Juno’s! “Took you long enough, Lemon,” she said. Then she hugged me. Twice.",
@@ -2002,16 +2020,33 @@
   },
   "true": {
    "scene": "end-true",
-   "first": {
-    "scene": "hands",
-    "grab": "both"
-   },
    "title": "EVERYBODY OUT",
+   "pics": [
+    {
+     "scene": "hands",
+     "grab": "both"
+    },
+    "end-a",
+    {
+     "scene": "end-b",
+     "free": 1
+    },
+    {
+     "scene": "pier",
+     "v": {
+      "step": "shake",
+      "done": 1,
+      "clap": 2
+     }
+    },
+    "end-true"
+   ],
    "lines": [
     "I let go, and counted to ten. Two hands came out of the phone. I grabbed BOTH.",
-    "The shadow stepped back into me. Juno shook the feed out of her hair.",
-    "Next {day} came. We were on the pier, like we said. High. Low. Too slow.",
-    "“Bye!” said Juno. “…Bye again!” Nobody posted any of it."
+    "The shadow stepped out, stretched, and turned back into me.",
+    "And there was Juno. The REAL one. “Took you long enough, Lemon.”",
+    "Next {day} came. We were on the pier, like we said. High. Low. Too slow!",
+    "Everybody came. “Bye!” said Juno. “…Bye again!” And nobody posted any of it."
    ],
    "who": {
     "you": 1,

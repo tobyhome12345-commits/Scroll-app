@@ -25,7 +25,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 .tags span { display: inline-block; white-space: nowrap; border: 9px solid transparent; font-size: 15px; line-height: 15px; margin-right: 6px; padding: 0 2px 1px; }
 .tags .date { border-image: var(--box-red) 72 fill / 9px; color: var(--cream); font-family: Londrina; font-size: 17px !important; letter-spacing: .3px; transform: rotate(var(--c3)); }
 .date b { font-weight: 400; margin-right: 6px; } .date b:empty { display: none; } .date i { font-style: normal; }
-.tags .why { border-image: var(--box-gold) 72 fill / 9px; font-weight: 500; } .why b { font-weight: 700; }
+.tags .why { border-image: var(--box-gold) 72 fill / 9px; font-weight: 500; } .why b { font-weight: 700; } .tags .why.clue { font: 400 17px/15px Londrina; letter-spacing: .3px; animation: clueIn .5s .25s cubic-bezier(.2,1.6,.4,1) backwards; } @keyframes clueIn { from { transform: scale(0) rotate(-12deg); } to { transform: none; } }
 .like { flex: 0 0 66px; text-align: center; padding-bottom: 2px; }
 .like .btn { width: 66px; height: 64px; background: var(--heart) center / 100% auto no-repeat; transform: rotate(var(--c2)); }
 .like .n { display: inline-block; font-family: Londrina; font-size: 18px; line-height: 1; color: var(--cream); text-shadow: 1.5px 0 0 var(--ink), -1.5px 0 0 var(--ink), 0 1.5px 0 var(--ink), 0 -1.5px 0 var(--ink), 1.2px 1.2px 0 var(--ink), -1.2px 1.2px 0 var(--ink), 1.2px -1.2px 0 var(--ink), -1.2px -1.2px 0 var(--ink), 0 3px 0 var(--ink); }
@@ -40,7 +40,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 @keyframes sayIn { from { opacity: 0; transform: translateY(14px) rotate(2deg); } to { opacity: 1; transform: none; } }
 .busy .foot { opacity: 0; }
 .tense .tags .why { opacity: 0; }
-.card.true .why, .card.true .talk { display: none !important; }
+.card.true .why:not(.clue), .card.true .talk { display: none !important; }
 .card.last .date { display: none; }
 .act { display: none; } .chapter .foot { display: none; }
 .chapter .act { display: block; position: absolute; left: 22px; right: 22px; bottom: calc(66px + var(--bottom)); }
@@ -61,7 +61,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 .cross { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; pointer-events: none; background: var(--cross) center / contain no-repeat; animation: crossed .8s ease-out forwards; }
 @keyframes crossed { 0% { transform: scale(1.7) rotate(-9deg); opacity: 0; } 18% { transform: scale(.95) rotate(2deg); opacity: 1; } 70% { transform: scale(1) rotate(1deg); opacity: 1; } 100% { transform: scale(1.02) rotate(1deg); opacity: 0; } }
 #tip { position: absolute; left: 18px; right: 18px; top: calc(74px + var(--top)); pointer-events: none; border: 14px solid transparent; border-image: var(--box) 72 fill / 14px; font-weight: 700; font-size: 18px; line-height: 1.24; text-align: center; padding: 0 2px 1px; opacity: 0; transform: translateY(-16px); transition: opacity .3s, transform .3s, top .25s; } #tip.on { opacity: 1; transform: none; } #tip.low { top: auto; }
-#strip:not(:empty) ~ #tip { top: calc(118px + var(--top)); } #mo.on ~ #tip:not(.low) { top: calc(156px + var(--top)); }
+#strip:not(:empty) ~ #tip { top: calc(118px + var(--top)); } #mo.on ~ #tip:not(.low) { top: calc(156px + var(--top)); } #strip:not(:empty) ~ #mo { top: calc(112px + var(--top)); } #strip:not(:empty) ~ #mo.on ~ #tip:not(.low) { top: calc(192px + var(--top)); }
 #tip.on:not(.low) ~ #toast { top: calc(150px + var(--top)); } #mo.on ~ #toast { top: calc(158px + var(--top)); } #mo.on ~ #tip.on:not(.low) ~ #toast { top: calc(232px + var(--top)); }
 
 /* ── today, notes, and the feed itself ── */

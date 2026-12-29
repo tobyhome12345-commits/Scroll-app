@@ -74,7 +74,7 @@ const K = {
     reveal(P, t, k, v, o, St) {
       const C = P.C, g = P.g, sh = v.calm ? 0 : (1 - seg(k, 0, 0.12)) * S(t * 50) * 3; if (k < 0.14) { P.at(sh, 0, 1, 0, () => { St.pic(P, 'bg'); junoAt(P, 0.4, { wrongSide: !o.fair, eyes: 1 }); St.pic(P, 'fg'); }); return; }
       St.pic(P, 'under'); const f = seg(k, 0.16, 0.52), a = f * f; // the painted wall tips over backwards
-      if (f > 0) P.at(200, 470, [1, 1], 0, () => { P.letters('ONE OLD PHOTO', 0, -262, 62, 'cream', { write: seg(k, 0.5, 0.72), weight: 900, edge: 9 }); P.letters('(use again and again and again)', 0, -218, 33, 'red', { write: seg(k, 0.74, 0.86) }); });
+      if (f > 0) P.at(200, 470, [1, 1], 0, () => { P.letters('ONE OLD PHOTO', 0, -262, 62, 'cream', { write: seg(k, 0.5, 0.72), weight: 900, edge: 9 }); P.letters('(use again and again and again)', 0, -218, 28, 'red', { write: seg(k, 0.74, 0.86) }); });
       if (f < 1) { const n = 110, c = St.bg, F = St.f, y0 = -F.dy / F.k, h = 480 - y0; for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n, pr = u => { const z = (1 - u) * S(a * 1.55), y = (1 - u) * Math.cos(a * 1.55), q = 1 / (1 + z * 1.3); return [480 - y * h * q, q]; }, [ya, qa] = pr(u0), [yb] = pr(u1); if (yb - ya > 0.05) { const w = 400 * qa; g.drawImage(c, 0, u0 * h * F.k, c.width, h * F.k / n + 1, 200 - w / 2, ya, w, yb - ya + 0.8); } } P.flat(poly(-10, 480, 410, 480, 410, 500, -10, 500), 'ink', 0.3 * (1 - f)); }
       const d = seg(k, 0.5, 0.62), w = Math.max(0, S(d * Math.PI)); if (w > 0) for (const q of [-1, 1]) for (let i = 0; i < 4; i++) P.oval(200 + q * (90 + i * 44 + d * 60), 492 - i * 5 - d * 18, 26 * w, 13 * w, C.t('stone', 0.5), { ink: 2.2, alpha: 0.8 * w });
       cutout(P, 198, 520, 1.34, { a: S(t * 2.2) * 0.03 * seg(k, 0.5, 0.7), turn: lerp(1, 1, k) }); St.pic(P, 'fg');
@@ -159,7 +159,7 @@ const K = {
     // They all turn round. They've all got the same thing written on the back.
     reveal(P, t, k, v, o, St) {
       const C = P.C; St.pic(P, 'bg'); P.wash('ink', 0.3); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const i = r * 4 + c, q = seg(k, 0.05 + rnd(i) * 0.3, 0.22 + rnd(i) * 0.3), x = 56 + c * 96 + (r % 2) * 22 - 10, y = 330 + r * 120; cutout(P, x, y + (1 - out(seg(k, 0, 0.16))) * 260, 0.6 + r * 0.07, { stick: false, turn: q <= 0 ? 1 : Math.cos(ease(q) * Math.PI), a: S(t * 1.3 + i) * 0.03, back: 'FAKE\nNo. ' + (397 + i), backY: -40 }); }
-      const w = seg(k, 0.56, 0.8); if (w > 0) P.letters(v.word || 'ALL OF THEM\nFAKE!', 200, 158, 84, 'cream', { write: w, edge: 14, weight: 900, lead: 0.88 });
+      const w = seg(k, 0.56, 0.8); if (w > 0) P.letters(v.word || 'ALL OF THEM\nFAKE!', 200, 158, 76, 'cream', { write: w, edge: 14, weight: 900, lead: 0.88 });
     },
     fg(P, o) { const C = P.C; P.shape(poly(-14, 676, 414, 670, 424, 920, -24, 920), 'wood', { shade: [8, 10], ink: 4.6 }); P.brush(poly(-14, 676, 414, 670, 424, 920, -24, 920), C.t('wood', -0.16), { n: 20, len: 150, w: 4, alpha: 0.5, seed: 12, box: [0, 680, 400, 220] }); P.shape(poly(-20, 662, 420, 656, 420, 684, -20, 690), C.t('wood', 0.16), { shade: [0, 5], ink: 4 }); },
   },

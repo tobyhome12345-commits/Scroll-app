@@ -40,8 +40,10 @@ export class Card {
     if (entry.kind === 'card') { const a = o.act; this.act.querySelector('.n').textContent = a.kicker; this.act.querySelector('h1').textContent = a.title; const so = this.act.querySelector('.so'); so.textContent = ''; (o.recap || []).forEach((l, i) => { const p = document.createElement('p'); p.textContent = words(l, o.born, o.day); p.style.setProperty('--i', i); so.append(p); }); return; }
     this.text = { user: post.user, caption: words(o.caption || entry.caption || post.caption, o.born, o.day) }; this.truth = post.truth && { user: post.truth.user, caption: words(post.truth.caption, o.born, o.day) }; this.write(entry.revealed ? 1 : 0); this.count();
     this.stampIt(); this.comments = (entry.again ? [['more.', 'you liked this one. here it is again!']] : (post.comments || [])).map(c => [c[0], words(c[1], o.born, o.day)]);
-    if (entry.why && !entry.revealed) { const w = WHY[(entry.whyN || h) % WHY.length]; this.why.innerHTML = ''; const b = document.createElement('b'); b.textContent = entry.why; this.why.append(w[0], b, w[1]); this.why.style.display = ''; } else this.why.style.display = 'none';
+    if (entry.why && !entry.revealed) { const w = WHY[(entry.whyN || h) % WHY.length]; this.why.innerHTML = ''; const b = document.createElement('b'); b.textContent = entry.why; this.why.append(w[0], b, w[1]); this.why.style.display = ''; } else this.why.style.display = 'none'; this.why.classList.toggle('clue', !!(entry.revealed && entry.big)); if (entry.revealed && entry.big) this.clue();
   }
+  // One of the eight that decide the ending? It says so, next to the date.
+  clue() { const [n, all] = this.entry.big; this.why.textContent = `big clue ${n} of ${all}`; this.why.classList.add('clue'); this.why.style.display = ''; }
   stampIt() {
     const e = this.entry, b = this.date.querySelector('b'), i = this.date.querySelector('i'); this.date.style.display = '';
     if (e.kind === 'finale') { this.date.style.display = 'none'; return; } b.textContent = stamp(LAST, this.o.born)[0]; i.textContent = stamp(this.o.day, this.o.born)[1];
