@@ -22,6 +22,8 @@ export function bed(P, o = {}) { // foot of the bed, duvet, and the phone
   const C = P.C, dk = o.dark === undefined ? -0.25 : o.dark; P.shape('-30,900! -30,690 20,640 120,618 220,628 330,612 420,640 430,900!', C.t('red', dk), { shade: [0, -14], ink: 4 }); for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) { if ((r + c) % 2) continue; const x = c * 66 - 30 + r * 8, y = 666 + r * 62; P.flat([[x, y + 8, true], [x + 60, y, true], [x + 66, y + 54, true], [x + 6, y + 62, true]], C.t(['gold', 'teal', 'pink'][(r + c * 2) % 3], dk), 0.95); } P.stroke('30,664 90,690 160,676', 3); P.stroke('240,660 300,690 380,668', 3); P.stroke('60,760 130,780 220,764', 2.6); P.stroke('250,770 320,792 400,776', 2.6);
 }
 
+const TEAR = [[366, 246], [338, 280], [352, 312], [318, 340], [338, 376], [304, 414], [334, 452], [312, 492], [342, 528], [332, 566], [372, 600], [380, 640]];
+
 export default {
   room: {
     bg(P, o) { yourRoom(P, o); },
@@ -64,8 +66,12 @@ export default {
   },
   // Hi! It's me! The feed!
   'mo-selfie': {
-    bg(P, o) { const C = P.C, c = o.color || 'pink'; P.fill(C.t(c, 0.18)); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; if (i % 2) P.flat([[200, 420, true], [200 + Math.cos(a) * 700, 420 + S(a) * 700, true], [200 + Math.cos(a + 0.314) * 700, 420 + S(a + 0.314) * 700, true]], C.t(c, 0.38)); } P.shape(poly(40, 118, 360, 110, 362, 196, 38, 204), 'cream', { shade: 5, ink: 4 }); P.letters(o.banner || 'HI FRIEND!!!', 200, 174, 54, 'red', { weight: 900 }); for (const [x, y] of [[40, 118], [360, 110]]) P.stroke([x, y, x + (x < 200 ? -50 : 50), 40], 3); for (let i = 0; i < 26; i++) { const x = rnd(i) * 400, y = 220 + rnd(i * 2) * 420; P.at(x, y, 1, i, () => P.flat(poly(-6, -3, 6, -3, 6, 3, -6, 3), ['red', 'gold', 'teal', 'cream'][i % 4])); } P.flat(poly(-10, 640, 410, 632, 410, 900, -10, 900), C.t(c, -0.12)); P.stroke('-10,640 410,632', 4); P.dark('70,700 200,672 330,700 200,728', 0.3); if (o.tear) { P.shape([[410, 380, true], [350, 396, false], [366, 430, false], [334, 470, false], [360, 510, false], [340, 560, false], [410, 590, true]], 'ink', { ink: 3 }); P.stroke('352,398 366,430 336,470 360,510 342,558', 5, 'white'); } },
-    live(P, t, v, o) { if (o.tear) { const b = S(t * 0.7) > 0.2 ? 1 : 0; for (const x of [374, 390]) P.dot(x, 484, 3.2, 'cream', 5.4 * b + 0.5); } mo(P, 200, 706, o.big || 1.95, { t, mood: o.mood || 'happy', want: o.want || 0, armL: 0.75, armR: 1, hands: true, look: [S(t * 0.9) * 3, 0], tilt: S(t * 1.7) * 0.04 }); },
+    bg(P, o) { const C = P.C, c = o.color || 'pink'; P.fill(C.t(c, 0.18)); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; if (i % 2) P.flat([[200, 420, true], [200 + Math.cos(a) * 700, 420 + S(a) * 700, true], [200 + Math.cos(a + 0.314) * 700, 420 + S(a + 0.314) * 700, true]], C.t(c, 0.38)); } const flag = () => { P.shape(poly(0, 0, 320, -8, 322, 78, -2, 86), 'cream', { shade: 5, ink: 4 }); P.letters(o.banner || 'HI FRIEND!!!', 160, 56, 54, 'red', { weight: 900 }); }; P.stroke([40, 118, -10, 40], 3); if (o.tear) { P.stroke('410,34 392,60 398,88 384,104 390,122', 3); P.at(40, 118, 1, 0.2, flag); } else { P.stroke([360, 110, 410, 40], 3); P.at(40, 118, 1, 0, flag); } for (let i = 0; i < 26; i++) { const x = rnd(i) * 400, y = 220 + rnd(i * 2) * 420; P.at(x, y, 1, i, () => P.flat(poly(-6, -3, 6, -3, 6, 3, -6, 3), ['red', 'gold', 'teal', 'cream'][i % 4])); } P.flat(poly(-10, 640, 410, 632, 410, 900, -10, 900), C.t(c, -0.12)); P.stroke('-10,640 410,632', 4); P.dark('70,700 200,672 330,700 200,728', 0.3); if (o.tear) { P.dark(poly(...TEAR.map(([x, y]) => [x - 9, y + 11]).flat(), 420, 640, 420, 260), 0.25); P.shape([...TEAR.map(([x, y], n) => [x - 7 - rnd(n) * 5, y, true]), [420, 640, true], [420, 204, true]], 'white', { ink: 3.4 }); P.shape([...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 204, true]], 'ink', { ink: 0 }); P.shape([[334, 560, true], [300, 548, true], [286, 580, true], [306, 604, true], [330, 596, true]], 'white', { ink: 3, shade: 4 }); } },
+    live(P, t, v, o) {
+      if (!o.tear) return mo(P, 200, 706, o.big || 1.95, { t, mood: o.mood || 'happy', want: o.want || 0, armL: 0.75, armR: 1, hands: true, look: [S(t * 0.9) * 3, 0], tilt: S(t * 1.7) * 0.04 });
+      const C = P.C, u = t % 5, glance = u > 3.2 && u < 4.3; P.clip([...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 204, true]], () => shadow(P, 372, 716, 0.92, { t, wake: 1, solid: 0.95, multiply: false, color: C.t('navy', -0.05), up: 0, wave: glance ? 0 : 1 }));
+      mo(P, 158, 700, 1.62, { t, mood: glance ? 'sad' : 'happy', want: 0.25, bald: 0.3, armL: 0.75, armR: glance ? 0.1 : 1, hands: true, look: glance ? [6, -2] : [S(t * 0.9) * 2, 0], tilt: S(t * 1.7) * 0.03 });
+    },
     fg(P, o) {},
   },
   // The last post. It has you in its arms.

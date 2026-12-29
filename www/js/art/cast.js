@@ -1,6 +1,6 @@
 // The people (and cat) of the feed. Same faces every time, whatever they're doing.
 // Every figure is drawn around its own origin; see each one for where that is.
-import { lerp, clamp01, rnd, TAU } from './ink.js';
+import { lerp, clamp01, rnd, poly, TAU } from './ink.js';
 
 export const blink = (t, seed = 0) => { const p = (t + seed * 1.7) % (3.4 + rnd(seed) * 1.6); return p < 0.16 ? 0.12 : 1; };
 const S = Math.sin;
@@ -159,12 +159,20 @@ export function nana(P, x, y, s, p = {}) {
 }
 
 // ── Dez. Origin: base of a very long neck. ───────────────
+// Dungarees, turn-ups and big boots. climb: on a ladder. sit: on the floor, heels dug in.
+function dezLegs(P, kind, t) {
+  const C = P.C, leg = (a, b, c, d, e, f) => { P.limb([a, b, c, d, e, f], [50, 46, 40], 'teal', { shade: 8, ink: 3.4 }); }, cuff = (x, y, r) => P.at(x, y, 1, r, () => P.shape(poly(-23, -9, 23, -9, 24, 8, -24, 8), C.t('teal', 0.28), { ink: 2.8, shade: 3 })), boot = (x, y, r, k = 1) => P.at(x, y, [k, 1], r, () => { P.shape('-17,-18! 15,-18! 19,-2 40,4 46,20! -19,20!', 'brown', { shade: 5, ink: 3.4 }); P.shape(poly(-20, 17, 47, 17, 47, 25, -20, 25), 'ink', { ink: 1.6 }); P.stroke('4,-10 15,-7', 2.4, 'cream'); P.stroke('8,-2 20,1', 2.4, 'cream'); });
+  if (kind === 'climb') { boot(-34, 268, 0, -1); leg(-26, 160, -34, 206, -32, 246); cuff(-32, 246, 0.02); boot(38, 222, 0, 1); leg(26, 158, 46, 182, 34, 202); cuff(34, 202, 0.1); }
+  if (kind === 'sit') { boot(176, 214, -1.05 + S(t * 9) * 0.03, 1); leg(22, 164, 98, 164, 152, 194); cuff(152, 195, -1.2); }
+  if (kind === 'sit2') { boot(74, 212, 0.05, 1); leg(-12, 170, 62, 138, 66, 186); cuff(66, 190, 0.06); }
+}
 export function dez(P, x, y, s, p = {}) {
   const t = p.t || 0, C = P.C, skin = C.skinD, br = S(t * 1.6) * 1.2, op = p.eyes === undefined ? blink(t, 4) : p.eyes, m = p.mood || 'grin', L = p.look || [0.6, 0];
   P.at(x, y, s, 0, () => {
     if (p.body !== false) {
-      P.shape('-62,190 -60,110 -66,52 -50,26 -18,14 18,14 50,26 66,52 60,110 62,190', 'cream', { shade: 11, dark: 0.22, ink: 3.6 }); P.stroke('-66,56 -52,62', 2.2); P.stroke('66,56 52,62', 2.2);
-      P.shape('-60,192 -56,112 -36,96! -34,68! 34,68! 36,96! 56,112 60,192', 'teal', { shade: 10, ink: 3.4 }); P.limb('-30,70 -36,40 -34,20', [9, 9], 'teal', { ink: 2.4 }); P.limb('30,70 36,40 34,20', [9, 9], 'teal', { ink: 2.4 }); P.oval(-29, 76, 5, 5, 'gold', { ink: 2 }); P.oval(29, 76, 5, 5, 'gold', { ink: 2 }); P.shape('-20,92! 20,92! 18,122 0,127 -18,122', 'teal', { shade: 3, ink: 2.2 }); P.limb('8,96 12,78', [4, 4], 'gold', { ink: 1.8 }); P.limb('-6,96 -7,74', [6, 5], C.t('sage', 0.2), { ink: 1.8 });
+      if (p.legs) dezLegs(P, p.legs, t);
+      P.shape(p.legs ? '-56,150 -60,110 -66,52 -50,26 -18,14 18,14 50,26 66,52 60,110 56,150' : '-62,190 -60,110 -66,52 -50,26 -18,14 18,14 50,26 66,52 60,110 62,190', 'cream', { shade: 11, dark: 0.22, ink: 3.6 }); P.stroke('-66,56 -52,62', 2.2); P.stroke('66,56 52,62', 2.2);
+      P.shape(p.legs ? '-54,166 -56,112 -36,96! -34,68! 34,68! 36,96! 56,112 54,166 30,184 0,176 -30,184' : '-60,192 -56,112 -36,96! -34,68! 34,68! 36,96! 56,112 60,192', 'teal', { shade: 10, ink: 3.4 }); if (p.legs === 'sit') dezLegs(P, 'sit2', t); P.limb('-30,70 -36,40 -34,20', [9, 9], 'teal', { ink: 2.4 }); P.limb('30,70 36,40 34,20', [9, 9], 'teal', { ink: 2.4 }); P.oval(-29, 76, 5, 5, 'gold', { ink: 2 }); P.oval(29, 76, 5, 5, 'gold', { ink: 2 }); P.shape('-20,92! 20,92! 18,122 0,127 -18,122', 'teal', { shade: 3, ink: 2.2 }); P.limb('8,96 12,78', [4, 4], 'gold', { ink: 1.8 }); P.limb('-6,96 -7,74', [6, 5], C.t('sage', 0.2), { ink: 1.8 });
     }
     P.shape('-13,-34 13,-34 14,20 0,27 -14,20', skin, { shade: [8, -8], dark: 0.4 });
     if (p.arms) p.arms(br);

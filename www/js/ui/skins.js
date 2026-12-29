@@ -21,7 +21,9 @@ export function skins() {
   const ring = (c, w) => pic(140, 140, 3, P => { const p = []; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, r = 56 + S(i * 2.3) * 1.8; p.push([70 + Math.cos(a) * r, 70 + S(a) * r]); } P.stroke([...p, p[0], p[1]], w + 6, 'ink', { flat: true }); P.stroke([...p, p[0], p[1]], w, c); });
   set('ring', ring('cream', 7)); set('ring-hot', ring('red', 9)); set('ring-in', pic(140, 140, 3, P => { const p = []; for (let i = 0; i <= 26; i++) { const a = i / 26 * TAU; p.push([70 + Math.cos(a) * 42, 70 + S(a) * 42]); } for (let i = 0; i < 26; i += 2) P.stroke([p[i], p[i + 1]].map(q => [q[0], q[1]]), 4, 'cream', { flat: true }); }));
   const arrow = (c, a) => pic(64, 64, 3, P => P.at(32, 32, 1, a, () => P.shape(poly(0, 24, 22, 0, 9, 1, 9, -24, -9, -24, -9, 1, -22, 0), c, { ink: 4, shade: 3 }))); set('push', arrow('cream', 0)); set('sides', pic(110, 50, 3, P => { for (const s of [-1, 1]) P.at(55 + s * 26, 25, [s, 1], 0, () => P.shape(poly(24, 0, 2, -20, 3, -8, -16, -8, -16, 8, 3, 8, 2, 20), 'cream', { ink: 4, shade: 3 })); }));
-  set('finger', pic(120, 150, 3, P => { P.at(48, 74, 1.5, -1.45, () => hand(P, 0, 0, 0, 'cream', 'point', 1.35)); P.limb('50,82 54,120 62,170', [30, 34, 40], 'navy', { shade: 5 }); }));
+  set('finger', pic(130, 190, 3, P => { // a paper hand, swiping up
+    P.shape('24,66 18,30 38,12 62,4 90,10 112,32 116,64 100,92 98,150 88,164 46,164 36,150 36,96', 'white', { ink: 3.4, shade: [3, 5] }); P.shape(poly(45, 98, 89, 98, 91, 154, 43, 154), 'red', { ink: 2.8, shade: 6 }); P.shape(poly(40, 90, 93, 89, 94, 106, 39, 107), 'gold', { ink: 2.8 }); P.at(66, 74, 1.5, -1.52, () => hand(P, 0, 0, 0, C.skinN, 'open', 1.25, { spread: 0.85 }));
+    P.stroke('48,172 47,186', 4.6, 'cream'); P.stroke('67,174 67,190', 4.6, 'cream'); P.stroke('86,172 87,186', 4.6, 'cream'); }));
   // Ink creeping in from the edges.
   set('edge', pic(200, 444, 1.6, (P, g) => {
     P.amp = 2; const e = g.createRadialGradient(100, 214, 60, 100, 214, 252); e.addColorStop(0, 'rgba(24,18,24,0)'); e.addColorStop(0.5, 'rgba(24,18,24,.42)'); e.addColorStop(1, 'rgba(24,18,24,.94)'); g.fillStyle = e; g.fillRect(0, 0, 200, 444);

@@ -28,8 +28,8 @@ export default {
     bg(P, o) { room(P, o); P.dark('60,640 150,616 250,626 330,648 250,668 110,668', 0.25); },
     live(P, t, v, o) {
       const C = P.C, u = (t * 0.17) % 1, slack = u > 0.62 && u < 0.86, k = slack ? out(seg(u, 0.62, 0.7)) * (1 - ease(seg(u, 0.78, 0.86))) : 0, tug = slack ? 0 : S(t * 9) * 3;
-      const dx = 120 + tug - k * 34, lean = -0.2 - k * 0.55;
-      P.at(dx, 560 + k * 34, 1, lean, () => dez(P, 0, 0, 1.02, { t, mood: k > 0.4 ? 'o' : 'grin', look: [2, 1], arms: () => {}, armsFront: () => { P.limb([-46, 48, -20, 100, 52, 76], [34, 28, 22], C.skinD, { shade: 5, cut: false }); P.limb([-52, 34, -48, 66], [40, 38], 'cream', { shade: 5, cut: true }); P.limb([50, 50, 66, 96, 74, 70], [34, 26, 22], C.skinD, { shade: 5 }); P.limb([54, 34, 60, 66], [40, 36], 'cream', { shade: 5, cut: true }); } }));
+      const dx = 122 + tug - k * 16, lean = -0.2 - k * 0.3;
+      P.at(dx, 560 + k * 34, 1, lean, () => dez(P, 0, 0, 0.96, { t, legs: 'sit', mood: k > 0.4 ? 'o' : 'grin', look: [2, 1], arms: () => {}, armsFront: () => { P.limb([-46, 48, -20, 100, 52, 76], [34, 28, 22], C.skinD, { shade: 5, cut: false }); P.limb([-52, 34, -48, 66], [40, 38], 'cream', { shade: 5, cut: true }); P.limb([50, 50, 66, 96, 74, 70], [34, 26, 22], C.skinD, { shade: 5 }); P.limb([54, 34, 60, 66], [40, 36], 'cream', { shade: 5, cut: true }); } }));
       soup(P, 306, 662, 0.86, { t, look: [-3, 1], lid: k > 0.2 ? 0.6 : 0.25, tilt: slack ? 0.06 : -0.1 });
       const hx = dx + 78 + k * -14, hy = 614 + k * 2; if (!slack) { P.limb([hx - 40, hy + 18, hx, hy, 236, 602 + S(t * 14) * 2, 294, 580], [15, 13, 12, 15], 'red', { shade: 3 }); for (const f of [0.3, 0.5, 0.7]) P.stroke([lerp(hx, 294, f) - 3, lerp(hy, 580, f) - 6, lerp(hx, 294, f) + 3, lerp(hy, 580, f) + 7], 3.4, 'cream'); } else { P.limb([hx - 40, hy + 18, hx, hy, hx + 26, hy + 26 - k * 40, hx + 44, hy + 40 - k * 70], [15, 13, 12, 18], 'red', { shade: 3 }); }
       hand(P, hx - 36, hy + 16, 0.2, C.skinD, 'hold', 1.1); hand(P, hx - 4, hy + 2, 0.1, C.skinD, 'hold', 1.1); bulb(P, t, o);

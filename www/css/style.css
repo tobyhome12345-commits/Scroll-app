@@ -69,7 +69,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 #ring.ask i { animation: ask 1s ease-in-out infinite; }
 #ring.now i { background-image: var(--ring-hot); animation-duration: .5s; } #ring.now span { color: var(--gold); }
 @keyframes ask { 0%, 100% { transform: scale(1.12); } 50% { transform: scale(.86); } }
-#ghost { width: 96px; height: 120px; margin: -30px 0 0 -40px; background: var(--finger) center / contain no-repeat; }
+#ghost { width: 100px; height: 146px; margin: -40px 0 0 -50px; background: var(--finger) center / contain no-repeat; }
 
 /* ── the pretend app ─────────────────── */
 #hud { position: absolute; left: 0; right: 0; top: calc(6px + var(--top)); height: 50px; }
