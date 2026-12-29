@@ -214,3 +214,5 @@ button.quiet { border-image-source: var(--box-stone); } button.hot { border-imag
 .who .one { width: 32%; text-align: center; } .who .ph { position: relative; border: 9px solid transparent; border-image: var(--box) 72 fill / 9px; height: 0; padding-bottom: 128%; transform: rotate(-1.6deg); } .who .one:nth-child(2) .ph { transform: rotate(1deg); } .who canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 .who b { display: block; font: 900 21px/1 Londrina; color: var(--cream); margin-top: 9px; text-shadow: 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink); } .who i { display: inline-block; margin-top: 5px; font: 900 16px/1 Londrina; color: var(--cream); background: var(--red); padding: 4px 7px 5px; border-radius: 3px; } .who .out i { background: var(--teal); font-size: 19px; }
 #cut.after .pic { opacity: .35; transition: opacity .5s; }
+
+#cut .pic.in { animation: fadeIn .6s backwards; } @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

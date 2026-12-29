@@ -21,16 +21,17 @@ const faces = who => { const row = el('div', { className: 'who' }); for (const [
 // One of the endings: a picture, a few lines, tap to go on, then who got out.
 export class Ending {
   constructor(def, done, mode, born) {
-    const R = this.root = $('#cut'); R.innerHTML = ''; R.className = 'native on'; this.def = def; this.done = done; this.t = 0; this.n = -1; this.scene = new Scene(R, { scene: def.scene }); this.scene.v = { k: 0 }; this.h = el('h1', { textContent: def.title }); this.p = el('p'); R.append(this.h, this.p); if (mode) R.append(badge(mode)); this.at = 1.6;
+    const R = this.root = $('#cut'); R.innerHTML = ''; R.className = 'native on'; this.def = def; this.done = done; this.t = 0; this.n = -1; this.scene = new Scene(R, def.first || { scene: def.scene }); this.scene.v = { k: 0 }; this.first = !!def.first; this.s0 = 0; this.h = el('h1', { textContent: def.title }); this.p = el('p'); R.append(this.h, this.p); if (mode) R.append(badge(mode)); this.at = 1.6;
     this.lines = def.lines.map(l => words(l, born, 7)); this.steps = this.lines.length + (def.who ? 1 : 0); R.onclick = () => { if (this.n < 0 || this.t > this.at - 1.2) this.next(); };
   }
   next() {
     this.n++; const L = this.lines, last = this.n >= this.steps - 1; if (this.n >= this.steps) { if (!this.gone) { this.gone = true; sound.tap(); this.done(); } return; } sound.page(this.n); haptics.tick(0.3); this.p.classList.remove('on'); this.at = this.t + 2.2; if (this.n === 1) this.h.classList.add('on');
+    if (this.first && this.n === 1) { this.first = false; const old = this.scene; this.scene = new Scene(this.root, { scene: this.def.scene }); this.scene.v = { k: 0 }; this.s0 = this.t; this.root.prepend(this.scene.el); this.scene.el.classList.add('in'); setTimeout(() => old.end(), 700); this.root.prepend(old.el); }
     if (this.n >= L.length) { this.who = faces(this.def.who); this.root.append(this.who); this.root.classList.add('after'); setTimeout(() => this.who && this.who.classList.add('on'), 60); this.p.textContent = this.sum(); } const s = this.n < L.length ? L[this.n] : this.sum();
     setTimeout(() => { this.p.textContent = s; this.p.append(el('i', { textContent: last ? 'the end' : 'tap' })); this.p.classList.add('on'); }, this.n ? 260 : 0);
   }
   sum() { const w = this.def.who, n = w.you + w.shadow + w.juno; return n > 2 ? 'Everybody got out.' : w.juno ? 'The shadow is still in there. There’s a way to save everybody…' : 'Juno is still in there. There’s a way to save everybody…'; }
-  frame(dt) { this.t += dt; this.scene.v.k = Math.min(1, this.t / 9); this.scene.v.grip = null; this.scene.frame(dt); if (this.n < 0 && this.t > this.at) this.next(); }
+  frame(dt) { this.t += dt; this.scene.v.k = Math.min(1, (this.t - this.s0) / 9); this.scene.v.grip = null; this.scene.frame(dt); if (this.n < 0 && this.t > this.at) this.next(); }
   end() { this.scene.end(); this.who = null; this.root.className = 'native'; this.root.innerHTML = ''; }
 }
 

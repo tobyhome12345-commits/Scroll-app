@@ -1964,6 +1964,10 @@
  "endings": {
   "shadow": {
    "scene": "end-a",
+   "first": {
+    "scene": "hands",
+    "grab": "shadow"
+   },
    "title": "ONE HAND",
    "lines": [
     "I let go, and counted to ten. Two hands came out of the phone. I only had time to grab one.",
@@ -1979,6 +1983,10 @@
   },
   "juno": {
    "scene": "end-b",
+   "first": {
+    "scene": "hands",
+    "grab": "juno"
+   },
    "title": "THE OTHER HAND",
    "lines": [
     "I let go, and counted to ten. Two hands came out of the phone. I only had time to grab one.",
@@ -1994,6 +2002,10 @@
   },
   "true": {
    "scene": "end-true",
+   "first": {
+    "scene": "hands",
+    "grab": "both"
+   },
    "title": "EVERYBODY OUT",
    "lines": [
     "I let go, and counted to ten. Two hands came out of the phone. I grabbed BOTH.",

@@ -65,7 +65,7 @@ export class Story {
     if (this.gone(e)) return this.empty(e);
     const key = (e.mode || '') + e.id + '*' + (e.enc || '') + (e.v || 0) + (e.pick || 0); if (this.worn[key]) return this.worn[key];
     if (e.kind === 'secret') {
-      const L = (this.level.hunts || {})[enc.id], set = L && (L[m] || L.medium), v = set ? set[(e.v || 0) % set.length] : null, look = enc.looks && enc.looks[(e.v || 0) % enc.looks.length];
+      const L = (this.level.hunts || {})[enc.id], set = L && (L[m] || L.medium || L.easy), v = set ? set[(e.v || 0) % set.length] : null, look = enc.looks && enc.looks[(e.v || 0) % enc.looks.length];
       return this.worn[key] = Object.assign(dress(p, enc.look, look, L && L.all, v), { truth: { user: 'my notes', caption: enc.fact } });
     }
     if (e.pick) return this.worn[key] = dress(p, p.again[(e.pick - 1) % p.again.length]);

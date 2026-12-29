@@ -21,7 +21,7 @@ export class Chase extends Play {
   get y() { return this.s - this.G.scroller.pos; }
   frame(dt) {
     if (this.done || !this.sheet) return; const G = this.G, sc = G.scroller, pos = sc.pos, y = this.y, R = this.R; this.show(dt);
-    if (this.state === 'wait') { if (this.t > 1.5 && this.ready()) { this.state = 'run'; this.t0 = this.t; sound.steps(); } return; }
+    if (this.state === 'wait') { const off = Math.abs(sc.pos - this.first) > 0.03; if (this.t > (off ? 0.5 : this.isNew || this.easy ? 5 : 2.2) && this.ready()) { this.state = 'run'; this.t0 = this.t; sound.steps(); } return; }
     if (this.state === 'home') return;
     // Runs in legs: off it goes, stops to look back, off again a bit faster.
     const legs = this.goal - this.first, k = (this.s - this.at0) / legs, v = cfg.play.runSpeed * R.run * (1 + 0.35 * k) * (1 + 0.3 * S(this.t * 1.7)) * (1 - this.help * 0.5); if (this.pause > 0) this.pause -= dt; else { let d = v * dt; if (this.easy && y > 0.8) d *= Math.max(0, 1 - (y - 0.8) * 8); if (y < 0.22) d *= 1 + (0.22 - y) * 6; this.s += d; this.ph += d * 26; if (Math.floor(this.ph / 3.14) !== this.foot) { this.foot = Math.floor(this.ph / 3.14); sound.footstep(this.foot); } }

@@ -61,6 +61,23 @@ function snapped(P, t, v, o) {
 }
 
 export default {
+  // The very end: two hands, coming up out of the phone. o.grab: 'shadow' | 'juno' | 'both'
+  hands: {
+    bg(P) { const C = P.C; P.fill(C.t('navy', -0.12)); for (let r = 0; r < 9; r++) for (let c = 0; c < 5; c++) { const x = c * 92 - 30 + (r % 2) * 14, y = r * 104 - 20; P.flat(poly(x, y, x + 88, y + 4, x + 90, y + 100, x + 2, y + 98), C.t(['red', 'navy', 'teal', 'gold', 'pink'][(r * 2 + c) % 5], -0.5), 0.55); P.stroke([x + 90, y, x + 91, y + 104], 1.6, C.t('navy', -0.4)); } },
+    live(P, t, v, o) {
+      const C = P.C, k = v.k === undefined ? 1 : v.k, up = back(seg(k, 0.02, 0.16)), up2 = back(seg(k, 0.07, 0.22)), G = ease(seg(k, 0.24, 0.32)), pull = ease(seg(k, 0.36, 0.9)) * 26, w = S(t * 2.2) * 5, both = o.grab === 'both', mineS = both || o.grab === 'shadow', mineJ = both || o.grab === 'juno';
+      phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); for (let i = 0; i < 4; i++) { const u = (t * 0.35 + i / 4) % 1; Q.oval(0, 0, 14 + u * 90, 20 + u * 130, null, { ink: 5 * (1 - u), line: 'gold' }); } });
+      for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.27, r = 300 + S(t * 3 + i) * 12; P.g.save(); P.g.globalAlpha *= 0.13; P.flat([200 + Math.cos(a - 0.05) * 90, 540 + S(a - 0.05) * 90, 200 + Math.cos(a - 0.07) * (r + 420), 540 + S(a - 0.07) * (r + 420), 200 + Math.cos(a + 0.07) * (r + 420), 540 + S(a + 0.07) * (r + 420), 200 + Math.cos(a + 0.05) * 90, 540 + S(a + 0.05) * 90], 'gold'); P.g.restore(); }
+      const lost = (u, yes) => yes ? 0 : ease(seg(k, 0.5, 0.95)) * 210, sy = lerp(640, 330, up) - (mineS ? pull : -lost(k, 0)) + w, jy = lerp(640, 316, up2) - (mineJ ? pull : -lost(k, 0)) - w, clip = (x, f) => { P.g.save(); P.g.beginPath(); P.g.rect(-60, -80, 520, 728); P.g.ellipse(158, 646, 42, 17, 0, 0, TAU); P.g.ellipse(242, 646, 44, 17, 0, 0, TAU); P.g.clip(); f(); P.g.restore(); };
+      for (const [x, u0] of [[158, 0], [242, 0.4]]) for (let i = 0; i < 3; i++) { const u = (t * 0.6 + u0 + i / 3) % 1; P.g.save(); P.g.globalAlpha *= 1 - u; P.oval(x, 648, 40 + u * 34, 15 + u * 15, null, { ink: 4, line: 'red' }); P.g.restore(); }
+      clip(0, () => {
+        P.limb([166, 700, 150, lerp(690, 520, up), 118, sy + 40], [62, 54, 44], C.t('navy', -0.5), { ink: 5, line: 'sage' }); hand(P, 112, sy + 6, -1.75, C.t('sage', -0.3), 'open', 2.1);
+        P.limb([234, 700, 252, lerp(690, 510, up2), 284, jy + 44], [66, 58, 48], 'gold', { shade: 9, ink: 4 }); hand(P, 290, jy + 6, -1.4, C.skinJ, 'open', 2.1);
+      });
+      if (G > 0) { const arm = (x, y, sx) => { const X = lerp(sx < 0 ? -90 : 490, x, G), Y = lerp(760, y, G); P.limb([sx < 0 ? -70 : 470, 860, sx < 0 ? 4 : 396, lerp(860, 560, G), X - sx * -26, Y + 42], [84, 70, 54], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, X, Y, sx < 0 ? -0.75 : -2.4, C.skinP, 'hold', 2.2); }; if (mineS) arm(104, sy + 34, -1); if (mineJ) arm(300, jy + 36, 1); if (!both) { const x = mineS ? 146 : 256, y = (mineS ? sy : jy) + 62; const sx = mineS ? 1 : -1; P.limb([sx > 0 ? 470 : -70, 850, sx > 0 ? 350 : 50, lerp(860, 600, G), lerp(sx > 0 ? 470 : -70, x + sx * 26, G), lerp(800, y + 30, G)], [84, 68, 54], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, lerp(sx > 0 ? 470 : -70, x, G), lerp(800, y, G), sx > 0 ? -2.5 : -0.65, C.skinP, 'hold', 2.2); } }
+    },
+    fg() {},
+  },
   // Before all this. v.step says which bit we're up to.
   pier: {
     bg(P, o) { boards(P, {}); },
