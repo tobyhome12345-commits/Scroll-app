@@ -1,5 +1,10 @@
 import bakery from './bakery.js';
 import garage from './garage.js';
+import living from './living.js';
+import town from './town.js';
+import ride from './ride.js';
+import room from './room.js';
+import harbour from './harbour.js';
 import juno from './juno.js';
 import bus from './bus.js';
-export const scenes = Object.assign({}, bakery, garage, juno, bus);
+export const scenes = Object.assign({}, bakery, garage, living, harbour, town, ride, room, juno, bus);

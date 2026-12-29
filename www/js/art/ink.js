@@ -27,6 +27,12 @@ export function palette(wrong = 0) {
   pals.set(key, p); return p;
 }
 
+export const poly = (...n) => { const p = []; for (let i = 0; i < n.length; i += 2) p.push([n[i], n[i + 1], true]); return p; }; // straight-edged shape
+
+// The same picture before anyone coloured it in: cream paper and ink lines.
+export function sketch() { const p = {}, q = palette(0); for (const n in q) if (n !== 't') p[n] = n === 'ink' ? BASE.ink : mix('#efe3c8', '#8f897f', Math.max(0, 0.55 - lum(q[n])) * 0.8); p.t = (n, k) => k >= 0 ? mix(p[n] || '#efe3c8', '#efe3c8', k) : mix(p[n] || '#efe3c8', p.ink, -k * 0.45); return p; }
+const lum = h => { const [r, g, b] = rgb(h); return (r * 0.3 + g * 0.59 + b * 0.11) / 255; };
+
 // ── turning a few points into a hand-drawn line ──────────
 // "10,20 40,60! 80,20" = smooth curve, ! marks a corner. Arrays [x,y,x,y] work too.
 const parsed = new Map();

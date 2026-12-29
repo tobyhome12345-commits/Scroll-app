@@ -52,17 +52,17 @@ export default {
     reveal(P, t, k, v, o, S_) {
       const C = P.C, g = P.g, a1 = seg(k, 0.02, 0.24), a2 = seg(k, 0.3, 0.5), a3 = seg(k, 0.56, 0.76); let A = L;
       if (k < 0.24) A = lerp(L, R, ease(a1)); else if (k < 0.3) A = R; else if (k < 0.5) A = lerp(R, L, ease(a2)); else if (k < 0.56) A = L; else if (k < 0.76) A = lerp(L, R, ease(a3)); else A = R;
-      const near = [[206, 512, 0.62], [204, 640, 1.18], [202, 1010, 2.25]], who = i => { const [x, y, s] = near[i]; shadow(P, x, y, s, { t: t, wake: 1, solid: 0.97, multiply: false, wave: i === 1 ? 1 : 0, color: '#16141f' }); if (i === 2) press(P, seg(k, 0.6, 0.72)); };
+      const near = [[206, 512, 0.62], [204, 640, 1.18], [202, 1066, 2.25]], who = i => { const [x, y, s] = near[i]; shadow(P, x, y, s, { t: t, wake: 1, solid: 0.97, multiply: false, wave: i === 1 ? 1 : 0, color: '#16141f' }); if (i === 2) press(P, seg(k, 0.6, 0.72)); };
       const still = i => { S_.pic(P, 'under'); if (i > 0) P.wash('ink', 0.1 * i); who(i); rainStill(P, i); };
       S_.pic(P, 'bg'); shadow(P, 206, 512, 0.62, { t, wake: 1, solid: 0.8, color: C.t('navy', -0.5) }); rainStill(P, 0);
       if (k > 0.02) { a1 < 1 ? P.clip(swept(L, A), () => still(0)) : still(0); } if (k > 0.3) { a2 < 1 ? P.clip(swept(A, R), () => still(1)) : still(1); } if (k > 0.56) { a3 < 1 ? P.clip(swept(L, A), () => still(2)) : still(2); }
-      if (k > 0.76) { const w = seg(k, 0.78, 0.96); P.flat('20,60 200,40 380,60 392,300 372,300 200,232 30,300 8,200', C.t('sage', 0.3), 0.16 * w); P.letters('YOU\nSTOPPED', 200, 128, 86, 'cream', { write: w, lead: 0.86 }); if (k > 0.94) P.letters('nobody ever does', 200, 244, 26, C.t('sage', 0.3), { write: seg(k, 0.94, 1) }); }
+      if (k > 0.76) { const w = seg(k, 0.78, 0.96); P.flat('14,110 200,96 386,110 396,330 372,356 200,318 30,356 4,300', C.t('sage', 0.3), 0.16 * w); P.letters('YOU\nSTOPPED', 200, 196, 82, 'cream', { write: w, lead: 0.86 }); if (k > 0.94) P.letters('nobody ever does', 200, 306, 27, C.t('sage', 0.3), { write: seg(k, 0.94, 1) }); }
       if (k < 0.8) wiper(P, A); S_.pic(P, 'fg');
     },
   },
 };
 // Two long hands, flat against the windscreen.
 function press(P, k) {
-  const c = '#16141f'; for (const s of [-1, 1]) P.at(200 + s * 142, 372 + (1 - k) * 60, [s, 1], 0.12, () => { P.limb([-60, 190, -20, 110, 0, 40], [44, 34, 30], c, { ink: 0 }); P.shape('-26,44 -30,8 -18,-10 14,-12 28,6 24,42 0,56', c, { ink: 0 }); for (const [x, y, X, Y] of [[-18, 0, -34, -58], [-6, -6, -10, -80], [8, -6, 14, -78], [20, 2, 38, -58]]) P.limb([x, y, (x + X) / 2, (y + Y) / 2 + 2, X, Y], [14, 11, 12], c, { ink: 0 }); P.limb([-22, 30, -46, 10, -56, -8], [14, 11, 11], c, { ink: 0 }); P.g.save(); P.g.globalAlpha *= 0.32; P.oval(0, 22, 20, 22, 'sage', { ink: 0 }); for (const [x, y] of [[-34, -56], [-10, -78], [14, -76], [38, -56], [-55, -6]]) P.oval(x, y, 5, 6, 'sage', { ink: 0 }); P.g.restore(); });
+  const c = '#16141f'; for (const s of [-1, 1]) P.at(200 + s * 142, 420 + (1 - k) * 60, [s, 1], 0.12, () => { P.limb([-60, 190, -20, 110, 0, 40], [44, 34, 30], c, { ink: 0 }); P.shape('-26,44 -30,8 -18,-10 14,-12 28,6 24,42 0,56', c, { ink: 0 }); for (const [x, y, X, Y] of [[-18, 0, -34, -58], [-6, -6, -10, -80], [8, -6, 14, -78], [20, 2, 38, -58]]) P.limb([x, y, (x + X) / 2, (y + Y) / 2 + 2, X, Y], [14, 11, 12], c, { ink: 0 }); P.limb([-22, 30, -46, 10, -56, -8], [14, 11, 11], c, { ink: 0 }); P.g.save(); P.g.globalAlpha *= 0.32; P.oval(0, 22, 20, 22, 'sage', { ink: 0 }); for (const [x, y] of [[-34, -56], [-10, -78], [14, -76], [38, -56], [-55, -6]]) P.oval(x, y, 5, 6, 'sage', { ink: 0 }); P.g.restore(); });
 }
 function rainStill(P, i) { rain(P, 0.37 + i * 0.1, { n: 46, box: [0, 30, 400, 610], len: 7, w: 3, slant: 0.02, a: 0.5 }); }

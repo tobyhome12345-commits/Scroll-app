@@ -1,6 +1,6 @@
 // Pell's bakery: window on the left, shelves on the right, him in the middle.
-import { lerp, rnd, seg, ease, W, H, TAU } from '../ink.js';
-import { pell, hand, soup, shadow } from '../cast.js';
+import { lerp, rnd, seg, ease, out, poly, W, H, TAU } from '../ink.js';
+import { pell, hand, soup, shadow, pigeon } from '../cast.js';
 import { loaf, steam, lamp, windowBox, roofs, sign } from '../props.js';
 const S = Math.sin;
 
@@ -17,6 +17,7 @@ function room(P, o) {
   shelf(206); shelf(292); shelf(378); loaf(P, 256, 205, 0.94); loaf(P, 326, 204, 0.86, 'tin'); loaf(P, 386, 203, 0.94); loaf(P, 300, 290, 1, 'long'); loaf(P, 392, 290, 0.9, 'tin'); for (const k of [238, 278, 318, 258, 298]) loaf(P, k, k === 258 || k === 298 ? 358 : 377, 0.92, 'bun'); loaf(P, 372, 377, 0.95);
   sign(P, 308, 94, 164, 62, o.sign || 'TODAY: BREAD\nTOMORROW: BREAD', 23, { bg: C.t('teal', -0.55), tilt: -0.01 }); P.stroke('240,94 262,76 308,66 350,76 376,94', 2);
 }
+function bench(P, o = {}) { const C = P.C; P.dark('-10,640! 410,632! 410,664! -10,672!', 0.18); P.shape('-14,662! 414,654! 414,694! -14,702!', 'wood', { shade: [0, 10], ink: 4, lit: 0 }); P.shape('-14,700! 414,692! 414,1000! -14,1000!', C.t('brown', -0.1), { ink: 4 }); for (const x of [52, 148, 246, 340]) P.stroke([x, 700, x + 2, 1000], 2.4); P.brush('-14,700! 414,692! 414,1000! -14,1000!', C.t('brown', 0.18), { n: 22, a: 1.57, len: 150, w: 5, alpha: 0.4, box: [0, 700, 400, 270], bend: 4 }); }
 export default {
   bakery: {
     bg(P, o) {
@@ -25,7 +26,8 @@ export default {
       P.flat('60,700 100,560 200,520 300,560 350,700', 'navy', 0.2, 'multiply');
     },
     live(P, t, v, o) {
-      const C = P.C, y = 520; const sad = o.mood === 'sad';
+      const C = P.C, y = 520; const sad = o.mood === 'sad'; if (o.who && !v.hide) { shadow(P, 128, 660, 1.06, { t, wake: v.wake || 0, wave: v.reach || 0, solid: 0.4 + 0.45 * (v.wake || 0), stretch: 1.02, color: o.time === 'night' ? C.t('navy', -0.7) : undefined }); }
+      if (o.alone) return;
       pell(P, 204, y, 1.12, { t, mood: o.mood || 'proud', tilt: sad ? 0.06 : -0.05, armsFront: br => {
         if (o.empty) return;
         P.at(0, 62 + br, 1, S(t * 1.1) * 0.03, () => { loaf(P, 2, 32, 2.05); if (o.ugly) { P.dot(-16, -14, 3.4, 'ink'); P.dot(16, -14, 3.4, 'ink'); P.stroke('-8,2 0,6 9,1', 2.6); } });
@@ -42,4 +44,39 @@ export default {
       loaf(P, 352, 662, 1, 'bun'); loaf(P, 388, 664, 1, 'bun'); loaf(P, 370, 646, 1, 'bun');
     },
   },
+  // The queue. They have exact change.
+  'bakery-queue': {
+    bg(P, o) { room(P, { sign: 'TODAY: BREAD\n(PIGEONS WELCOME)' }); P.light('40,128! 170,128! 420,560! 420,760! 200,760!', 0.22, P.C.t('gold', 0.75)); },
+    live(P, t, v, o) { const C = P.C; pell(P, 250, 500, 1.02, { t, mood: 'worry', look: [-3, 3], tilt: -0.08, armsFront: br => { P.limb([88, 4, 116, 62, 74, 104], [54, 46, 40], 'red', { shade: 8, cut: true, ink: 3.4 }); P.limb([-88, 4, -122, 50, -104, 96], [54, 46, 40], 'red', { shade: 8, cut: true, ink: 3.4 }); } }); for (let i = 0; i < 5; i++) { const x = 40 + i * 68, y = 664; if (i === 2) pigeon(P, x + 6, y - 4, 1.16, { t: t + i, hat: true, flip: true }); else pigeon(P, x, y, 0.94 + rnd(i) * 0.12, { t: t * 1.1 + i * 3, flip: true }); } const u = S(t * 3) * 3; P.at(366, 640 + u * 0.3, 1, 0, () => loaf(P, 0, 12, 0.94)); },
+    fg(P, o) { bench(P); const C = P.C; for (const [x, y] of [[196, 672], [208, 676], [220, 671]]) P.oval(x, y, 7, 5, 'gold', { ink: 2 }); sign(P, 92, 716, 128, 58, 'NO HATS\n(ONE HAT)', 22, { bg: 'red' }); },
+  },
+  // Something is writing in the flour while he isn't looking.
+  'bakery-flour': {
+    bg(P, o) { room(P, {}); P.light('40,128! 170,128! 420,560! 420,760! 200,760!', 0.22, P.C.t('gold', 0.75)); },
+    live(P, t, v, o) { const C = P.C, wk = v.wake || 0; pell(P, 232, 470, 0.96, { t, mood: 'proud', tilt: 0.05, armsFront: br => { for (const k of [-1, 1]) P.limb([k * 86, 6, k * 118, 62, k * 72, 112], [54, 46, 38], 'red', { shade: 8, cut: true, ink: 3.4 }); for (const k of [-1, 1]) hand(P, k * 56, 116 + S(t * 5) * 4 * k, k > 0 ? 2.4 : 0.7, C.skinP, 'fist', 1.5); P.shape('-58,128 -50,108 0,98 52,108 60,128 0,136', C.t('gold', 0.55), { shade: 5 }); } }); table(P); flour(P, wk, t); },
+    fg(P, o) { const C = P.C; P.shape('322,690 316,640 338,620 372,622 394,642 388,694', 'cream', { shade: 8 }); P.letters('FLOUR', 354, 668, 21, 'red'); P.limb('20,684 74,664', [17, 17], 'wood', { shade: 4 }); P.limb('4,690 90,658', [7, 7], 'brown', { ink: 2.4 }); },
+    reveal(P, t, k, v, o, St) {
+      const C = P.C, z = ease(seg(k, 0.04, 0.3)); St.pic(P, 'bg'); pell(P, 232, 470 + z * 60, 0.96 + z * 0.1, { t: 0.4, eyes: 0, mood: 'proud' }); P.wash('ink', 0.35 * z); P.g.save(); P.g.translate(200, 700); P.g.scale(1 + z * 0.1, 1 + z * 0.75); P.g.translate(-200, -700); table(P, 1); P.g.restore();
+      const y = 700 - z * 208; const fl = [18, y, 90, y - 26, 220, y - 32, 340, y - 22, 388, y + 16, 380, y + 130, 300, y + 168, 120, y + 172, 24, y + 140]; P.flat(fl, 'white', 0.96); for (let i = 0; i < 26; i++) P.dot(16 + rnd(i) * 370, y - 34 + rnd(i * 3) * 216, 1 + rnd(i) * 2, 'white');
+      const T = [['STILL SCROLLING?', y + 44, 47], ['I WAS TOO', y + 108, 58]]; let write = seg(k, 0.32, 0.92), tip = null; T.forEach(([s, yy, z2], i) => { const w = seg(write, i * 0.52, i * 0.52 + 0.48); P.letters(s, 200, yy, z2, C.t('brown', -0.1), { write: w }); if (w > 0 && w < 1) tip = [lerp(52, 352, w), yy - 14]; }); if (k > 0.26) { const q = tip || (k < 0.4 ? [50, y + 30] : [330, y + 108]); const a = '#17151f', X = q[0] + 6, Y = q[1] + S(t * 16) * 3; P.limb([440, y - 260, X + 86, Y - 120, X + 22, Y - 34], [46, 34, 24], a, { ink: 0 }); P.at(X + 14, Y - 18, 1.7, 2.1, () => hand(P, 0, 0, 0, a, 'point', 1)); }
+    },
+  },
+  // He looked down for one second.
+  'bakery-burnt': {
+    bg(P, o) { room(P, { sign: 'TODAY: CHARCOAL' }); P.brush(null, C3(P), { n: 16, len: 220, w: 40, alpha: 0.35, seed: 9, a: -0.15, box: [0, 60, 400, 260] }); },
+    live(P, t, v, o) { const C = P.C; for (let i = 0; i < 5; i++) { const u = (t * 0.16 + i * 0.21) % 1; P.g.save(); P.g.globalAlpha *= 0.55 * S(u * Math.PI); P.oval(170 + i * 26 + S(t + i) * 14, 560 - u * 380, 26 + u * 40, 20 + u * 30, C.t('stone', 0.05), { ink: 0 }); P.g.restore(); } pell(P, 204, 520, 1.12, { t, mood: 'sad', tilt: 0.09, eyes: 1, look: [0, 5], armsFront: br => { P.shape(poly(-92, 74 + br, 92, 72 + br, 84, 98 + br, -84, 100 + br), C.t('stone', -0.2), { shade: 5 }); for (const x of [-52, 0, 52]) P.at(x, 74 + br, 1, 0, () => { P.shape('-27,0 -31,-15 -16,-31 8,-34 28,-22 30,-7 24,0', C.t('ink', 0.1), { shade: 5 }); P.stroke('-14,-24 -6,-14 -10,-6', 2.4, 'red'); P.stroke('6,-28 13,-14 8,-6', 2.4, C.t('ink', 0.4)); }); for (const k of [-1, 1]) { P.limb([k * 88, 4, k * 118, 60, k * 96, 92 + br], [54, 46, 40], 'red', { shade: 8, cut: true, ink: 3.4 }); P.shape([k * 72, 70 + br, k * 104, 66 + br, k * 112, 104 + br, k * 78, 112 + br], 'teal', { shade: 4 }); } } }); steam(P, 206, 584, t, { n: 4, h: 120, gap: 44, w: 13, color: C.t('stone', -0.1), a: 0.7 }); },
+    fg(P, o) { const C = P.C; bench(P); P.at(312, 676, 1, 1.32, () => P.at(0, 0, 0.8, 0, () => { P.shape('-24,-46 -18,-52 18,-52 24,-46 24,46 18,52 -18,52 -24,46', 'ink', { ink: 2.6 }); P.flat(poly(-20, -44, 20, -44, 20, 44, -20, 44), C.t('gold', 0.5)); P.shape(poly(0, -20, 14, -2, 6, -2, 6, 16, -6, 16, -6, -2, -14, -2), 'red', { ink: 2 }); })); sign(P, 96, 722, 134, 40, 'DAY-OLD BREAD', 21, { bg: 'gold', color: 'ink' }); },
+  },
+  // Shutters down.
+  'bakery-closed': {
+    bg(P, o) {
+      const C = P.C; P.fill(C.t('sage', 0.1)); for (let r = 0; r < 14; r++) for (let c = 0; c < 9; c++) if (rnd(r * 9 + c * 2) > 0.45) P.flat(poly(c * 50 - 10 + (r % 2) * 25, r * 30, c * 50 + 36 + (r % 2) * 25, r * 30, c * 50 + 36 + (r % 2) * 25, r * 30 + 25, c * 50 - 10 + (r % 2) * 25, r * 30 + 25), C.t('red', 0.1), 0.35); P.shape(poly(16, 246, 384, 240, 386, 640, 14, 646), C.t('stone', 0.18), { ink: 4 }); for (let i = 0; i < 16; i++) P.stroke([18, 268 + i * 24, 200, 266 + i * 24, 382, 263 + i * 24], 3, C.t('stone', -0.3), { flat: true }); P.shape(poly(4, 146, 396, 138, 410, 246, -10, 254), 'red', { ink: 4 }); for (let i = 0; i < 5; i++) P.flat(poly(12 + i * 82, 146, 48 + i * 80, 145, 50 + i * 84, 250, 8 + i * 84, 252), 'cream'); for (let i = 0; i < 10; i++) P.shape([i * 42 - 10, 246, i * 42 + 10, 270, i * 42 + 32, 246], i % 2 ? 'cream' : 'red', { ink: 3 }); P.stroke('-10,248 200,247 410,244', 3); P.shape(poly(88, 90, 312, 84, 314, 142, 86, 146), 'brown', { shade: 6, ink: 4 }); P.letters('PELL\'S', 200, 134, 50, 'gold', { weight: 900 });
+      P.flat(poly(-10, 640, 410, 636, 410, 900, -10, 900), C.t('stone', -0.12)); for (let i = 0; i < 6; i++) P.stroke([i * 84 - 30, 640, i * 92 - 60, 900], 2, C.t('stone', -0.45), { flat: true }); P.stroke('-10,642 200,640 410,637', 4); P.stroke('-10,736 200,733 410,730', 2.4, C.t('stone', -0.45)); 
+    },
+    live(P, t, v, o) { const C = P.C; P.at(200, 396, 1, S(t * 1.1) * 0.025, () => { P.stroke('-60,-6 0,-44 60,-6', 2.4); P.shape(poly(-104, -8, 104, -12, 106, 118, -102, 122), 'cream', { shade: 7, ink: 4 }); P.letters('CLOSED.', 0, 34, 50, 'red', { weight: 900 }); P.letters('GONE OUTSIDE.\nYOU SHOULD TRY IT.', 0, 66, 23, 'ink', { lead: 1.12 }); }); for (let i = 0; i < 4; i++) { const u = (t * 0.09 + rnd(i)) % 1; P.at(-20 + u * 440, 668 + rnd(i * 3) * 70 + S(t * 2 + i) * 8, 1, t * 2 + i, () => P.shape('-9,0 -3,-6 6,-4 11,0 5,5 -4,5', ['red', 'gold', 'brown', 'gold'][i], { ink: 1.8 })); } pigeon(P, 286, 688, 1.05, { t }); pigeon(P, 116, 700, 1.1, { t: t + 2, flip: true, hat: true }); },
+    fg(P, o) { const C = P.C; for (const [x, y] of [[176, 706], [196, 712], [214, 704], [232, 710], [204, 698]]) P.dot(x, y, 2.6, 'gold'); },
+  },
 };
+const C3 = P => P.C.t('stone', -0.1);
+function table(P, big) { const C = P.C; P.shape('-14,596! 414,590! 440,900! -40,900!', 'wood', { ink: 4 }); P.brush('-14,596! 414,590! 440,900! -40,900!', C.t('brown', 0.4), { n: 20, len: 200, w: 5, alpha: 0.35, box: [0, 600, 400, 240] }); }
+function flour(P, wk, t) { const C = P.C; P.flat('60,640 110,618 220,612 330,622 350,646 300,668 180,676 84,668', 'white', 0.94); const w = 0.38 + wk * 0.62; P.letters('YOU', 180, 662, 40, C.t('brown', 0.2), { write: w * 0.98 }); }
