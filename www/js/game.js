@@ -101,7 +101,7 @@ export class Game {
   // Resting, reading, scrolling, tapping and liking are never a guess. Only a
   // still finger on the picture, held until the ring has closed around it.
   startHold(f) {
-    const e = this.entry, ok = e.mode && e.mode !== 'easy' && (e.kind === 'normal' || e.live) && this.stay.still && !this.haul && this.scroller.mode === 'idle' && !f.handover && !(f.target && f.target.closest && f.target.closest('[data-tap], .label, .date, .why'));
+    const e = this.entry, ok = e.mode && e.mode !== 'easy' && (e.kind === 'normal' || e.live || this.isGone(e)) && this.stay.still && !this.haul && this.scroller.mode === 'idle' && !f.handover && !(f.target && f.target.closest && f.target.closest('[data-tap], .label, .date, .why'));
     this.hold = ok ? { t: 0, x: f.x, y: f.y, f, done: false } : null;
   }
   updateHold(dt) {
@@ -152,8 +152,8 @@ export class Game {
   onTarget(i, from) {
     const old = this.feed.entries[from]; if (old && this.arrived !== null && this.posts[old.id]) this.feed.algo.left(this.posts[old.id].tags, old.revealed ? 1.5 : this.since, old.liked);
     this.calmDown(); this.unview(); this.toastEl.classList.remove('on'); this.hint(''); if (old && this.feed.left && i > from) { const s = this.feed.left(old, i); if (s) this.toast(s); } this.darkV = 0; this.arrived = i; this.since = 0; this.idle = 0; this.feed.stats.posts++; this.feed.ensure(i);
-    // Walked properly away from a secret without solving it? It's gone.
-    this.feed.entries.forEach((e, k) => { if (e.live && !e.practice && (this.feed.hunted(e) ? i - k : Math.abs(k - i)) >= 2) { this.note('missed', e.id); this.feed.lose(e, i, this.haul ? 'dragged' : ''); this.redraw(e); } });
+    // Walked properly away from a secret without solving it? Another one's on its way (but you can still turn round).
+    this.feed.entries.forEach((e, k) => { if (e.live && !e.practice && (this.feed.hunted(e) ? i - k : Math.abs(k - i)) >= 2) { this.note('missed', e.id); this.feed.lose(e, i, this.haul ? 'dragged' : 'walked'); this.redraw(e); } });
     this.music();
   }
   music() { const e = this.entry; sound.play(this.post(e).mood, this.wrongOf(e), e.act || 0); }
@@ -164,6 +164,7 @@ export class Game {
   arrive() {
     const e = this.entry, c = this.cardFor(this.scroller.index);
     if (e.kind === 'finale') { this.stay = this.finale; this.finale.arrive(e, this.level.finale, { rng: this.rng, loop: e.loop, begs: this.begs || 0 }); this.hold = null; this.showStrikes(); return; }
+    if (!this.haul && this.feed.wake(e, this.scroller.index)) { this.note('awake', e.id); this.redraw(e); }
     this.stay = this.watch; let plan = null, opts = null; if (e.live) { [plan, opts] = this.feed.plan(e); opts.rng = this.rng; } this.stay.arrive(e, plan, opts);
     this.hold = null; this.feed.met(e); if (e.kind === 'card' && this.feed.fresh && !this.haul) this.feed.fresh(); this.showStrikes(); if (this.haul) return;
     if (e.kind === 'card') { sound.act(e.act); haptics.send([30, 90, 50], [.5, 0, .8]); if (this.feed.story) save.reach(this.level.id, e.act); if (this.feed.story && (e.act || this.feed.only)) this.toast('progress saved'); this.begs = 0; }
@@ -260,10 +261,11 @@ export class Game {
     if (st.gripping && !st.def) this.cardFor(sc.index).rip(st.progress);
   }
   cardFor(i) { return this.place(i); }
+  isGone(e) { return !!this.feed.gone && this.feed.gone(e); }
   wrongOf(e) { const a = this.feed.story ? this.level.acts[e.act || 0].wrong : 0, n = this.feed.stats.reveals; return Math.min(0.62, a + n * (this.feed.story ? 0.012 : 0.04)); }
   place(i) {
-    const c = this.cards[((i % 4) + 4) % 4], e = this.feed.entries[i]; if (c.entry === e && c.index === i) return c;
-    c.index = i; const p = this.post(e), o = { wrong: this.wrongOf(e), calm: this.calm };
+    const c = this.cards[((i % 4) + 4) % 4], e = this.feed.entries[i], gone = this.isGone(e); if (c.entry === e && c.index === i && (c.gone === gone || Math.abs(i - this.scroller.pos) < 0.98)) return c;   // (it never changes while you can see it)
+    c.index = i; c.gone = gone; const p = this.post(e), o = { wrong: this.wrongOf(e), calm: this.calm };
     if (e.kind === 'card') { o.act = this.level.acts[e.act]; o.acts = this.level.acts.length; o.kicker = o.act.kicker; o.art = Object.assign({ date: stamp(e.day) }, o.act.art); }
     else if (e.beat !== undefined && this.beat(e).style) o.art = Object.assign({ style: this.beat(e).style }, p.art);
     if (!this.feed.story && e.kind !== 'ending') e.ago = Math.round(i * 1.7);

@@ -3,6 +3,7 @@ node_modules/
 *.jks
 *.p12
 keystore.properties
+signing.properties
 signing/
 .env*
 android/.gradle/

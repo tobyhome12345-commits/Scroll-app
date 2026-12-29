@@ -5,6 +5,7 @@
 import { Algorithm } from './algorithm.js';
 import { cfg, rank, MODES } from '../config.js';
 import { dress, harden } from './hunt.js';
+import { again } from './again.js';
 
 const copy = o => JSON.parse(JSON.stringify(o));
 export const trick = plan => [...new Set(plan.flatMap(p => [].concat(p.distraction || [])))].sort().join('+') || 'none';
@@ -45,11 +46,24 @@ export class Story {
   // What a post looks like on this mode.
   post(e) {
     const p = this.posts[e.id]; if (!p || !e.mode || e.mode === 'easy') return p;
+    if (this.gone(e)) return this.empty(e);
     const key = e.mode + e.id + (e.beat === undefined || e.bait ? '' : '*' + (e.v || 0)); if (this.worn[key]) return this.worn[key];
     if (e.kind === 'secret') { const b = this.level.beats[e.beat], L = (this.level.hunts || {})[b.id]; if (L) { const base = this.posts[b.forms[0]], v = L[e.mode][(e.v || 0) % L[e.mode].length]; return this.worn[key] = dress(base, L.all, v); } return p; }
     const k = (this.level.looks || {})[e.id]; if (!k) return p; const d = cfg[e.mode].decoys; return this.worn[key] = dress(p, k.all, d > 0 && k.hard, d > 1 && k.death);
   }
   hunted(e) { return !!e.live && !!e.mode && e.mode !== 'easy'; }
+  // Searching modes: once it's beaten you (or the strikes ran out), what was wrong
+  // isn't in that post any more. It comes back later, hiding somewhere else.
+  gone(e) { return e.kind === 'secret' && !!e.lost && !e.live && !!e.mode && e.mode !== 'easy'; }
+  empty(e) {
+    const back = !this.beats[e.beat].result, key = 'gone' + back + e.id; if (this.worn[key]) return this.worn[key]; const b = this.level.beats[e.beat], L = (this.level.hunts || {})[b.id];
+    return this.worn[key] = dress(this.posts[b.forms[0]], L && L.all, { free: back ? 'it’s gone. it’ll be back' : 'it’s not here any more' });
+  }
+  // Back for another look. Easy: it always wakes up. Searching: only if you'd just walked past it.
+  wake(e, here) {
+    if (e.kind !== 'secret' || e.live || e.revealed) return false; const st = this.beats[e.beat]; if (e.mode && e.mode !== 'easy' && (!e.walked || st.result === 'revealed')) return false;
+    again(this, e, here); if (e.practice) return true; this.at.wait = this.at.wait.filter(w => w.beat !== e.beat); if (st.result === 'missed') st.result = null; return true;
+  }
 
   // Which thread is the player more interested in right now?
   lean() {
@@ -126,10 +140,11 @@ export class Story {
     if (!e.live) return; this.redecideAfter(here); e.live = false; e.revealed = true; if (e.practice) return;
     const b = this.level.beats[e.beat]; this.beats[e.beat].result = 'revealed'; this.stats.reveals++; if (b.key) this.found[b.id] = true;   // (only staying and liking steer the feed: everyone meets both threads' big posts)
   }
-  // (how = 'dragged': the feed hauled you past it, so it doesn't count as a try.)
+  // (how = 'dragged': the feed hauled you past it, so it doesn't count as a try.
+  //  'walked': you never touched it, so you can still turn round.)
   lose(e, here, how) {
     if (!e.live) return; this.redecideAfter(here); e.live = false; e.lost = true; if (e.practice) return;
-    const st = this.beats[e.beat]; st.turn = (st.turn || 0) + 1; if (how !== 'dragged') st.tries++; this.stats.slips++;
+    e.walked = how === 'walked'; const st = this.beats[e.beat]; st.turn = (st.turn || 0) + 1; if (how !== 'dragged') st.tries++; this.stats.slips++;
     if (st.tries >= this.level.maxTries) st.result = 'missed'; else this.at.wait.push({ beat: e.beat, n: this.level.retryGap });
   }
   // Death wish: back to the first card of this act, with everything in it hidden again

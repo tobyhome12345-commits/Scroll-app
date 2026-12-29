@@ -6,6 +6,7 @@
 // few posts later wearing a different form.
 import { Algorithm } from './algorithm.js';
 import { Rng } from './rng.js';
+import { again } from './again.js';
 
 export class Feed {
   constructor(level, posts, saved) {
@@ -102,20 +103,23 @@ export class Feed {
     this.stats.reveals++;
     this.algo.revealed(this.posts[entry.id].tags);
     this.algo.revealed([this.level.watchTag]);
+    if (entry.beat !== this.beat) return;   // an old one you went back for
     this.beat++;
     this.skipResolved();
     this.gapLeft = this.beatGap();
   }
+  wake(e, here) { return e.kind === 'secret' && !e.live && !e.revealed && again(this, e, here); }
 
   // The secret got away. Same secret, different disguise, soon.
-  lose(entry, here) {
-    if (!entry.live) return;
+  lose(entry, here, how) {
+    if (!entry.live) return; entry.walked = how === 'walked';
     this.redecideAfter(here);
     entry.live = false; entry.lost = true;
     if (entry.practice) return;
     const st = this.beats[entry.beat];
     st.tries++;
     this.stats.slips++;
+    if (entry.beat !== this.beat) { st.result = 'missed'; return; }
     if (st.tries >= this.level.maxTries) { st.result = 'missed'; this.beat++; this.skipResolved(); this.gapLeft = this.beatGap(); }
     else this.gapLeft = this.beatGap(true);
   }

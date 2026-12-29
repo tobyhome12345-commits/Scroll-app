@@ -1,6 +1,6 @@
 # Don't Scroll *(working title)*
 
-### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/claude/cool-brahmagupta-9t4wfi/download/dont-scroll.apk) (version 0.4.0)
+### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/main/download/dont-scroll.apk) (version 0.4.1)
 
 Open that link on an Android phone (7.0 or newer), tap the file, and allow installs from your browser if it asks. New versions install right over the old one.
 
@@ -62,6 +62,7 @@ npm run play            # a robot thumb plays the tutorial and the level, start 
 tests/play/crowd.sh     # lots of robots on Easy: stubborn, impatient, sleepy, button-mashing
 tests/play/hunters.sh 4 "finder:medium:1 random:hard:2 finder:death:t"   # robots that search, guess or wait
 node tests/play/tells.mjs medium   # makes sure nothing gives a suspicious post away
+node tests/play/back.mjs   # goes back to posts that got away: if it looks suspicious, it must respond
 node tests/play/update.mjs <old> <new>   # an old save, opened by a new version (unzipped assets/public folders)
 tools/build-apk.sh      # raises the version, builds download/dont-scroll.apk
 ```

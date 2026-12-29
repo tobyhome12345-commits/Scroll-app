@@ -10,6 +10,7 @@
 import { Algorithm } from './algorithm.js';
 import { cfg } from '../config.js';
 import { dress } from './hunt.js';
+import { again } from './again.js';
 
 const copy = o => JSON.parse(JSON.stringify(o)), MAX = 4;
 
@@ -63,9 +64,10 @@ export class Lesson {
   next(e, here) { this.redecideAfter(here); e.ok = true; if (e.step !== undefined && this.at.step === e.step) { this.learn(this.steps[e.step].teaches); this.at.step++; this.at.n = 0; } }
   learn(list) { for (const t of list || []) { this.learned[t] = true; if (this.onLearn) this.onLearn(t); } }
 
-  reveal(e, here) { if (!e.live) return; e.live = false; e.revealed = true; if (e.practice) return; this.beats[e.beat].result = 'revealed'; this.stats.reveals++; this.next(e, here); }
-  lose(e, here) {
-    if (!e.live) return; this.redecideAfter(here); e.live = false; e.lost = true; if (e.practice) return; const st = this.beats[e.beat]; st.tries++; this.stats.slips++;
+  reveal(e, here) { if (!e.live) return; e.live = false; e.revealed = true; if (e.practice) return; this.beats[e.beat].result = 'revealed'; this.stats.reveals++; for (const o of this.entries) if (o.live && o.beat === e.beat) o.practice = true; this.next(e, here); }
+  wake(e, here) { return e.kind === 'secret' && !e.live && !e.revealed && again(this, e, here); }
+  lose(e, here, how) {
+    if (!e.live) return; e.walked = how === 'walked'; this.redecideAfter(here); e.live = false; e.lost = true; if (e.practice) return; const st = this.beats[e.beat]; st.tries++; this.stats.slips++;
     if (st.tries >= MAX && this.at.step === e.step) { st.result = 'missed'; this.at.step++; }
   }
   // Swiped on from a lesson that isn't a fight: a decoy left alone is a decoy understood.
