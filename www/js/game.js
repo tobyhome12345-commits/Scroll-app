@@ -234,7 +234,7 @@ export class Game {
   }
 
   draw(dt) {
-    const sc = this.scroller, st = this.stay, every = 1 / cfg.look.sceneFps;
+    const sc = this.scroller, st = this.stay, every = 1 / (this.weak ? Math.min(20, cfg.look.sceneFps) : cfg.look.sceneFps);
     let best = null, late = -Infinity;
     for (const c of this.cards) {
       if (!c.entry) continue; const vis = Math.abs(c.y) < this.H - 0.5, cur = c.index === sc.index;
@@ -243,7 +243,8 @@ export class Game {
       const need = c.dirty ? (vis ? 1e6 : 1e3) : vis && c.next <= 0 ? -c.next : -Infinity;
       if (need > late) { late = need; best = c; }
     }
-    if (!best) return;
+    // On a phone that's struggling, a moving feed gets every bit of power.
+    if (!best || (this.weak && sc.moving && !best.dirty)) return;
     best.next = Math.max(best.next + every, every * 0.4); this.paint(best);
   }
   paint(c) {
@@ -309,6 +310,8 @@ export class Game {
   watchSpeed(real) {
     if (real > 0.25) return;
     this.slow = this.slow * 0.97 + (real > 0.0215 ? 0.03 : 0);
-    if (this.slow > 0.6 && (this.scale || cfg.look.renderScale) > 1) { this.scale = Math.max(1, Math.min(this.scale || cfg.look.renderScale, window.devicePixelRatio || 1) - 0.5); this.slow = 0; this.applyScale(); }
+    if (this.slow > 0.6 && !this.softer && (this.scale || cfg.look.renderScale) > 1) { this.scale = Math.max(1, Math.min(this.scale || cfg.look.renderScale, window.devicePixelRatio || 1) - 0.5); this.slow = 0; this.softer = true; this.weak = true; }
+    // Only swap sizes in a quiet moment: doing it mid-swipe would be the hitch.
+    if (this.softer && this.scroller.mode === 'idle' && !this.touch.lead && !this.stay.locked) { this.softer = false; this.applyScale(); }
   }
 }

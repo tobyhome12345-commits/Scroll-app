@@ -75,7 +75,7 @@ const SPEC = {
   },
   sound: {
     master:         [0.8,  0, 1, 0.02,  'Everything'],
-    music:          [0.5,  0, 1, 0.02,  'Little tunes on each post'],
+    music:          [0.7,  0, 1, 0.02,  'Little tunes on each post'],
     tension:        [0.75, 0, 1, 0.02,  'Tension drone and heartbeat'],
     effects:        [0.8,  0, 1, 0.02,  'Swipes, strain, glitches'],
   },

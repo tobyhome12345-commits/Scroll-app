@@ -22,14 +22,19 @@ export function paint(canvas, post, v) {
 
 // Torn, sliding strips. Changes 12 times a second and never flashes the
 // whole screen, so it stays comfortable to look at.
+// Works from ONE half-size snapshot: copying a canvas onto itself strip by
+// strip makes the phone re-copy the whole picture every time.
+let snap = null;
 function glitch(ctx, w, h, amount, t) {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
   const f = Math.floor(t * 12), r = i => { const s = Math.sin(f * 91.7 + i * 47.3) * 43758.5; return s - Math.floor(s); };
-  const n = Math.round(3 + amount * 11);
+  const n = Math.round(3 + amount * 9), q = 0.5, sw = Math.ceil(w * q), sh = Math.ceil(h * q);
+  if (!snap) snap = document.createElement('canvas');
+  if (snap.width !== sw || snap.height !== sh) { snap.width = sw; snap.height = sh; }
+  snap.getContext('2d', { alpha: false }).drawImage(ctx.canvas, 0, 0, sw, sh);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   for (let i = 0; i < n; i++) {
-    const y = Math.floor(r(i) * h), sh = Math.max(4, Math.floor(r(i + 50) * h * 0.075)), dx = Math.floor((r(i + 100) - 0.5) * w * 0.34 * amount);
-    const hh = Math.min(sh, h - y); if (hh < 2) continue;
-    ctx.drawImage(ctx.canvas, 0, y, w, hh, dx, y, w, hh);
+    const y = Math.floor(r(i) * h), dx = Math.floor((r(i + 100) - 0.5) * w * 0.34 * amount), hh = Math.min(Math.max(4, Math.floor(r(i + 50) * h * 0.075)), h - y); if (hh < 2) continue;
+    ctx.drawImage(snap, 0, y * q, sw, hh * q, dx, y, w, hh);
     if (i % 3 === 0) { ctx.globalAlpha = 0.28 * amount; ctx.fillStyle = i % 2 ? '#ff3d81' : '#38f0d8'; ctx.fillRect(dx, y, w, Math.max(2, hh * 0.35)); ctx.globalAlpha = 1; }
   }
 }

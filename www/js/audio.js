@@ -32,8 +32,10 @@ class Sound {
     this.dread = gain(cfg.sound.tension, this.master);
     const len = c.sampleRate * 2; this.noise = c.createBuffer(1, len, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     // Tension drone: two saws rubbing against each other.
-    this.drone = gain(0, this.dread); const lp = this.droneLp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 120; lp.Q.value = 4; lp.connect(this.drone);
-    this.dr = [55, 55.7, 82.9].map(f => { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(lp); o.start(); return o; });
+    this.drone = gain(0, this.dread); const lp = this.droneLp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 300; lp.Q.value = 4; lp.connect(this.drone);
+    // (Phone speakers can't play anything below ~200 Hz, so the
+    // menace has to live in the overtones.)
+    this.dr = [110, 111.4, 165.8].map(f => { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(lp); o.start(); return o; });
     // Strain: creaking under load.
     this.creak = gain(0, this.fx); const bp = this.creakBp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 300; bp.Q.value = 5; bp.connect(this.creak);
     const ns = c.createBufferSource(); ns.buffer = this.noise; ns.loop = true; ns.connect(bp); ns.start();
@@ -59,9 +61,9 @@ class Sound {
     this.master.gain.setTargetAtTime(cfg.sound.master, now, 0.05);
     this.music.gain.setTargetAtTime(cfg.sound.music * (1 - 0.6 * T), now, 0.08); this.fx.gain.value = cfg.sound.effects; this.dread.gain.value = cfg.sound.tension;
     this.musicLow.frequency.setTargetAtTime(9000 * Math.pow(0.035, T), now, 0.08);
-    this.drone.gain.setTargetAtTime(0.16 * Math.pow(T, 1.3) + 0.05 * P, now, 0.09);
-    this.droneLp.frequency.setTargetAtTime(110 + 330 * T + 260 * P, now, 0.06);
-    this.dr[1].frequency.setTargetAtTime(55.7 + 3.2 * T + P * 2, now, 0.1); this.dr[2].frequency.setTargetAtTime(82.9 + 4 * T, now, 0.1);
+    this.drone.gain.setTargetAtTime(0.15 * Math.pow(T, 1.3) + 0.05 * P, now, 0.09);
+    this.droneLp.frequency.setTargetAtTime(260 + 620 * T + 500 * P, now, 0.06);
+    this.dr[1].frequency.setTargetAtTime(111.4 + 6 * T + P * 4, now, 0.1); this.dr[2].frequency.setTargetAtTime(165.8 + 9 * T, now, 0.1);
     this.creak.gain.setTargetAtTime(P > 0.02 ? 0.05 + 0.3 * P * P : 0, now, 0.04);
     this.creakBp.frequency.setTargetAtTime(220 + 620 * P, now, 0.04); this.creakOsc.frequency.setTargetAtTime(26 + 46 * P, now, 0.05);
     const t = this.tune; if (!t) return;
@@ -71,10 +73,10 @@ class Sound {
   }
   stepTune(t, T) {
     const d = t.def, s = t.step % 16, ch = d.chords[(t.step >> 4) % d.chords.length], drop = -T * 3.2;
-    const m = d.mel[s]; if (m !== '-') this.note(N(ch[+m] + 12 + drop), t.at, 0.26, d.wave, d.wave === 'square' ? 0.045 : 0.12, t.out);
-    if (s === 0) for (const n of ch) this.note(N(n + drop), t.at, 60 / d.bpm * 3.6, 'sine', 0.05, t.out);
-    if (d.bass && s % (d.bass === 2 ? 4 : 8) === 0) this.note(N(ch[0] - 24 + drop), t.at, 0.32, 'triangle', 0.2, t.out);
-    if (d.hat && s % (d.hat === 2 ? 2 : 4) === 2 % (d.hat === 2 ? 2 : 4)) this.hiss(t.at, 0.03, 7000, 0.05, t.out);
+    const m = d.mel[s]; if (m !== '-') this.note(N(ch[+m] + 12 + drop), t.at, 0.26, d.wave, d.wave === 'square' ? 0.075 : 0.2, t.out);
+    if (s === 0) for (const n of ch) this.note(N(n + drop), t.at, 60 / d.bpm * 3.6, 'sine', 0.085, t.out);
+    if (d.bass && s % (d.bass === 2 ? 4 : 8) === 0) this.note(N(ch[0] - 24 + drop), t.at, 0.32, 'triangle', 0.32, t.out);
+    if (d.hat && s % (d.hat === 2 ? 2 : 4) === 2 % (d.hat === 2 ? 2 : 4)) this.hiss(t.at, 0.03, 7000, 0.09, t.out);
   }
   note(f, at, len, type, vol, out, slide) {
     const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, at); if (slide) o.frequency.exponentialRampToValueAtTime(slide, at + len);
@@ -92,7 +94,7 @@ class Sound {
   swipe(speed, dir) { this.fxAt(t => { const v = Math.min(1, 0.35 + speed * 0.16); this.hiss(t, 0.17, dir > 0 ? 700 : 1500, 0.16 * v, null, 1.2, dir > 0 ? 2100 : 600); }); }
   land() { this.fxAt(t => { this.note(190, t, 0.045, 'triangle', 0.17, null, 95); this.hiss(t, 0.014, 3600, 0.07); }); }
   like(on) { this.fxAt(t => { this.note(on ? 520 : 420, t, 0.1, 'triangle', 0.2, null, on ? 940 : 250); if (on) this.note(1250, t + 0.07, 0.16, 'sine', 0.11); }); }
-  heart(k) { this.fxAt(t => { this.note(62, t, 0.17, 'sine', 0.7 * k, this.dread, 36); this.note(54, t + 0.13, 0.2, 'sine', 0.5 * k, this.dread, 32); }); }
+  heart(k) { this.fxAt(t => { for (const [d, f, v] of [[0, 62, 1], [0.13, 54, 0.7]]) { this.note(f, t + d, 0.18, 'sine', 0.6 * k * v, this.dread, 34); this.note(f * 4, t + d, 0.07, 'triangle', 0.3 * k * v, this.dread, f * 2); this.hiss(t + d, 0.045, 320, 0.3 * k * v, this.dread, 1.2, 140); } }); }
   hush1() { this.fxAt(t => this.hiss(t, 0.5, 400, 0.1, this.dread, 2, 3400)); }
   yank(k) { this.fxAt(t => { this.note(150, t, 0.2, 'sawtooth', 0.1 * k, null, 62); this.hiss(t, 0.16, 900, 0.1 * k, null, 2, 300); }); }
   grab(k = 0) { this.fxAt(t => { this.note(130 - 40 * k, t, 0.08 + 0.09 * k, 'triangle', 0.32 + 0.2 * k, null, 210); this.hiss(t, 0.05 + 0.05 * k, 1300, 0.13 + 0.12 * k); }); }
@@ -100,7 +102,7 @@ class Sound {
   slip() { this.fxAt(t => this.hiss(t, 0.2, 2400, 0.13, null, 7, 900)); }
   lose() { this.fxAt(t => { this.hiss(t, 0.34, 380, 0.36, null, 1.6, 2500); this.note(330, t + 0.02, 0.3, 'triangle', 0.17, null, 82); this.note(96, t + 0.34, 0.13, 'sine', 0.55, null, 48); }); }
   glitch() { this.fxAt(t => { for (let i = 0; i < 20; i++) { const a = t + i * 0.062 + Math.random() * 0.03; Math.random() < 0.5 ? this.note(90 + Math.random() * 1500, a, 0.03 + Math.random() * 0.04, 'square', 0.07) : this.hiss(a, 0.045, 500 + Math.random() * 4200, 0.17, null, 3); } this.note(48, t, 1.2, 'sawtooth', 0.12, null, 30); }); }
-  reveal() { this.fxAt(t => { this.note(74, t, 1.1, 'sine', 0.8, null, 34); [57, 64, 69, 72, 76].forEach((n, i) => this.note(N(n), t + 0.05 + i * 0.06, 2.6, 'sine', 0.085)); }); }
+  reveal() { this.fxAt(t => { this.note(74, t, 1.1, 'sine', 0.7, null, 34); this.note(220, t, 0.5, 'triangle', 0.3, null, 82); this.hiss(t, 0.4, 500, 0.3, null, 0.8, 120); [57, 64, 69, 72, 76].forEach((n, i) => this.note(N(n), t + 0.05 + i * 0.06, 2.6, 'sine', 0.085)); }); }
   chalk() { this.fxAt(t => { this.hiss(t, 0.075, 2300 + Math.random() * 1600, 0.13, null, 5); this.hiss(t + 0.08, 0.05, 1900, 0.07, null, 5); }); }
   ding() { this.fxAt(t => { this.note(N(84), t, 0.42, 'sine', 0.15); this.note(N(88), t + 0.1, 0.55, 'sine', 0.13); }); }
   bip(up) { this.fxAt(t => this.note(up ? 620 : 540, t, 0.08, 'triangle', 0.12, null, up ? 920 : 760)); }
