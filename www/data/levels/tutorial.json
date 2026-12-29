@@ -1,0 +1,44 @@
+{
+  "id": "tutorial",
+  "seed": 41,
+  "watchTag": "shadow",
+  "maxTries": 3,
+  "retryGap": [2, 3],
+  "intro": ["stack-o-clock", "biscuit-zoom", "sand-swing"],
+  "pool": ["noodle-smile", "cake-spin", "rain-cat", "snow-cat", "clay-day", "kite-day", "crab-walk", "ringo", "tent-hello", "puff-hello", "puff-mint", "hand-bunny", "hand-bird", "big-shadow-cat", "sun-clock"],
+  "baits": ["puff-hello", "puff-mint"],
+  "beats": [
+    {
+      "id": "hello", "word": "IT", "gap": [0, 0],
+      "forms": ["party-wall", "laundry-wall", "dance-wall"],
+      "panic": [ { "time": 7, "pull": 0.85 } ]
+    },
+    {
+      "id": "loading", "word": "WANTS", "gap": [1, 2],
+      "forms": ["beach-far", "ice-cream-wall", "castle-far"],
+      "panic": [ { "time": 2, "pull": 0.8 }, { "time": 9.5, "distraction": "loading", "text": ["loading something better", "almost there", "you can let go now"] } ]
+    },
+    {
+      "id": "notice", "word": "YOU", "gap": [1, 2],
+      "forms": ["desk-tour", "bus-wait", "couch-song"],
+      "panic": [ { "time": 1.6, "pull": 0.8 }, { "time": 9.5, "distraction": "notice", "text": ["Nothing to see here!", "swipe up"] } ]
+    },
+    {
+      "id": "cute", "word": "TO\nSCROLL", "gap": [1, 2],
+      "forms": ["camp-night", "window-out", "clay-wall"],
+      "panic": [ { "time": 1.8, "pull": 0.85 }, { "time": 10.5, "distraction": "cute" } ]
+    },
+    {
+      "id": "finale", "word": "SO\nDON'T", "gap": [1, 2],
+      "forms": ["last-room", "last-street", "last-field"],
+      "panic": [
+        { "time": 2.5, "pull": 1.0 },
+        { "time": 6, "distraction": "loading", "text": ["please wait", "PLEASE wait", "let go and i'll fix it"] },
+        { "time": 6, "distraction": "notice", "text": ["Seriously, nothing here!", "swipe up"] },
+        { "time": 8.5, "distraction": "cute" },
+        { "time": 2.5, "pull": 1.12 }
+      ]
+    }
+  ],
+  "ending": { "post": "next-week", "gap": 1 }
+}

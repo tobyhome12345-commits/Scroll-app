@@ -1,0 +1,55 @@
+// Each distraction changes the pull its own way. How they LOOK is in
+// ui/distractview.js; how they FEEL is here.
+//   mod.pull = strength of the tug, mod.help = how much an upward finger is exaggerated
+import { cfg } from '../config.js';
+
+const kinds = {
+  // Hides the post and goes quiet so you think it's over. Then yanks.
+  // Answer: keep holding, even though nothing seems to be happening.
+  loading: class {
+    constructor() { this.bar = 0; this.surge = 0; }
+    update(dt, s, mod) {
+      const c = cfg.distract, cycle = s.time / 2;           // two lulls, two yanks
+      const p = (s.t % cycle) / cycle;
+      const target = p < 0.6 ? 0 : 1;
+      this.surge += (target - this.surge) * Math.min(1, dt * 7);
+      mod.pull *= c.loadingCalm + (c.loadingSurge - c.loadingCalm) * this.surge;
+      // The bar races to 99% and then falls back. Of course it does.
+      const goal = p < 0.6 ? 0.99 * (1 - Math.pow(1 - p / 0.6, 3)) : Math.max(0.12, 0.99 - (p - 0.6) * 2.6);
+      this.bar += (goal - this.bar) * Math.min(1, dt * 9);
+      this.lull = p < 0.6;
+    }
+  },
+  // "Nothing to see here, swipe up!" Gentle pull, but it "helps" any upward
+  // movement, and touching the prompt makes it louder and stronger.
+  // Answer: ignore it. Keep still, don't touch it.
+  notice: class {
+    constructor() { this.anger = 0; this.pokes = 0; }
+    update(dt, s, mod) {
+      const c = cfg.distract;
+      this.anger = Math.max(0, this.anger - dt / 2.2);
+      mod.pull *= c.noticePull + (c.noticeTouched - c.noticePull) * Math.min(1, this.anger);
+      mod.help = c.noticeHelp;
+    }
+    poke(what) { if (what !== 'notice') return false; this.anger = Math.min(1.4, this.anger + 1); this.pokes++; return true; }
+  },
+  // Something adorable peeks up from below while the pull gets too strong to
+  // simply hold. Answer: drag down, push it back.
+  cute: class {
+    constructor() { this.peek = 0; this.sad = 0; }
+    update(dt, s, mod) {
+      const c = cfg.distract;
+      const grow = Math.min(1, s.t / 1.6);
+      mod.pull *= 0.75 + (c.cutePull - 0.75) * grow;
+      this.peek += (c.cutePeek * grow - this.peek) * Math.min(1, dt * 4);
+      this.sad += ((s.held && s.y < 0.02 ? 1 : 0) - this.sad) * Math.min(1, dt * 5);
+    }
+  },
+};
+
+export function makeDistraction(plan) {
+  const d = new kinds[plan.distraction]();
+  d.name = plan.distraction; d.plan = plan;
+  return d;
+}
+export const distractionNames = Object.keys(kinds);

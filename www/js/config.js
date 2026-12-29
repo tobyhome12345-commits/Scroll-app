@@ -1,0 +1,111 @@
+// ───────────────────────────────────────────────────────────────
+//  EVERY FEEL VALUE LIVES HERE.
+//  Each entry: [value, min, max, step, "what it does"]
+//  The debug panel (tap the "more." wordmark 5 times) builds its
+//  sliders from this file, so adding a line here adds a slider.
+//
+//  Distances are in "screens" (1 = the full height of the phone),
+//  so everything feels the same on short and tall screens.
+// ───────────────────────────────────────────────────────────────
+const SPEC = {
+  scroll: {
+    snapSpeed:      [21,   8, 40, 0.5,  'How hard a post snaps into place'],
+    flickVelocity:  [0.42, 0.1, 1.5, 0.01, 'Finger speed (screens/s) that counts as a flick'],
+    flickMinTravel: [0.018, 0, 0.1, 0.001, 'Shortest finger travel that can be a flick'],
+    dragCommit:     [0.30, 0.1, 0.6, 0.01, 'How far a slow drag must go to change post'],
+    touchSlop:      [7,    0, 20, 1,    'Pixels a finger can wobble before the feed moves'],
+    edgeRubber:     [0.32, 0, 1, 0.01,  'Give at the very top/bottom of the feed'],
+  },
+  stay: {
+    settleTime:     [0.45, 0, 2, 0.05,  'Quiet beat after landing before tension starts'],
+    tensionTime:    [2.6,  0.3, 8, 0.1, 'Seconds for tension to fill'],
+    tensionEase:    [1.6,  1, 4, 0.1,   'Higher = tension creeps in slower, then rushes'],
+    firstPostBonus: [0.9,  0, 4, 0.1,   'Extra tension seconds on the very first shadow'],
+    warnTime:       [0.55, 0, 2, 0.05,  'Held breath between full tension and the first tug'],
+  },
+  hold: {
+    pullStrength:   [1.0,  0.2, 3, 0.05, 'Master strength of the feed’s pull'],
+    waveMin:        [1.25, 0.4, 4, 0.05, 'Shortest pull wave (s)'],
+    waveMax:        [2.1,  0.4, 5, 0.05, 'Longest pull wave (s)'],
+    waveRest:       [0.28, 0, 1, 0.01,  'Pull left between waves (0 = lets go completely)'],
+    strain:         [0.062, 0, 0.2, 0.002, 'How far a held post stretches at full pull'],
+    gripStiffness:  [17,   5, 60, 1,    'How tightly the post follows your finger'],
+    gripDamping:    [0.62, 0.2, 1.5, 0.02, 'Low = wobbly, high = stiff'],
+    gripLimit:      [0.92, 0.2, 3, 0.02, 'Pull stronger than this starts to slip'],
+    slipSpeed:      [0.34, 0, 1.5, 0.01, 'How fast it slips past the limit'],
+    freeFall:       [0.95, 0.1, 4, 0.05, 'How fast the post leaves when nobody holds it'],
+    loseAt:         [0.40, 0.2, 0.8, 0.01, 'How far off screen counts as gone'],
+    pushRubber:     [0.30, 0, 1, 0.01,  'Give when pushing the post below its home'],
+    helpAfterFail:  [0.13, 0, 0.4, 0.01, 'Pull removed for each failed try at a secret'],
+  },
+  distract: {
+    loadingCalm:    [0.12, 0, 1, 0.01,  'Pull while the fake loader lulls you'],
+    loadingSurge:   [1.18, 0.5, 2.5, 0.01, 'Pull when the loader surges'],
+    noticePull:     [0.62, 0.1, 2, 0.01, 'Pull behind the “nothing to see” prompt'],
+    noticeTouched:  [1.75, 0.5, 3, 0.05, 'Pull if you poke the prompt'],
+    noticeHelp:     [1.9,  1, 4, 0.1,   'How much the prompt exaggerates an upward finger'],
+    cutePull:       [1.34, 0.5, 3, 0.01, 'Pull while the cute post is peeking'],
+    cutePeek:       [0.17, 0.05, 0.4, 0.01, 'How far the cute post pokes up'],
+  },
+  reveal: {
+    glitchTime:     [1.35, 0.4, 4, 0.05, 'Length of the glitch'],
+    wordTime:       [1.2,  0.2, 4, 0.05, 'Time for the hidden word to be written'],
+  },
+  watch: {
+    fastSwipe:      [1.3,  0.3, 4, 0.1, 'Leaving sooner than this counts as “not interested”'],
+    lingerStart:    [3.0,  0.5, 10, 0.1, 'Staying past this starts raising a tag'],
+    lingerRate:     [0.35, 0, 2, 0.05,  'Score per second of lingering'],
+    lingerCap:      [1.4,  0, 4, 0.1,   'Most one stay can add'],
+    likeScore:      [1.6,  0, 5, 0.1,   'Score for a like'],
+    revealScore:    [2.4,  0, 6, 0.1,   'Score for a reveal'],
+    skipScore:      [-0.8, -4, 0, 0.1,  'Score for swiping away fast'],
+    pickBias:       [0.95, 0, 3, 0.05,  'How strongly scores steer the next post'],
+  },
+  buzz: {
+    strength:       [1.0,  0, 1.5, 0.05, 'Master vibration strength'],
+    snapTick:       [0.22, 0, 1, 0.02,  'Tick when a post lands'],
+    heartbeat:      [0.42, 0, 1, 0.02,  'Heartbeat while tension builds'],
+    pull:           [0.62, 0, 1, 0.02,  'Rumble while the feed pulls'],
+    reveal:         [0.95, 0, 1, 0.02,  'Thump when a secret comes out'],
+  },
+  sound: {
+    master:         [0.8,  0, 1, 0.02,  'Everything'],
+    music:          [0.5,  0, 1, 0.02,  'Little tunes on each post'],
+    tension:        [0.75, 0, 1, 0.02,  'Tension drone and heartbeat'],
+    effects:        [0.8,  0, 1, 0.02,  'Swipes, strain, glitches'],
+  },
+  look: {
+    renderScale:    [2,    0.75, 3, 0.25, 'Sharpness of the drawings (lower = faster)'],
+    sceneFps:       [30,   10, 60, 5,   'How often drawings animate'],
+    vignette:       [0.85, 0, 1, 0.05,  'How dark the edges get with tension'],
+  },
+};
+
+const KEY = 'dontscroll.tweaks';
+export const spec = SPEC;
+export const cfg = {};
+for (const g in SPEC) { cfg[g] = {}; for (const k in SPEC[g]) cfg[g][k] = SPEC[g][k][0]; }
+
+function store() { try { return globalThis.localStorage || null; } catch { return null; } }
+
+export function tweaks() {
+  const out = {};
+  for (const g in SPEC) for (const k in SPEC[g]) if (cfg[g][k] !== SPEC[g][k][0]) (out[g] = out[g] || {})[k] = cfg[g][k];
+  return out;
+}
+export function setValue(g, k, v) {
+  if (!SPEC[g] || !SPEC[g][k] || !Number.isFinite(v)) return;
+  cfg[g][k] = Math.min(SPEC[g][k][2], Math.max(SPEC[g][k][1], v));
+  const s = store(); if (s) try { s.setItem(KEY, JSON.stringify(tweaks())); } catch {}
+}
+export function resetValues() {
+  for (const g in SPEC) for (const k in SPEC[g]) cfg[g][k] = SPEC[g][k][0];
+  const s = store(); if (s) try { s.removeItem(KEY); } catch {}
+}
+export function loadTweaks() {
+  const s = store(); if (!s) return;
+  try {
+    const t = JSON.parse(s.getItem(KEY) || '{}');
+    for (const g in t) for (const k in t[g]) if (SPEC[g] && SPEC[g][k] && Number.isFinite(t[g][k])) cfg[g][k] = t[g][k];
+  } catch {}
+}

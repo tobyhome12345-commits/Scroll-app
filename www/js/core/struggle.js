@@ -1,0 +1,66 @@
+// The tug of war. y is how far the post has been dragged off screen
+// (0 = home, 1 = gone, positive = up and away).
+import { cfg } from '../config.js';
+
+export class Struggle {
+  constructor(rng, help = 0) {
+    this.rng = rng;
+    this.y = 0; this.v = 0;
+    this.anchor = 0;             // where the finger is asking the post to be
+    this.held = false;
+    this.lastFinger = 0;
+    this.help = help;            // 0..1, softer pull after failed tries
+    this.waveT = 0; this.waveLen = 1.4; this.wavePeak = 0.75; this.waves = 0;
+    this.pull = 0;               // current pull, for sound/vibration/visuals
+    this.freeTime = 0; this.heldTime = 0;
+  }
+  grab(fingerY) {
+    // Catch the post where it is; a good catch kills most of its speed.
+    this.anchor = Math.max(this.anchor * 0, this.y); this.v *= 0.25;
+    this.held = true; this.lastFinger = fingerY; this.freeTime = 0;
+  }
+  release() { this.held = false; }
+
+  // One breath in, one tug. Returns 0..~1.1
+  wave(dt) {
+    const h = cfg.hold;
+    this.waveT += dt;
+    if (this.waveT >= this.waveLen) {
+      this.waveT = 0; this.waves++;
+      this.waveLen = this.rng.range(h.waveMin, h.waveMax);
+      this.wavePeak = this.waves % 3 === 2 ? 1.08 : this.rng.range(0.72, 0.95); // every third one is mean
+    }
+    const p = this.waveT / this.waveLen;
+    // Slow lean, sharp yank, quick let-go.
+    const shape = p < 0.55 ? Math.pow(p / 0.55, 2.4) : Math.pow(1 - (p - 0.55) / 0.45, 1.5);
+    return h.waveRest + (this.wavePeak - h.waveRest) * shape;
+  }
+
+  // fingerY in screens (0 top .. 1 bottom), mod = what the distraction does.
+  update(dt, fingerY, mod) {
+    const h = cfg.hold;
+    const wave = this.wave(dt) * h.pullStrength * (1 - this.help);
+    this.pull = wave * mod.pull;
+    const steps = Math.max(1, Math.ceil(dt / 0.008)), d = dt / steps;
+    if (this.held) {
+      this.heldTime += dt;
+      const up = this.lastFinger - fingerY;       // finger moved up by this much
+      this.lastFinger = fingerY;
+      this.anchor += up > 0 ? up * mod.help : up;
+      this.anchor += h.slipSpeed * Math.max(0, this.pull - h.gripLimit) * dt;
+      this.anchor = Math.max(-0.14, this.anchor);
+      const goal = this.anchor + h.strain * this.pull, w = h.gripStiffness;
+      for (let i = 0; i < steps; i++) {
+        this.v += (w * w * (goal - this.y) - 2 * h.gripDamping * w * this.v) * d;
+        this.y += this.v * d;
+      }
+    } else {
+      this.freeTime += dt;
+      const a = h.freeFall * Math.max(this.pull, 0.6 * h.pullStrength);
+      for (let i = 0; i < steps; i++) { this.v += (a - 0.8 * this.v) * d; this.y += this.v * d; }
+    }
+    return this.y >= h.loseAt;
+  }
+  // What the screen shows: pushing below home is rubbery.
+  get shown() { return this.y < 0 ? this.y * cfg.hold.pushRubber : this.y; }
+}

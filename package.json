@@ -1,0 +1,13 @@
+{
+  "name": "dont-scroll",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Don't Scroll: a horror-ish comedy game about a feed that really wants you to keep swiping.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/unit/",
+    "play": "node tests/play/run.mjs",
+    "apk": "tools/build-apk.sh"
+  }
+}

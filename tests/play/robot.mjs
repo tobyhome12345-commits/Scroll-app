@@ -1,0 +1,42 @@
+// A robot thumb. Sends real touch input through Chromium's input pipeline.
+import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import { serve } from '../../tools/serve.mjs';
+export const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+export async function open({ w = 412, h = 915, dpr = 1, fresh = true, out = 'tests/out', tweaks, css } = {}) {
+  const srv = await serve(), browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage(), errors = [];
+  page.on('pageerror', e => { errors.push(e.message); console.log('PAGE ERROR', e.stack); }); page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); console.log('CONSOLE', m.text()); } });
+  if (tweaks) await ctx.addInitScript(t => localStorage.setItem('dontscroll.tweaks', JSON.stringify(t)), tweaks);
+  await page.goto(srv.url); await page.waitForFunction('window.game && window.game.arrived !== null'); if (css) await page.addStyleTag({ content: css });
+  const cdp = await ctx.newCDPSession(page); const R = { page, ctx, browser, errors, w, h, cdp, fingers: new Map(), shots: 0 };
+  const send = type => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...R.fingers.entries()].map(([id, p]) => ({ x: p[0], y: p[1], id })) });
+  R.down = (x, y, id = 0) => { R.fingers.set(id, [x, y]); return send('touchStart'); };
+  R.move = (x, y, id = 0) => { R.fingers.set(id, [x, y]); return send('touchMove'); };
+  R.up = (id = 0) => { R.fingers.delete(id); return send('touchEnd'); };
+  R.cancel = () => { R.fingers.clear(); return cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }); };
+  // dist in px (positive = finger goes up), ms = how long the finger is on glass
+  R.swipe = async (dist = 380, ms = 120, { x = w / 2, y = dist > 0 ? h * 0.72 : h * 0.3, arc = 0, curve = 1 } = {}) => {
+    const t0 = performance.now(); await R.down(x, y); let k = 0;
+    while (k < 1) { await sleep(6); k = Math.min(1, (performance.now() - t0) / ms); const e = Math.pow(k, curve); await R.move(x + arc * Math.sin(k * 3), y - dist * e); }
+    await R.up();
+  };
+  R.tap = async (x, y) => { await R.down(x, y); await sleep(40); await R.up(); };
+  R.s = () => page.evaluate(() => { const g = window.game, s = g.stay, f = s.fight; return { i: g.scroller.index, pos: g.scroller.pos, mode: g.scroller.mode, id: g.entry.id, kind: g.entry.kind, live: !!g.entry.live, revealed: !!g.entry.revealed, state: s.state, T: s.tension, y: f ? f.y : 0, pull: f && s.gripping ? f.pull : 0, held: f ? f.held : false, dis: s.dis ? s.dis.name : null, done: s.done, phase: s.phase, beat: g.feed.beat, scores: g.feed.algo.scores, ended: g.ended, time: g.feed.stats.time, why: g.entry.why, log: g.log, beats: g.feed.beats }; });
+  R.until = (fn, arg, timeout = 15000) => page.waitForFunction(fn, arg, { timeout, polling: 30 });
+  R.settled = () => R.until(() => game.scroller.mode === 'idle' || game.ended);
+  R.shot = async name => { await page.screenshot({ path: `${out}/${name}.png` }); };
+  // Hold like a person: react to the post sliding by dragging it back down.
+  R.fight = async ({ push = true, x = w * 0.55, y = h * 0.5, onTick, max = 60000 } = {}) => {
+    const t0 = performance.now(); let fy = y; await R.down(x, fy);
+    while (performance.now() - t0 < max) {
+      const s = await R.s(); if (s.state !== 'panic') break; if (onTick) await onTick(s);
+      if (push && s.y > 0.07 && s.held) { fy += Math.min(26, (s.y - 0.03) * h * 0.35); if (fy > h * 0.9) { await R.up(); await sleep(90); fy = h * 0.42; await R.down(x, fy); } else await R.move(x, fy); }
+      await sleep(28);
+    }
+    await R.up(); return (await R.s()).state;
+  };
+  R.close = async () => { await browser.close(); srv.close(); };
+  return R;
+}
