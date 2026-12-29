@@ -15,7 +15,7 @@ function room(P, o) {
   // Shelves and what's on them.
   const shelf = y => { P.dark(`214,${y + 12}! 410,${y + 10}! 410,${y + 34}! 226,${y + 36}!`, 0.24); P.shape(`212,${y}! 412,${y - 2}! 412,${y + 11}! 212,${y + 13}!`, 'wood', { shade: [0, 5], ink: 3.4 }); P.shape(`236,${y + 13}! 246,${y + 13}! 244,${y + 28}!`, 'wood', { ink: 2.6 }); P.shape(`370,${y + 12}! 380,${y + 12}! 378,${y + 27}!`, 'wood', { ink: 2.6 }); };
   shelf(206); shelf(292); shelf(378); loaf(P, 256, 205, 0.94); loaf(P, 326, 204, 0.86, 'tin'); loaf(P, 386, 203, 0.94); loaf(P, 300, 290, 1, 'long'); loaf(P, 392, 290, 0.9, 'tin'); for (const k of [238, 278, 318, 258, 298]) loaf(P, k, k === 258 || k === 298 ? 358 : 377, 0.92, 'bun'); loaf(P, 372, 377, 0.95);
-  sign(P, 308, 94, 164, 62, o.sign || 'TODAY: BREAD\nTOMORROW: BREAD', 23, { bg: C.t('teal', -0.55), tilt: -0.01 }); P.stroke('240,94 262,76 308,66 350,76 376,94', 2);
+  sign(P, 308, 94, 164, 62, o.sign || 'TODAY: BREAD\nTOMORROW: BREAD', /WELCOME/.test(o.sign) ? 19.5 : 23, { bg: C.t('teal', -0.55), tilt: -0.01 }); P.stroke('240,94 262,76 308,66 350,76 376,94', 2);
 }
 function bench(P, o = {}) { const C = P.C; P.dark('-10,640! 410,632! 410,664! -10,672!', 0.18); P.shape('-14,662! 414,654! 414,694! -14,702!', 'wood', { shade: [0, 10], ink: 4, lit: 0 }); P.shape('-14,700! 414,692! 414,1000! -14,1000!', C.t('brown', -0.1), { ink: 4 }); for (const x of [52, 148, 246, 340]) P.stroke([x, 700, x + 2, 1000], 2.4); P.brush('-14,700! 414,692! 414,1000! -14,1000!', C.t('brown', 0.18), { n: 22, a: 1.57, len: 150, w: 5, alpha: 0.4, box: [0, 700, 400, 270], bend: 4 }); }
 export default {
@@ -48,7 +48,7 @@ export default {
   'bakery-queue': {
     bg(P, o) { room(P, { sign: 'TODAY: BREAD\n(PIGEONS WELCOME)' }); P.light('40,128! 170,128! 420,560! 420,760! 200,760!', 0.22, P.C.t('gold', 0.75)); },
     live(P, t, v, o) { const C = P.C; pell(P, 250, 500, 1.02, { t, mood: 'worry', look: [-3, 3], tilt: -0.08, armsFront: br => { P.limb([88, 4, 116, 62, 74, 104], [54, 46, 40], 'red', { shade: 8, cut: true, ink: 3.4 }); P.limb([-88, 4, -122, 50, -104, 96], [54, 46, 40], 'red', { shade: 8, cut: true, ink: 3.4 }); } }); for (let i = 0; i < 5; i++) { const x = 40 + i * 68, y = 664; if (i === 2) pigeon(P, x + 6, y - 4, 1.16, { t: t + i, hat: true, flip: true }); else pigeon(P, x, y, 0.94 + rnd(i) * 0.12, { t: t * 1.1 + i * 3, flip: true }); } const u = S(t * 3) * 3; P.at(366, 640 + u * 0.3, 1, 0, () => loaf(P, 0, 12, 0.94)); },
-    fg(P, o) { bench(P); const C = P.C; for (const [x, y] of [[196, 672], [208, 676], [220, 671]]) P.oval(x, y, 7, 5, 'gold', { ink: 2 }); sign(P, 92, 716, 128, 58, 'NO HATS\n(ONE HAT)', 22, { bg: 'red' }); },
+    fg(P, o) { bench(P); const C = P.C; for (const [x, y] of [[196, 672], [208, 676], [220, 671]]) P.oval(x, y, 7, 5, 'gold', { ink: 2 }); },
   },
   // Something is writing in the flour while he isn't looking.
   'bakery-flour': {
@@ -65,7 +65,7 @@ export default {
   'bakery-burnt': {
     bg(P, o) { room(P, { sign: 'TODAY: CHARCOAL' }); P.brush(null, C3(P), { n: 16, len: 220, w: 40, alpha: 0.35, seed: 9, a: -0.15, box: [0, 60, 400, 260] }); },
     live(P, t, v, o) { const C = P.C; for (let i = 0; i < 5; i++) { const u = (t * 0.16 + i * 0.21) % 1; P.g.save(); P.g.globalAlpha *= 0.55 * S(u * Math.PI); P.oval(170 + i * 26 + S(t + i) * 14, 560 - u * 380, 26 + u * 40, 20 + u * 30, C.t('stone', 0.05), { ink: 0 }); P.g.restore(); } pell(P, 204, 520, 1.12, { t, mood: 'sad', tilt: 0.09, eyes: 1, look: [0, 5], armsFront: br => { P.shape(poly(-92, 74 + br, 92, 72 + br, 84, 98 + br, -84, 100 + br), C.t('stone', -0.2), { shade: 5 }); for (const x of [-52, 0, 52]) P.at(x, 74 + br, 1, 0, () => { P.shape('-27,0 -31,-15 -16,-31 8,-34 28,-22 30,-7 24,0', C.t('ink', 0.1), { shade: 5 }); P.stroke('-14,-24 -6,-14 -10,-6', 2.4, 'red'); P.stroke('6,-28 13,-14 8,-6', 2.4, C.t('ink', 0.4)); }); for (const k of [-1, 1]) { P.limb([k * 88, 4, k * 118, 60, k * 96, 92 + br], [54, 46, 40], 'red', { shade: 8, cut: true, ink: 3.4 }); P.shape([k * 72, 70 + br, k * 104, 66 + br, k * 112, 104 + br, k * 78, 112 + br], 'teal', { shade: 4 }); } } }); steam(P, 206, 584, t, { n: 4, h: 120, gap: 44, w: 13, color: C.t('stone', -0.1), a: 0.7 }); },
-    fg(P, o) { const C = P.C; bench(P); P.at(312, 676, 1, 1.32, () => P.at(0, 0, 0.8, 0, () => { P.shape('-24,-46 -18,-52 18,-52 24,-46 24,46 18,52 -18,52 -24,46', 'ink', { ink: 2.6 }); P.flat(poly(-20, -44, 20, -44, 20, 44, -20, 44), C.t('gold', 0.5)); P.shape(poly(0, -20, 14, -2, 6, -2, 6, 16, -6, 16, -6, -2, -14, -2), 'red', { ink: 2 }); })); sign(P, 96, 722, 134, 40, 'DAY-OLD BREAD', 21, { bg: 'gold', color: 'ink' }); },
+    fg(P, o) { const C = P.C; bench(P); P.at(312, 676, 1, 1.32, () => P.at(0, 0, 0.8, 0, () => { P.shape('-24,-46 -18,-52 18,-52 24,-46 24,46 18,52 -18,52 -24,46', 'ink', { ink: 2.6 }); P.flat(poly(-20, -44, 20, -44, 20, 44, -20, 44), C.t('gold', 0.5)); P.shape(poly(0, -20, 14, -2, 6, -2, 6, 16, -6, 16, -6, -2, -14, -2), 'red', { ink: 2 }); })); },
   },
   // Shutters down.
   'bakery-closed': {

@@ -6,7 +6,7 @@ import { Stay } from './core/stay.js';
 import { Finale } from './core/finale.js';
 import { Touch, releaseVelocity } from './core/touch.js';
 import { Rng } from './core/rng.js';
-import { Card } from './ui/card.js';
+import { Card, stamp } from './ui/card.js';
 import { makeView } from './ui/distractview.js';
 import { logo } from './ui/skins.js';
 import { sound } from './audio.js';
@@ -100,7 +100,7 @@ export class Game {
   post(e) { return e.kind === 'card' ? { user: '', caption: '', likes: 0, mood: 'act' } : this.posts[e.id]; }
   onTarget(i, from) {
     const old = this.feed.entries[from]; if (old && this.arrived !== null && this.posts[old.id]) this.feed.algo.left(this.posts[old.id].tags, old.revealed ? 1.5 : this.since, old.liked);
-    this.calmDown(); this.unview(); this.darkV = 0; this.arrived = i; this.since = 0; this.idle = 0; this.feed.stats.posts++; this.feed.ensure(i);
+    this.calmDown(); this.unview(); this.toastEl.classList.remove('on'); this.darkV = 0; this.arrived = i; this.since = 0; this.idle = 0; this.feed.stats.posts++; this.feed.ensure(i);
     // Walked properly away from a secret without solving it? It's gone.
     this.feed.entries.forEach((e, k) => { if (e.live && !e.practice && Math.abs(k - i) >= 2) { this.note('missed', e.id); this.feed.lose(e, i); this.redraw(e); } });
     this.music();
@@ -204,7 +204,7 @@ export class Game {
   place(i) {
     const c = this.cards[((i % 4) + 4) % 4], e = this.feed.entries[i]; if (c.entry === e && c.index === i) return c;
     c.index = i; const p = this.post(e), o = { wrong: this.wrongOf(e), calm: this.calm };
-    if (e.kind === 'card') { o.act = this.level.acts[e.act]; o.acts = this.level.acts.length; o.art = o.act.art; }
+    if (e.kind === 'card') { o.act = this.level.acts[e.act]; o.acts = this.level.acts.length; o.art = Object.assign({ date: stamp(e.day) }, o.act.art); }
     else if (e.beat !== undefined && this.beat(e).style) o.art = Object.assign({ style: this.beat(e).style }, p.art);
     if (!this.feed.story && e.kind !== 'ending') e.ago = Math.round(i * 1.7);
     c.bind(e, p, o); this.shown(c); return c;

@@ -81,11 +81,13 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 /* ── distractions (all inside the post) ─ */
 .slot, #over { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
 .sheet { position: absolute; left: 0; top: 0; display: block; }
-.cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #f3c9b5; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: coverIn .25s ease-out; }
+.slot { z-index: 2; }
+.cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #f3c9b5 var(--load) center / cover; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: coverIn .25s ease-out; }
 @keyframes coverIn { from { opacity: 0; } }
 .cover .sheet { position: static; margin-left: -4px; }
 .cover .says { font: 900 34px/1.05 Londrina; text-align: center; padding: 0 26px; min-height: 72px; margin-top: 14px; }
 .cover .pc { font: 400 24px/1 Londrina; color: var(--red); margin-top: -4px; }
+.loading { color: var(--cream); } .loading .says { text-shadow: 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink), 0 6px 0 var(--ink); } .loading .pc { color: var(--cream); }
 .notice { position: absolute; left: 0; top: 0; width: 100%; height: 56%; pointer-events: auto; }
 .bubble { position: absolute; left: 50%; top: calc(122px + var(--top)); transform: translateX(-50%) rotate(-2deg); border: 14px solid transparent; border-image: var(--box) 72 fill / 14px; font: 900 27px/1 Londrina; white-space: nowrap; padding: 0 4px 1px; }
 .rewind, .sleepy { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
@@ -121,6 +123,7 @@ button.quiet { border-image-source: var(--box-stone); } button.hot { border-imag
 .snap.miss .ph { border-image-source: var(--box-ink); } .snap.miss .ph::after { content: '?'; position: absolute; left: 0; right: 0; top: 50%; margin-top: -30px; text-align: center; font: 900 58px/1 Londrina; color: var(--gold); }
 #end .clues { list-style: none; margin: 14px 0 0; } #end .clues li { border: 12px solid transparent; border-image: var(--box-ink) 72 fill / 12px; font-size: 16.5px; line-height: 1.3; margin-top: 5px; } #end .clues b { font: 400 18px/1 Londrina; color: var(--gold); margin-right: 5px; }
 .btnrow { margin-top: 20px; }
+#end.on .btnrow.foot0 { position: sticky; bottom: calc(-28px - var(--bottom)); margin: 14px -22px calc(-28px - var(--bottom)); padding: 14px 22px calc(22px + var(--bottom)); background: linear-gradient(rgba(36,136,127,0), var(--teal) 22px); }
 
 /* ── settings, chapters, debug ───────── */
 #panel { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(32,26,32,.72); display: none; align-items: center; justify-content: center; padding: 22px; } #panel.on { display: flex; }
@@ -141,3 +144,6 @@ button.quiet { border-image-source: var(--box-stone); } button.hot { border-imag
 .label, .say, .act p, #cut p, button, #panel .sheet0, .tags .date, .tags .why, .act .n, .bubble, #toast, #end .clues li { background: linear-gradient(var(--fill, var(--cream)), var(--fill, var(--cream))) center / calc(100% - 12px) calc(100% - 12px) no-repeat border-box; }
 .tags .date, .act .n, button.hot { --fill: var(--red); } .tags .why, button, #toast { --fill: var(--gold); } .say.you, .card.true .label, .card.ending .label, #end .clues li { --fill: var(--ink); } button.quiet { --fill: #d5c9b4; }
 #debug button { background: var(--navy); }
+/* Short or narrow phones */
+@media (max-height: 720px) { #end .words { font-size: 58px; } #end .words span { margin: 0 8px 5px 0; } #panel h2 { margin-bottom: 4px; } button.chap { font-size: 21px; border-width: 13px; } .act h1 { font-size: 56px; } .chapter .act { bottom: calc(30px + var(--bottom)); } .act p, #cut p { font-size: 17px; line-height: 1.24; } #end h2 { font-size: 44px; } #title .logo { font-size: 96px; top: calc(var(--top) + 4%); } }
+@media (max-width: 370px) { button.chap { font-size: 20px; } #end h2 { font-size: 46px; } }

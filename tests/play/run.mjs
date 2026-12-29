@@ -1,41 +1,40 @@
-// Plays the whole tutorial start to finish as different kinds of player.
-//   node tests/play/run.mjs [good,still,...] [speed]
+// Plays for real, with a thumb, as different kinds of player.
+//   node tests/play/run.mjs player [speed] [act] [shots-prefix]
+//   act: t = the tutorial, 1..4 = that act only, a = tutorial and all of level 1
 import { open, sleep } from './robot.mjs';
-const SPEED = +(process.argv[3] || 4);
-const wait = s => sleep(s * 1000 / SPEED);
+const [, , name = 'good', sp = 5, act = 'a', pre] = process.argv, SPEED = +sp, only = +act || 0;
 const players = {
-  good:    { read: 4,   fight: () => 'push' },
-  still:   { read: 3,   fight: () => 'still' },
-  never:   { read: 2,   fight: () => 'none' },
-  swiper:  { read: 0,   fight: () => 'none' },
-  quitter: { read: 2,   fight: s => s.beats[s.beat].tries === 0 ? 'flick' : 'push' },
-  newbie:  { read: 4,   react: 1.7, fight: () => 'push' },
-  poker:   { read: 5,   fight: () => 'push', like: true, poke: true },
+  good:     { read: 5 },
+  juno:     { read: 5, like: 'juno', skip: ['stop', 'flats'], finale: 'stubborn' },
+  shadow:   { read: 5, like: 'shadow', skip: ['kitchen', 'note'] },
+  still:    { read: 4, still: true, finale: 'stubborn' },
+  never:    { read: 2, never: true, finale: 'stubborn' },
+  swiper:   { read: 0, never: true },
+  quitter:  { read: 3, once: true },
+  poker:    { read: 5, poke: true, like: 'juno' },
 };
-async function play(name) {
-  const P = players[name], R = await open(), t0 = Date.now(), path = []; let last = -1, lands = [];
-  await R.page.evaluate(n => { if (n < 2) return; const f = game.frame.bind(game); let v = performance.now(); game.frame = () => { for (let k = 0; k < n; k++) { v += 1000 / 60; f(v); } }; }, SPEED);
-  while (Date.now() - t0 < 100000) {
-    let s = await R.s(); if (s.ended) break;
-    if (s.i !== last) { last = s.i; path.push((s.kind === 'secret' ? '*' : s.kind === 'ending' ? '#' : '') + s.id + (s.why ? `(${s.why})` : '')); lands.push(+s.time.toFixed(0)); }
-    if (s.kind === 'ending') { await wait(0.5); continue; }
-    if (s.live) {
-      if (P.read === 0) { await R.swipe(260, 60); await sleep(60); continue; }
-      const got = await R.until(() => game.stay.state === 'panic' || !game.entry.live, null, 8000).catch(() => null); if (!got) { console.log(name, 'SECRET NEVER PANICKED', s.id); break; }
-      s = await R.s(); const how = P.fight(s);
-      if (how === 'none') { await R.until(i => game.scroller.index !== i, s.i, 9000); continue; }
-      if (how === 'flick') { await wait(1); await R.swipe(300, 70); await R.until(i => game.scroller.index !== i, s.i, 9000); continue; }
-      let pokes = 0; await wait(P.react || 0.35); await R.fight({ push: how === 'push', onTick: async s => { if (P.poke && s.dis === 'notice' && pokes++ < 2) { await R.down(R.w / 2, R.h * 0.4, 5); await sleep(30); await R.up(5); } } }); await wait(0.3); continue;
-    }
-    if (s.state === 'glitch') { await sleep(40); continue; }
-    if (s.state === 'revealed') { await R.until(() => game.stay.word >= 1); await wait(2); }
-    else { await wait(P.read * (0.7 + Math.random() * 0.6)); if (s.state !== 'calm') console.log(name, 'NORMAL POST NOT CALM', s.id, s.state); if (P.like && s.id.includes('puff')) { await R.tap(R.w - 45, R.h - 80); await sleep(40); } }
-    s = await R.s(); if (s.kind === 'ending' || s.ended || s.i !== last) continue;
-    await R.swipe(260, P.read ? 90 : 50); await R.until(i => game.scroller.index !== i || game.entry.live, s.i, 3000).catch(() => console.log(name, 'SWIPE DID NOTHING', s.id)); await sleep(P.read ? 90 : 30);
-  }
-  const s = await R.s(), res = s.beats.map(b => b.result === 'revealed' ? 'Y' : b.result === 'missed' ? 'x' : '?').join('');
-  console.log(`\n${name}: ${s.ended ? 'FINISHED' : 'STUCK'} ${Math.floor(s.time / 60)}m${String(Math.round(s.time % 60)).padStart(2, '0')}s, ${path.length} posts, secrets ${res}, tries ${s.beats.map(b => b.tries)}, scores ${JSON.stringify(s.scores)}${R.errors.length ? ' ERRORS ' + R.errors : ''}`);
-  console.log('  ' + path.map((p, i) => lands[i] + 's ' + p).join(' > ')); const lost = s.log.filter(l => /lost|missed/.test(l.what)).map(l => l.what + ' ' + l.id); if (lost.length) console.log('  ' + lost.join(', '));
-  await sleep(300); await R.shot('end-' + name); await R.close(); return s.ended && !R.errors.length;
+const P = players[name], t0 = Date.now(), LIMIT = (act === 'a' ? 420 : 170) * 1000; const say = (...a) => console.log(`[${name} ${act}]`, ...a);
+const R = await open(Object.assign({ level: act === 'a' || act === 't' ? 'tutorial' : 'next-week', opts: only ? { act: only - 1 } : {} }, only ? { progress: { tutorial: true, acts: { 'next-week': only - 1 }, found: {}, endings: {} } } : {})); R.speed = SPEED;
+await R.page.evaluate(n => { const f = app.game.frame.bind(game), d = game.draw.bind(game); let v = performance.now(), acc = 0, q = false; game.draw = dt => { acc += dt; if (!q) { d(acc); acc = 0; } }; game.frame = () => { for (let k = 0; k < n; k++) { v += 1000 / 60; q = k < n - 1; f(v); } }; }, SPEED);
+const wait = s => sleep(s * 1000 / SPEED), path = [], shot = async n => { if (pre) await R.shot(pre + n); }; let lastI = -1, lastL = '', bad = 0, holds = 0, stage = 0;
+while (Date.now() - t0 < LIMIT) {
+  const s = await R.s().catch(() => null); if (!s) { await sleep(50); continue; }
+  if (s.ended) { const next = act === 'a' ? await R.page.$('#end.on button.hot') : null; if (next && !path.includes('END')) { say('tutorial done:', path.join(' ')); await shot('zz-tutorial-end'); path.push('END'); await next.click(); await R.until(() => !game.ended); lastI = -1; continue; } if (act === 'a' && !path.includes('END')) { await sleep(100); continue; } break; }
+  const key = s.i + s.id; if (key !== lastI) { lastI = key; path.push((s.kind === 'secret' ? '*' : s.kind === 'card' ? '\n   ## ' : s.kind === 'finale' ? '# ' : '') + s.id + (s.why ? '+' : '')); if (only && s.kind === 'card' && s.act >= only) break; }
+  if (s.kind === 'ending') { await wait(8); await shot('ending'); await R.swipe(380, 120); await sleep(200); if ((await R.s()).i === s.i && !(await R.s()).ended) await wait(4); continue; }
+  if (s.kind === 'finale') { if (only && only < 4) break;
+    await R.until(() => game.stay.state === 'panic' || game.ended, null, 9000).catch(() => {}); if (P.finale === 'stubborn' && holds < 2) { holds++; const r = await R.fight({ still: P.still }); say('held the last post:', r); await sleep(500); continue; }
+    if (await R.until(() => game.ended, null, 30000).catch(() => null)) break; say('LAST POST DID NOT END'); bad++; break; }
+  if (s.live) {
+    if (P.read === 0) { await R.swipe(260, 60); await sleep(70); continue; }
+    if (pre) { await R.until(() => game.stay.tension > 0.35 || !game.entry.live, null, 5000).catch(() => {}); await shot(`${s.id}-0`); }
+    const got = await R.until(() => game.stay.state === 'panic' || !game.entry.live, null, 9000).catch(() => null); if (!got) { say('SECRET NEVER PANICKED', s.id); bad++; break; }
+    if (P.never || (P.skip || []).includes(s.id.replace(/-\d$/, '')) || (P.once && s.beats[(await R.page.evaluate(() => game.entry.beat))].tries === 0)) { if (P.once) { await wait(1); await R.swipe(300, 70); } await R.until(i => game.scroller.index !== i, s.i, 9000).catch(() => { say('NEVER LEFT', s.id); bad++; }); continue; }
+    let n = 0; const r = await R.fight({ push: !P.still, onTick: async q => { if (P.poke && q.dis && q.dis.includes('notice') && n++ % 20 === 0) { const b = await R.page.$('[data-poke]'); if (b) { const x = await b.boundingBox(); if (x) await R.tap(x.x + x.width / 2, x.y + x.height / 2, 5); } } if (pre && q.phase !== stage) { stage = q.phase; await wait(2.4); await shot(`${s.id}-p${q.phase}-${q.dis}`); } } }); stage = 0;
+    if (r === 'turn' || r === 'revealed') { if (pre) for (const k of [0.18, 0.36, 0.54, 0.75]) { await R.until(k => game.stay.r >= k, k).catch(() => {}); await shot(`${s.id}-r${k * 100}`); } await R.until(() => game.stay.state === 'revealed'); await wait(2.6); await shot(`${s.id}-z`); } else { path[path.length - 1] += '✗'; await R.until(i => game.scroller.index !== i, s.i, 5000).catch(() => { say('NEVER LEFT', s.id); bad++; }); await sleep(120); continue; }
+  } else { await wait(s.kind === 'card' ? 2.5 : P.read * (0.8 + Math.random() * 0.4)); await shot(`${s.kind === 'card' ? 'act' + (s.act + 1) : s.id}`); if (P.like && s.kind === 'normal' && (await R.page.evaluate(t => (game.post(game.entry).tags || []).includes(t), P.like))) await R.tap(R.w - 40, R.h - 105); }
+  const i = s.i; for (let k = 0; k < 6; k++) { const q = await R.s(); if (q.i !== i || q.ended || q.live) break; await R.settled(); await R.swipe(330 + Math.random() * 80, 90 + Math.random() * 60); await sleep(k ? 250 : 40); if (k === 5) { say('SWIPES DO NOTHING on', s.id); bad++; } }
 }
-const who = (process.argv[2] || Object.keys(players).join(',')).split(','); const r = []; while (who.length) r.push(...await Promise.all(who.splice(0, 3).map(n => play(n).catch(e => (console.log(n, 'CRASHED', e.message.split('\n')[0]), false))))); process.exit(r.every(Boolean) ? 0 : 1);
+const s = await R.s(); say(path.filter(p => p !== 'END').join(' ')); const secs = Date.now() - t0;
+if (s.ended && act !== 't' && !(only && only < 4)) { await sleep(900); await R.until(() => app.cut, null, 6000); const title = await R.page.evaluate(() => app.cut.def.title); await sleep(1200); await shot('zz-end'); for (let k = 0; k < 14 && !(await R.page.$('#end.on')); k++) { await R.page.mouse.click(200, 300); await sleep(500); } await sleep(700); await shot('zz-recap'); say('ENDING:', title, '| recap:', await R.page.evaluate(() => document.querySelector('#end').innerText.split('\n').filter(Boolean).slice(0, 9).join(' / '))); }
+say(Date.now() - t0 >= LIMIT ? 'RAN OUT OF TIME' : 'finished', `${s.i + 1} posts, game time ${(s.time / 60).toFixed(1)} min, real ${(secs / 1000).toFixed(0)}s, problems ${bad}, errors ${R.errors.length}`); await R.close(); process.exit(bad || R.errors.length ? 1 : 0);

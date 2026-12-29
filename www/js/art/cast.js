@@ -118,7 +118,7 @@ export function soup(P, x, y, s, p = {}) {
 // p: t, wake 0..1 (eyes), wave 0..1 (one arm lifts), solid 0..1, up (both hands), phone
 export function shadow(P, x, y, s, p = {}) {
   const t = p.t || 0, g = P.g, C = P.C, wk = p.wake || 0, w = p.wave || 0, u = p.up || 0, solid = p.solid === undefined ? 0.62 : p.solid, ink = p.color || '#1b1a2c', st = p.stretch || 1;
-  const sway = S(t * 0.7) * 2.5, wv = S(t * 5.2) * w;
+  const sway = S(t * 0.7) * 2.5, wv = p.still ? 0 : S(t * 5.2) * w;
   // Drawn solid on its own sheet first, so overlapping limbs don't show through.
   const sh = sheet(), c = sh.getContext('2d'), q = 1.6, w0 = 360, h0 = 460; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, sh.width, sh.height); c.setTransform(q, 0, 0, q, w0 * q / 2, (h0 - 24) * q);
   const I = P.sub(c), O = { ink: 0 };

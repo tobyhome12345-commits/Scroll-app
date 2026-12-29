@@ -74,7 +74,7 @@ export default {
     live(P, t, v, o) {
       const C = P.C, w = v.want === undefined ? 0.4 : v.want, sm = v.small || 0; if (sm > 0) P.wash('ink', Math.min(0.85, sm)); const wide = 1 - sm; 
       shadow(P, lerp(326, 200, sm), lerp(452, 560, sm), lerp(0.86, 1.05, sm), { t, wake: 1, solid: 0.9 - 0.25 * sm, multiply: false, color: sm > 0.4 ? C.t('navy', -0.2) : '#121019', up: v.up || 0, wave: v.wave || 0 });
-      const s = lerp(3.1 + w * 0.5, 0.42, ease(sm)), y = lerp(850, 700, sm), jit = w > 0.8 ? S(t * 47) * 2 : 0; mo(P, 200 + jit, y, s, { t, mood: v.mood || 'happy', want: w, bald: sm, noArms: true, eyes: v.mood === 'cry' ? undefined : 1, look: v.look || [0, 0] });
+      const s = lerp(3.1 + w * 0.5, 0.42, ease(sm)), y = lerp(850, 700, sm), jit = w > 0.8 && !v.calm ? S(t * 47) * 2 : 0; mo(P, 200 + jit, y, s, { t, mood: v.mood || 'happy', want: w, bald: sm, noArms: true, eyes: v.mood === 'cry' ? undefined : 1, look: v.look || [0, 0] });
       if (sm < 0.75) for (const k of [-1, 1]) { const c = C.t('gold', -0.1), q = 1 - sm; P.limb([200 + k * (260 - 40 * sm), 760, 200 + k * (210 * q + 60), 660, 200 + k * (120 * q + 40), 690 + S(t * 3 + k) * 4], [80 * q + 14, 66 * q + 10, 50 * q + 10], c, { shade: 8, ink: 4 }); for (const b of [-26, 0, 26]) P.limb([200 + k * (122 * q + 40), 690 + b * q, 200 + k * (78 * q + 30), 690 + b * 1.25 * q + S(t * 3 + k) * 4], [24 * q + 4, 18 * q + 4], c, { shade: 3, ink: 3.4 }); }
     },
   },

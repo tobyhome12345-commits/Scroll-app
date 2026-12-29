@@ -8,7 +8,7 @@ import { cfg } from '../config.js';
 export const nice = n => n < 1000 ? String(n) : n < 100000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : n < 999500 ? Math.round(n / 1000) + 'k' : (n / 1e6).toFixed(1).replace('.0', '') + 'm';
 const DAY = 864e5;
 export const dateOf = day => new Date(Date.now() + day * DAY);
-const stamp = day => { const d = dateOf(day); return [d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '').toUpperCase(), day > 1 ? `in ${day} days` : day === 1 ? 'tomorrow' : 'today']; };
+export const stamp = day => { const d = dateOf(day); return [d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '').toUpperCase(), day > 1 ? `in ${day} days` : day === 1 ? 'tomorrow' : 'today']; };
 const fill = (s, day) => s.replace('{day}', dateOf(day || 0).toLocaleDateString('en-GB', { weekday: 'long' }));
 
 export class Card {
@@ -52,10 +52,10 @@ export class Card {
   chat(dt, on) {
     if (!this.comments || this.entry.kind === 'card') return 0; const T = this.talk; if (!on) { if (!this.hush) { this.hush = 1; T.classList.add('hush'); } return 0; } if (this.hush) { this.hush = 0; T.classList.remove('hush'); }
     this.sayAt -= dt; if (this.sayAt > 0) return 0;
-    if (this.said >= this.comments.length) { if (this.said < 99) { this.said = 99; for (const c of [...T.children]) c.classList.add('go'); } return 0; }
+    if (this.said >= this.comments.length) { for (const c of [...T.children]) { c.classList.add('go'); setTimeout(() => c.remove(), 500); } this.said = 0; this.sayAt = this.comments.length ? 5 : 99; return 0; }  // (then round again: the feed never stops talking)
     const [u, t] = this.comments[this.said++], e = document.createElement('div'); e.className = 'say'; const b = document.createElement('b'); b.textContent = u; e.append(b, ' ' + t); if (/^y/.test(u)) e.classList.add('you'); T.append(e);
-    const live = [...T.children].filter(c => !c.classList.contains('go')); if (live.length > 2) { live[0].classList.add('go'); setTimeout(() => live[0].remove(), 500); }
-    this.sayAt = (this.said < this.comments.length ? 1.5 : 3.4) + t.length * 0.042; return 1;
+    const live = [...T.children].filter(c => !c.classList.contains('go')); if (live.length > 1) { live[0].classList.add('go'); setTimeout(() => live[0].remove(), 500); }
+    this.sayAt = 1.9 + t.length * 0.05; return 1;
   }
   dim(v) { v = v < 0.004 ? 0 : v; if (Math.abs(v - this.darkO) > 0.003 || v === 0 && this.darkO) { this.darkO = v; this.dark.style.opacity = v.toFixed(3); } }
   move(y) { if (y === this.y) return; this.y = y; this.el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`; const f = -Math.max(-1, Math.min(1, y / this.h)) * this.h * 0.075 * cfg.look.slideLook; const d = f - this.h * 0.0; if (d !== this.fgY) { this.fgY = d; this.fg.style.transform = d ? `translate3d(0,${(-d).toFixed(1)}px,0)` : ''; } }

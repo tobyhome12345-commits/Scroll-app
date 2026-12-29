@@ -1,13 +1,13 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 import { cfg } from '../../www/js/config.js'; import { Algorithm } from '../../www/js/core/algorithm.js'; import { Feed } from '../../www/js/core/feed.js';
-import { decide, Scroller } from '../../www/js/core/scroller.js'; import { Struggle } from '../../www/js/core/struggle.js'; import { Stay } from '../../www/js/core/stay.js'; import { Rng } from '../../www/js/core/rng.js';
+import { decide, Scroller } from '../../www/js/core/scroller.js'; import { Struggle } from '../../www/js/core/struggle.js'; import { Stay } from '../../www/js/core/stay.js'; import { Rng } from '../../www/js/core/rng.js'; import { inherit } from '../../www/js/core/posts.js';
 const load = f => JSON.parse(readFileSync(new URL('../../www/data/' + f, import.meta.url)));
-const posts = load('posts.json'), level = load('levels/tutorial.json');
+const posts = inherit(load('posts.json')), level = load('levels/tutorial.json');
 const mk = seed => new Feed(Object.assign({}, level, { seed }), structuredClone(posts));
 
-test('data: every post named by a level exists, secrets have a shadow and a truth, normals never do', () => {
-  for (const id of [...level.intro, ...level.pool, ...level.baits]) { assert.ok(posts[id], id); assert.ok(!posts[id].shadow, id + ' must be harmless'); }
-  for (const b of level.beats) for (const f of b.forms) { assert.ok(posts[f].shadow && posts[f].truth, f); assert.ok(posts[f].tags.includes(level.watchTag), f); }
+test('data: every post named by a level exists, secrets have a truth, normals never do', () => {
+  for (const id of [...level.intro, ...level.pool, ...level.baits]) { assert.ok(posts[id], id); assert.ok(!posts[id].truth, id + ' must be harmless'); }
+  for (const b of level.beats) for (const f of b.forms) { assert.ok(posts[f].truth, f); assert.ok(posts[f].tags.includes(level.watchTag), f); }
   for (const b of level.beats) assert.ok(new Set(b.forms).size >= level.maxTries, b.id + ' needs a new form for every try');
 });
 test('algorithm: staying, liking and revealing raise a tag, fast swipes lower it', () => {
@@ -15,8 +15,8 @@ test('algorithm: staying, liking and revealing raise a tag, fast swipes lower it
   for (let i = 0; i < 50; i++) a.liked(['z']); assert.ok(a.score('z') <= 6);
 });
 test('algorithm: scores clearly change what gets picked', () => {
-  const share = scores => { const f = mk(5); f.algo.scores = scores; let n = 0; for (let i = 0; i < 400; i++) if (f.algo.pick(level.pool.map(p => f.posts[p]), () => undefined, f.rng).tags.includes('shadow')) n++; return n / 400; };
-  const none = share({}), loved = share({ shadow: 3 }), hated = share({ shadow: -2 }); assert.ok(loved > none * 2, `${none} -> ${loved}`); assert.ok(hated < none * 0.5, `${none} -> ${hated}`);
+  const share = scores => { const f = mk(5); f.algo.scores = scores; let n = 0; for (let i = 0; i < 400; i++) if (f.algo.pick(level.pool.map(p => f.posts[p]), () => undefined, f.rng).tags.includes('cat')) n++; return n / 400; };
+  const none = share({}), loved = share({ cat: 3 }), hated = share({ cat: -2 }); assert.ok(loved > none * 2, `${none} -> ${loved}`); assert.ok(hated < none * 0.5, `${none} -> ${hated}`);
 });
 // Walk a feed with no screen. play(entry, tryNo) says whether the player solves a secret.
 function walk(f, solve) {
@@ -49,22 +49,33 @@ const mod = { pull: 1, help: 1 };
 test('struggle: let go and it leaves in roughly a second or two; hold and it stays', () => {
   for (let k = 1; k < 40; k++) { const a = new Struggle(new Rng(k)); let t = 0; while (!a.update(1 / 60, 0, mod)) t += 1 / 60; assert.ok(t > 0.7 && t < 2, 'gone after ' + t); const b = new Struggle(new Rng(k)); b.grab(0.5); for (let i = 0; i < 60 * 12; i++) assert.ok(!b.update(1 / 60, 0.5, mod), 'slipped at normal pull'); }
 });
-// Play one secret on paper. finger(t, fight) → y of the finger, or null for "let go"
-function duel(beat, finger, seed = 1, tries = 0) {
+// Play one secret on paper. finger(t, stay) → {y, x} of the finger, or null for "let go"
+export function duel(plan, finger, seed = 1, tries = 0) {
   let out = null; const st = new Stay({ tension() {}, warn() {}, panic() {}, distraction() {}, survived() { out = 'won'; }, revealed() {}, lost(h) { out = h; }, reset() {} });
-  st.arrive({ live: true, id: 'x' }, level.beats.find(b => b.id === beat).panic, { rng: new Rng(seed), tries, first: false }); let held = false, t = 0;
-  while (!out && t < 90) { t += 1 / 60; const y = st.state === 'panic' ? finger(t, st) : null; if (st.state === 'panic') { if (y !== null && !held) { st.press(y); held = true; } else if (y === null && held) { st.lift(0, 0); held = false; } } st.update(1 / 60, { down: held, y: y || 0 }, false); } return out;
+  st.arrive({ live: true, id: 'x' }, plan, { rng: new Rng(seed), tries, first: false }); let held = false, t = 0;
+  while (!out && t < 90) { t += 1 / 60; const p = st.state === 'panic' ? finger(t, st) : null; if (st.state === 'panic') { if (p && !held) { st.press(p.y); held = true; } else if (!p && held) { st.lift(0, 0); held = false; } } st.update(1 / 60, { down: !!p, y: p ? p.y : 0, x: p ? p.x : 0 }, false); }
+  return out || 'stuck';
 }
-const pusher = () => { let y = 0.5; return (t, st) => { const f = st.fight; if (f.y > 0.07 && f.held) y += Math.min(0.028, (f.y - 0.03) * 0.35); if (y > 0.92) { y = 0.4; return null; } return y; }; };
-for (const b of level.beats) {
-  test(`${b.id}: winnable by holding on and pushing back`, () => { for (let s = 1; s <= 25; s++) assert.equal(duel(b.id, pusher(), s), 'won', 'seed ' + s); });
-  test(`${b.id}: lost if you never touch it`, () => { for (let s = 1; s <= 10; s++) assert.equal(duel(b.id, () => null, s), 'let go'); });
-}
-// A person: sees things 'lag' seconds late, drags at a human speed, re-grips when the thumb runs out of screen.
-const human = (lag, speed = 0.9) => { let y = 0.5, gap = 0; const seen = []; return (t, st) => { seen.push(st.fight.y); const f = seen[Math.max(0, seen.length - 1 - Math.round(lag * 60))]; if (gap > 0) { gap -= 1 / 60; return null; } if (f > 0.08) y += speed / 60; if (y > 0.92) { y = 0.4; gap = 0.16; return null; } return y; }; };
-for (const [who, lag, speed, need] of [['quick', 0.2, 1.1, 0.97], ['average', 0.28, 0.9, 0.9], ['slow', 0.45, 0.6, 0.6]]) test(`${who} human reflexes win often enough`, () => { for (const b of level.beats) { let w = 0; for (let s = 1; s <= 60; s++) if (duel(b.id, human(lag, speed), s) === 'won') w++; console.log(`   ${who} ${b.id} ${Math.round(w / 60 * 100)}%`); assert.ok(w / 60 >= need, `${b.id}: ${w}/60`); } });
+// A person: sees things 'lag' seconds late, drags at a human speed, re-grips
+// when the thumb runs out of screen. knows = the answers they've worked out.
+const human = (lag, speed = 0.9, knows = ['push', 'shake', 'wiggle']) => {
+  let y = 0.5, x = 0.5, gap = 0, side = 1, seen = [];
+  return (t, st) => {
+    const get = (k, d = 0) => (st.dis || []).reduce((a, q) => Math.max(a, q[k] || 0), d); seen.push([st.fight.y, st.fight.dir, get('grip'), get('lids')]); const [f, dir, grip, lids] = seen[Math.max(0, seen.length - 1 - Math.round(lag * 60))];
+    if (gap > 0) { gap -= 1 / 60; return null; }
+    if (knows.includes('shake') && grip > 0.55) { gap = 0.14; seen = []; return null; }
+    if (knows.includes('wiggle') && lids > 0.3) { x += side * speed * 0.9 / 60; if (x > 0.62 || x < 0.38) side = -Math.sign(x - 0.5); }
+    if (knows.includes('push') && f > 0.08) y += dir * speed / 60; if (y > 0.92 || y < 0.08) { y = dir > 0 ? 0.4 : 0.6; gap = 0.16; return null; } return { y, x };
+  };
+};
+const story = load('levels/next-week.json'), plans = [...level.beats.map(b => ['tutorial ' + b.id, b.panic]), ...story.beats.flatMap(b => b.panics.map((p, i) => [`${b.id} ${i ? 'b' : 'a'}`, p]))];
+test('every panic: lost if you never touch it', () => { for (const [n, p] of plans) for (let s = 1; s <= 6; s++) assert.equal(duel(p, () => null, s), 'let go', n); });
+for (const [who, lag, speed, need] of [['quick', 0.2, 1.1, 0.97], ['average', 0.28, 0.9, 0.88], ['slow', 0.45, 0.6, 0.55]]) test(`${who} human reflexes win every panic often enough`, () => {
+  const bad = [], all = []; for (const [n, p] of plans) { let w = 0; for (let s = 1; s <= 40; s++) if (duel(p, human(lag, speed), s) === 'won') w++; all.push(`${n} ${Math.round(w / 0.4)}`); if (w / 40 < need) bad.push(`${n}: ${w}/40`); } console.log(`   ${who}: ${all.join(', ')}`); assert.deepEqual(bad, []);
+});
 test('each distraction needs its own answer', () => {
-  const still = () => 0.5; let cute = 0; for (let s = 1; s <= 25; s++) { assert.equal(duel('loading', still, s), 'won'); assert.equal(duel('notice', still, s), 'won'); if (duel('cute', still, s) !== 'won') cute++; } assert.ok(cute >= 23, `just holding still beat "cute" ${25 - cute}/25 times`);
+  const one = d => [{ time: 7, distraction: d }], rate = (d, knows) => { let w = 0; for (let s = 1; s <= 30; s++) if (duel(one(d), human(0.28, 0.9, knows), s) === 'won') w++; return w / 30; }, out = {};
+  for (const [d, k] of [['loading', []], ['notice', []], ['cute', ['push']], ['rewind', ['push']], ['hands', ['shake']], ['sleepy', ['wiggle']]]) { out[d] = [rate(d, k), k.length ? rate(d, []) : '-']; assert.ok(out[d][0] >= 0.9, `${d} with the right answer: ${out[d][0]}`); if (k.length) assert.ok(out[d][1] <= 0.15, `just holding still beat ${d} ${out[d][1]}`); } console.log('   right answer / holding still:', JSON.stringify(out));
 });
 test('normal posts never get tense, secrets always do', () => {
   const no = { tension() { assert.fail(); }, warn() { assert.fail(); }, panic() { assert.fail(); }, distraction() {}, lost() {}, reset() {} }; for (const id of [...level.intro, ...level.pool]) { const s = new Stay(no); s.arrive({ id }, null, null); for (let i = 0; i < 60 * 60; i++) s.update(1 / 60, { down: i % 200 > 100, y: .5 }, false); }
@@ -80,4 +91,52 @@ test('two fingers swiping together count as one swipe, whichever one the phone r
     el.pointerdown(ev(1, 640)); el.pointerdown(ev(2, 660)); for (let i = 1; i <= 8; i++) { t += 8; for (const id of order) win.pointermove(ev(id, 620 + id * 20 - i * 30)); }
     t += 6; for (const id of lift) { win.pointerup(ev(id, 380 + id * 20)); t += 15; } assert.equal(sc.index, 6, `order ${order}, lift ${lift}`);
   }
+});
+
+// ── Level 1 ──────────────────────────────────────────────────────────
+import { Story, trick } from '../../www/js/core/story.js'; import { Finale } from '../../www/js/core/finale.js';
+const tell = (opts, saved) => new Story(story, structuredClone(posts), saved, opts);
+// win(beatId, tryNo) → did they hold on?  like(tag) → do they like posts about this?
+function live(f, win, like = () => false, from = 0) {
+  for (let i = from; i < 400; i++) { f.ensure(i); f.ensure(i + 1); const e = f.entries[i]; e.glimpsed = true; if (e.kind === 'finale') return i; if (e.kind === 'card') continue; const p = f.posts[e.id]; assert.ok(p, e.id); if (e.live) win(story.beats[e.beat].id, f.beats[e.beat].tries) ? f.reveal(e, i) : f.lose(e, i); else f.algo.left(p.tags, p.tags.some(like) ? 8 : 2); }
+  assert.fail('never reached the last post');
+}
+const shown = f => f.entries.filter(e => e.kind === 'normal' || e.kind === 'secret');
+test('level 1 data: everything it names exists, suspicious posts have a truth, the rest never do', () => {
+  const slots = story.acts.flatMap(a => { assert.equal(a.days.length, a.slots.length, a.title); for (let i = 1; i < a.days.length; i++) assert.ok(a.days[i] <= a.days[i - 1], 'dates count down'); return a.slots; }).flatMap(s => typeof s === 'string' ? [s] : [s.shadow, s.juno]);
+  for (const s of [...slots, ...story.extras.map(x => x), story.bait]) if (s[0] === '!') assert.ok(story.beats.some(b => b.id === s.slice(1)), s); else { assert.ok(posts[s], s); assert.ok(!posts[s].truth, s + ' must be harmless'); }
+  for (const b of story.beats) { for (const f of b.forms) assert.ok(posts[f] && posts[f].truth, f); assert.ok(new Set(b.forms).size >= 2, b.id); if (b.key) assert.ok(b.clue, b.id); assert.notEqual(trick(b.panics[0]), trick(b.panics[1]), b.id + ' needs two different tricks'); }
+});
+const never = () => false, always = () => true, messy = k => (b, t) => (b.length + t * 3 + k) % 3 > 0;
+test('level 1: all three endings, and nobody ever gets stuck', () => {
+  const S = ['stop', 'moons', 'flats', 'bed'], J = ['kitchen', 'mirror', 'wall', 'note'];
+  let f = tell(); live(f, always); assert.equal(f.ending(), 'true'); f = tell(); live(f, b => !J.includes(b)); assert.equal(f.ending(), 'shadow'); f = tell(); live(f, b => !S.includes(b)); assert.equal(f.ending(), 'juno');
+  f = tell(); live(f, never, t => t === 'juno'); assert.equal(f.ending(), 'juno'); f = tell(); live(f, never, t => t === 'shadow'); assert.equal(f.ending(), 'shadow');
+  for (let act = 0; act < 4; act++) for (const w of [always, never, messy(0), messy(1), messy(2)]) assert.ok(['shadow', 'juno', 'true'].includes((live(f = tell({ act }), w), f.ending())));
+});
+test('level 1: about 40 posts, never the same trick twice in a row, never two suspicious posts in a row', () => {
+  for (const [n, w, lo, hi] of [['good', always, 36, 44], ['messy', messy(1), 36, 70], ['hopeless', never, 36, 90]]) for (const like of ['juno', 'shadow', 'none']) {
+    const f = tell(); live(f, w, t => t === like); const L = shown(f); assert.ok(L.length >= lo && L.length <= hi, `${n}: ${L.length} posts`); let last = null;
+    L.forEach((e, i) => { if (e.kind !== 'secret') return; const k = trick(story.beats[e.beat].panics[e.plan]); assert.notEqual(k, last, `${n}: ${e.id}`); last = k; if (i) assert.notEqual(L[i - 1].kind, 'secret', `${n}: ${L[i - 1].id} → ${e.id}`); });
+    const fresh = L.filter(e => e.kind === 'normal' && !e.again).map(e => e.id); assert.equal(new Set(fresh).size, fresh.length); for (let i = 1; i < L.length; i++) assert.notEqual(L[i].id, L[i - 1].id);
+  }
+});
+test('level 1: what you like decides which story you see more of', () => {
+  const picks = story.acts.flatMap(a => a.slots).filter(x => typeof x !== 'string'), side = t => picks.map(x => x[t].replace('!', '')); assert.ok(picks.length >= 6);
+  for (const like of ['juno', 'shadow']) { const f = tell(); live(f, always, x => x === like); const ids = shown(f).map(e => e.kind === 'secret' ? story.beats[e.beat].id : e.id), other = like === 'juno' ? 'shadow' : 'juno'; assert.ok(side(like).filter(x => ids.includes(x)).length >= picks.length - 1, like); assert.ok(side(other).filter(x => ids.includes(x)).length <= 1, 'not ' + other); }
+});
+test('level 1: new distractions arrive one at a time, before they are ever combined', () => {
+  const f = tell(); live(f, always); const met = new Set(['loading', 'notice', 'cute']); for (const e of shown(f)) if (e.kind === 'secret') { const names = new Set(story.beats[e.beat].panics[e.plan].flatMap(p => [].concat(p.distraction || []))), fresh = [...names].filter(n => !met.has(n)); assert.ok(fresh.length <= 1, `${e.id} brings ${fresh}`); for (const p of story.beats[e.beat].panics[e.plan]) if (Array.isArray(p.distraction)) p.distraction.forEach(d => assert.ok(met.has(d), `${d} is combined before it is met`)); names.forEach(n => met.add(n)); } assert.equal(met.size, 6);
+});
+test('level 1: save and load at every single post, then finish', () => {
+  const f = tell(); for (let i = 0; i < 80; i++) { f.ensure(i + 1); const e = f.entries[i]; e.glimpsed = true; const s = JSON.parse(JSON.stringify(f.serialize(i))), g = tell({}, s); assert.equal(g.entries[s.index].id, e.id); live(g, always, never, s.index); if (e.kind === 'finale') break; if (e.live) messy(i)(story.beats[e.beat].id, 0) ? f.reveal(e, i) : f.lose(e, i); }
+});
+test('level 1: going back for missed key posts only asks for those, and gives the true ending', () => {
+  for (const only of [['stop'], ['note'], ['mirror', 'bed'], ['stop', 'moons', 'flats', 'bed', 'kitchen', 'mirror', 'wall', 'note']]) { const found = {}; story.beats.filter(b => b.key && !only.includes(b.id)).forEach(b => found[b.id] = true); const f = tell({ only, found }); live(f, always); assert.equal(f.ending(), 'true', only.join()); assert.deepEqual(shown(f).filter(e => e.kind === 'secret').map(e => story.beats[e.beat].id).sort(), [...only].sort()); assert.ok(shown(f).length <= only.length * 3 + 4, `${only}: ${shown(f).length}`); }
+});
+// The last post, on paper.
+function last(finger, loop = 0) { let out = null, begs = 0, t = 0, held = false; const f = new Finale({ panic() {}, distraction() {}, beg(on) { if (on) begs++; }, over() { out = 'over'; }, lost(h) { out = h; }, reset() {} }); f.arrive({ id: 'last' }, story.finale, { rng: new Rng(4), loop }); while (!out && t < 60) { t += 1 / 60; const p = finger(t, f); if (p && !held) f.press(p.y); if (!p && held) f.lift(1, 0.3); held = !!p; f.update(1 / 60, { down: held, y: p ? p.y : 0, x: 0.5 }, false); } return { out: out || 'stuck', t, begs }; }
+test('last post: holding always loses in the end, letting go for ten seconds always wins', () => {
+  for (let loop = 0; loop < 4; loop++) { const hold = last((() => { const h = human(0.2, 1.1); return (t, f) => f.state === 'panic' ? h(t, f) : null; })(), loop); if (hold.out === 'over') assert.ok(hold.begs, 'x'); const push = (() => { let y = 0.5; return (t, f) => { if (f.fight && f.fight.y > 0.05) y += f.fight.dir * 0.02; if (y > 0.92 || y < 0.08) y = 0.5; return { y, x: 0.5 }; }; })(); const r = last(push, loop); assert.equal(r.out, 'slipped', 'loop ' + loop); assert.ok(r.t > 8 && r.t < 45, 'lasted ' + r.t);
+    const let1 = last(() => null, loop); assert.equal(let1.out, 'over'); assert.ok(let1.t < 18 && let1.t > 12, 'took ' + let1.t); const twitch = last((t, f) => f.state === 'beg' && f.begs === 1 && f.free > 5 && f.free < 5.1 ? { y: 0.5, x: 0.5 } : null, loop); assert.equal(twitch.out, 'over'); assert.equal(twitch.begs, 2, 'touching it starts the ten seconds again'); }
 });

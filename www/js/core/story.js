@@ -46,7 +46,7 @@ export class Story {
   step() {
     const at = this.at, acts = this.level.acts, prev = this.entries[this.entries.length - 1], after = prev && prev.kind === 'secret';
     for (;;) {
-      if (at.act >= acts.length) { const n = at.loop++; return { id: this.level.finale.post, kind: 'finale', loop: n, day: 0, act: acts.length - 1 }; }
+      if (at.act >= acts.length) { const n = at.loop++; const A = this.level.finale.again; return { id: this.level.finale.post, kind: 'finale', loop: n, day: 0, act: acts.length - 1, caption: A[Math.min(n, A.length - 1)] }; }
       const act = acts[at.act], slots = this.slots(at.act);
       if (at.slot < 0) { at.slot = 0; at.day = act.days[0]; return { id: 'card-' + at.act, kind: 'card', act: at.act, day: at.day }; }
       const more = slots.slice(at.slot).some(s => (typeof s !== 'string' || s[0] === '!') && !this.solved(s));
@@ -94,7 +94,7 @@ export class Story {
   redecideAfter(i) { while (this.entries.length - 1 > i) { const e = this.entries[this.entries.length - 1]; if (e.glimpsed) break; this.entries.pop(); this.count--; this.at = e.u; } }
   reveal(e, here) {
     if (!e.live) return; this.redecideAfter(here); e.live = false; e.revealed = true; if (e.practice) return;
-    const b = this.level.beats[e.beat]; this.beats[e.beat].result = 'revealed'; this.stats.reveals++; if (b.key) this.found[b.id] = true; this.algo.revealed([b.thread]);
+    const b = this.level.beats[e.beat]; this.beats[e.beat].result = 'revealed'; this.stats.reveals++; if (b.key) this.found[b.id] = true;   // (only staying and liking steer the feed: everyone meets both threads' big posts)
   }
   lose(e, here) {
     if (!e.live) return; this.redecideAfter(here); e.live = false; e.lost = true; if (e.practice) return;

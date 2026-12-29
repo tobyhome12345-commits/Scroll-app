@@ -1,5 +1,5 @@
 // Dez's garage. Nothing leaves here fixed.
-import { lerp, rnd, seg, ease, out, W, H, TAU } from '../ink.js';
+import { lerp, rnd, seg, ease, out, W, H, TAU, poly } from '../ink.js';
 import { dez, soup, hand, shadow, pigeon } from '../cast.js';
 import { steam, lamp, windowBox, roofs, sign, cloud } from '../props.js';
 const S = Math.sin;
@@ -50,11 +50,11 @@ export default {
   'garage-trap': {
     bg(P, o) { room(P, o); },
     live(P, t, v, o) {
-      const C = P.C, k = Math.pow(Math.max(0, S(t * 2.6)), 2), d = 72 + k * 14; dez(P, 200, 500, 1.24, { t, mood: 'worry', look: [0, 5], tilt: S(t * 2.6) * 0.03, armsFront: () => { for (const sd of [-1, 1]) { P.limb([sd * 60, 54, sd * (104 + k * 8), 110, sd * (d - 4), 122], [38, 32, 24], C.skinD, { shade: 5 }); P.limb([sd * 56, 36, sd * 76, 74], [44, 42], 'cream', { shade: 5, cut: true }); P.at(sd * (d - 6), 122, [-sd * 1.25, 1.25], 0, () => { hand(P, 0, 0, 0, C.skinD, 'point', 1); P.shape('-2,-6! 9,-7! 9,5! -2,6!', C.t('pink', 0.4), { ink: 1.8 }); }); }
+      const C = P.C, k = Math.pow(Math.max(0, S(t * 2.6)), 2), d = 72 + k * 14; dez(P, 200, 444, 1.24, { t, mood: 'worry', look: [0, 5], tilt: S(t * 2.6) * 0.03, armsFront: () => { for (const sd of [-1, 1]) { P.limb([sd * 60, 54, sd * (104 + k * 8), 110, sd * (d - 4), 122], [38, 32, 24], C.skinD, { shade: 5 }); P.limb([sd * 56, 36, sd * 76, 74], [44, 42], 'cream', { shade: 5, cut: true }); P.at(sd * (d - 6), 122, [-sd * 1.25, 1.25], 0, () => { hand(P, 0, 0, 0, C.skinD, 'point', 1); P.shape('-2,-6! 9,-7! 9,5! -2,6!', C.t('pink', 0.4), { ink: 1.8 }); }); }
         const w = d - 26, th = 15 - k * 4; P.shape([-w, 122 - th, 0, 122 - th * 0.72, w, 122 - th, w, 122 + th, 0, 122 + th * 0.72, -w, 122 + th], 'red', { shade: 4, ink: 3.4 }); for (let i = -5; i <= 5; i++) { P.stroke([i * w / 5.6 - 6, 122 - th + 2, i * w / 5.6 + 6, 122 + th - 2], 3.4, i % 2 ? 'gold' : 'cream'); P.stroke([i * w / 5.6 + 6, 122 - th + 2, i * w / 5.6 - 6, 122 + th - 2], 1.8, 'ink'); } } });
-      if (k > 0.5) for (const [x, y, a] of [[92, 590, -2.6], [314, 590, -0.5], [84, 640, 3], [322, 640, 0.1]]) P.stroke([x, y, x + Math.cos(a) * 16, y + S(a) * 16], 3); bulb(P, t, o);
+      if (k > 0.5) for (const [x, y, a] of [[92, 534, -2.6], [314, 534, -0.5], [84, 584, 3], [322, 584, 0.1]]) P.stroke([x, y, x + Math.cos(a) * 16, y + S(a) * 16], 3); bulb(P, t, o);
     },
-    fg(P, o) { const C = P.C; bench(P, 672); P.dark('214,684 300,676 372,682 300,694', 0.3); P.shape('222,682! 352,674! 360,684! 228,694!', 'cream', { shade: 2, ink: 3 }); P.letters('FINGER TRAP: HOW TO GET OUT', 290, 688, 10.5, 'red', { neat: true, tilt: -0.05 }); P.shape('28,676 26,642 74,640 74,674', 'gold', { shade: 6 }); P.letters('BOX\nOF BOX', 50, 656, 13, 'ink'); },
+    fg(P, o) { const C = P.C; bench(P, 612); P.g.save(); P.g.translate(0, -56); P.dark('214,684 300,676 372,682 300,694', 0.3); P.shape(poly(222, 692, 380, 680, 386, 732, 228, 744), 'cream', { shade: 3, ink: 3 }); P.letters('FINGER TRAP. TO\nGET OUT: STOP PULLING', 304, 706, 16, 'red', { neat: true, tilt: -0.07 }); P.shape('28,676 26,642 74,640 74,674', 'gold', { shade: 6 }); P.letters('BOX\nOF BOX', 50, 656, 15, 'ink'); P.g.restore(); },
   },
   // Tutorial: a very large fan
   'garage-fan': {

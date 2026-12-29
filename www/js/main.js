@@ -4,6 +4,7 @@ import { loadTweaks } from './config.js';
 import { Game } from './game.js';
 import { Feed } from './core/feed.js';
 import { Story } from './core/story.js';
+import { inherit } from './core/posts.js';
 import { save } from './save.js';
 import { sound } from './audio.js';
 import { haptics } from './haptics.js';
@@ -13,9 +14,6 @@ import { Settings, Debug } from './ui/panels.js';
 import { showTutorialEnd, showRecap, hideEnd, Ending } from './ui/ending.js';
 
 const json = async u => (await fetch(u)).json(), $ = s => document.querySelector(s);
-// A post can start from another one: {"from": "bakery", "caption": …}
-const inherit = posts => { const get = id => { const p = posts[id]; if (!p.from) return p; const b = get(p.from); return posts[id] = Object.assign({}, b, p, { from: undefined, art: Object.assign({}, b.art, p.art) }); }; for (const id in posts) get(id); return posts; };
-
 class App {
   constructor(posts, levels) { this.posts = posts; this.levels = levels; this.game = new Game(posts, { menu: () => this.settings.show(), debug: () => this.debug.open ? this.debug.close() : this.debug.show(), ended: kind => this.ended(kind) }); this.title = new Title($('#title')); this.settings = new Settings($('#panel'), this); this.debug = new Debug($('#debug'), this.game); this.cut = null; }
   get playing() { return !this.game.ended; }

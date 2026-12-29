@@ -27,6 +27,11 @@ export function skins() {
     P.amp = 2; const e = g.createRadialGradient(100, 214, 60, 100, 214, 252); e.addColorStop(0, 'rgba(24,18,24,0)'); e.addColorStop(0.5, 'rgba(24,18,24,.42)'); e.addColorStop(1, 'rgba(24,18,24,.94)'); g.fillStyle = e; g.fillRect(0, 0, 200, 444);
     for (let i = 0; i < 92; i++) { const a = i / 92 * TAU, x = 100 + Math.cos(a) * 116, y = 222 + S(a) * 242, l = 24 + rnd(i) * 46, dx = 100 - x, dy = 214 - y, d = Math.hypot(dx, dy), n = 5 + rnd(i * 3) * 7; P.flat([[x - dy / d * n, y + dx / d * n, true], [x + dx / d * l, y + dy / d * l, true], [x + dy / d * n, y - dx / d * n, true]], 'ink', 0.86); }
   }));
+  // Behind the loading wheel: a waiting room nobody has ever left.
+  set('load', pic(200, 444, 2.4, P => {
+    P.g.scale(0.5, 0.5); P.fill(C.t('pink', 0.36)); for (let r = 0; r < 10; r++) for (let c = 0; c < 6; c++) P.at(c * 78 + (r % 2) * 39 - 14, r * 66 + 20, 0.5, 0, () => P.shape(poly(0, -24, 24, 2, 10, 2, 10, 22, -10, 22, -10, 2, -24, 2), C.t('pink', 0.24), { ink: 0 }));
+    P.light('200,40! 420,640! -20,640!', 0.3, 'white'); P.shape('-20,592! 420,586! 420,900! -20,900!', C.t('red', 0.12), { ink: 4.4 }); for (let i = -3; i < 9; i++) P.stroke([200 + (i - 2.5) * 44, 590, 200 + (i - 2.5) * 120, 890], 2.4, C.t('red', -0.2)); P.shape('-20,574! 420,568! 420,590! -20,596!', C.t('cream', -0.05), { ink: 3.6 }); P.dark('60,632 200,612 340,630 330,662 200,674 70,660', 0.22);
+  }));
   set('paper', pic(200, 200, 1, P => { P.fill('cream'); P.brush(null, C.t('cream', -0.06), { n: 22, len: 80, w: 10, alpha: 0.6, seed: 3, box: [0, 0, 200, 200] }); }));
 }
 

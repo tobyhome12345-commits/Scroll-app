@@ -7,4 +7,5 @@ import room from './room.js';
 import harbour from './harbour.js';
 import juno from './juno.js';
 import bus from './bus.js';
-export const scenes = Object.assign({}, bakery, garage, living, harbour, town, ride, room, juno, bus);
+import acts from './acts.js';
+export const scenes = Object.assign({}, bakery, garage, living, harbour, town, ride, room, juno, bus, acts);

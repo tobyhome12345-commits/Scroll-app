@@ -13,7 +13,7 @@ export function teaserText(feed, now = new Date()) {
   const start = n ? `they stopped scrolling ${n} time${n > 1 ? 's' : ''} last week. they think that was the end.` : 'they never stopped scrolling. not once.';
   return { user: `posted ${day}, ${two(d.getHours())}:${two(d.getMinutes())}`, caption: `${start}${fav ? ` they still can't resist ${SAY[fav]}.` : ''}` };
 }
-const buttons = (R, list, go) => { const row = el('div', { className: 'btnrow' }); for (const [t, k, cls] of list) row.append(el('button', { textContent: t, className: cls || '', onclick: () => { sound.tap(); haptics.tick(0.4); go(k); } })); R.append(row); };
+const buttons = (R, list, go) => { const row = el('div', { className: 'btnrow' }); if (list.foot) row.classList.add('foot0'); for (const [t, k, cls] of list) row.append(el('button', { textContent: t, className: cls || '', onclick: () => { sound.tap(); haptics.tick(0.4); go(k); } })); R.append(row); };
 
 // go('next' | 'missed' | 'again' | 'title')
 export function showTutorialEnd(feed, go) {
@@ -41,6 +41,6 @@ export function showRecap(level, posts, found, kind, go) {
   E.append(el('h2', { textContent: miss.length ? `${8 - miss.length} of 8 key posts` : 'You found everything' })); const p = el('p'); p.innerHTML = miss.length ? (kind === 'true' ? '' : `That was one ending. There are <b>three</b>, and one of them needs all eight.`) : 'All eight, both stories, and everybody made it outside. Go and join them.'; E.append(p);
   for (const t in level.threads) { E.append(el('h3', { textContent: level.threads[t].name })); const row = el('div', { className: 'snaps' }); for (const b of keys.filter(b => b.thread === t)) { const ph = el('div', { className: 'ph' }), s = el('div', { className: 'snap' + (found[b.id] ? '' : ' miss') }, ph); if (found[b.id]) ph.append(snapshot(posts[b.forms[0]].art, 88, 108, { r: 1, grip: [200, 480] })); row.append(s); } E.append(row); }
   if (miss.length) { const ul = el('ul', { className: 'clues' }); for (const b of miss) { const a = level.acts.findIndex(a => a.slots.includes('!' + b.id)); ul.append(el('li', {}, el('b', { textContent: 'ACT ' + (a + 1) }), b.clue)); } E.append(ul); }
-  const L = []; if (miss.length) L.push([miss.length > 1 ? `Go back for those ${miss.length}` : 'Go back for that one', 'missed', 'hot']); L.push(['Title screen', 'title', 'quiet']); buttons(E, L, go); E.scrollTop = 0; E.classList.add('on');
+  const L = []; if (miss.length) L.push([miss.length > 1 ? `Go back for those ${miss.length}` : 'Go back for that one', 'missed', 'hot']); L.push(['Title screen', 'title', 'quiet']); L.foot = miss.length > 0; buttons(E, L, go); E.scrollTop = 0; E.classList.add('on');
 }
 export const hideEnd = () => { const E = $('#end'); E.className = 'native'; E.innerHTML = ''; };

@@ -97,7 +97,11 @@ export class Stay {
   fuss(dt, finger, p, t) {
     const f = this.fight, mod = { pull: p.pull === undefined ? 1 : p.pull, help: 1, dir: 1 }, x = finger.x || 0;
     this.wig = f.held && this.lastX !== null && this.lastX !== undefined ? Math.abs(x - this.lastX) : 0; this.lastX = f.held ? x : null;
-    if (this.dis) for (const d of this.dis) d.update(dt, { held: f.held, y: f.y, t, time: p.time, grabs: f.grabs, wig: this.wig }, mod);
+    // Two at once: the strongest tug counts, not both stacked, or it stops being fair.
+    let hard = 1, soft = 1; if (this.dis) for (const d of this.dis) {
+      const m = { pull: 1, help: 1, dir: 1 }; d.update(dt, { held: f.held, y: f.y, t, time: p.time, grabs: f.grabs, wig: this.wig }, m);
+      hard = Math.max(hard, m.pull); soft = Math.min(soft, m.pull); mod.help = Math.max(mod.help, m.help); mod.slip = Math.max(mod.slip || 1, m.slip || 1); mod.add = (mod.add || 0) + (m.add || 0); mod.dir = Math.min(mod.dir, m.dir);
+    } mod.pull *= hard * soft;
     f.turn(mod.dir); return mod;
   }
   press(y) { if (this.state === 'panic') this.fight.grab(y); }
