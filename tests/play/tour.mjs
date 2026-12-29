@@ -1,8 +1,7 @@
-// Quick look at the main screens.   node tests/play/tour.mjs [w h]
-import { open, sleep } from './robot.mjs';
-const [w, h] = [+(process.argv[2] || 412), +(process.argv[3] || 915)];
-const R = await open({ w, h, dpr: 2, level: null }); await sleep(700); await R.shot('q0-title');
-await R.page.click('#title button'); await sleep(420); await R.shot('q1-dive'); await R.page.waitForFunction('!game.ended'); await sleep(2600); await R.shot('q2-first'); await sleep(2500); await R.shot('q3-first-later');
-await R.swipe(); await R.settled(); await sleep(2500); await R.shot('q4-second'); await R.swipe(); await R.settled(); await sleep(900); await R.swipe(); await R.settled(); await sleep(1500); await R.shot('q5-secret');
-await R.until(() => game.stay.state === 'panic'); await sleep(300); await R.shot('q6-panic'); let n = 0; const r = await R.fight({ onTick: async s => { if (++n === 60) await R.shot('q7-held'); } }); console.log('fight', r);
-for (let i = 0; i < 4; i++) { await R.shot('q8-turn' + i); await sleep(500); } await R.until(() => game.stay.state === 'revealed'); await sleep(600); await R.shot('q9-revealed'); console.log(R.errors); await R.close();
+// Plays from the start of an act and takes pictures of everything.
+//   node tests/play/tour.mjs [act] [mode] [style] [stopAfterActs] [outdir]
+import { open, playOn, sleep } from './robot.mjs'; import fs from 'node:fs';
+const [act = 0, mode = 'easy', style = 'good', acts = 9, out = 'tests/out/tour'] = process.argv.slice(2); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+const R = await open({ opts: +act ? { act: +act } : {}, settings: { mode }, progress: process.env.RUN ? { acts: { 'next-week': 4 }, runs: +process.env.RUN - 1 } : {} }); let n = 0, dn = 0, rn = 0, t0 = Date.now(); const nm = s => `${out}/${String(++n).padStart(3, '0')}-${s}`;
+const see = { post: async s => { console.log(((Date.now() - t0) / 1000).toFixed(0).padStart(4), 'act', s.act, s.kind.padEnd(7), s.enc || s.id, s.play || ''); dn = rn = 0; if (s.kind !== 'secret') { await sleep(900); await R.shot(nm(s.kind + '-' + s.id)); } }, before: async s => { await sleep(700); await R.shot(nm(s.enc + '-1before')); }, during: async (s, x) => { if (++dn === 1 || dn === 14) await R.shot(nm(s.enc + '-2during')); }, reveal: async s => { if (s.state === 'reveal' && ++rn % 4 === 1) await R.shot(nm(s.enc + '-3reveal')); }, after: async s => { await sleep(600); await R.shot(nm(s.enc + '-4after')); }, finale: async () => { await sleep(500); await R.shot(nm('finale')); } };
+const r = await playOn(R, { style, see, dwell: 350, stop: s => s.act >= +act + +acts, maxMs: (+process.env.SECS || 110) * 1000 }); await sleep(1500); await R.shot(nm('last')); console.log('END', r.why, ((Date.now() - t0) / 1000).toFixed(0) + 's', r.s || '', 'errors:', R.errors.length); await R.close();

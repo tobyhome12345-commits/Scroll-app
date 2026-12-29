@@ -80,7 +80,7 @@ export class Gulls extends Play {
   deal() { let n; do n = Math.floor(this.rng.next() * 9); while (n === this.real || n === 7); this.real = n; this.fallen = []; this.shuf = 1; }
   get locked() { return true; }
   get busy() { return true; }
-  down(f) { this.f = f; if (this.p === 'find') { this.to = this.at(f); this.to[1] -= 40; } return this.p !== 'bye' || true; }
+  down(f) { this.f = f; if (this.p === 'find') { this.to = this.at(f); this.to[1] -= 40; } return this.p !== 'bye'; }
   move(f) { if (this.p === 'find') { this.to = this.at(f); this.to[1] -= 40; } }
   up() { this.f = null; }
   frame(dt) {

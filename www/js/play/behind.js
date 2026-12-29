@@ -14,6 +14,7 @@ export class Behind extends Play {
     this.bits = all.slice(0, n).map((p, i) => Object.assign({ i, x: 0, y: 0, vx: 0, vy: 0, r: 0, lift: 0, off: false, away: 0, seen: 0 }, p)); this.ask = !this.easy && n > 1 && !E.simple; this.order = this.bits.map(b => b.i);
     this.back = this.level >= 2 && !E.simple ? [0, 0, 7.5, 5][this.level] * (1 + this.help) : 0;
   }
+  get locked() { return !!this.wins; }
   get busy() { return this.bits.some(b => b.held || Math.abs(b.x) + Math.abs(b.y) > 0.5 && !b.away || b.away > 0 && b.away < 0.8 || b.slap > 0) || this.pop > 0; }
   // Which cover is that? The one on top wins.
   find(x, y, r = 12) { for (const i of [...this.order].reverse()) { const b = this.bits[i]; if (!b.off && Math.abs(x - b.at[0]) < b.size[0] / 2 + r && Math.abs(y - b.at[1]) < b.size[1] / 2 + r) return b; } return null; }
@@ -58,7 +59,7 @@ export class Cups extends Play {
   constructor(...a) { super(...a); const E = this.enc, n = this.level === 3 ? 4 : 3; this.bits = Array.from({ length: n }, (_, i) => ({ i, slot: i, size: E.size, text: E.words[i % E.words.length], color: ['red', 'teal', 'gold', 'navy'][i], x: 0, y: 0, lift: 0, hides: false })); this.n = n; this.good = this.rng.int ? this.rng.int(0, n - 1) : Math.floor(this.rng.next() * n); this.bits[this.good].hides = true; this.swaps = Math.max(2, [3, 5, 7, 8][this.level] - this.tries); this.speed = cfg.play.shuffle / this.R.run * (1 + this.help) * [1.25, 1, 0.82, 0.72][this.level]; this.mode = 'show'; this.m = 0; }
   spot(slot) { const E = this.enc, w = this.n > 3 ? 92 : 122; return [200 + (slot - (this.n - 1) / 2) * w, E.y]; }
   get busy() { return this.mode !== 'pick' || this.bits.some(b => b.held || b.off); }
-  get locked() { return this.mode === 'shuffle' || this.mode === 'show' && this.m > 0.4; }
+  get locked() { return !!this.wins || this.mode === 'shuffle' || this.mode === 'show' && this.m > 0.4; }
   tip() { return this.done ? '' : this.mode === 'show' ? this.enc.tip : this.mode === 'shuffle' ? 'Keep your eyes on it…' : this.enc.pick; }
   frame(dt) {
     this.m += dt; for (const b of this.bits) { b.lift += ((b.held ? 1 : 0) - b.lift) * Math.min(1, dt * 12); if (b.off) { b.away += dt; b.vy += 1500 * dt; b.x += b.vx * dt; b.y += b.vy * dt; } }

@@ -12,7 +12,7 @@ def ph(time, pull=1, trick=None, dir=None):
     return p
 
 # ── THE PHONE (tutorial) ────────────────────────────────
-enc('date', 'hold', 'date', 'These posts are all from next {day}. That hasn’t happened yet!', twist='date', safe=1, word='IT ISN’T\n{DAY} YET', time=3.6,
+enc('date', 'hold', 'date', 'These posts are all from next {day}. That hasn’t happened yet!', style='dates', twist='date', safe=1, word='IT ISN’T\n{DAY} YET', time=3.6,
     tip='Something’s wrong here. Read the date. Then press and hold it.', hint1='The little red tag. Press it and keep holding.')
 enc('board', 'behind', 'board', 'Somebody lost this phone. The feed is hiding their name.', simple=1, time=3.2,
     tip='Something’s been covered up. Drag the sticker off.', hint1='Put your finger on the sticker and pull it away.',
@@ -22,10 +22,10 @@ enc('nana', 'hold', 'nana', 'There’s a shadow in the posts. It wants me to sto
     fight=dict(phases=[ph(3.2, 0.8), ph(6.5, 0.95, 'loading')], tricks=['loading'], says=dict(loading=['loading something better', 'nearly there', 'all done! let go'])))
 
 # ── ACT 1: WHOSE PHONE IS THIS? ─────────────────────────
-enc('bench', 'rewind', 'bench', 'The shadow left this phone on the bench. It wanted me to find it.', loop=6.5, when=[0.56], bar=610, time=4,
+enc('bench', 'rewind', 'bench', 'The shadow left this phone on the bench. It wanted me to find it.', loop=6.5, when=[0.56], bar=700, time=4,
     tip='This one’s on a loop. Drag sideways to wind it. Stop when something’s wrong, and keep still.', hint1='Wind it slowly. Watch the bench.', hint2='Somebody puts something down. Stop right there and keep still.',
     odd=[dict(when=0.2, wide=0.07, say='just a gull')])
-enc('found', 'comment', 'found', 'The feed writes fake comments. It doesn’t want me asking about the phone.', time=3.4, top=17,
+enc('found', 'comment', 'found', 'The feed writes fake comments. It doesn’t want me asking about the phone.', style='busted', word='THE FEED\nWROTE IT!', time=3.4, top=17,
     tip='One of these comments was written by the feed. Work out which one, and hold it.', hint1='Who doesn’t want you to ask about the phone?', hint2='Everybody’s trying to help… except one.',
     sets=[dict(
         one=dict(easy=['tim.tam.tom', 'who cares about a phone!! keep scrolling!!'], medium=['tim.tam.tom', 'boring!! the next post is way better!!'], hard=['tim.tam.tom', 'someone will sort it out. what’s the next post?'], death=['nana.bo', 'It’s only a phone, dear. On to the next one!']),
@@ -117,7 +117,7 @@ enc('sticker', 'behind', 'sticker', 'Juno nearly got out. She let go for NINE se
     y=470, size=[104, 128], words=['HERE!', 'NO, HERE!', 'ME! ME!', 'PICK ME!'], note=['*9 SECS…', 'so close!', 'x J'],
     tip='Juno left you a note! Watch where it goes…', pick='Which sticker is it under? Pull it off.', hint1='Pull one off and see.')
 P2 = lambda scene, who, **a: dict(scene=scene, quirk=who, **a)
-enc('pairs', 'compare', 'pairs', 'Everyone who got out did the same thing. They put the phone down.', twist='quick', time=4.2,
+enc('pairs', 'compare', 'pairs', 'Everyone who got out did the same thing. They put the phone down.', style='putdown', twist='quick', time=4.2,
     tip='Quick! What did they all put down? Flick sideways, and hold it.', tip2='Hold the thing that’s only in one of them.', hint1='What are they holding?',
     sets=[[dict(a=P2('bakery', 'pell'), b=dict(scene='bakery'), capA='Before.', capB='After.', spots=[[200, 596, 74]], why='Mr Pell put his phone down', odd=[]),
            dict(a=P2('nana-chess', 'nana'), b=dict(scene='nana-chess'), capA='Before.', capB='After.', spots=[[112, 560, 74]], why='Nana Bo put hers down'),
@@ -132,10 +132,10 @@ enc('bed', 'freeze', 'bed', 'When the feed begs: hands off, and count to TEN.', 
     pull=[200, 560, 150], tip='A note from the shadow! Pull it out, but ONLY while the feed isn’t looking.', hint1='Pull it down a bit at a time. When it turns round, let go.', caught=['HANDS OFF THAT!', 'WHAT’S THAT?', 'PUT IT BACK!'])
 
 # ── bridges: short ones, only used to keep two of a kind apart ──
-enc('b-comment', 'comment', 'b-comment', 'The feed always tells me to keep going.', time=2.6, top=17, tip='Which of these is the feed? Hold it.',
+enc('b-comment', 'comment', 'b-comment', 'The feed always tells me to keep going.', style='busted', word='THE FEED\nWROTE IT!', time=2.6, top=17, tip='Which of these is the feed? Hold it.',
     sets=[dict(one=dict(easy=['gull_facts', 'gull fact: scroll!! scroll!! scroll!!'], hard=['gull_facts', 'gull fact: there’s another post after this']), rest=[['pigeon.council', 'coo'], ['dad_of_dez', 'Is that my boat'], ['mrs_okafor', 'Lovely. More boats, please.'], ['gull_facts', 'gull fact: that is a boat']]),
           dict(one=dict(easy=['dad_of_dez', 'don’t stop now son!! keep going!!'], hard=['dad_of_dez', 'the next one is about you, son']), rest=[['pigeon.council', 'coo'], ['gull_facts', 'gull fact: they can see you'], ['mrs_okafor', 'Very restful.'], ['tim.tam.tom', 'boat']])])
-enc('b-behind', 'behind', 'b-behind', 'If the feed covers something up, it’s worth a look.', simple=1, time=2.6, tip='What’s it covering up now?', pieces=[dict(kind='poster', at=[200, 500], size=[230, 190], text='DON’T LOOK', color='red', hides=1)])
+enc('b-behind', 'behind', 'b-behind', 'If the feed covers something up, it’s worth a look.', style='busted', word='THE FEED\nHID IT!', simple=1, time=2.6, tip='What’s it covering up now?', pieces=[dict(kind='poster', at=[200, 500], size=[230, 190], text='DON’T LOOK', color='red', hides=1)])
 enc('b-freeze', 'freeze', 'b-freeze', 'It can’t feel me if I don’t touch it.', time=2.6, tip='Finger off. Keep still.', lines=['hello again?', 'still there?', 'hm.'], caught=['THERE YOU ARE!', 'I FELT THAT!'])
 
 ACTS = [
@@ -157,7 +157,8 @@ MO = dict(
     peek=['nothing under there! only me!', 'boo! it’s me again!'], cover=['put that back, please!', 'i JUST stuck that on!'], busted=['…how did you know it was me?', 'that was a very good impression, actually.'], cups=['HA! not that one!', 'wrong! i love this game!'], mirror=['stop peeling! those are EXPENSIVE!', 'i’ve got loads more!'],
     right=['shadows? are you SURE?', 'eww. fine. more like that, then.', 'ok but don’t look too closely at it'], wrong=['oh you like THAT? i’ve got LOADS of those!', 'great taste! more of that!'], skipped=['you don’t want juno? everyone wants juno!', 'fine! no juno! see if i care!'], gull=['that one was BROKEN. here, have a new one!', 'don’t bring that bird in here!'],
     liked=dict(cat='you LOVE cats! i’ll remember that!', food='bread person! got it!', juno='you like juno best. good to know.', dez='you like dez! i can do dez.', nana='you like nana! i can do nana too.', shadow='you like… shadows? hm.', outside='outside? it’s much nicer in here.'))
-L = dict(id='next-week', kind='story', title='Next Week', maxTries=3, retryGap=2, threads=dict(shadow=dict(name='THE SHADOW', why='shadows'), juno=dict(name='JUNO', why='juno')),
+LOST = {'any': 'it got away. it’ll be back', 'lost it': 'you lost it. it’ll be back', 'ran past': 'you went past it! it’ll be back', 'caught': 'the feed caught you! try again soon', 'bored': 'the feed got bored. it’ll be back'}
+L = dict(id='next-week', kind='story', lost=LOST, title='Next Week', maxTries=3, retryGap=2, threads=dict(shadow=dict(name='THE SHADOW', why='shadows'), juno=dict(name='JUNO', why='juno')),
     acts=ACTS, encounters=E, bridges=['b-comment', 'b-behind', 'b-freeze'], extras=['x-loaf', 'x-lantern', 'x-nap', 'x-boat'], junk=['mo-junk-1', 'mo-junk-2', 'mo-junk-3'], bait='mo-bait', mo=MO,
     about=dict(me=['Juno calls me Lemon.', 'One of my hoodie strings is longer.', 'Juno put a lemon sticker on my phone.'], juno=['She’s scared of gulls.', 'She always says bye twice.', 'Our handshake: high, low, too slow!']),
     finale=dict(post='last', calm=3.4, begTime=10, again=['today.', 'today. again.', 'today. still.', 'today. hi.', 'today. it’s always today.'],

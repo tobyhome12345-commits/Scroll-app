@@ -11,11 +11,11 @@ import { lerp, ease } from '../art/ink.js';
 const S = Math.sin;
 
 export class Chase extends Play {
-  constructor(...a) { super(...a); this.up = this.enc.twist === 'up'; this.first = this.c.index; this.end = this.first + this.enc.through.length; this.at0 = this.first + 0.6; this.s = this.at0; this.state = 'wait'; this.lost = 0; this.over1 = 0; this.pause = 0; this.leg = 0; this.mo = this.first - 0.9; this.ph = 0; this.slackMax = this.R.slack * (1 + this.help * 2); }
+  constructor(...a) { super(...a); this.up = this.enc.twist === 'up'; this.first = this.c.index; this.goal = this.first + this.enc.through.length; this.at0 = this.first + 0.6; this.s = this.at0; this.state = 'wait'; this.lost = 0; this.over1 = 0; this.pause = 0; this.leg = 0; this.mo = this.first - 0.9; this.ph = 0; this.slackMax = this.R.slack * (1 + this.help * 2); }
   get here() { return true; }
   get locked() { return false; }
   begin() {
-    const G = this.G, sc = G.scroller; for (let i = this.first; i <= this.end; i++) { G.feed.ensure(i); } this.sheet = new Sheet(G.over, 400, Math.ceil(this.H / this.W * 400), { fps: 40, k: Math.min(1.5, devicePixelRatio || 1) }); this.kids.push({ remove: () => this.sheet.end() }); sc.roll(this.first, this.end, this.up ? -1 : 1); G.note('chase', this.enc.id); sound.tug(); haptics.send([30, 60, 60], [.6, 0, .9]);
+    const G = this.G, sc = G.scroller; for (let i = this.first; i <= this.goal; i++) { G.feed.ensure(i); } this.sheet = new Sheet(G.over, 400, Math.ceil(this.H / this.W * 400), { fps: 40, k: Math.min(1.5, devicePixelRatio || 1) }); this.kids.push({ remove: () => this.sheetOut() }); sc.roll(this.first, this.goal, this.up ? -1 : 1); G.note('chase', this.enc.id); sound.tug(); haptics.send([30, 60, 60], [.6, 0, .9]);
   }
   // Where it is on the glass, 0 (top) … 1 (bottom), measured the way you're going.
   get y() { return this.s - this.G.scroller.pos; }
@@ -24,18 +24,18 @@ export class Chase extends Play {
     if (this.state === 'wait') { if (this.t > 1.5 && this.ready()) { this.state = 'run'; this.t0 = this.t; sound.steps(); } return; }
     if (this.state === 'home') return;
     // Runs in legs: off it goes, stops to look back, off again a bit faster.
-    const legs = this.end - this.first, k = (this.s - this.at0) / legs, v = cfg.play.runSpeed * R.run * (1 + 0.35 * k) * (1 + 0.3 * S(this.t * 1.7)) * (1 - this.help * 0.5); if (this.pause > 0) this.pause -= dt; else { let d = v * dt; if (this.easy && y > 0.8) d *= Math.max(0, 1 - (y - 0.8) * 8); if (y < 0.22) d *= 1 + (0.22 - y) * 6; this.s += d; this.ph += d * 26; if (Math.floor(this.ph / 3.14) !== this.foot) { this.foot = Math.floor(this.ph / 3.14); sound.step(this.foot); } }
+    const legs = this.goal - this.first, k = (this.s - this.at0) / legs, v = cfg.play.runSpeed * R.run * (1 + 0.35 * k) * (1 + 0.3 * S(this.t * 1.7)) * (1 - this.help * 0.5); if (this.pause > 0) this.pause -= dt; else { let d = v * dt; if (this.easy && y > 0.8) d *= Math.max(0, 1 - (y - 0.8) * 8); if (y < 0.22) d *= 1 + (0.22 - y) * 6; this.s += d; this.ph += d * 26; if (Math.floor(this.ph / 3.14) !== this.foot) { this.foot = Math.floor(this.ph / 3.14); sound.footstep(this.foot); } }
     const leg = Math.floor(this.s - this.at0 + 0.02); if (leg > this.leg && leg < legs) { this.leg = leg; this.pause = (this.easy ? 0.9 : 0.55) / R.run; sound.tug(); haptics.tick(0.5); }
     // Too far behind, or gone and run it over?
     const behind = y > 0.98, past = y < 0.05; this.lost = clamp(this.lost + (behind || past ? dt : -dt * 1.6), 0, 9); if (past && !this.was) { this.over1++; G.toast(this.over1 % 2 ? 'too fast! let it lead' : 'you’ve gone past it', 1200); } if (behind && !this.wasB) G.toast(this.up ? 'too slow! go up!' : 'too slow! keep up', 1200); this.was = past; this.wasB = behind;
     if (this.up) { const mv = cfg.play.runSpeed * R.run * [0.62, 0.8, 0.88, 0.94][this.level] * (1 - this.help); this.mo = Math.max(this.mo + mv * dt * (this.pause > 0 ? 0.6 : 1), pos - 1.15); if (this.mo > pos - (this.easy ? 0.2 : 0.05)) { if (this.easy) this.mo = pos - 0.2; else return this.drop('caught'); } if (this.mo > pos - 0.42 && Math.floor(this.t * 2) !== this.pant) { this.pant = Math.floor(this.t * 2); sound.squeak(); haptics.tick(0.6); } }
     if (this.lost > this.slackMax && !this.easy) return this.drop(behind ? 'lost it' : 'ran past');
     if (this.easy && past && this.lost > 1.2) this.s += dt * 0.9;
-    if (this.s >= this.end + 0.42 && pos > this.end - 0.35) { this.state = 'home'; this.got = true; this.out = 0; sc.unroll(this.end); }
+    if (this.s >= this.goal + 0.42 && pos > this.goal - 0.35) { this.state = 'home'; this.got = true; this.out = 0; sc.unroll(this.goal); }
   }
   ready() { return !this.G.cards.some(c => c.entry && !c.stage.ready && c.index >= this.first); }
   // Home: the post it was running to.
-  landed(i) { if (this.done || i !== this.end) return; const e = this.G.feed.entries[i]; this.e = e; this.got = true; this.sheetOut(); this.done = true; setTimeout(() => { if (this.G.entry === e) this.G.won(e, [200, 480]); }, 260); }
+  landed(i) { if (this.done || i !== this.goal) return; const e = this.G.feed.entries[i]; this.e = e; this.got = true; this.sheetOut(); this.done = true; setTimeout(() => { if (this.G.entry === e) this.G.won(e, [200, 480]); }, 260); }
   sheetOut() { if (this.sheet) { this.sheet.end(); this.sheet = null; } }
   drop(how) { this.done = true; this.sheetOut(); sound.snapString(); haptics.send([30, 30, 90], [.6, 0, 1]); this.G.flunk(this.e, how); }
   down() { return false; }

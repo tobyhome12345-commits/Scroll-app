@@ -10,13 +10,14 @@ import { hit } from '../core/hunt.js';
 export class Compare extends Play {
   constructor(...a) { super(...a); const E = this.enc, all = E.sets[(this.e.v || 0) % E.sets.length], m = ['easy', 'medium', 'hard', 'death'][this.level]; this.pairs = (Array.isArray(all) ? all : all[m] || all.medium).slice(0, E.twist ? [2, 3, 3, 3][this.level] : 1); if (E.twist && this.F.run) this.pairs.push(this.pairs.shift()); this.n = 0; this.x = 0; this.side = 0; this.v = 0; this.flicks = 0; this.clock = 0; }
   get pair() { return this.pairs[this.n]; }
-  get art() { return this.pairs[0].a; }
+  get art() { return this.dress(this.pairs[0].a); }
+  dress(a) { return Object.assign({ style: this.enc.style }, a); }
   get caption() { return this.pairs[0].capA; }
   begin() {
     this.pic = this.c.el.querySelector('.pic'); this.two = el('div', 'two'); this.pic.after(this.two); this.kids.push(this.two); this.dots = this.add(el('div', 'dots')); this.dots.innerHTML = '<i class="on"></i><i></i>'; this.arrow = this.add(el('div', 'flick')); this.load();
   }
   load() {
-    const p = this.pair; if (this.scene) this.scene.end(); if (this.n) this.c.stage.set(p.a, 0); this.c.stage.finish(); this.c.art = p.a; this.c.dirty = true; this.scene = new Scene(this.two, p.b); this.scene.v = { side: 1 }; this.scene.stage.paint(1, this.scene.v); this.side = 0; this.x = 0; this.clock = 0; this.write(); this.place();
+    const p = this.pair; if (this.scene) this.scene.end(); if (this.n) this.c.stage.set(this.dress(p.a), 0); this.c.stage.finish(); this.c.art = this.dress(p.a); this.c.dirty = true; this.scene = new Scene(this.two, p.b); this.scene.v = { side: 1 }; this.scene.stage.paint(1, this.scene.v); this.side = 0; this.x = 0; this.clock = 0; this.write(); this.place();
   }
   write() { const p = this.pair; this.c.cap.textContent = (this.side ? p.capB : p.capA) || this.c.cap.textContent; if (this.dots) [...this.dots.children].forEach((d, i) => d.classList.toggle('on', i === this.side)); }
   place() { const X = -this.x * this.W; this.pic.style.transform = `translate3d(${X.toFixed(1)}px,0,0)`; const s = this.x < 0 ? -1 : 1; this.two.style.transform = `translate3d(${(X + s * this.W).toFixed(1)}px,0,0)`; }

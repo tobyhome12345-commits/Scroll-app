@@ -160,7 +160,7 @@ class Sound {
   lock(n) { this.fxAt(t => { this.wood(t, 0.4, 520); this.box(N([62, 65, 69, 72, 74, 77][Math.min(5, n)]), t + 0.05, 0.2); }); }
   snapString() { this.fxAt(t => { this.note(880, t, 0.3, 'triangle', 0.4, null, 170); this.note(1320, t, 0.18, 'sawtooth', 0.09, null, 330); this.hiss(t, 0.05, 3200, 0.4); }); }
   tug() { this.fxAt(t => { this.note(392, t, 0.4, 'triangle', 0.26, null, 440); this.note(784, t, 0.2, 'sine', 0.09, null, 900); }); }
-  step(n) { this.fxAt(t => { this.wood(t, 0.2, n % 2 ? 250 : 215); this.hiss(t, 0.04, 800, 0.14); }); }
+  footstep(n) { this.fxAt(t => { this.wood(t, 0.2, n % 2 ? 250 : 215); this.hiss(t, 0.04, 800, 0.14); }); }
   steps() { this.fxAt(t => { for (let i = 0; i < 4; i++) this.wood(t + i * 0.09, 0.3, 240 + (i % 2) * 40); }); }
   pass() { this.fxAt(t => this.hiss(t, 0.09, 1300, 0.12, null, 1, 700)); }
   highfive(high) { this.fxAt(t => { this.hiss(t, 0.06, 1500, 0.7, null, 0.7); this.thud(t, 0.45, 180); this.note(high ? 880 : 587, t + 0.02, 0.22, 'triangle', 0.24, null, high ? 1174 : 784); }); }
@@ -195,7 +195,7 @@ const SCENES = {
   busted: (s, a) => { s.paper(a(0.06), 0.4, 0.4); s.thud(a(0.2), 0.6); count(16, (i, k) => s.wood(a(0.28 + k * 0.4), 0.26, 700 + R() * 500)); s.ding(); s.note(700, a(0.74), 0.4, 'triangle', 0.24, null, 340); s.note(320, a(0.86), 0.3, 'triangle', 0.2, null, 240); },
   calls: (s, a) => { count(9, (i, k) => { const t = a(0.06 + 0.56 * (1 - Math.pow(1 - k, 1.6))); s.note(620, t, 0.09, 'triangle', 0.22); s.note(780, t + 0.09, 0.09, 'triangle', 0.2); }); count(5, i => s.box(N(JUNO[i]), a(0.7 + i * 0.05), 0.15)); },
   peel: (s, a) => { [0.08, 0.2, 0.3, 0.38].forEach(k => { s.paper(a(k), 0.12, 0.34); s.note(300, a(k) + 0.08, 0.1, 'triangle', 0.22, null, 720); }); s.warm(a(0.5), 0.06, [50, 57, 62, 66, 69]); count(6, i => s.box(N([62, 66, 69, 74, 78, 81][i]), a(0.5 + i * 0.05), 0.2)); s.thud(a(0.5), 0.6, 110); },
-  cupboard: (s, a) => { s.creakOnce(); s.wood(a(0.24), 0.6, 220); count(7, (i, k) => { s.flop && s.thud(a(0.3 + k * 0.3), 0.36, 130 + i * 12); s.paper(a(0.3 + k * 0.3), 0.1, 0.22); }); s.down3(a(0.72), 0.24, 0.17); },
+  cupboard: (s, a) => { s.creakOnce(); s.wood(a(0.24), 0.6, 220); count(7, (i, k) => { s.thud(a(0.3 + k * 0.3), 0.36, 130 + i * 12); s.paper(a(0.3 + k * 0.3), 0.1, 0.22); }); s.down3(a(0.72), 0.24, 0.17); },
   eye: (s, a, l) => { s.note(330, a(0), l * 0.5, 'sine', 0.2, null, 180); s.hiss(a(0.1), 0.8, 1400, 0.16, null, 1, 300); [0.4, 0.56].forEach(k => s.note(420, a(k), 0.4, 'triangle', 0.13, null, 300)); s.warm(a(0.62), 0.05, [50, 57, 62, 65, 69]); },
   shake: (s, a) => { s.wood(a(0.04), 0.5, 700); s.warm(a(0.1), 0.05, [50, 57, 62, 65]); [0.2, 0.32].forEach(k => s.breath(294, a(k), 0.16)); s.thud(a(0.42), 0.6, 100); JUNO_ALL.slice(0, 7).forEach((n, i) => s.thumb(N(n - 12), a(0.46) + i * 0.3, 0.2)); s.warm(a(0.7), 0.06, [50, 57, 62, 66, 69]); },
   chat: (s, a) => { count(12, (i, k) => s.hiss(a(0.03 + k * 0.24), 0.04, 2600 + R() * 2400, 0.4, null, 5)); s.wood(a(0.3), 0.7, 500); s.paper(a(0.34), 0.5, 0.3); s.thud(a(0.56), 0.7, 120); s.note(740, a(0.68), 0.5, 'triangle', 0.22, null, 300); count(3, i => s.note(N(JUNO[i]) * (1 - i * 0.02), a(0.76 + i * 0.07), 0.3, 'triangle', 0.12)); },

@@ -6,9 +6,16 @@ import { Play, el } from './base.js';
 
 const shuffle = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r.next() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-export class Message extends Play {
+// The chat takes over the bottom of the post, where the caption was.
+class Talk extends Play {
+  begin() { this.c.el.classList.add('chatting'); }
+  win(at) { this.c.el.classList.remove('chatting'); super.win(at); }
+  end() { this.c.el.classList.remove('chatting'); super.end(); }
+}
+
+export class Message extends Talk {
   constructor(...a) { super(...a); const E = this.enc, n = this.need = [2, 3, 3, 3][this.level]; this.asks = (this.F.run || this.e.v ? shuffle(this.rng, E.asks) : E.asks.slice()).slice(0, 4); this.got1 = 0; this.queue = []; this.wait = 0.5; this.nice = 0; this.need = Math.min(n, this.asks.length); }
-  begin() { const B = this.box = this.add(el('div', 'chat')); this.log = el('div', 'log'); this.opts = el('div', 'opts'); B.append(this.log, this.opts); this.say('them', this.enc.hello[(this.e.v || 0) % this.enc.hello.length]); this.queue.push(() => this.offer()); }
+  begin() { super.begin(); const B = this.box = this.add(el('div', 'chat')); this.log = el('div', 'log'); this.opts = el('div', 'opts'); B.append(this.log, this.opts); this.say('them', this.enc.hello[(this.e.v || 0) % this.enc.hello.length]); this.queue.push(() => this.offer()); }
   get busy() { return this.flash > 0; }
   say(who, text, cls = '') { this.queue.push(() => { const d = el('div', 'msg ' + who + ' ' + cls, text); this.log.append(d); while (this.log.children.length > 4) this.log.firstChild.remove(); who === 'them' ? sound.comment() : sound.bip(true); this.wait = 0.55 + Math.min(1.1, text.length * 0.022); }); }
   offer() {
@@ -29,9 +36,9 @@ export class Message extends Play {
   look(v) { v.crack = this.got1 / this.need; v.flash = this.flash || 0; v.talk = this.wait > 0 && this.queue.length ? 1 : 0; }
 }
 
-export class Twins extends Play {
+export class Twins extends Talk {
   constructor(...a) { super(...a); const E = this.enc; this.left = this.rng.next() < 0.5; const n = [2, 3, 3, 3][this.level], m = ['easy', 'medium', 'hard', 'death'][this.level]; this.rounds = shuffle(this.rng, E.rounds).slice(0, n).map(r => ({ ask: r.ask, real: r.real, fake: r.fake[m] || r.fake.medium })); this.i = -1; this.wait = 0.4; this.phase = 'talk'; }
-  begin() { const B = this.box = this.add(el('div', 'chat twins')); this.q = el('div', 'msg me big'); this.pair = el('div', 'pair2'); this.a = el('div', 'msg them'); this.b = el('div', 'msg them'); this.pair.append(this.a, this.b); this.opts = el('div', 'opts'); B.append(this.pair, this.q, this.opts); }
+  begin() { super.begin(); const B = this.box = this.add(el('div', 'chat twins')); this.q = el('div', 'msg me big'); this.pair = el('div', 'pair2'); this.a = el('div', 'msg them'); this.b = el('div', 'msg them'); this.pair.append(this.a, this.b); this.opts = el('div', 'opts'); B.append(this.pair, this.q, this.opts); }
   frame(dt) { if (!this.box || this.done || !this.here) return; if (this.fin) { this.fin -= dt; if (this.fin <= 0) { this.box.classList.add('gone'); this.win(this.left ? [110, 420] : [290, 420]); } return; } this.wait -= dt; if (this.wait > 0 || this.phase !== 'talk') return; if (this.step === 1) { this.step = 2; const r = this.rounds[this.i], A = this.left ? r.real : r.fake, B = this.left ? r.fake : r.real; this.a.textContent = A; this.b.textContent = B; this.pair.classList.add('on'); sound.comment(); this.phase = 'read'; this.offer(); return; } this.i++; this.q.textContent = this.rounds[this.i].ask; this.q.classList.add('on'); this.pair.classList.remove('on'); sound.bip(true); this.step = 1; this.wait = 1; }
   offer() { const last = this.i >= this.rounds.length - 1; this.opts.textContent = ''; const b = el('div', 'opt1', last ? 'Now hold the real one' : 'Ask something else'); if (last) b.classList.add('note'); else b.dataset.next = 1; this.opts.append(b); this.opts.classList.add('on'); this.last = last; }
   down(f) { const b = f.target && f.target.closest && f.target.closest('[data-next]'); if (!b || this.done) return false; this.b0 = b; b.classList.add('held'); return 'maybe'; }

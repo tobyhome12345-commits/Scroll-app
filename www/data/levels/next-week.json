@@ -1,6 +1,13 @@
 {
  "id": "next-week",
  "kind": "story",
+ "lost": {
+  "any": "it got away. it’ll be back",
+  "lost it": "you lost it. it’ll be back",
+  "ran past": "you went past it! it’ll be back",
+  "caught": "the feed caught you! try again soon",
+  "bored": "the feed got bored. it’ll be back"
+ },
  "title": "Next Week",
  "maxTries": 3,
  "retryGap": 2,
@@ -243,6 +250,7 @@
    "type": "hold",
    "post": "date",
    "fact": "These posts are all from next {day}. That hasn’t happened yet!",
+   "style": "dates",
    "twist": "date",
    "safe": 1,
    "word": "IT ISN’T\n{DAY} YET",
@@ -320,7 +328,7 @@
    "when": [
     0.56
    ],
-   "bar": 610,
+   "bar": 700,
    "time": 4,
    "tip": "This one’s on a loop. Drag sideways to wind it. Stop when something’s wrong, and keep still.",
    "hint1": "Wind it slowly. Watch the bench.",
@@ -337,6 +345,8 @@
    "type": "comment",
    "post": "found",
    "fact": "The feed writes fake comments. It doesn’t want me asking about the phone.",
+   "style": "busted",
+   "word": "THE FEED\nWROTE IT!",
    "time": 3.4,
    "top": 17,
    "tip": "One of these comments was written by the feed. Work out which one, and hold it.",
@@ -1443,6 +1453,7 @@
    "type": "compare",
    "post": "pairs",
    "fact": "Everyone who got out did the same thing. They put the phone down.",
+   "style": "putdown",
    "twist": "quick",
    "time": 4.2,
    "tip": "Quick! What did they all put down? Flick sideways, and hold it.",
@@ -1453,7 +1464,7 @@
      {
       "a": {
        "scene": "bakery",
-       "hold": "pell"
+       "quirk": "pell"
       },
       "b": {
        "scene": "bakery"
@@ -1473,7 +1484,7 @@
      {
       "a": {
        "scene": "nana-chess",
-       "hold": "nana"
+       "quirk": "nana"
       },
       "b": {
        "scene": "nana-chess"
@@ -1492,7 +1503,7 @@
      {
       "a": {
        "scene": "garage-toaster",
-       "hold": "dez"
+       "quirk": "dez"
       },
       "b": {
        "scene": "garage-toaster"
@@ -1588,6 +1599,8 @@
    "type": "comment",
    "post": "b-comment",
    "fact": "The feed always tells me to keep going.",
+   "style": "busted",
+   "word": "THE FEED\nWROTE IT!",
    "time": 2.6,
    "top": 17,
    "tip": "Which of these is the feed? Hold it.",
@@ -1658,6 +1671,8 @@
    "type": "behind",
    "post": "b-behind",
    "fact": "If the feed covers something up, it’s worth a look.",
+   "style": "busted",
+   "word": "THE FEED\nHID IT!",
    "simple": 1,
    "time": 2.6,
    "tip": "What’s it covering up now?",

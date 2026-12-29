@@ -197,7 +197,7 @@ export class Game {
   // The feed's own logo reacts. It's the closest thing it has to a face.
   name(w, hot) { this.markW = w; logo(this.mark, w, hot, this.feed && !this.ended && this.entry ? this.wrongOf(this.entry) : 0); }
   say(word, secs = 1.6) { this.said = this.time + secs; this.name(word, true); }
-  toast(s, ms = 1700) { text(this.toastEl, s); this.toastEl.classList.add('on'); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toastEl.classList.remove('on'), ms); }
+  toast(s, ms = 1700, low = 0) { text(this.toastEl, s); this.toastEl.classList.toggle('low', !!low); this.toastEl.classList.add('on'); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toastEl.classList.remove('on'), ms); }
   // The feed pops up in person. (Not while you're in the middle of something.)
   pipe(s, secs) { if (!s) return; this.mo.say(this.fill(s), secs); this.moAt = this.time + 9; }
   // It has something to say about whatever just happened. kind: see "mo" in the level.
@@ -240,7 +240,7 @@ export class Game {
   }
   onRevealed() {
     const e = this.entry, b = this.enc(e), c = this.cardFor(this.scroller.index), F = this.feed; c.el.classList.add('true'); c.el.classList.remove('busy', 'tense'); c.write(1); this.scroller.locked = false; haptics.thud(cfg.buzz.reveal * 0.6, 60); sound.scribble(); this.idle = 0; this.note('revealed', e.enc);
-    this.badge(true); if (b.key) this.toast(`big clue ${Object.keys(F.found).length} of ${F.keys.length}`, 2200); this.moAt = Math.min(this.moAt, this.time + 1.2); this.after = this.time + 2.4;
+    this.badge(true); if (b.key) this.toast(`big clue ${Object.keys(F.found).length} of ${F.keys.length}`, 2200, 1); this.moAt = Math.min(this.moAt, this.time + 1.2); this.after = this.time + 2.4;
   }
   // It got away (not a tug of war: those end in onLost).
   flunk(e, how) {
@@ -316,7 +316,7 @@ export class Game {
   place(i) {
     const c = this.cards[((i % 4) + 4) % 4], e = this.feed.entries[i], gone = this.isGone(e); if (c.entry === e && c.index === i && (c.gone === gone || Math.abs(i - this.scroller.pos) < 0.98)) return c;   // (it never changes while you can see it)
     c.drop(); c.index = i; c.gone = gone; c.entry = e; this.equip(c); const p = this.post(e), F = this.feed, o = { wrong: this.wrongOf(e), calm: this.calm, born: F.born, day: F.day(e) }, b = this.enc(e);
-    if (e.kind === 'card') { o.act = this.level.acts[e.act]; o.recap = F.recap(e.act); o.art = Object.assign({ date: stamp(F.day(e), F.born) }, o.act.art); }
+    if (e.kind === 'card') { o.act = this.level.acts[e.act]; o.recap = F.recap(e.act); o.art = Object.assign({ date: [stamp(7, F.born)[0], stamp(F.day(e), F.born)[1]] }, o.act.art); }
     else o.art = Object.assign(b.style ? { style: b.style } : {}, c.play && c.play.art || p.art); if (c.play && c.play.caption) o.caption = c.play.caption;
     c.bind(e, p, o); this.shown(c); return c;
   }
@@ -343,7 +343,7 @@ export class Game {
     const st = this.stay, e = c.entry, v = {}, cur = st.entry === e;
     if (cur && e.live) { v.wake = st.state === 'panic' || st.state === 'warn' ? 1 : st.tension; v.reach = st.gripping ? clamp01(0.4 + Math.abs(st.fight.y) * 2) : 0; }
     if (c.play && !e.revealed) c.play.look(v);
-    if (e.revealed) { v.word = this.fill(this.enc(e).word || ''); v.today = stamp(this.feed.day(e), this.feed.born); v.then = stamp(7, this.feed.born); v.grip = this.gripAt; v.wake = 1; v.r = cur && st.state === 'turn' ? Math.max(0.0001, st.r) : 1; }
+    if (e.revealed) { v.word = this.fill(this.enc(e).word || ''); v.today = stamp(this.feed.day(e), this.feed.born)[0]; v.then = stamp(7, this.feed.born)[0]; v.grip = this.gripAt; v.wake = 1; v.r = cur && st.state === 'turn' ? Math.max(0.0001, st.r) : 1; }
     if (e.kind === 'finale') { const help = (e.loop || 0) + (this.begs || 0); v.want = cur ? st.want : 0.35; v.small = cur ? st.small : 0; v.up = help > 0 ? 1 : 0; v.wave = help ? 0 : 0.6; v.mood = cur && st.state === 'beg' ? (st.beg > 0.62 ? 'cry' : st.beg > 0.1 ? 'sad' : 'happy') : cur && st.state === 'over' ? 'sad' : 'happy'; if (st.state === 'beg') v.want *= 0.4; const f = this.touch.lead; v.look = f ? [(f.x / this.W - 0.5) * 12, (f.y / this.H - 0.6) * 12] : [Math.sin(this.time) * 4, 0]; }
     return v;
   }
