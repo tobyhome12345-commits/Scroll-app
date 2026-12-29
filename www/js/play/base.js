@@ -1,0 +1,51 @@
+// One encounter that isn't a tug of war. The game hands it fingers, frames and
+// presses; it says when you've won, slipped up or got away.
+//
+//   begin()          the post has come to rest
+//   frame(dt)        every frame
+//   down/move/up(f)  a finger. Return true from down() to keep that finger;
+//                    otherwise the feed scrolls with it as usual
+//   look(v)          tell the picture what's going on (v.paint = draw on top)
+//   holds(x, y, el)  may you press and hold here?   judge(x, y, el)  …and was that it?
+import { cfg, rank } from '../config.js';
+import { Rng } from '../core/rng.js';
+import { save } from '../save.js';
+
+export const el = (tag, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+export const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+
+export class Play {
+  constructor(G, e, enc, c) {
+    this.G = G; this.e = e; this.enc = enc; this.c = c; this.F = G.feed; this.R = cfg[e.mode]; this.easy = e.mode === 'easy'; this.level = rank(e.mode);
+    const st = this.F.state[enc.id]; this.tries = st.tries; this.help = Math.min(0.6, st.tries * cfg.play.help); this.t = 0; this.stuck = 0; this.done = false; this.kids = [];
+    let h = this.F.run * 31 + st.turn * 7 + this.F.falls * 13; for (const ch of enc.id) h = (h * 33 + ch.charCodeAt(0)) % 99991; this.rng = new Rng(h + 1); this.isNew = !save.progress().learned[enc.twist || enc.type];
+  }
+  get W() { return this.G.W; }
+  get H() { return this.G.H; }
+  get here() { return this.G.scroller.index === this.c.index && !this.G.scroller.moving; }
+  begin() {}
+  frame() {}
+  look() {}
+  down() { return false; }
+  move() {}
+  up() {}
+  holds() { return false; }
+  judge() { return null; }
+  get locked() { return false; }     // true = you can't scroll away
+  get busy() { return false; }       // true = redraw the picture often
+  // Where a finger is on the picture (400 wide), and back again.
+  at(f) { return this.G.spotAt(f.x, f.y); }
+  tick(dt) { this.t += dt; if (!this.done && this.here) this.stuck += dt; this.frame(dt); }
+  // Say what to do the first time, on every difficulty. After that only easy gets nudged.
+  tip() {
+    const e = this.enc, P = cfg.play; if (this.done) return ''; if (e.hint2 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintTwo) return e.hint2; if (e.hint1 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintOne) return e.hint1;
+    return !this.got && (this.isNew || this.easy || this.stuck < 6) ? e.tip || '' : '';
+  }
+  add(node, to = this.c.slot) { to.append(node); this.kids.push(node); return node; }
+  win(grip) { if (this.done) return; this.done = true; this.G.won(this.e, grip); }
+  // A slip. Costs a strike (nothing on easy). Returns false if that was the last one.
+  slip(x, y, say) { return this.G.wrong({ x, y }, this.e, say ? { say } : null); }
+  // It got away.
+  lose(how) { if (this.done) return; this.done = true; this.G.flunk(this.e, how); }
+  end() { for (const k of this.kids) k.remove(); this.kids = []; }
+}

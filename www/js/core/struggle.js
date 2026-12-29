@@ -3,7 +3,8 @@
 import { cfg } from '../config.js';
 
 export class Struggle {
-  constructor(rng, help = 0, ease = 1, rough = 0) {
+  constructor(rng, help = 0, ease = 1, rough = 0, rhythm = 'steady') {
+    this.rhythm = rhythm;        // steady, yanks (fast, in threes), tide (slow and heavy) or stop (nothing… then a jerk)
     this.rough = rough;          // 0..1, how unpredictable the tugs are
     this.ease = ease; this.touched = false;   // softer until you first grab it (for lesson one)
     this.age = 0; this.dir = 1; this.grabs = 0;   // dir: 1 = the feed pulls up, -1 = it pulls down
@@ -33,20 +34,27 @@ export class Struggle {
   // One long lean that peaks exactly when the time runs out.
   lastTug(secs) { this.last = true; this.waveT = 0; this.waveLen = secs / 0.55 + 0.05; this.wavePeak = cfg.hold.lastPeak; }
 
+  // The feed runs out of puff: the pull fades away over this many seconds.
+  fade(secs) { this.fading = secs; this.fadeT = 0; }
+
   // One breath in, one tug. Returns 0..~1.1
   wave(dt) {
-    const h = cfg.hold;
+    const h = cfg.hold, r = this.rhythm;
     this.waveT += dt;
     if (this.waveT >= this.waveLen) {
-      this.waveT = 0; this.waves++;
-      this.waveLen = this.rng.range(h.waveMin, h.waveMax);
-      this.wavePeak = this.waves % 3 === 2 ? 1.08 : this.rng.range(0.72, 0.95); // every third one is mean
+      this.waveT = 0; this.waves++; const w = this.waves;
+      if (r === 'yanks') { this.waveLen = w % 4 === 3 ? this.rng.range(1.3, 1.7) : this.rng.range(0.52, 0.66); this.wavePeak = w % 4 === 3 ? 0.3 : 0.98 + 0.07 * (w % 4); }
+      else if (r === 'tide') { this.waveLen = this.rng.range(3.3, 4.3); this.wavePeak = this.rng.range(1.02, 1.12); }
+      else if (r === 'stop') { this.waveLen = this.rng.range(1.9, 2.9); this.wavePeak = this.rng.range(1.12, 1.26); }
+      else { this.waveLen = this.rng.range(h.waveMin, h.waveMax); this.wavePeak = w % 3 === 2 ? 1.08 : this.rng.range(0.72, 0.95); } // every third one is mean
       if (this.rough) this.surprise(h);
     }
-    const p = this.waveT / this.waveLen;
+    const p = this.waveT / this.waveLen; if (this.fading) this.fadeT += dt; const left = this.fading ? Math.max(0, 1 - this.fadeT / this.fading) : 1;
+    if (!this.last && r === 'tide') return left * (h.waveRest * 0.7 + (this.wavePeak - h.waveRest * 0.7) * Math.pow(Math.sin(p * Math.PI), 1.4));
+    if (!this.last && r === 'stop') return left * (p < 0.7 ? 0.06 : 0.06 + this.wavePeak * Math.sin((p - 0.7) / 0.3 * Math.PI));
     // Slow lean, sharp yank, quick let-go.
     const shape = p < 0.55 ? Math.pow(p / 0.55, 2.4) : Math.pow(1 - (p - 0.55) / 0.45, 1.5);
-    return h.waveRest + (this.wavePeak - h.waveRest) * shape;
+    const rest = r === 'yanks' && !this.last ? 0.08 : h.waveRest; return left * (rest + (this.wavePeak - rest) * shape);
   }
 
   // Harder modes: no rhythm to learn. Long waits, sudden doubles, big ones out of turn.

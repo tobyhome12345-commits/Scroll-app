@@ -19,7 +19,7 @@ export class Touch {
     if (e.target.closest('.native')) return;
     const f = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, target: e.target, samples: [[e.timeStamp, e.clientY]] };
     this.fingers.set(f.id, f);
-    if (!this.lead) { this.lead = f; this.h.down(f); } else if (this.h.extra) this.h.extra(f);
+    if (!this.lead) { this.lead = f; this.h.down(f); } else if (this.h.extra && this.h.extra(f)) { this.lead = f; this.h.down(f); }
   }
   move(e) {
     const f = this.fingers.get(e.pointerId);

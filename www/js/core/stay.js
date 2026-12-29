@@ -22,7 +22,7 @@ export class Stay {
   arrive(entry, plan, opts) {
     this.clear();
     this.entry = entry;
-    if (!entry.live) return;
+    if (!entry.live || !plan) return;
     this.plan = plan; this.opts = opts;
     this.state = opts.hunt ? 'search' : 'settle';
   }
@@ -31,8 +31,13 @@ export class Stay {
   get gripping() { return this.state === 'panic'; }
   get locked() { return this.state === 'warn' || this.state === 'panic' || this.state === 'turn'; }
 
+  // Beaten some other way (an encounter with no fight in it): straight to the reveal.
+  solve(entry, time) { this.clear(); this.entry = entry; this.opts = { time }; this.plan = []; this.to('turn'); this.tension = 1; }
+  // Which way along the finger is this fight? (y, or x for a sideways one)
+  along(f) { return this.opts && this.opts.axis === 'x' ? f.x : f.y; }
+
   // Found it. The finger that found it is the finger that holds on.
-  accuse() { if (this.state !== 'search') return false; this.to('tension'); this.on.tension(); return true; }
+  accuse() { if (this.state !== 'search' && !(this.state === 'settle' || this.state === 'tension')) return false; if (this.state === 'tension') { this.linear = Math.max(this.linear, 0.75); return true; } this.to('tension'); this.on.tension(); return true; }
   // Nothing is going on, as far as anyone can tell.
   get still() { return this.state === 'calm' || this.state === 'search'; }
 
@@ -72,10 +77,10 @@ export class Stay {
 
   startPanic(finger) {
     this.to('panic');
-    this.fight = new Struggle(this.opts.rng, Math.min(0.45, this.opts.tries * cfg.hold.helpAfterFail), this.opts.ease, this.opts.rough || 0);
+    this.fight = new Struggle(this.opts.rng, Math.min(0.45, this.opts.tries * cfg.hold.helpAfterFail), this.opts.ease, this.opts.rough || 0, this.opts.rhythm);
     this.length = this.plan.reduce((a, p) => a + p.time, 0);
     this.done = 0; this.phase = -1;
-    if (finger.down) this.fight.grab(finger.y);
+    if (finger.down) this.fight.grab(this.along(finger));
     this.on.panic();
     this.nextPhase();
   }
@@ -92,26 +97,31 @@ export class Stay {
     const mod = this.fuss(dt, finger, p, this.phaseT);
     // The last tug is the biggest, and winning lands right on top of it.
     const left = p.time - this.phaseT;
-    if (this.phase === this.plan.length - 1 && !f.last && left <= cfg.hold.lastTug) f.lastTug(left);
+    if (this.phase === this.plan.length - 1) {
+      const end = this.opts.end || 'tug';
+      if (end === 'tug' && !f.last && left <= cfg.hold.lastTug) f.lastTug(left);
+      if (end === 'snap' && !f.last && left <= 0.8) f.lastTug(left);                                     // no warning, half the length
+      if (end === 'fade' && !f.fading && left <= 2.6) { f.fade(2.2); this.quiet(); if (this.on.fade) this.on.fade(); }   // it just… gives up
+    }
     // The clock only runs while you're holding on.
     if (f.held) { this.phaseT += dt; this.done += dt; }
-    if (f.update(dt, finger.y, mod)) return this.lose(f.held ? 'slipped' : 'let go', f.v);
+    if (f.update(dt, this.along(finger), mod)) return this.lose(f.held ? 'slipped' : 'let go', f.v);
     if (this.phaseT >= p.time && !this.nextPhase()) {
       this.tension = 1; this.to('turn'); this.on.survived();
     }
   }
   // Let the distractions meddle with the pull.
   fuss(dt, finger, p, t) {
-    const f = this.fight, twisty = this.dis && this.dis.some(d => d.name === 'rewind' || d.name === 'cute'), extra = ((this.opts.pull || 1) - 1) * (twisty ? cfg.search.twist : 1), mod = { pull: (p.pull === undefined ? 1 : p.pull) * (1 + extra), help: 1, dir: 1 }, x = finger.x || 0;
+    const f = this.fight, twisty = this.dis && this.dis.some(d => d.name === 'rewind' || d.name === 'cute'), extra = ((this.opts.pull || 1) - 1) * (twisty ? cfg.search.twist : 1), mod = { pull: (p.pull === undefined ? 1 : p.pull) * (1 + extra), help: 1, dir: p.dir || 1 }, x = finger.x || 0;
     this.wig = f.held && this.lastX !== null && this.lastX !== undefined ? Math.abs(x - this.lastX) : 0; this.lastX = f.held ? x : null;
     // Two at once: the strongest tug counts, not both stacked, or it stops being fair.
     let hard = 1, soft = 1; if (this.dis) for (const d of this.dis) {
       const m = { pull: 1, help: 1, dir: 1 }; d.update(dt, { held: f.held, y: f.y, t, time: p.time, grabs: f.grabs, wig: this.wig }, m);
-      hard = Math.max(hard, m.pull); soft = Math.min(soft, m.pull); mod.help = Math.max(mod.help, m.help); mod.slip = Math.max(mod.slip || 1, m.slip || 1); mod.add = (mod.add || 0) + (m.add || 0); mod.dir = Math.min(mod.dir, m.dir);
+      hard = Math.max(hard, m.pull); soft = Math.min(soft, m.pull); mod.help = Math.max(mod.help, m.help); mod.slip = Math.max(mod.slip || 1, m.slip || 1); mod.add = (mod.add || 0) + (m.add || 0); if (m.dir < 0) mod.dir = -mod.dir;
     } mod.pull *= hard * soft;
     f.turn(mod.dir); return mod;
   }
-  press(y) { if (this.state === 'panic') this.fight.grab(y); }
+  press(y, x) { if (this.state === 'panic') this.fight.grab(this.along({ x, y })); }
   // speed: screens/s upward, travel: screens upward for that finger.
   lift(speed, travel) {
     if (this.state !== 'panic') return;

@@ -7,18 +7,24 @@ import { cfg } from '../config.js';
 
 export const nice = n => n < 1000 ? String(n) : n < 100000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : n < 999500 ? Math.round(n / 1000) + 'k' : (n / 1e6).toFixed(1).replace('.0', '') + 'm';
 const DAY = 864e5;
-export const dateOf = day => new Date(Date.now() + day * DAY);
-export const stamp = day => { const d = dateOf(day); return [d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '').toUpperCase(), day > 1 ? `in ${day} days` : day === 1 ? 'tomorrow' : 'today']; };
-const fill = (s, day) => s.replace('{day}', dateOf(day || 0).toLocaleDateString('en-GB', { weekday: 'long' }));
+const LAST = 7; // every post is from the same day: a week after you found the phone
+export const dateOf = (n, born = Date.now()) => new Date(born + n * DAY);
+export const stamp = (n, born) => { const d = dateOf(n, born), k = LAST - n; return [d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '').toUpperCase(), k > 1 ? `in ${k} days` : k === 1 ? 'tomorrow' : 'today']; };
+const long = (n, born) => dateOf(n, born).toLocaleDateString('en-GB', { weekday: 'long' });
+// {day} = the weekday on every post, {today} = the day it is now
+export const words = (s, born, n = 0) => s && s.replace(/\{day\}/g, long(LAST, born)).replace(/\{DAY\}/g, long(LAST, born).toUpperCase()).replace(/\{today\}/g, long(n, born)).replace(/\{TODAY\}/g, long(n, born).toUpperCase());
 
 export class Card {
   constructor(root) {
     const el = this.el = document.createElement('div'); el.className = 'card';
-    el.innerHTML = `<div class="pic"><canvas class="bg"></canvas><canvas class="live"></canvas><canvas class="fg"></canvas></div><canvas class="tear"></canvas><div class="dark"></div><div class="act"><b class="n"></b><h1></h1><p></p><i></i></div><div class="foot"><div class="talk"></div><div class="tags"><span class="date"><b></b><i></i></span><span class="why"></span></div><div class="row"><div class="label"><div class="user"></div><div class="cap"></div></div><div class="like" data-tap="like"><div class="btn"></div><div class="n"></div></div></div></div><div class="slot"></div>`;
+    el.innerHTML = `<div class="pic"><canvas class="bg"></canvas><canvas class="live"></canvas><canvas class="fg"></canvas></div><canvas class="tear"></canvas><div class="dark"></div><div class="act"><b class="n"></b><div class="so"></div><h1></h1></div><div class="foot"><div class="talk"></div><div class="tags"><span class="date"><b></b><i></i></span><span class="why"></span></div><div class="row"><div class="label"><div class="user"></div><div class="cap"></div></div><div class="like" data-tap="like"><div class="btn"></div><div class="n"></div></div></div></div><div class="slot"></div>`;
     root.appendChild(el); const q = s => el.querySelector(s);
     this.bg = q('.bg'); this.live = q('.live'); this.fg = q('.fg'); this.tear = q('.tear'); this.user = q('.user'); this.cap = q('.cap'); this.n = q('.like .n'); this.why = q('.why'); this.date = q('.date'); this.slot = q('.slot'); this.dark = q('.dark'); this.talk = q('.talk'); this.act = q('.act'); this.foot = q('.foot');
-    this.stage = new Stage(this.bg, this.live, this.fg); this.darkO = 0; this.entry = null; this.y = null; this.next = 0; this.t = 0; this.said = 0; this.torn = 0; this.hush = 0;
+    this.stage = new Stage(this.bg, this.live, this.fg); this.play = null; this.index = -1; this.darkO = 0; this.entry = null; this.y = null; this.next = 0; this.t = 0; this.said = 0; this.torn = 0; this.hush = 0;
   }
+  // Nothing on this one any more.
+  drop() { if (this.play) { this.play.end(); this.play = null; } this.entry = null; this.index = -1; this.shove(0); }
+  shove(x) { if (x === this.sx) return; this.sx = x; this.el.querySelector('.pic').style.transform = x ? `translate3d(${x.toFixed(1)}px,0,0)` : ''; }
   size(w, h, scale) {
     const cw = Math.round(w * scale), ch = Math.round(h * scale); this.w = w; this.h = h;
     if (this.bg.width !== cw || this.bg.height !== ch) { this.stage.size(cw, ch); if (this.entry) { this.stage.set(this.art, this.wrong); this.dirty = true; } }
@@ -27,22 +33,22 @@ export class Card {
   bind(entry, post, o = {}) {
     this.entry = entry; this.post = post; this.t = Math.random() * 2 + 0.5; this.dirty = true; this.art = o.art || post.art; this.wrong = o.wrong || 0; this.calm = !!o.calm; this.o = o;
     this.stage.set(this.art, this.wrong); this.fgY = null; this.clearTears();
-    this.el.className = 'card' + (entry.liked ? ' liked' : '') + (entry.revealed ? ' true' : '') + (entry.kind === 'ending' ? ' ending' : '') + (entry.kind === 'card' ? ' chapter' : '') + (entry.kind === 'finale' ? ' last' : '');
+    this.el.className = 'card' + (entry.liked ? ' liked' : '') + (entry.revealed ? ' true' : '') + (entry.kind === 'card' ? ' chapter' : '') + (entry.kind === 'finale' ? ' last' : '');
     this.slot.textContent = ''; this.talk.textContent = ''; this.said = 0; this.sayAt = 1.1; this.hush = 0; this.foot.style.opacity = '';
     const tilt = this.wrong; let h = 0; for (const c of entry.id) h = (h * 31 + c.charCodeAt(0)) % 997; const r = k => ((h * (k * 37 + 11)) % 100) / 50 - 1;
     this.el.style.setProperty('--c1', (r(1) * (0.5 + 3.4 * tilt)).toFixed(2) + 'deg'); this.el.style.setProperty('--c2', (r(2) * (3 + 15 * tilt)).toFixed(2) + 'deg'); this.el.style.setProperty('--c3', (r(3) * (1 + 9 * tilt)).toFixed(2) + 'deg');
-    if (entry.kind === 'card') { const a = o.act; this.act.querySelector('.n').textContent = o.kicker || `ACT ${entry.act + 1} OF ${o.acts}`; this.act.querySelector('h1').textContent = a.title; this.act.querySelector('p').textContent = a.line; return; }
-    this.text = { user: post.user, caption: entry.caption || post.caption, day: entry.day }; this.write(entry.revealed ? 1 : 0); this.count();
-    this.stampIt(); this.comments = entry.again ? [['more.', 'you liked this one. here it is again!']] : (post.comments || []).slice();
+    if (entry.kind === 'card') { const a = o.act; this.act.querySelector('.n').textContent = a.kicker; this.act.querySelector('h1').textContent = a.title; const so = this.act.querySelector('.so'); so.textContent = ''; (o.recap || []).forEach((l, i) => { const p = document.createElement('p'); p.textContent = words(l, o.born, o.day); p.style.setProperty('--i', i); so.append(p); }); return; }
+    this.text = { user: post.user, caption: words(o.caption || entry.caption || post.caption, o.born, o.day) }; this.truth = post.truth && { user: post.truth.user, caption: words(post.truth.caption, o.born, o.day) }; this.write(entry.revealed ? 1 : 0); this.count();
+    this.stampIt(); this.comments = (entry.again ? [['more.', 'you liked this one. here it is again!']] : (post.comments || [])).map(c => [c[0], words(c[1], o.born, o.day)]);
     if (entry.why && !entry.revealed) { const w = WHY[(entry.whyN || h) % WHY.length]; this.why.innerHTML = ''; const b = document.createElement('b'); b.textContent = entry.why; this.why.append(w[0], b, w[1]); this.why.style.display = ''; } else this.why.style.display = 'none';
   }
   stampIt() {
     const e = this.entry, b = this.date.querySelector('b'), i = this.date.querySelector('i'); this.date.style.display = '';
-    if (e.day !== undefined) { const s = stamp(e.day); b.textContent = s[0]; i.textContent = s[1]; } else if (e.ago !== undefined) { b.textContent = ''; i.textContent = e.ago < 1 ? 'just now' : `${e.ago} min ago`; } else this.date.style.display = 'none';
+    if (e.kind === 'finale') { this.date.style.display = 'none'; return; } b.textContent = stamp(LAST, this.o.born)[0]; i.textContent = stamp(this.o.day, this.o.born)[1];
   }
   count() { this.n.textContent = nice(this.post.likes + (this.entry.liked ? 1 : 0)); }
   // k: 0 = what the feed says, 1 = the truth, between = scrambled
-  write(k, seed = 0) { const a = this.text, b = this.post.truth || this.post; if (this.calm) k = k < 0.5 ? 0 : 1; this.user.textContent = mix(a.user, b.user, k, seed); this.cap.textContent = mix(fill(a.caption, a.day), b.caption, k, seed + 9); }
+  write(k, seed = 0) { const a = this.text, b = this.truth || a; if (this.calm) k = k < 0.5 ? 0 : 1; this.user.textContent = mix(a.user, b.user, k, seed); this.cap.textContent = mix(a.caption, b.caption, k, seed + 9); }
   // Usernames slip now and then, more often the wronger things get.
   slip(dt) {
     if (!this.wrong || this.entry.revealed || this.entry.kind !== 'normal' && this.entry.kind !== 'secret') return; this.slipT = (this.slipT || 2) - dt; if (this.slipT > 0) return;
@@ -52,10 +58,10 @@ export class Card {
   chat(dt, on) {
     if (!this.comments || this.entry.kind === 'card') return 0; const T = this.talk; if (!on) { if (!this.hush) { this.hush = 1; T.classList.add('hush'); } return 0; } if (this.hush) { this.hush = 0; T.classList.remove('hush'); }
     // While there's something to find, they come one at a time and stay out of the way for longer.
-    const seek = this.entry.mode && this.entry.mode !== 'easy';
+    const seek = true;
     this.sayAt -= dt; if (this.sayAt > 0) return 0;
     if (this.said >= this.comments.length) { for (const c of [...T.children]) { c.classList.add('go'); setTimeout(() => c.remove(), 500); } this.said = 0; this.sayAt = this.comments.length ? (seek ? 8 : 5) : 99; return 0; }  // (then round again: the feed never stops talking)
-    const [u, t] = this.comments[this.said++], e = document.createElement('div'); e.className = 'say'; const b = document.createElement('b'); b.textContent = u; e.append(b, ' ' + t); if (/^y/.test(u)) e.classList.add('you'); T.append(e);
+    const [u, t] = this.comments[this.said++], e = document.createElement('div'); e.className = 'say'; const b = document.createElement('b'); b.textContent = u; e.append(b, ' ' + t); if (u === '(no name)') e.classList.add('you'); T.append(e);
     const live = [...T.children].filter(c => !c.classList.contains('go')); if (live.length > 1) { if (seek) live[0].style.display = 'none'; live[0].classList.add('go'); setTimeout(() => live[0].remove(), 500); }
     this.sayAt = 1.9 + t.length * 0.05; return 1;
   }

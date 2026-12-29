@@ -7,16 +7,23 @@
 //  Distances are in "screens" (1 = the full height of the phone),
 //  so everything feels the same on short and tall screens.
 // ───────────────────────────────────────────────────────────────
-// strikes, pull, rough, double, chain, decoys, lies
-const mode = (a, b, c, d, e, f, g) => ({
-  strikes: [a, 0, 9, 1,      'Wrong guesses before the feed drags you off (0 = no searching)'],
-  pull:    [b, 0.5, 2, 0.01, 'How strong the feed pulls, compared with easy'],
-  rough:   [c, 0, 1, 0.05,   'How hard the pull is to predict'],
-  double:  [d, 0, 1, 1,      '1 = distractions come two at a time'],
-  chain:   [e, 0, 1, 1,      '1 = beating a panic can start another'],
-  decoys:  [f, 0, 2, 1,      'Odd but innocent things: 0 none, 1 some, 2 convincing ones too'],
-  lies:    [g, 0, 1, 1,      '1 = the feed lies about the rules'],
-});
+// One column per knob; one line per mode (see easy, medium, hard, death below).
+const mode = (...v) => Object.fromEntries([
+  ['strikes', 0, 9, 1,      'Mistakes before the feed drags you off (0 = as many as you like)'],
+  ['pull',    0.5, 2, 0.01, 'How strong the feed pulls, compared with easy'],
+  ['rough',   0, 1, 0.05,   'How hard the pull is to predict'],
+  ['double',  0, 1, 1,      '1 = distractions come two at a time'],
+  ['chain',   0, 1, 1,      '1 = beating a panic can start another'],
+  ['decoys',  0, 2, 1,      'Odd but innocent things: 0 none, 1 some, 2 convincing ones too'],
+  ['lies',    0, 1, 1,      '1 = the feed lies about the rules'],
+  ['moment',  0.1, 2, 0.05, 'Rewind: seconds the wrong moment lasts'],
+  ['run',     0.4, 2, 0.02, 'Chases and set pieces: how fast everything goes'],
+  ['slack',   0.3, 5, 0.1,  'Chase: seconds you can lose sight of the shadow'],
+  ['still',   2, 14, 0.5,   'Freeze: seconds the feed stares at you'],
+  ['warn',    0.2, 3, 0.05, 'How much warning you get before the feed looks'],
+  ['likes',   1, 6, 1,      'Steer: how many right moves bring the hidden post back'],
+  ['covers',  1, 6, 1,      'Look behind: how many things can be moved'],
+].map(([k, lo, hi, step, says], i) => [k, [v[i], lo, hi, step, says]]));
 const SPEC = {
   scroll: {
     snapSpeed:      [21,   8, 40, 0.5,  'How hard a post snaps into place'],
@@ -36,10 +43,11 @@ const SPEC = {
   // ── difficulty ─────────────────────────────────────
   // The four modes all have the same knobs. "easy" is the game as it first
   // was: stop on a strange post and it opens by itself.
-  easy:   mode(0, 1,    0,    0, 0, 0, 0),
-  medium: mode(5, 1.12, 0.2,  0, 0, 0, 0),
-  hard:   mode(3, 1.22, 0.6,  1, 0, 1, 0),
-  death:  mode(1, 1.45, 1,    1, 1, 2, 1),
+  //            strikes pull rough double chain decoys lies moment run  slack still warn likes covers
+  easy:   mode(0,      1,    0,    0,     0,    0,     0,   1.25,  0.8,  2.8,  5,    1.3,  2,    2),
+  medium: mode(5,      1.12, 0.2,  0,     0,    0,     0,   0.85,  1,    2,    6.5,  0.95, 3,    3),
+  hard:   mode(3,      1.22, 0.6,  1,     0,    1,     0,   0.55,  1.16, 1.4,  8,    0.7,  3,    4),
+  death:  mode(1,      1.45, 1,    1,     1,    2,     1,   0.4,   1.28, 1,    9.5,  0.55, 4,    4),
   // Finding the wrong detail (every mode except easy).
   search: {
     ringAfter:      [0.24, 0.1, 1, 0.02, 'Seconds a finger rests before the ring starts to close'],
@@ -53,6 +61,34 @@ const SPEC = {
     twist:          [0.3,  0, 1, 0.05,   'How much of a mode’s extra pull counts during going-back and pop-ups (already the hardest two)'],
     hintOne:        [15,   4, 60, 1,     'Tutorial: seconds before a gentle hint'],
     hintTwo:        [26,   6, 90, 1,     'Tutorial: seconds before a clear one'],
+  },
+  // The other kinds of encounter.
+  play: {
+    hintOne:        [9,    3, 60, 1,     'Seconds of getting nowhere before a gentle hint (easy, and the first time on medium)'],
+    hintTwo:        [18,   5, 90, 1,     'Seconds before a clear one'],
+    slop:           [9,    3, 30, 1,     'Pixels a finger moves before a drag starts'],
+    fps:            [30,   10, 60, 1,    'How often the picture is redrawn while you are moving things in it'],
+    help:           [0.16, 0, 0.5, 0.01, 'How much kinder an encounter gets each time you lose it'],
+    // rewind
+    tape:           [1.15, 0.4, 3, 0.05, 'Screen widths of dragging for the whole clip'],
+    tapeSpeed:      [1,    0.3, 3, 0.05, 'How fast a clip plays by itself'],
+    tapeFight:      [0.5,  0, 2, 0.05,   'Twist: how hard the feed pushes the tape on while you hold it'],
+    // look behind
+    peel:           [0.55, 0.2, 1, 0.05, 'How far (of its own size) something must be dragged to come off'],
+    shuffle:        [0.62, 0.2, 2, 0.02, 'Seconds per swap in the cup trick'],
+    // chase
+    near:           [0.3,  0.1, 0.5, 0.01, 'Where on the screen the shadow likes to be (0 = top)'],
+    runSpeed:       [0.36, 0.1, 1.5, 0.02, 'Screens per second the shadow runs at'],
+    glide:          [2.4,  0.5, 8, 0.1,  'How quickly free scrolling slows down'],
+    // freeze and set pieces
+    beam:           [1,    0.3, 3, 0.05, 'Speed of the feed’s torch'],
+    slap:           [1.5,  0.5, 5, 0.1,  'Mirror: seconds between the feed’s stickers'],
+    beat:           [1.5,  0.6, 4, 0.05, 'Handshake: seconds to answer a hand'],
+    gull:           [9,    2, 30, 0.5,   'Gull: how closely it follows your finger'],
+    // steer
+    linger:         [2.6,  0.5, 6, 0.1,  'Steer: seconds of looking that count as liking something'],
+    skip:           [1.6,  0.3, 4, 0.1,  'Steer: leaving sooner than this counts as a skip'],
+    boredOf:        [2,    1, 5, 1,      'Beat a trick this often and the feed stops using it for a while'],
   },
   hold: {
     pullStrength:   [1.0,  0.2, 3, 0.05, 'Master strength of the feed’s pull'],
@@ -137,9 +173,9 @@ const SPEC = {
 
 // The four stops on the slider, in order.
 export const MODES = [
-  { id: 'easy',   name: 'EASY',       line: 'Stop on a strange post and it opens by itself.' },
-  { id: 'medium', name: 'MEDIUM',     line: 'Find what’s wrong in the picture. Press and hold it.' },
-  { id: 'hard',   name: 'HARD',       line: 'Quiet little lies, and odd things that mean nothing.' },
+  { id: 'easy',   name: 'EASY',       line: 'Big clues, and as many tries as you like.' },
+  { id: 'medium', name: 'MEDIUM',     line: 'Look closely. Five mistakes and it drags you off.' },
+  { id: 'hard',   name: 'HARD',       line: 'Smaller clues, faster feed, three mistakes.' },
   { id: 'death',  name: 'DEATH WISH', line: 'One mistake and the act starts again. It lies to you.' },
 ];
 export const rank = id => Math.max(0, MODES.findIndex(m => m.id === id));

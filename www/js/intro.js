@@ -1,0 +1,52 @@
+// Before the phone: ten minutes on the pier with Juno. Under a minute to play.
+// Everything she does here comes back later.
+import { Scene } from './ui/scene.js';
+import { sound } from './audio.js';
+import { haptics } from './haptics.js';
+import { cfg } from './config.js';
+import { words } from './ui/card.js';
+const $ = s => document.querySelector(s), clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+const el = (tag, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+// Each step: what Juno says (one bubble at a time), then what you do about it.
+//   do: tap [x, y, r] | drag {from, to} | clap (two taps in time) | none
+const STEPS = [
+  { id: 'chip', say: ['Oi, Lemon! Last chip. It’s yours.'], tip: 'Tap the chip', tap: [252, 470, 60], after: ['You always pull that face.'] },
+  { id: 'gull', say: ['Don’t move. There’s a GULL.', 'Is it looking at me? GET IT AWAY!'], tip: 'Tap the gull to shoo it', tap: [92, 330, 84], times: 2, after: ['I’m not scared. I just HATE them.'] },
+  { id: 'string', say: ['Ha! Your hoodie string’s gone all long.', 'Leave it. It suits you.'], after: [] },
+  { id: 'sticker', say: ['Here. A lemon for a Lemon.'], tip: 'Drag the sticker on to your phone', drag: { from: [262, 480], to: [132, 640] }, after: ['Now nobody can nick it.'] },
+  { id: 'shake', say: ['Handshake! HIGH…'], tip: 'Tap her hand', clap: [['high', [250, 330]], ['low', [250, 560]]], after: ['Too slow! I ALWAYS get you.'] },
+  { id: 'bye', say: ['Got to go! Same time next {day}?', 'Bye!', '…Bye again!'], after: [] },
+  { id: 'phone', say: [], me: ['Bzzz. Bzzz.', 'Somebody’s left their phone on the bench.'], tip: 'Pick it up', tap: [214, 610, 96], after: [] },
+];
+
+export class Intro {
+  constructor(done) {
+    this.done = done; this.born = Date.now(); const R = this.root = $('#cut'); R.innerHTML = ''; R.className = 'native on pier'; this.scene = new Scene(R, { scene: 'pier' }); this.v = this.scene.v = { step: 'chip', k: 0, say: 0, born: this.born };
+    this.bub = el('div', 'speech'); this.tipE = el('div', 'dothis'); this.skip = el('button', 'quiet skip', 'Skip'); R.append(this.bub, this.tipE, this.skip); this.skip.onclick = e => { e.stopPropagation(); sound.tap(); this.end1(); };
+    this.i = -1; this.t = 0; this.log = []; const at = e => { const s = this.scene.stage, k = s.w / R.clientWidth; return [(e.clientX * k - s.f.dx) / s.f.k, (e.clientY * k - s.f.dy) / s.f.k]; };
+    R.onpointerdown = e => { if (e.target === this.skip) return; sound.unlock(); this.down(at(e)); }; R.onpointermove = e => { if (this.held) this.move(at(e)); }; R.onpointerup = R.onpointercancel = () => this.up(); this.next(); sound.play('sea', 0);
+  }
+  get step() { return STEPS[this.i]; }
+  next() { this.i++; if (this.i >= STEPS.length) return this.end1(); const s = this.step; Object.assign(this.v, { step: s.id, k: 0, hit: 0, done: 0 }); this.t = 0; this.did = 0; this.lines = [...(s.say || []).map(l => [l, 'juno']), ...(s.me || []).map(l => [l, 'me'])]; this.ready = false; this.fin = false; this.talk(); if (s.id === 'phone') sound.buzz(); }
+  // A line, then a breath, then the next one. Tapping hurries her along.
+  talk() { const L = this.lines.shift(); if (!L) { this.speaking = 0; if (this.fin) return this.next(); if (!this.can) return this.finish(); this.ready = true; this.tip(this.step.tip); return; } const s = words(L[0], this.born); this.bub.textContent = s; this.bub.className = 'speech on ' + L[1]; this.v.say = L[1] === 'juno' ? 1 : 0; this.v.line = s; this.speaking = 0.9 + s.length * 0.042; this.log.push(s); L[1] === 'juno' ? sound.mumble(s.length) : sound.buzz(); }
+  get can() { const s = this.step; return s.tap || s.drag || s.clap; }
+  tip(s) { this.tipE.textContent = s || ''; this.tipE.classList.toggle('on', !!s); if (s) this.log.push('[' + s + ']'); }
+  finish() { this.ready = false; this.fin = true; this.v.done = 1; this.v.doneT = 0; this.tip(''); this.lines = (this.step.after || []).map(l => [l, 'juno']); this.wait = this.step.id === 'bye' ? 1.2 : this.step.id === 'string' ? 0.3 : 0.55; this.speaking = 0; }
+  down(p) {
+    const s = this.step; if (!s || this.over) return; if (!this.ready) { if (this.speaking > 0 && this.speaking < 90) this.speaking = Math.min(this.speaking, 0.12); return; } const near = (q, r) => Math.hypot(p[0] - q[0], p[1] - q[1]) < r;
+    if (s.tap && near(s.tap, s.tap[2] + 26)) { this.did++; this.v.hit = 1; haptics.tick(0.6); if (s.id === 'chip') sound.crunch(); else if (s.id === 'gull') sound.gull(); else sound.pick(); if (this.did >= (s.times || 1)) this.finish(); return; }
+    if (s.drag && near(s.drag.from, 90)) { this.held = true; this.v.at = p; sound.stick(0); haptics.tick(0.4); return; }
+    if (s.clap) { const [, q] = s.clap[this.did]; if (near(q, 100)) { this.did++; this.v.clap = this.did; this.v.hit = 1; sound.highfive(this.did === 1); haptics.thud(0.9, 40); if (this.did === 1) { this.tip(''); this.ready = false; this.lines = [['…LOW…', 'juno']]; this.talk(); } else this.finish(); } }
+  }
+  move(p) { this.v.at = p; }
+  up() { if (!this.held) return; this.held = false; const s = this.step, p = this.v.at; if (s.drag && Math.hypot(p[0] - s.drag.to[0], p[1] - s.drag.to[1]) < 96) { this.v.at = null; this.v.stuck = 1; sound.stick(1); haptics.thud(0.7, 40); this.finish(); } else { this.v.at = null; sound.boing(); } }
+  frame(dt) {
+    this.t += dt; const v = this.v; v.k = this.t; v.hit = Math.max(0, (v.hit || 0) - dt * 2.4); if (v.done) v.doneT += dt; if (this.wait > 0) { this.wait -= dt; if (this.wait <= 0) this.talk(); } else if (this.speaking > 0) { this.speaking -= dt; if (this.speaking <= 0) { this.v.say = 0; this.talk(); } }
+    if (this.ready && this.step.id === 'phone' && Math.floor(this.t / 1.4) !== this.bz) { this.bz = Math.floor(this.t / 1.4); sound.buzz(); haptics.send([200, 120, 200], [.5, 0, .5]); }
+    if (!this.can && !this.lines.length && !this.speaking && !this.fin && !this.ready) this.finish(); this.scene.frame(dt, this.held ? 30 : 15);
+  }
+  end1() { if (this.over) return; this.over = true; this.done(); }
+  end() { this.scene.end(); this.root.onpointerdown = this.root.onpointermove = this.root.onpointerup = this.root.onpointercancel = null; this.root.className = 'native'; this.root.innerHTML = ''; }
+}

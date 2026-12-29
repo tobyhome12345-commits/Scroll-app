@@ -25,13 +25,19 @@ export const haptics = {
   },
   // A buzz that tells the same story as the picture. Beats are [when 0..1, ms, strength].
   story(id, len, amp) {
-    const B = STORIES[id] || [[0.05, 60, 0.6], [0.6, 160, 1]], times = [], amps = []; let at = 0;
+    const B = STORIES[SAME[id] || id] || [[0.05, 60, 0.6], [0.6, 160, 1]], times = [], amps = []; let at = 0;
     for (const [k, ms, a] of B) { const gap = Math.max(12, Math.round(k * len * 1000 - at)); times.push(gap, ms); amps.push(0, a * amp); at += gap + ms; } this.send(times, amps);
   },
   stop() { const c = this.native(); if (c) c.nativePromise('Feel', 'stop', {}).catch(() => {}); else if (navigator.vibrate) try { navigator.vibrate(0); } catch {} },
 };
 const run = (n, a, b, ms, v0, v1) => Array.from({ length: n }, (_, i) => [a + (b - a) * i / Math.max(1, n - 1), ms, v0 + (v1 - v0) * i / Math.max(1, n - 1)]);
+const SAME = { street: 'stop', machine: 'wash', kitchens: 'kitchen', photo: 'pier', upstreet: 'flats', drawer: 'wall', sticker: 'note', singer: 'mirror', mirror: 'peel' };
 const STORIES = {
+  peel: [[0.08, 30, 0.6], [0.2, 30, 0.6], [0.3, 30, 0.6], [0.38, 30, 0.7], [0.5, 220, 1]],
+  dates: [[0.18, 40, 0.6], ...run(7, 0.34, 0.66, 18, 0.3, 0.6), [0.72, 160, 1]],
+  shake: [[0.2, 30, 0.4], [0.32, 30, 0.5], [0.42, 200, 0.9], [0.7, 260, 0.5]],
+  gulls: [...run(8, 0.04, 0.34, 26, 0.5, 0.8), [0.46, 240, 0.8]],
+  door: [[0.05, 30, 0.9], [0.1, 30, 0.9], [0.15, 30, 0.9], [0.32, 30, 1], [0.37, 30, 1], [0.42, 30, 1]],
   stepout: [[0.08, 200, 0.2], [0.4, 40, 0.5], [0.52, 45, 0.65], [0.64, 50, 0.8], [0.74, 160, 1]],
   drain: [...run(10, 0.04, 0.6, 26, 0.7, 0.12), [0.7, 120, 0.8]],
   tear: [...run(12, 0.12, 0.42, 20, 0.3, 0.9), [0.46, 170, 1]],

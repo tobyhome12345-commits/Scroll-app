@@ -145,6 +145,37 @@ class Sound {
   lullaby(k) { this.lu = (this.lu || 0) + 1; const n = [74, 72, 69, 72, 74, 74, 69, null][this.lu % 8]; if (n) this.fxAt(t => { this.box(N(n - k * 2.4), t, 0.1 + 0.06 * k); }); }
   blink() { this.fxAt(t => { this.note(480, t, 0.08, 'triangle', 0.14, null, 960); this.hiss(t, 0.05, 2500, 0.08); }); }
 
+  // ── hands on: peeling, winding, running, hiding ─────
+  // Tape under your thumb. dir 0 = it stops.
+  wind(dir) { this.fxAt(t => { if (!dir) { this.wood(t, 0.3, 300); this.note(500, t, 0.14, 'sine', 0.1, null, 190); return; } const f = dir > 0 ? 900 : 640; this.note(f + R() * 220, t, 0.028, 'square', 0.035, null, f * 0.8); this.hiss(t, 0.02, dir > 0 ? 3400 : 2200, 0.16, null, 4); }); }
+  // k: 0 thumb down, 0.4 coming away, 1 off it comes
+  stick(k) { this.fxAt(t => { if (k >= 1) { this.paper(t, 0.12, 0.34); this.hiss(t, 0.12, 900, 0.5, null, 1.4, 3600); this.note(300, t + 0.08, 0.1, 'triangle', 0.3, null, 720); } else if (k > 0) this.hiss(t, 0.05, 1700 + R() * 900, 0.24, null, 4); else { this.wood(t, 0.25, 330); this.hiss(t, 0.03, 2400, 0.2); } }); }
+  boing() { this.fxAt(t => { for (let i = 0; i < 3; i++) this.note(300 - i * 40, t + i * 0.09, 0.09, 'triangle', 0.24 - i * 0.07, null, 520 - i * 90); }); }
+  whisk(k = 1) { this.fxAt(t => this.hiss(t, 0.2, 700, 0.34 * k, null, 1.3, 2800, 0.5)); }
+  slap() { this.fxAt(t => { this.hiss(t, 0.05, 1500, 0.6, null, 0.8); this.thud(t, 0.45, 170); this.wood(t + 0.01, 0.4, 420); }); }
+  gotcha() { this.fxAt(t => { [440, 660, 880].forEach((f, i) => this.note(f, t + i * 0.05, 0.16, 'square', 0.09, null, f * 1.12)); this.thud(t, 0.6, 120); }); }
+  creakOnce() { this.fxAt(t => { for (let i = 0; i < 7; i++) this.note(180 + i * 16 + R() * 14, t + i * 0.045, 0.05, 'sawtooth', 0.075); this.hiss(t, 0.3, 700, 0.12, null, 5, 1100); }); }
+  stare() { this.fxAt(t => { this.note(233, t, 0.9, 'triangle', 0.2, null, 226); this.note(247, t, 0.9, 'triangle', 0.16, null, 252); this.thud(t, 0.35, 90); }); }
+  crack(n = 1) { this.fxAt(t => { for (let i = 0; i < 5 + n * 2; i++) this.hiss(t + i * 0.022 + R() * 0.02, 0.03, 2600 + R() * 2600, 0.42, null, 5); this.wood(t, 0.6, 620 - n * 60); this.note(1300 + n * 160, t + 0.05, 0.5, 'sine', 0.06); }); }
+  lock(n) { this.fxAt(t => { this.wood(t, 0.4, 520); this.box(N([62, 65, 69, 72, 74, 77][Math.min(5, n)]), t + 0.05, 0.2); }); }
+  snapString() { this.fxAt(t => { this.note(880, t, 0.3, 'triangle', 0.4, null, 170); this.note(1320, t, 0.18, 'sawtooth', 0.09, null, 330); this.hiss(t, 0.05, 3200, 0.4); }); }
+  tug() { this.fxAt(t => { this.note(392, t, 0.4, 'triangle', 0.26, null, 440); this.note(784, t, 0.2, 'sine', 0.09, null, 900); }); }
+  step(n) { this.fxAt(t => { this.wood(t, 0.2, n % 2 ? 250 : 215); this.hiss(t, 0.04, 800, 0.14); }); }
+  steps() { this.fxAt(t => { for (let i = 0; i < 4; i++) this.wood(t + i * 0.09, 0.3, 240 + (i % 2) * 40); }); }
+  pass() { this.fxAt(t => this.hiss(t, 0.09, 1300, 0.12, null, 1, 700)); }
+  highfive(high) { this.fxAt(t => { this.hiss(t, 0.06, 1500, 0.7, null, 0.7); this.thud(t, 0.45, 180); this.note(high ? 880 : 587, t + 0.02, 0.22, 'triangle', 0.24, null, high ? 1174 : 784); }); }
+  gull() { this.fxAt(t => { for (let i = 0; i < 3; i++) this.note(1050 + R() * 90, t + i * 0.17, 0.15, 'sawtooth', 0.09, null, 700); this.hiss(t, 0.5, 800, 0.18, null, 1, 1600, 0.6); }); }
+  flap() { this.fxAt(t => { this.hiss(t, 0.09, 600, 0.26, null, 1, 1200); this.hiss(t + 0.11, 0.08, 500, 0.18, null, 1, 900); }); }
+  eek(big) { this.fxAt(t => { this.note(big ? 760 : 880, t, big ? 0.5 : 0.16, 'triangle', big ? 0.4 : 0.22, null, big ? 1500 : 1240); if (big) this.note(765, t + 0.03, 0.45, 'square', 0.05, null, 1480); }); }
+  flop() { this.fxAt(t => { this.hiss(t, 0.16, 500, 0.4, null, 0.8, 200); this.thud(t + 0.12, 0.5, 130); this.wood(t + 0.13, 0.4, 200); }); }
+  // Somebody else's phone on a wooden bench.
+  buzz() { this.fxAt(t => { for (const d of [0, 0.32]) { for (let i = 0; i < 6; i++) this.note(150, t + d + i * 0.035, 0.03, 'sawtooth', 0.2); this.hiss(t + d, 0.22, 340, 0.3, null, 3); } }); }
+  crunch() { this.fxAt(t => { for (let i = 0; i < 5; i++) this.hiss(t + i * 0.075, 0.05, 1900 + R() * 1200, 0.5, null, 1.4); }); }
+  pick() { this.fxAt(t => { this.wood(t, 0.5, 240); this.note(440, t + 0.04, 0.22, 'triangle', 0.24, null, 660); }); }
+  mumble(n) { this.fxAt(t => { for (let i = 0; i < Math.min(9, 2 + n / 7); i++) this.note(430 + ((i * 7 + n) % 5) * 46, t + i * 0.085, 0.075, 'triangle', 0.15, null, 400 + ((i * 5 + n) % 4) * 60); }); }
+  scribble() { this.fxAt(t => { for (let i = 0; i < 9; i++) this.hiss(t + i * 0.055, 0.045, i % 2 ? 3300 : 2500, 0.2, null, 4); this.box(N(74), t + 0.55, 0.13); this.box(N(81), t + 0.66, 0.12); }); }
+  rip() { this.fxAt(t => { this.paper(t, 0.16, 0.36); this.wood(t + 0.12, 0.3, 380); }); }
+
   // ── the last post ────────────────────────────────────
   begin() { this.duck = 0.05; this.fxAt(t => { this.note(520, t, 0.7, 'triangle', 0.24, null, 190); this.hiss(t, 0.8, 1800, 0.3, null, 1.5, 240); }); }
   plead(n, of) { this.duck = Math.min(this.duck, 0.12); this.fxAt(t => { const k = 1 - n / of, f = 520 + 160 * k; [0, 0.13, 0.26].slice(0, 1 + Math.round(k * 2)).forEach((d, i) => this.note(f * (1 - i * 0.12), t + d, 0.16, 'triangle', 0.05 + 0.16 * k, null, f * (0.8 - i * 0.1))); this.note(N(50), t, 0.9, 'sine', 0.12); }); }
@@ -152,10 +183,26 @@ class Sound {
   letGo() { this.duck = 0; this.mood = null; this.fxAt(t => { this.note(660, t, 0.5, 'sine', 0.08, null, 330); this.down3(t + 0.9, 0.5, 0.15); this.warm(t + 2.4, 0.04, [50, 57, 62, 66, 69]); }); }
 
   // ── reveals: every one is its own little scene ───────
-  reveal(id, len) { this.duck = 0.12; this.fxAt(t => { const a = k => t + k * len, S = SCENES[id]; if (S) S(this, a, len); else this.down3(a(0.5)); }); }
+  reveal(id, len) { this.duck = 0.12; this.fxAt(t => { const a = k => t + k * len, S = SCENES[SAME[id] || id]; if (S) S(this, a, len); else this.down3(a(0.5)); }); }
 }
 const count = (n, fn) => { for (let i = 0; i < n; i++) fn(i, i / n); };
+const SAME = { date: 'dates', board: 'board', bench: 'bench', found: 'busted', 'b-comment': 'busted', calls: 'calls', photo: 'pier', mirror: 'peel', street: 'stop', hidden: 'cupboard', freeze: 'eye', 'b-freeze': 'eye', machine: 'wash', kitchens: 'kitchen', singer: 'mirror', upstreet: 'flats', drawer: 'wall', nobody: 'outside', sticker: 'note', pairs: 'down1', twins: 'gulls', 'b-behind': 'board' };
 const SCENES = {
+  // The tutorial and the new kinds of encounter.
+  dates: (s, a, l) => { s.paper(a(0.05), 0.2, 0.3); s.thud(a(0.18), 0.5, 140); count(7, i => { s.paper(a(0.34 + i * 0.05), 0.09, 0.24); s.wood(a(0.34 + i * 0.05), 0.24, 300 + i * 24); }); s.thud(a(0.72), 0.7, 110); s.down3(a(0.76), 0.22, 0.17); },
+  board: (s, a) => { s.wood(a(0.1), 0.4, 420); count(5, i => s.hiss(a(0.24 + i * 0.07), 0.07, 2400 + (i % 2) * 900, 0.24, null, 4)); s.note(330, a(0.62), 0.5, 'triangle', 0.18, null, 262); s.warm(a(0.68), 0.04); },
+  bench: (s, a, l) => { s.hiss(a(0), l * 0.8, 520, 0.2, null, 0.6, 900, 0.5); [0.14, 0.26, 0.38].forEach((k, i) => s.wood(a(k), 0.4, 190 + i * 12)); s.wood(a(0.56), 0.6, 260); s.note(150, a(0.62), 0.3, 'sawtooth', 0.12); s.note(150, a(0.7), 0.3, 'sawtooth', 0.12); s.down3(a(0.78), 0.26, 0.16); },
+  busted: (s, a) => { s.paper(a(0.06), 0.4, 0.4); s.thud(a(0.2), 0.6); count(16, (i, k) => s.wood(a(0.28 + k * 0.4), 0.26, 700 + R() * 500)); s.ding(); s.note(700, a(0.74), 0.4, 'triangle', 0.24, null, 340); s.note(320, a(0.86), 0.3, 'triangle', 0.2, null, 240); },
+  calls: (s, a) => { count(9, (i, k) => { const t = a(0.06 + 0.56 * (1 - Math.pow(1 - k, 1.6))); s.note(620, t, 0.09, 'triangle', 0.22); s.note(780, t + 0.09, 0.09, 'triangle', 0.2); }); count(5, i => s.box(N(JUNO[i]), a(0.7 + i * 0.05), 0.15)); },
+  peel: (s, a) => { [0.08, 0.2, 0.3, 0.38].forEach(k => { s.paper(a(k), 0.12, 0.34); s.note(300, a(k) + 0.08, 0.1, 'triangle', 0.22, null, 720); }); s.warm(a(0.5), 0.06, [50, 57, 62, 66, 69]); count(6, i => s.box(N([62, 66, 69, 74, 78, 81][i]), a(0.5 + i * 0.05), 0.2)); s.thud(a(0.5), 0.6, 110); },
+  cupboard: (s, a) => { s.creakOnce(); s.wood(a(0.24), 0.6, 220); count(7, (i, k) => { s.flop && s.thud(a(0.3 + k * 0.3), 0.36, 130 + i * 12); s.paper(a(0.3 + k * 0.3), 0.1, 0.22); }); s.down3(a(0.72), 0.24, 0.17); },
+  eye: (s, a, l) => { s.note(330, a(0), l * 0.5, 'sine', 0.2, null, 180); s.hiss(a(0.1), 0.8, 1400, 0.16, null, 1, 300); [0.4, 0.56].forEach(k => s.note(420, a(k), 0.4, 'triangle', 0.13, null, 300)); s.warm(a(0.62), 0.05, [50, 57, 62, 65, 69]); },
+  shake: (s, a) => { s.wood(a(0.04), 0.5, 700); s.warm(a(0.1), 0.05, [50, 57, 62, 65]); [0.2, 0.32].forEach(k => s.breath(294, a(k), 0.16)); s.thud(a(0.42), 0.6, 100); JUNO_ALL.slice(0, 7).forEach((n, i) => s.thumb(N(n - 12), a(0.46) + i * 0.3, 0.2)); s.warm(a(0.7), 0.06, [50, 57, 62, 66, 69]); },
+  chat: (s, a) => { count(12, (i, k) => s.hiss(a(0.03 + k * 0.24), 0.04, 2600 + R() * 2400, 0.4, null, 5)); s.wood(a(0.3), 0.7, 500); s.paper(a(0.34), 0.5, 0.3); s.thud(a(0.56), 0.7, 120); s.note(740, a(0.68), 0.5, 'triangle', 0.22, null, 300); count(3, i => s.note(N(JUNO[i]) * (1 - i * 0.02), a(0.76 + i * 0.07), 0.3, 'triangle', 0.12)); },
+  door: (s, a) => { [0.05, 0.1, 0.15, 0.32, 0.37, 0.42].forEach(k => s.wood(a(k), 0.75, 170)); s.creakOnce(); count(8, i => s.box(N(JUNO_ALL[i]), a(0.52) + i * 0.2, 0.15)); s.warm(a(0.52), 0.045); },
+  gulls: (s, a) => { count(8, (i, k) => { s.thud(a(0.04 + k * 0.3), 0.5, 130 + i * 10); s.wood(a(0.04 + k * 0.3) + 0.03, 0.3, 200); }); s.note(620, a(0.4), 0.3, 'triangle', 0.24, null, 900); s.warm(a(0.46), 0.06, [50, 57, 62, 66, 69]); JUNO_ALL.forEach((n, i) => s.box(N(n), a(0.48) + i * 0.24, 0.17)); },
+  outside: (s, a) => { s.wood(a(0.04), 0.5, 240); s.creakOnce(); s.warm(a(0.24), 0.06, [50, 57, 62, 66, 69]); count(5, i => s.bird(a(0.3 + i * 0.13), 0.1)); count(6, i => s.box(N([69, 74, 78, 81, 78, 74][i]), a(0.5 + i * 0.07), 0.13)); },
+  down1: (s, a) => { count(6, (i, k) => { s.wood(a(0.06 + k * 0.56), 0.7, 260 - i * 12); s.note(440 + i * 60, a(0.08 + k * 0.56), 0.3, 'sine', 0.12, null, 300 + i * 50); }); s.warm(a(0.68), 0.05, [50, 57, 62, 66, 69]); },
   stepout: (s, a) => { s.hiss(a(0.05), 0.7, 500, 0.2, null, 2, 1500, 0.8); s.paper(a(0.1), 0.6, 0.12); [0.4, 0.52, 0.64, 0.74].forEach((k, i) => s.thud(a(k), 0.45 + i * 0.12, 95 - i * 6)); s.warm(a(0.74), 0.045, [50, 57, 62, 65]); },
   drain: (s, a, l) => { s.note(880, a(0.03), l * 0.55, 'sine', 0.13, null, 130); s.hiss(a(0.03), l * 0.6, 1600, 0.13, null, 1.4, 260); count(14, (i, k) => s.note(700 + R() * 900, a(0.1 + k * 0.55), 0.07, 'sine', 0.1, null, 380)); s.down3(a(0.68), 0.22); },
   tear: (s, a, l) => { s.wood(a(0.03), 0.3); s.paper(a(0.12), l * 0.3, 0.42); s.hiss(a(0.12), l * 0.3, 900, 0.22, null, 0.8, 3800, 0.7); s.thud(a(0.43), 0.7); s.note(196, a(0.45), 1.6, 'triangle', 0.2, null, 193); s.note(207.6, a(0.45), 1.6, 'triangle', 0.13); s.warm(a(0.68), 0.04); },
