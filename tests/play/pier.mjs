@@ -8,6 +8,6 @@ export async function pier(R, see) {
   } return -1;
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [out = 'tests/out/pier', w = 412, h = 915] = process.argv.slice(2); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true }); const R = await open({ pier: true, w: +w, h: +h }); let n = 0; await sleep(400);
+  const [out = 'tests/out/pier', w = 412, h = 915] = process.argv.slice(2); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true }); const R = await open({ pier: true, w: +w, h: +h, dpr: +process.env.DPR || 1 }); let n = 0; await sleep(400);
   const secs = await pier(R, async s => { await sleep(330); await R.shot(`${out}/${String(++n).padStart(2, '0')}-${s.id}`); console.log(s.id.padEnd(8), s.line, s.tip ? '[' + s.tip + ']' : ''); }); await sleep(1500); await R.shot(`${out}/99-after`); console.log('took', secs, 'errors', R.errors.length); await R.close();
 }
