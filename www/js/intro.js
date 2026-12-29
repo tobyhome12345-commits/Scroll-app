@@ -43,7 +43,7 @@ export class Intro {
   move(p) { this.v.at = p; }
   up() { if (!this.held) return; this.held = false; const s = this.step, p = this.v.at; if (s.drag && Math.hypot(p[0] - s.drag.to[0], p[1] - s.drag.to[1]) < 96) { this.v.at = null; this.v.stuck = 1; sound.stick(1); haptics.thud(0.7, 40); this.finish(); } else { this.v.at = null; sound.boing(); } }
   frame(dt) {
-    this.t += dt; const v = this.v; v.k = this.t; v.hit = Math.max(0, (v.hit || 0) - dt * 2.4); if (v.done) v.doneT += dt; if (this.wait > 0) { this.wait -= dt; if (this.wait <= 0) this.talk(); } else if (this.speaking > 0) { this.speaking -= dt; if (this.speaking <= 0) { this.v.say = 0; this.talk(); } }
+    if (this.over) return this.scene.frame(dt, 15); this.t += dt; const v = this.v; v.k = this.t; v.hit = Math.max(0, (v.hit || 0) - dt * 2.4); if (v.done) v.doneT += dt; if (this.wait > 0) { this.wait -= dt; if (this.wait <= 0) this.talk(); } else if (this.speaking > 0) { this.speaking -= dt; if (this.speaking <= 0) { this.v.say = 0; this.talk(); } }
     if (this.ready && this.step.id === 'phone' && Math.floor(this.t / 1.4) !== this.bz) { this.bz = Math.floor(this.t / 1.4); sound.buzz(); haptics.send([200, 120, 200], [.5, 0, .5]); }
     if (!this.can && !this.lines.length && !this.speaking && !this.fin && !this.ready) this.finish(); this.scene.frame(dt, this.held ? 30 : 15);
   }

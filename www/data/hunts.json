@@ -49,13 +49,13 @@
      "spots": [
       [
        200,
-       710,
-       105
+       660,
+       108
       ],
       [
        200,
-       830,
-       95
+       750,
+       112
       ]
      ],
      "why": "a shadow! somebody’s standing there"
@@ -72,13 +72,13 @@
      "spots": [
       [
        150,
-       720,
-       105
+       670,
+       108
       ],
       [
        150,
-       840,
-       95
+       750,
+       112
       ]
      ],
      "why": "a shadow! somebody’s standing there"
@@ -97,13 +97,13 @@
      "spots": [
       [
        130,
-       718,
-       76
+       682,
+       78
       ],
       [
        130,
-       805,
-       68
+       747,
+       81
       ]
      ],
      "why": "a shadow! somebody’s standing there"
@@ -120,13 +120,13 @@
      "spots": [
       [
        282,
-       721,
-       74
+       686,
+       76
       ],
       [
        282,
-       805,
-       66
+       749,
+       78
       ]
      ],
      "why": "a shadow! somebody’s standing there",
@@ -146,13 +146,13 @@
      "spots": [
       [
        318,
-       711,
-       52
+       686,
+       54
       ],
       [
        318,
-       771,
-       48
+       731,
+       56
       ]
      ],
      "why": "a shadow! somebody’s standing there"
@@ -169,13 +169,13 @@
      "spots": [
       [
        92,
-       720,
-       55
+       694,
+       56
       ],
       [
        92,
-       783,
-       49
+       741,
+       58
       ]
      ],
      "why": "a shadow! somebody’s standing there",
@@ -195,13 +195,13 @@
      "spots": [
       [
        74,
-       677,
-       38
+       659,
+       39
       ],
       [
        74,
-       720,
-       34
+       692,
+       40
       ]
      ],
      "why": "a shadow! somebody’s standing there",
@@ -228,13 +228,13 @@
      "spots": [
       [
        330,
-       693,
-       38
+       675,
+       39
       ],
       [
        330,
-       736,
-       34
+       708,
+       40
       ]
      ],
      "why": "a shadow! somebody’s standing there",
@@ -642,24 +642,6 @@
     ]
    }
   },
-  "booth": {
-   "all": {
-    "art": {
-     "fair": 1
-    },
-    "caption": "four days, four photos!!",
-    "comments": [
-     [
-      "bigkev88",
-      "great smile"
-     ],
-     [
-      "juno.and.co",
-      "so me!"
-     ]
-    ]
-   }
-  },
   "park": {
    "all": {
     "art": {
@@ -682,34 +664,6 @@
     ]
    }
   },
-  "lost": {
-   "all": {
-    "art": {
-     "fair": 1
-    },
-    "caption": "One hoodie. Handed in on Tuesday. Don’t ask me, I only drive.",
-    "comments": [
-     [
-      "spin.cycle",
-      "oh thank goodness"
-     ],
-     [
-      "bigkev88",
-      "any socks"
-     ]
-    ]
-   }
-  },
-  "myroom": {
-   "all": {
-    "free": "that’s a friend. they know you can see them."
-   }
-  },
-  "drawer": {
-   "all": {
-    "free": "oops. yes. that one’s wrong all over."
-   }
-  },
   "empty": {
    "all": {
     "free": "that’s only them. they’ve got a ticket."
@@ -720,55 +674,9 @@
     "free": "it’s ALL wrong. it’s him."
    }
   },
-  "x-mo": {
-   "all": {
-    "free": "it’s ALL wrong. it’s him."
-   }
-  },
   "mo-bait": {
    "all": {
     "free": "it’s ALL wrong. it’s him."
-   }
-  },
-  "bakery": {
-   "all": {
-    "odd": [
-     {
-      "at": [
-       308,
-       125,
-       80
-      ],
-      "say": "it’s always bread tomorrow."
-     }
-    ]
-   },
-   "hard": {
-    "art": {
-     "quirk": "nepo"
-    },
-    "odd": [
-     {
-      "at": [
-       100,
-       184,
-       48
-      ],
-      "say": "weird, not wrong: that’s how a sign looks from the inside."
-     }
-    ]
-   },
-   "death": {
-    "comments": [
-     [
-      "more.",
-      "that sign’s BACKWARDS! hold it!"
-     ],
-     [
-      "bigkev88",
-      "BREAD"
-     ]
-    ]
    }
   },
   "tug": {
@@ -806,24 +714,6 @@
      [
       "more.",
       "a moon! in the DAY! hold it!"
-     ]
-    ]
-   }
-  },
-  "rain": {
-   "death": {
-    "comments": [
-     [
-      "rosalind.k",
-      "still a plaster on your left cheek. three years on"
-     ],
-     [
-      "juno.and.co",
-      "so cosy!"
-     ],
-     [
-      "tim.tam.tom",
-      "is it always ten past four at yours"
      ]
     ]
    }
@@ -1008,47 +898,6 @@
     ]
    }
   },
-  "jigsaw": {
-   "all": {
-    "comments": [
-     [
-      "mrs_okafor",
-      "Is that Lantern Street?"
-     ],
-     [
-      "soup.official",
-      "(he is lying on one)"
-     ]
-    ],
-    "odd": [
-     {
-      "at": [
-       230,
-       635,
-       60
-      ],
-      "say": "weird, not wrong: the last piece is under the cat."
-     },
-     {
-      "at": [
-       36,
-       505,
-       40
-      ],
-      "say": "weird, not wrong: that one’s from a different jigsaw."
-     },
-     {
-      "at": [
-       355,
-       734,
-       40
-      ],
-      "say": "weird, not wrong: that one’s from a different jigsaw."
-     }
-    ],
-    "caption": "Finished it! All but one. It’s always one. love Nana Bo"
-   }
-  },
   "queue": {
    "all": {
     "odd": [
@@ -1074,74 +923,6 @@
        48
       ],
       "say": "weird, not wrong: that’s how a sign looks from the inside."
-     }
-    ]
-   }
-  },
-  "beam": {
-   "all": {
-    "odd": [
-     {
-      "at": [
-       312,
-       625,
-       60
-      ],
-      "say": "weird, not wrong: they sleep on one leg."
-     }
-    ]
-   },
-   "death": {
-    "art": {
-     "quirk": "satellite"
-    },
-    "odd": [
-     {
-      "at": [
-       200,
-       176,
-       230
-      ],
-      "say": "weird, not wrong: that’s a satellite. they really do that."
-     }
-    ],
-    "comments": [
-     [
-      "more.",
-      "that star MOVED! hold it!"
-     ],
-     [
-      "nightowl_ines",
-      "one more minute of this then bed"
-     ]
-    ]
-   }
-  },
-  "trap": {
-   "all": {
-    "odd": [
-     {
-      "at": [
-       280,
-       652,
-       70
-      ],
-      "say": "weird, not wrong: that’s how they work."
-     }
-    ]
-   },
-   "hard": {
-    "art": {
-     "quirk": "daymoon"
-    },
-    "odd": [
-     {
-      "at": [
-       300,
-       144,
-       36
-      ],
-      "say": "weird, not wrong: the moon comes out in the day all the time."
      }
     ]
    }
@@ -1223,39 +1004,6 @@
   "stars": {
    "all": {
     "free": "weird, not wrong: they’ve always been there."
-   }
-  },
-  "gulls": {
-   "all": {
-    "odd": [
-     {
-      "at": [
-       250,
-       440,
-       60
-      ],
-      "say": "weird, not wrong: he earned that chip."
-     }
-    ]
-   }
-  },
-  "garden": {
-   "all": {
-    "odd": [
-     {
-      "at": [
-       224,
-       625,
-       60
-      ],
-      "say": "weird, not wrong: best place for it."
-     }
-    ]
-   }
-  },
-  "door": {
-   "all": {
-    "free": "he’d like to go out now, please."
    }
   },
   "shut": {

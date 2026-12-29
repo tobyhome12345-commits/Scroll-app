@@ -1,6 +1,0 @@
-// Pictures of a whole panic: node tests/play/panic.mjs beatId [form]
-import { open, sleep } from './robot.mjs';
-const id = process.argv[2], R = await open({ dpr: 1, level: 'next-week', tweaks: { stay: { tensionTime: 1.2 } } }); await sleep(300);
-await R.page.evaluate(id => { const g = game, L = g.level, b = L.beats.findIndex(b => b.id === id), a = L.acts.findIndex(a => JSON.stringify(a.slots).includes('"!' + id + '"')), i = g.scroller.index; g.feed.redecideAfter(i); g.feed.entries.splice(i + 1, 99, { id: L.beats[b].forms[0], kind: 'secret', beat: b, live: true, plan: 0, act: a, day: L.acts[a].days[3], u: JSON.parse(JSON.stringify(g.feed.at)) }); g.feed.count++; g.scroller.go(i + 1); }, id);
-const t = setTimeout(() => { console.log('too slow'); process.exit(1); }, 52000); await R.until(() => game.stay.state === 'panic'); let k = 0, last = 0; const t0 = Date.now(); const names = [];
-const r = await R.fight({ onTick: async s => { const now = Date.now(); if (now - last > 2300) { last = now; const n = `p-${id}-${k++}`; names.push(n); await R.shot(n); } } }); console.log(id, r, ((Date.now() - t0) / 1000).toFixed(1) + 's', names.length, R.errors); for (let i = 0; i < 6; i++) { await R.shot(`r-${id}-${i}`); await sleep(700); } clearTimeout(t); await R.close();

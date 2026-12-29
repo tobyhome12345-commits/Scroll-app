@@ -21,7 +21,7 @@ const faces = who => { const row = el('div', { className: 'who' }); for (const [
 // One of the endings: a picture, a few lines, tap to go on, then who got out.
 export class Ending {
   constructor(def, done, mode, born) {
-    const R = this.root = $('#cut'); R.innerHTML = ''; R.className = 'on'; this.def = def; this.done = done; this.t = 0; this.n = -1; this.scene = new Scene(R, { scene: def.scene }); this.scene.v = { k: 0 }; this.h = el('h1', { textContent: def.title }); this.p = el('p'); R.append(this.h, this.p); if (mode) R.append(badge(mode)); this.at = 1.6;
+    const R = this.root = $('#cut'); R.innerHTML = ''; R.className = 'native on'; this.def = def; this.done = done; this.t = 0; this.n = -1; this.scene = new Scene(R, { scene: def.scene }); this.scene.v = { k: 0 }; this.h = el('h1', { textContent: def.title }); this.p = el('p'); R.append(this.h, this.p); if (mode) R.append(badge(mode)); this.at = 1.6;
     this.lines = def.lines.map(l => words(l, born, 7)); this.steps = this.lines.length + (def.who ? 1 : 0); R.onclick = () => { if (this.n < 0 || this.t > this.at - 1.2) this.next(); };
   }
   next() {
@@ -31,7 +31,7 @@ export class Ending {
   }
   sum() { const w = this.def.who, n = w.you + w.shadow + w.juno; return n > 2 ? 'Everybody got out.' : w.juno ? 'The shadow is still in there. There’s a way to save everybody…' : 'Juno is still in there. There’s a way to save everybody…'; }
   frame(dt) { this.t += dt; this.scene.v.k = Math.min(1, this.t / 9); this.scene.v.grip = null; this.scene.frame(dt); if (this.n < 0 && this.t > this.at) this.next(); }
-  end() { this.scene.end(); this.who = null; this.root.className = ''; this.root.innerHTML = ''; }
+  end() { this.scene.end(); this.who = null; this.root.className = 'native'; this.root.innerHTML = ''; }
 }
 
 // The big clues. The ones that got away stay blank, with a hint.

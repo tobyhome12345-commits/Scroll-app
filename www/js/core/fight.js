@@ -38,7 +38,7 @@ export function buildFight(f, rules, memory = {}, n = 0) {
     return q;
   });
   // Death Wish: it says you've won. You haven't.
-  if (rules && rules.chain && f.axis !== 'x') { const t = choose(tricks, memory, used, n + 1); plan = plan.concat([{ time: 1.7, pull: 0.3, lull: LULLS[n % LULLS.length] }, { time: 6.5, pull: 1, distraction: t, text: say(t) }]); }
+  if (rules && rules.chain && f.axis !== 'x') { const t = tricks.length && choose(tricks, memory, used, n + 1); plan = plan.concat([{ time: 1.7, pull: 0.3, lull: LULLS[n % LULLS.length] }, t ? { time: 6.5, pull: 1, distraction: t, text: say(t) } : { time: 3.2, pull: 1.05 }]); }
   return [plan, bored];
 }
 export const tricksIn = plan => [...new Set(plan.flatMap(p => [].concat(p.distraction || [])))];

@@ -114,6 +114,9 @@ export const solve = {
   },
 };
 
+// Have a go, then give the game a moment to notice.
+export async function attempt(R, name, o = {}) { try { await solve[name](R, o); } catch (e) { if (!/null|undefined/.test(e.message)) throw e; } for (let i = 0; i < 30; i++) { if (await R.peek(() => !game.play || game.play.done || !(game.play.fin || game.play.wins || game.play.got && !['Hold', 'Behind', 'Steer'].includes(game.play.constructor.name)))) break; await sleep(60); } }
+
 // Play on until something says stop. style: 'good' | 'mixed' (loses some) | 'bad' (walks past everything it can)
 // see: {post(s), before(s), during(s), after(s), card(s)} are for taking pictures.
 export async function playOn(R, { style = 'good', dwell = 500, see = {}, stop, maxMs = 900000, rand = Math.random, like = 0.2, minStay = {} } = {}) {
@@ -125,8 +128,8 @@ export async function playOn(R, { style = 'good', dwell = 500, see = {}, stop, m
     if (s.kind === 'card') { await sleep(dwell + 500); if (see.card) await see.card(s); await R.swipe(); await sleep(60); continue; }
     if (s.play) {
       const must = await R.peek(() => !!(game.feed.enc(game.entry) || {}).must), fail = !must && (style === 'bad' || style === 'mixed' && rand() < 0.35) && s.play !== 'Tag'; if (see.before) await see.before(s);
-      if (fail && !['Chase', 'Steer'].includes(s.play)) { trail[trail.length - 1].skipped = true; await sleep(dwell); if (await R.peek(() => game.play && game.play.locked)) { await solve[s.play](R); } else { await R.swipe(); await R.settled(); } }
-      else { const during = see.during && (x => see.during(s, x)); await solve[s.play](R, { during }); }
+      if (fail && !['Chase', 'Steer'].includes(s.play)) { trail[trail.length - 1].skipped = true; await sleep(dwell); if (await R.peek(() => game.play && game.play.locked)) { await attempt(R, s.play); } else { await R.swipe(); await R.settled(); } }
+      else { const during = see.during && (x => see.during(s, x)); await attempt(R, s.play, { during }); }
       const t1 = performance.now(); while (performance.now() - t1 < 14000) { const n = await R.s(); if (n.ended || !['turn', 'reveal', 'truth'].includes(n.state)) break; if (see.reveal) await see.reveal(n); await sleep(120); } const n = await R.s(); if (n.revealed) { if (see.after) await see.after(n); await sleep(dwell * 0.6); }
       continue;
     }
