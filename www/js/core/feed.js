@@ -24,6 +24,11 @@ export class Feed {
     else this.gapLeft = this.beatGap();
   }
 
+  // The easy tutorial has no searching in it, so no strikes either.
+  get mode() { return 'easy'; }
+  get strikes() { return 0; }
+  setMode() {} refill() {} met() {} hunted() { return false; }
+
   get done() { return this.beat >= this.level.beats.length; }
   get currentBeat() { return this.level.beats[this.beat] || null; }
   liveIndex() { return this.entries.findIndex(e => e.live && !e.practice); }

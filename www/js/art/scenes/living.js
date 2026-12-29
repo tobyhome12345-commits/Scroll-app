@@ -2,6 +2,7 @@
 import { lerp, rnd, seg, ease, poly, W, H, TAU } from '../ink.js';
 import { nana, soup, hand, shadow } from '../cast.js';
 import { steam, lamp, windowBox, roofs, sign, cloud, mug, phone, clock } from '../props.js';
+import { there, faded } from '../odd.js';
 const S = Math.sin;
 
 function room(P, o) {
@@ -14,7 +15,7 @@ function room(P, o) {
   // Family photos. Everyone's on this wall somewhere.
   const frame = (x, y, w, h, fn) => { P.dark(`${x + 5},${y + 6}! ${x + w + 6},${y + 6}! ${x + w + 6},${y + h + 7}! ${x + 5},${y + h + 7}!`, 0.25); P.shape(`${x},${y}! ${x + w},${y}! ${x + w},${y + h}! ${x},${y + h}!`, 'gold', { ink: 3 }); const d = `${x + 7},${y + 7}! ${x + w - 7},${y + 7}! ${x + w - 7},${y + h - 7}! ${x + 7},${y + h - 7}!`; P.shape(d, C.t('sage', 0.3), { ink: 2 }); P.clip(d, fn); };
   frame(186, 132, 62, 74, () => { P.shape('190,214! 198,184 236,184 246,214!', C.skinP, { ink: 2 }); P.oval(217, 170, 14, 16, C.skinP, { ink: 2 }); P.shape('198,174 217,170 236,174 226,180 208,180', C.t('stone', 0.3), { ink: 1.8 }); P.shape('203,158 206,146 228,146 232,158', 'cream', { ink: 1.8 }); });
-  frame(262, 118, 54, 54, () => { P.shape('270,176! 276,156 304,156 310,176!', 'cream', { ink: 1.8 }); P.at(290, 150, 0.36, 0, () => P.shape('-40,-10 -42,-44! -20,-34 20,-34 42,-44! 42,-8 0,16', 'cream', { ink: 5 })); P.flat('291,136 306,132 305,152 292,152', 'red'); P.dot(283, 147, 1.7, 'ink'); P.dot(297, 147, 1.7, 'ink'); });
+  frame(262, 118, 54, 54, () => { if (o.odd === 'patch') { P.g.translate(578, 0); P.g.scale(-1, 1); } P.shape('270,176! 276,156 304,156 310,176!', 'cream', { ink: 1.8 }); P.at(290, 150, 0.36, 0, () => P.shape('-40,-10 -42,-44! -20,-34 20,-34 42,-44! 42,-8 0,16', 'cream', { ink: 5 })); P.flat('291,136 306,132 305,152 292,152', 'red'); P.dot(283, 147, 1.7, 'ink'); P.dot(297, 147, 1.7, 'ink'); });
   frame(196, 220, 48, 58, () => { P.flat('190,250! 250,250! 250,290! 190,290!', 'gold'); P.shape('206,262 206,238 220,230 234,238 234,262', 'ink', { ink: 0 }); P.oval(220, 246, 9, 11, C.skinJ, { ink: 1.6 }); P.flat('209,238! 231,238! 231,243! 209,243!', 'ink'); });
   P.at(o.lampX || 352, 0, 1, 0, () => { P.limb([0, 560, 0, 230], [7, 7], 'gold', { ink: 2.8 }); P.shape('-26,566 -20,554 20,554 26,566', 'gold', { shade: 3 }); if (night) P.light('-34,232! 34,232! 150,560! -170,560!', 0.26, C.t('gold', 0.6)); P.shape('-40,236! -26,176! 26,176! 40,236!', C.t('gold', 0.25), { shade: 8, ink: 3.6 }); for (const k of [-20, 0, 20]) P.stroke([k * 0.8, 178, k * 1.5, 234], 1.8, C.t('gold', -0.25)); P.stroke('16,238 16,262', 1.8); P.dot(16, 264, 3.2, 'red'); });
 }
@@ -30,7 +31,7 @@ export default {
     bg(P, o) { room(P, o); chair(P); },
     live(P, t, v, o) {
       const C = P.C, tug = o.knot ? Math.pow(Math.max(0, S(t * 2.2)), 3) : 0;
-      if (o.who && !v.hide) P.clip('150,100! 420,100! 420,452! 150,452!', () => shadow(P, 262, 470, 0.86, { t, wake: v.wake || 0, wave: v.reach || 0, solid: 0.4 + 0.42 * (v.wake || 0), stretch: 1.06 }));
+      const hi = there(o, v); if (hi) P.clip('150,100! 420,100! 420,452! 150,452!', () => faded(P, hi, () => shadow(P, 262, 470, 0.86, { t, wake: v.wake || 0, wave: v.reach || 0, solid: 0.4 + 0.42 * (v.wake || 0), stretch: 1.06 })));
       if (o.who) { chair(P); }
       nana(P, 192, 500, 1.02, { t, mood: o.knot ? 'flat' : 'smile', look: o.knot ? [2, 4] : [0, 3], armsFront: () => { for (const s of [-1, 1]) P.limb([s * 74, 62, s * 84, 108, s * (52 + tug * 14), 120], [44, 38, 30], 'teal', { shade: 7 }); } });
       arms(P);

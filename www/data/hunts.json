@@ -1,0 +1,2564 @@
+{
+ "hunts": {
+  "stop": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "Nobody ever waits at the 47 stop. I slow down anyway.",
+    "comments": [
+     [
+      "tim.tam.tom",
+      "you never know"
+     ],
+     [
+      "mrs_okafor",
+      "That is very kind of you."
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "puddle"
+     },
+     "spots": [
+      [
+       172,
+       566,
+       46
+      ]
+     ],
+     "why": "nobody at the stop. so who’s that in the puddle?"
+    },
+    {
+     "art": {
+      "odd": "breath"
+     },
+     "spots": [
+      [
+       134,
+       378,
+       36
+      ]
+     ],
+     "why": "you need somebody there to breathe on the glass.",
+     "caption": "Same stop. Still nobody. Still slowing down."
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "sign"
+     },
+     "spots": [
+      [
+       351,
+       238,
+       30
+      ]
+     ],
+     "why": "it’s the 47. it’s always been the 47.",
+     "caption": "Nobody ever waits at my stop. I slow down anyway.",
+     "comments": [
+      [
+       "bigkev88",
+       "what number is it again"
+      ],
+      [
+       "tim.tam.tom",
+       "read her name"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "advert"
+     },
+     "spots": [
+      [
+       275,
+       580,
+       42
+      ]
+     ],
+     "why": "reflections go upside down. that arrow didn’t.",
+     "caption": "Same stop. Still nobody. Puddles are nice."
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "wiper"
+     },
+     "spots": [
+      [
+       235,
+       390,
+       70,
+       200
+      ]
+     ],
+     "why": "every time the wiper goes past, somebody’s there.",
+     "comments": [
+      [
+       "more.",
+       "nice empty bus stop!"
+      ],
+      [
+       "tim.tam.tom",
+       "you never know"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "uprain"
+     },
+     "spots": [
+      [
+       135,
+       350,
+       84,
+       240
+      ]
+     ],
+     "why": "the rain in the shelter is falling up.",
+     "caption": "Same stop. Still nobody. Terrible weather.",
+     "comments": [
+      [
+       "more.",
+       "the sign is wrong! hold the sign!"
+      ],
+      [
+       "mrs_okafor",
+       "That is very kind of you."
+      ]
+     ]
+    }
+   ]
+  },
+  "wash": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "Machine 4 has been going since Tuesday. Whose is this?",
+    "comments": [
+     [
+      "bigkev88",
+      "lost a sock in there in march"
+     ],
+     [
+      "tim.tam.tom",
+      "not mine. mine are inside out"
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "ghost"
+     },
+     "spots": [
+      [
+       76,
+       307,
+       50
+      ]
+     ],
+     "why": "out of order. and full of washing. and spinning."
+    },
+    {
+     "art": {
+      "odd": "ceiling"
+     },
+     "spots": [
+      [
+       324,
+       292,
+       46
+      ]
+     ],
+     "why": "the bubbles are sitting on the ceiling.",
+     "caption": "Still going. Still nobody’s."
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "timer"
+     },
+     "spots": [
+      [
+       357,
+       227,
+       30
+      ]
+     ],
+     "why": "there’s no such time as 4:70."
+    },
+    {
+     "art": {
+      "odd": "light"
+     },
+     "spots": [
+      [
+       290,
+       705,
+       46
+      ],
+      [
+       335,
+       688,
+       38
+      ]
+     ],
+     "why": "every shadow goes right. the pigeon’s goes left.",
+     "caption": "Still going. Still nobody’s. Pigeon’s no help."
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "hood"
+     },
+     "spots": [
+      [
+       262,
+       522,
+       60
+      ]
+     ],
+     "why": "that isn’t washing.",
+     "comments": [
+      [
+       "more.",
+       "just socks!!"
+      ],
+      [
+       "bigkev88",
+       "lost a sock in there in march"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "help"
+     },
+     "spots": [
+      [
+       310,
+       407,
+       42
+      ]
+     ],
+     "why": "the timer said HELP.",
+     "caption": "Still going. Still nobody’s.",
+     "comments": [
+      [
+       "tim.tam.tom",
+       "what does it say"
+      ],
+      [
+       "more.",
+       "it says 4:10! it always says 4:10!"
+      ]
+     ]
+    }
+   ]
+  },
+  "pier": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "best day ever!! boots on, sun out",
+    "comments": [
+     [
+      "juno.and.co",
+      "so sunny!"
+     ],
+     [
+      "bigkev88",
+      "nice boots"
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "bareground"
+     },
+     "spots": [
+      [
+       206,
+       560,
+       180,
+       320
+      ],
+      [
+       120,
+       650,
+       70
+      ]
+     ],
+     "why": "everything in the sun has a shadow. she doesn’t."
+    },
+    {
+     "art": {
+      "odd": "puddle"
+     },
+     "spots": [
+      [
+       92,
+       712,
+       60
+      ]
+     ],
+     "why": "it’s raining. but only in the puddle.",
+     "caption": "best day ever!! again!!"
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "sunward"
+     },
+     "spots": [
+      [
+       318,
+       655,
+       62
+      ],
+      [
+       206,
+       690,
+       70
+      ]
+     ],
+     "why": "her shadow’s pointing at the sun."
+    },
+    {
+     "art": {
+      "odd": "lighthouse"
+     },
+     "spots": [
+      [
+       52,
+       452,
+       46
+      ]
+     ],
+     "why": "that isn’t a lighthouse’s reflection.",
+     "caption": "best day ever!! again!! hi lighthouse!!"
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "cheek"
+     },
+     "spots": [
+      [
+       182,
+       408,
+       30
+      ],
+      [
+       206,
+       400,
+       46
+      ]
+     ],
+     "why": "that plaster’s always been on the other cheek.",
+     "comments": [
+      [
+       "juno.and.co",
+       "so sunny!"
+      ],
+      [
+       "more.",
+       "nothing to see! lovely boots!"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "behind"
+     },
+     "spots": [
+      [
+       310,
+       178,
+       62
+      ]
+     ],
+     "why": "a cloud can’t go behind the sun.",
+     "caption": "best day ever!! again!!",
+     "comments": [
+      [
+       "more.",
+       "the shadow’s wrong! hold her shadow!"
+      ],
+      [
+       "bigkev88",
+       "nice boots"
+      ]
+     ]
+    }
+   ]
+  },
+  "kitchen": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "sunny day, red mug, no plans",
+    "comments": [
+     [
+      "juno.and.co",
+      "so cosy!"
+     ],
+     [
+      "bigkev88",
+      "can i have a biscuit"
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "pane"
+     },
+     "spots": [
+      [
+       176,
+       268,
+       104,
+       136
+      ]
+     ],
+     "why": "raining in one window. sunny in the other three."
+    },
+    {
+     "art": {
+      "odd": "third"
+     },
+     "spots": [
+      [
+       75,
+       650,
+       56
+      ]
+     ],
+     "why": "two hands on the mug. so whose is that one?",
+     "caption": "red mug, no plans, sunny day"
+    }
+   ],
+   "hard": [
+    {
+     "art": {},
+     "spots": [
+      [
+       66,
+       158,
+       40
+      ]
+     ],
+     "why": "she said three o’clock. it’s ten past four.",
+     "caption": "three o’clock exactly!! biscuit time!!",
+     "comments": [
+      [
+       "juno.and.co",
+       "so punctual!"
+      ],
+      [
+       "bigkev88",
+       "can i have a biscuit"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "chimney"
+     },
+     "spots": [
+      [
+       229,
+       250,
+       44,
+       150
+      ]
+     ],
+     "why": "that chimney’s outside. so why is it in front of the window?",
+     "caption": "red mug, no plans, sunny day"
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "bite"
+     },
+     "spots": [
+      [
+       345,
+       660,
+       30
+      ]
+     ],
+     "why": "somebody’s had a bite.",
+     "caption": "sunny day, red mug, haven’t touched the biscuits",
+     "comments": [
+      [
+       "more.",
+       "the clock’s wrong! hold the clock!"
+      ],
+      [
+       "juno.and.co",
+       "so cosy!"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "gerald"
+     },
+     "spots": [
+      [
+       300,
+       326,
+       34
+      ]
+     ],
+     "why": "gerald blinked.",
+     "caption": "red mug, no plans, sunny day",
+     "comments": [
+      [
+       "more.",
+       "plants are just plants :)"
+      ],
+      [
+       "bigkev88",
+       "can i have a biscuit"
+      ]
+     ]
+    }
+   ]
+  },
+  "moons": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "mood": "night",
+    "caption": "Clear night. Couldn’t sleep. Lovely moon.",
+    "comments": [
+     [
+      "nightowl_ines",
+      "gorgeous"
+     ],
+     [
+      "mrs_okafor",
+      "Try warm milk, dear."
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "low"
+     },
+     "spots": [
+      [
+       318,
+       385,
+       40
+      ]
+     ],
+     "why": "there’s a moon up there already."
+    },
+    {
+     "art": {
+      "odd": "tails"
+     },
+     "spots": [
+      [
+       46,
+       620,
+       34
+      ],
+      [
+       163,
+       620,
+       30
+      ]
+     ],
+     "why": "one cat. two tails.",
+     "caption": "Still can’t sleep. The cat can’t either."
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "twoshadows"
+     },
+     "spots": [
+      [
+       285,
+       712,
+       60
+      ],
+      [
+       370,
+       712,
+       46
+      ]
+     ],
+     "why": "one chimney, one moon, two shadows."
+    },
+    {
+     "art": {
+      "odd": "star"
+     },
+     "spots": [
+      [
+       136,
+       192,
+       40
+      ]
+     ],
+     "why": "that part of the moon’s still there. you can’t see a star through it.",
+     "caption": "Still can’t sleep. Thinner moon tonight."
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "behind"
+     },
+     "spots": [
+      [
+       122,
+       208,
+       60
+      ]
+     ],
+     "why": "the cloud went behind the moon.",
+     "comments": [
+      [
+       "more.",
+       "one cat! one tail! all fine!"
+      ],
+      [
+       "nightowl_ines",
+       "gorgeous"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "lit"
+     },
+     "spots": [
+      [
+       205,
+       325,
+       26
+      ]
+     ],
+     "why": "a window. with no house round it.",
+     "caption": "Still can’t sleep. Lots of us up, by the look of it.",
+     "comments": [
+      [
+       "nightowl_ines",
+       "so many lights on"
+      ],
+      [
+       "more.",
+       "count the chimneys! something’s up with the chimneys!"
+      ]
+     ]
+    }
+   ]
+  },
+  "flour": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "Flour gets everywhere. It’s that sort of job.",
+    "comments": [
+     [
+      "bigkev88",
+      "BREAD"
+     ],
+     [
+      "mrs_okafor",
+      "I’ll have two, Mr Pell."
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "you"
+     },
+     "spots": [
+      [
+       308,
+       125,
+       170,
+       66
+      ]
+     ],
+     "why": "tomorrow: YOU."
+    },
+    {
+     "art": {
+      "odd": "steps"
+     },
+     "spots": [
+      [
+       52,
+       512,
+       80,
+       180
+      ]
+     ],
+     "why": "floury footprints. straight up the wall.",
+     "caption": "Wiped the counter. Forgot the rest."
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "float"
+     },
+     "spots": [
+      [
+       297,
+       272,
+       46
+      ]
+     ],
+     "why": "there’s no shelf under that loaf."
+    },
+    {
+     "art": {
+      "odd": "backwards"
+     },
+     "spots": [
+      [
+       354,
+       662,
+       48
+      ]
+     ],
+     "why": "the bag says FLOUR backwards. everything else reads fine.",
+     "caption": "Wiped the counter. Good as new."
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "writes"
+     },
+     "spots": [
+      [
+       176,
+       652,
+       72
+      ]
+     ],
+     "why": "somebody keeps writing in the flour.",
+     "comments": [
+      [
+       "more.",
+       "a loaf’s missing! hold the shelf!"
+      ],
+      [
+       "bigkev88",
+       "BREAD"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "breath"
+     },
+     "spots": [
+      [
+       354,
+       655,
+       52
+      ]
+     ],
+     "why": "the flour’s breathing.",
+     "caption": "Wiped the counter. Good as new.",
+     "comments": [
+      [
+       "more.",
+       "perfectly normal bread shop!"
+      ],
+      [
+       "mrs_okafor",
+       "I’ll have two, Mr Pell."
+      ]
+     ]
+    }
+   ]
+  },
+  "pancakes": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "pancake tower!! come over!!",
+    "comments": [
+     [
+      "juno.and.co",
+      "so yummy!"
+     ],
+     [
+      "bigkev88",
+      "on my way"
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "finger"
+     },
+     "spots": [
+      [
+       40,
+       462,
+       46
+      ]
+     ],
+     "why": "count her fingers. six."
+    },
+    {
+     "art": {
+      "odd": "hover"
+     },
+     "spots": [
+      [
+       284,
+       672,
+       150,
+       50
+      ],
+      [
+       284,
+       630,
+       60
+      ]
+     ],
+     "why": "the pancakes aren’t touching the plate.",
+     "caption": "another pancake tower!!"
+    }
+   ],
+   "hard": [
+    {
+     "art": {},
+     "spots": [
+      [
+       284,
+       650,
+       70
+      ]
+     ],
+     "why": "she said seven. there are six.",
+     "caption": "seven pancakes high!! (not counting the one in the air)",
+     "comments": [
+      [
+       "bigkev88",
+       "on my way"
+      ],
+      [
+       "pell.bakes",
+       "Counted them. Lovely."
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "syrup"
+     },
+     "spots": [
+      [
+       284,
+       615,
+       60
+      ]
+     ],
+     "why": "syrup doesn’t run up.",
+     "caption": "another pancake tower!! extra sticky!!"
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "mug"
+     },
+     "spots": [
+      [
+       70,
+       297,
+       34
+      ]
+     ],
+     "why": "one red mug, she said. there’s another on the hook.",
+     "caption": "only one red mug in this house and it’s MINE",
+     "comments": [
+      [
+       "more.",
+       "six fingers! hold her hand!"
+      ],
+      [
+       "juno.and.co",
+       "so yummy!"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "backwards"
+     },
+     "spots": [
+      [
+       66,
+       158,
+       40
+      ]
+     ],
+     "why": "the red hand’s going backwards.",
+     "caption": "another pancake tower!! got all day!!",
+     "comments": [
+      [
+       "more.",
+       "don’t look at the plant!"
+      ],
+      [
+       "bigkev88",
+       "on my way"
+      ]
+     ]
+    }
+   ]
+  },
+  "mirror": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "bathroom singer of the year!!",
+    "comments": [
+     [
+      "juno.and.co",
+      "so shiny!"
+     ],
+     [
+      "tim.tam.tom",
+      "what song"
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "peek"
+     },
+     "spots": [
+      [
+       270,
+       280,
+       44
+      ]
+     ],
+     "why": "there’s nobody behind that door. only in the mirror."
+    },
+    {
+     "art": {
+      "odd": "arm"
+     },
+     "spots": [
+      [
+       290,
+       390,
+       130,
+       190
+      ],
+      [
+       185,
+       480,
+       60
+      ]
+     ],
+     "why": "her arm’s up. the mirror’s isn’t.",
+     "caption": "singer of the year!! again!!"
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "words"
+     },
+     "spots": [
+      [
+       329,
+       176,
+       42
+      ]
+     ],
+     "why": "mirrors write backwards. that one doesn’t."
+    },
+    {
+     "art": {
+      "odd": "brush"
+     },
+     "spots": [
+      [
+       318,
+       374,
+       42
+      ],
+      [
+       160,
+       480,
+       44
+      ]
+     ],
+     "why": "red brush. blue brush.",
+     "caption": "singer of the year!! again!!"
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "turn"
+     },
+     "spots": [
+      [
+       268,
+       375,
+       74
+      ]
+     ],
+     "why": "her reflection turned round.",
+     "comments": [
+      [
+       "more.",
+       "the writing’s backwards! hold it!"
+      ],
+      [
+       "juno.and.co",
+       "so shiny!"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "wave"
+     },
+     "spots": [
+      [
+       92,
+       250,
+       42
+      ]
+     ],
+     "why": "the photo waved.",
+     "caption": "singer of the year!! again!!",
+     "comments": [
+      [
+       "more.",
+       "mirror’s fine!"
+      ],
+      [
+       "tim.tam.tom",
+       "what song"
+      ]
+     ]
+    }
+   ]
+  },
+  "flats": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "mood": "night",
+    "caption": "Everyone’s still up. You can tell by the lights.",
+    "comments": [
+     [
+      "nightowl_ines",
+      "guilty"
+     ],
+     [
+      "mrs_okafor",
+      "I can see my kitchen from here."
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "upside"
+     },
+     "spots": [
+      [
+       239,
+       514,
+       34
+      ]
+     ],
+     "why": "the one on the fifth floor is upside down."
+    },
+    {
+     "art": {
+      "odd": "day"
+     },
+     "spots": [
+      [
+       160,
+       358,
+       34
+      ]
+     ],
+     "why": "it’s midnight. but not in that window.",
+     "caption": "Still up. All of them."
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "front"
+     },
+     "spots": [
+      [
+       352,
+       144,
+       32
+      ]
+     ],
+     "why": "the moon’s in front of the roof."
+    },
+    {
+     "art": {
+      "odd": "twice"
+     },
+     "spots": [
+      [
+       239,
+       358,
+       34
+      ],
+      [
+       317,
+       514,
+       34
+      ]
+     ],
+     "why": "same cat. two windows. same second.",
+     "caption": "Still up. All of them. Even the cat."
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "flash"
+     },
+     "spots": [
+      [
+       239,
+       280,
+       34
+      ]
+     ],
+     "why": "nobody lives in that one. somebody’s in it, though.",
+     "comments": [
+      [
+       "more.",
+       "the cat’s in two windows! hold the cat!"
+      ],
+      [
+       "nightowl_ines",
+       "guilty"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "thin"
+     },
+     "spots": [
+      [
+       352,
+       98,
+       34
+      ]
+     ],
+     "why": "full moon, they said. that isn’t.",
+     "caption": "Full moon. Nobody can sleep.",
+     "comments": [
+      [
+       "nightowl_ines",
+       "it’s SO bright"
+      ],
+      [
+       "more.",
+       "what a lovely round moon!"
+      ]
+     ]
+    }
+   ]
+  },
+  "prints": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "Somebody’s been for a swim.",
+    "comments": [
+     [
+      "gull_facts",
+      "gull fact: it is freezing in there"
+     ],
+     [
+      "mrs_okafor",
+      "Brave."
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "onwater"
+     },
+     "spots": [
+      [
+       182,
+       342,
+       48
+      ]
+     ],
+     "why": "footprints. on the sea."
+    },
+    {
+     "art": {
+      "odd": "castle"
+     },
+     "spots": [
+      [
+       330,
+       540,
+       66
+      ]
+     ],
+     "why": "that’s not a sandcastle’s shadow.",
+     "caption": "Same beach. Nobody’s knocked the castle down."
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "left"
+     },
+     "spots": [
+      [
+       190,
+       560,
+       90,
+       340
+      ]
+     ],
+     "why": "left foot, left foot, left foot, left foot."
+    },
+    {
+     "art": {
+      "odd": "flag"
+     },
+     "spots": [
+      [
+       290,
+       440,
+       34
+      ],
+      [
+       66,
+       116,
+       34
+      ]
+     ],
+     "why": "two flags. one wind. they’ve blown opposite ways.",
+     "caption": "Same beach. Bit of a breeze."
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "newprint"
+     },
+     "spots": [
+      [
+       100,
+       482,
+       46
+      ]
+     ],
+     "why": "somebody’s still walking.",
+     "comments": [
+      [
+       "more.",
+       "crab’s wrong! hold the crab!"
+      ],
+      [
+       "gull_facts",
+       "gull fact: it is freezing in there"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "gull"
+     },
+     "spots": [
+      [
+       104,
+       506,
+       60
+      ]
+     ],
+     "why": "a shadow going round and round. and no bird.",
+     "caption": "Same beach. Quiet.",
+     "comments": [
+      [
+       "gull_facts",
+       "gull fact: we’re not in today"
+      ],
+      [
+       "more.",
+       "so quiet! so normal!"
+      ]
+     ]
+    }
+   ]
+  },
+  "party": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "15 today!! thanks for coming!!",
+    "comments": [
+     [
+      "juno.and.co",
+      "so yummy!"
+     ],
+     [
+      "bigkev88",
+      "happy birthday"
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "card"
+     },
+     "spots": [
+      [
+       322,
+       520,
+       120,
+       230
+      ]
+     ],
+     "why": "nana bo’s made of cardboard."
+    },
+    {
+     "art": {
+      "odd": "hat"
+     },
+     "spots": [
+      [
+       202,
+       335,
+       46
+      ]
+     ],
+     "why": "the hat isn’t touching her head.",
+     "caption": "15 today!! again!!"
+    }
+   ],
+   "hard": [
+    {
+     "art": {},
+     "spots": [
+      [
+       200,
+       655,
+       54
+      ]
+     ],
+     "why": "16 today. the cake says 15.",
+     "caption": "16 today!! thanks for coming!!"
+    },
+    {
+     "art": {
+      "odd": "flag"
+     },
+     "spots": [
+      [
+       344,
+       148,
+       30
+      ]
+     ],
+     "why": "every flag hangs down. that one’s hanging up.",
+     "caption": "15 today!! again!!"
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "confetti"
+     },
+     "spots": [
+      [
+       42,
+       420,
+       60,
+       460
+      ]
+     ],
+     "why": "one bit of confetti’s falling up.",
+     "comments": [
+      [
+       "more.",
+       "nana’s cardboard! hold nana!"
+      ],
+      [
+       "bigkev88",
+       "happy birthday"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "clock"
+     },
+     "spots": [
+      [
+       334,
+       262,
+       38
+      ]
+     ],
+     "why": "it’s always ten past four at juno’s. that says ten to eight.",
+     "caption": "15 today!! same time as always!!",
+     "comments": [
+      [
+       "tim.tam.tom",
+       "see you at ten past four then"
+      ],
+      [
+       "more.",
+       "cake’s wrong! hold the cake!"
+      ]
+     ]
+    }
+   ]
+  },
+  "wall": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "look at us!! best friends!!",
+    "comments": [
+     [
+      "juno.and.co",
+      "so us!"
+     ],
+     [
+      "dez.fixes.it",
+      "my good side"
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "third"
+     },
+     "spots": [
+      [
+       76,
+       365,
+       48
+      ]
+     ],
+     "why": "three people in that one. who took the third?"
+    },
+    {
+     "art": {
+      "odd": "alone"
+     },
+     "spots": [
+      [
+       324,
+       215,
+       48
+      ]
+     ],
+     "why": "“bo & me”. where’s me?",
+     "caption": "best friends!! look at us!!"
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "peg"
+     },
+     "spots": [
+      [
+       318,
+       370,
+       50
+      ]
+     ],
+     "why": "nothing’s holding that one up."
+    },
+    {
+     "art": {
+      "odd": "fingers"
+     },
+     "spots": [
+      [
+       82,
+       535,
+       50
+      ]
+     ],
+     "why": "somebody’s holding on. from inside the photo.",
+     "caption": "best friends!! look at us!!"
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "gone"
+     },
+     "spots": [
+      [
+       76,
+       210,
+       50
+      ]
+     ],
+     "why": "he keeps leaving the photo.",
+     "comments": [
+      [
+       "more.",
+       "one’s not pegged! hold it!"
+      ],
+      [
+       "juno.and.co",
+       "so us!"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "cheek"
+     },
+     "spots": [
+      [
+       205,
+       520,
+       50
+      ]
+     ],
+     "why": "nine junos. one has her plaster on the wrong side.",
+     "caption": "best friends!! look at us!!",
+     "comments": [
+      [
+       "rosalind.k",
+       "always the same plaster"
+      ],
+      [
+       "more.",
+       "they’re ALL the same! don’t count!"
+      ]
+     ]
+    }
+   ]
+  },
+  "note": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "new post!! new post!!",
+    "comments": [
+     [
+      "juno.and.co",
+      "so new!"
+     ],
+     [
+      "bigkev88",
+      "is it new though"
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "peel"
+     },
+     "spots": [
+      [
+       335,
+       472,
+       54
+      ]
+     ],
+     "why": "there’s something underneath."
+    },
+    {
+     "art": {
+      "odd": "stamp"
+     },
+     "spots": [
+      [
+       74,
+       102,
+       130,
+       40
+      ]
+     ],
+     "why": "“new post”. three years ago.",
+     "caption": "brand new post!! just now!!"
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "behind"
+     },
+     "spots": [
+      [
+       300,
+       590,
+       56
+      ]
+     ],
+     "why": "the stickers are on the front. one’s behind her arm."
+    },
+    {
+     "art": {
+      "odd": "shade"
+     },
+     "spots": [
+      [
+       316,
+       172,
+       72
+      ]
+     ],
+     "why": "every sticker’s shadow falls right. that one’s falls left.",
+     "caption": "brand new post!! just now!!"
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "frown"
+     },
+     "spots": [
+      [
+       82,
+       270,
+       66
+      ]
+     ],
+     "why": "it stopped smiling.",
+     "comments": [
+      [
+       "more.",
+       "there’s a note under NEW! hold NEW!"
+      ],
+      [
+       "juno.and.co",
+       "so new!"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "flower"
+     },
+     "spots": [
+      [
+       300,
+       282,
+       38
+      ]
+     ],
+     "why": "gerald never had a flower.",
+     "caption": "nothing’s changed!! not one thing!!",
+     "comments": [
+      [
+       "rosalind.k",
+       "three years and not one leaf"
+      ],
+      [
+       "more.",
+       "exactly the same! exactly!"
+      ]
+     ]
+    }
+   ]
+  },
+  "bed": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "user": "flat.9b",
+    "mood": "night",
+    "likes": 1804,
+    "caption": "Rain all night. Best place to be.",
+    "comments": [
+     [
+      "nightowl_ines",
+      "nice blanket"
+     ],
+     [
+      "mrs_okafor",
+      "Sleep well, dear."
+     ]
+    ]
+   },
+   "medium": [
+    {
+     "art": {
+      "odd": "legs"
+     },
+     "spots": [
+      [
+       318,
+       505,
+       56
+      ]
+     ],
+     "why": "that desk only has one leg. those aren’t it."
+    },
+    {
+     "art": {
+      "odd": "poster"
+     },
+     "spots": [
+      [
+       230,
+       190,
+       46
+      ]
+     ],
+     "why": "47. last bus. not last POST.",
+     "caption": "Still raining. Still up."
+    }
+   ],
+   "hard": [
+    {
+     "art": {
+      "odd": "wave"
+     },
+     "spots": [
+      [
+       104,
+       470,
+       70
+      ],
+      [
+       190,
+       470,
+       40
+      ]
+     ],
+     "why": "you’re sitting still. your shadow’s waving."
+    },
+    {
+     "art": {
+      "odd": "days"
+     },
+     "spots": [
+      [
+       323,
+       195,
+       56
+      ]
+     ],
+     "why": "you can’t cross off a day you haven’t had.",
+     "caption": "Still raining. Still up."
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "odd": "headlights"
+     },
+     "spots": [
+      [
+       300,
+       360,
+       130,
+       400
+      ]
+     ],
+     "why": "when the headlights go by, somebody’s standing there.",
+     "comments": [
+      [
+       "more.",
+       "sleep tight! nobody here!"
+      ],
+      [
+       "nightowl_ines",
+       "nice blanket"
+      ]
+     ]
+    },
+    {
+     "art": {
+      "odd": "window"
+     },
+     "spots": [
+      [
+       105,
+       310,
+       30
+      ]
+     ],
+     "why": "across the road. somebody small. waving.",
+     "caption": "Still raining. Still up.",
+     "comments": [
+      [
+       "more.",
+       "the calendar’s wrong! hold it!"
+      ],
+      [
+       "mrs_okafor",
+       "Sleep well, dear."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "looks": {
+  "window": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "(he’s looking at something. we’ve checked. it’s a moth)",
+    "comments": [
+     [
+      "bigkev88",
+      "hi soup"
+     ],
+     [
+      "mrs_okafor",
+      "He looks as though he likes it."
+     ]
+    ],
+    "odd": [
+     {
+      "at": [
+       352,
+       350,
+       56
+      ],
+      "say": "it’s only a moth."
+     }
+    ]
+   }
+  },
+  "umbrella": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "odd": [
+     {
+      "at": [
+       222,
+       470,
+       90
+      ],
+      "say": "weird, not wrong: he’s holding it with his tail. he’s clever."
+     }
+    ]
+   },
+   "hard": {
+    "art": {
+     "quirk": "twolamps"
+    },
+    "odd": [
+     {
+      "at": [
+       178,
+       585,
+       70
+      ],
+      "say": "weird, not wrong: two lamps, two shadows."
+     },
+     {
+      "at": [
+       222,
+       440,
+       90
+      ],
+      "say": "weird, not wrong: he’s holding it with his tail."
+     }
+    ]
+   },
+   "death": {
+    "comments": [
+     [
+      "more.",
+      "TWO SHADOWS! hold them! hold them!"
+     ],
+     [
+      "soup.official",
+      "(he knows. he says thank you)"
+     ]
+    ]
+   }
+  },
+  "booth": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "four days, four photos!!",
+    "comments": [
+     [
+      "bigkev88",
+      "great smile"
+     ],
+     [
+      "juno.and.co",
+      "so me!"
+     ]
+    ]
+   }
+  },
+  "park": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "Day off. Leaves everywhere. Not my department.",
+    "comments": [
+     [
+      "tim.tam.tom",
+      "somebody should sweep that"
+     ],
+     [
+      "mrs_okafor",
+      "My favourite time of year."
+     ],
+     [
+      "soup.official",
+      "(he had a nice time)"
+     ]
+    ]
+   }
+  },
+  "lost": {
+   "all": {
+    "art": {
+     "fair": 1
+    },
+    "caption": "One hoodie. Handed in on Tuesday. Don’t ask me, I only drive.",
+    "comments": [
+     [
+      "spin.cycle",
+      "oh thank goodness"
+     ],
+     [
+      "bigkev88",
+      "any socks"
+     ]
+    ]
+   }
+  },
+  "myroom": {
+   "all": {
+    "free": "that’s a friend. they know you can see them."
+   }
+  },
+  "drawer": {
+   "all": {
+    "free": "oops. yes. that one’s wrong all over."
+   }
+  },
+  "empty": {
+   "all": {
+    "free": "that’s only them. they’ve got a ticket."
+   }
+  },
+  "friend": {
+   "all": {
+    "free": "it’s ALL wrong. it’s him."
+   }
+  },
+  "x-mo": {
+   "all": {
+    "free": "it’s ALL wrong. it’s him."
+   }
+  },
+  "mo-bait": {
+   "all": {
+    "free": "it’s ALL wrong. it’s him."
+   }
+  },
+  "bakery": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       308,
+       125,
+       80
+      ],
+      "say": "it’s always bread tomorrow."
+     }
+    ]
+   },
+   "hard": {
+    "art": {
+     "quirk": "nepo"
+    },
+    "odd": [
+     {
+      "at": [
+       100,
+       184,
+       48
+      ],
+      "say": "weird, not wrong: that’s how a sign looks from the inside."
+     }
+    ]
+   },
+   "death": {
+    "comments": [
+     [
+      "more.",
+      "that sign’s BACKWARDS! hold it!"
+     ],
+     [
+      "bigkev88",
+      "BREAD"
+     ]
+    ]
+   }
+  },
+  "tug": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       345,
+       755,
+       60
+      ],
+      "say": "weird, not wrong: he just writes that on things."
+     }
+    ]
+   },
+   "death": {
+    "art": {
+     "quirk": "daymoon"
+    },
+    "odd": [
+     {
+      "at": [
+       300,
+       144,
+       36
+      ],
+      "say": "weird, not wrong: the moon comes out in the day all the time."
+     }
+    ],
+    "comments": [
+     [
+      "bigkev88",
+      "cat 1 dez 0"
+     ],
+     [
+      "more.",
+      "a moon! in the DAY! hold it!"
+     ]
+    ]
+   }
+  },
+  "rain": {
+   "death": {
+    "comments": [
+     [
+      "rosalind.k",
+      "still a plaster on your left cheek. three years on"
+     ],
+     [
+      "juno.and.co",
+      "so cosy!"
+     ],
+     [
+      "tim.tam.tom",
+      "is it always ten past four at yours"
+     ]
+    ]
+   }
+  },
+  "knot": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       205,
+       615,
+       60
+      ],
+      "say": "weird, not wrong: nana knitted it. it’s just long."
+     }
+    ]
+   },
+   "hard": {
+    "art": {
+     "quirk": "wonky"
+    },
+    "odd": [
+     {
+      "at": [
+       222,
+       330,
+       44
+      ],
+      "say": "weird, not wrong: it’s just wonky."
+     }
+    ]
+   }
+  },
+  "dusk": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       86,
+       585,
+       50
+      ],
+      "say": "weird, not wrong: he’s allowed a hat."
+     }
+    ]
+   },
+   "hard": {
+    "art": {
+     "quirk": "boatglass"
+    },
+    "odd": [
+     {
+      "at": [
+       97,
+       590,
+       60
+      ],
+      "say": "weird, not wrong: reflections are meant to be upside down."
+     }
+    ]
+   },
+   "death": {
+    "comments": [
+     [
+      "more.",
+      "that boat’s UPSIDE DOWN!"
+     ],
+     [
+      "gull_facts",
+      "gull fact: that is a pigeon"
+     ]
+    ]
+   }
+  },
+  "line": {
+   "all": {
+    "comments": [
+     [
+      "tim.tam.tom",
+      "could be anyone’s"
+     ],
+     [
+      "bigkev88",
+      "nice socks"
+     ]
+    ],
+    "odd": [
+     {
+      "at": [
+       308,
+       325,
+       40
+      ],
+      "say": "weird, not wrong: odd socks. who hasn’t."
+     }
+    ]
+   }
+  },
+  "gerald": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       212,
+       600,
+       70
+      ],
+      "say": "weird, not wrong: somebody drew that face on."
+     }
+    ]
+   }
+  },
+  "nightbus": {
+   "hard": {
+    "art": {
+     "quirk": "r47"
+    },
+    "odd": [
+     {
+      "at": [
+       236,
+       255,
+       46
+      ],
+      "say": "weird, not wrong: at night the window’s a mirror."
+     }
+    ]
+   },
+   "death": {
+    "comments": [
+     [
+      "more.",
+      "that number’s backwards! hold it!"
+     ],
+     [
+      "nightowl_ines",
+      "she always says that. i always miss it"
+     ]
+    ]
+   }
+  },
+  "toaster": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       110,
+       310,
+       90
+      ],
+      "say": "weird, not wrong: it’s got range now."
+     }
+    ]
+   }
+  },
+  "chess": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       332,
+       345,
+       60
+      ],
+      "say": "weird, not wrong: he really is that good."
+     }
+    ]
+   },
+   "hard": {
+    "art": {
+     "quirk": "kingscarf"
+    },
+    "odd": [
+     {
+      "at": [
+       143,
+       608,
+       36
+      ],
+      "say": "weird, not wrong: nana knits for everybody."
+     }
+    ]
+   }
+  },
+  "jigsaw": {
+   "all": {
+    "comments": [
+     [
+      "mrs_okafor",
+      "Is that Lantern Street?"
+     ],
+     [
+      "soup.official",
+      "(he is lying on one)"
+     ]
+    ],
+    "odd": [
+     {
+      "at": [
+       230,
+       635,
+       60
+      ],
+      "say": "weird, not wrong: the last piece is under the cat."
+     }
+    ],
+    "caption": "Finished it! All but one. It’s always one. love Nana Bo"
+   }
+  },
+  "queue": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       195,
+       580,
+       60
+      ],
+      "say": "weird, not wrong: he’s allowed a hat."
+     }
+    ]
+   },
+   "hard": {
+    "art": {
+     "quirk": "nepo"
+    },
+    "odd": [
+     {
+      "at": [
+       100,
+       184,
+       48
+      ],
+      "say": "weird, not wrong: that’s how a sign looks from the inside."
+     }
+    ]
+   }
+  },
+  "beam": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       312,
+       625,
+       60
+      ],
+      "say": "weird, not wrong: they sleep on one leg."
+     }
+    ]
+   },
+   "death": {
+    "art": {
+     "quirk": "satellite"
+    },
+    "odd": [
+     {
+      "at": [
+       200,
+       176,
+       230
+      ],
+      "say": "weird, not wrong: that’s a satellite. they really do that."
+     }
+    ],
+    "comments": [
+     [
+      "more.",
+      "that star MOVED! hold it!"
+     ],
+     [
+      "nightowl_ines",
+      "one more minute of this then bed"
+     ]
+    ]
+   }
+  },
+  "trap": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       280,
+       652,
+       70
+      ],
+      "say": "weird, not wrong: that’s how they work."
+     }
+    ]
+   },
+   "hard": {
+    "art": {
+     "quirk": "daymoon"
+    },
+    "odd": [
+     {
+      "at": [
+       300,
+       144,
+       36
+      ],
+      "say": "weird, not wrong: the moon comes out in the day all the time."
+     }
+    ]
+   }
+  },
+  "burnt": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       312,
+       675,
+       50
+      ],
+      "say": "weird, not wrong: that’s his phone. that’s the problem."
+     }
+    ]
+   }
+  },
+  "letter": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       118,
+       410,
+       60
+      ],
+      "say": "weird, not wrong: it’s warm up there."
+     }
+    ]
+   },
+   "death": {
+    "comments": [
+     [
+      "more.",
+      "cats can’t post letters! wrong!"
+     ],
+     [
+      "last.bus.47",
+      "Give it to me. I know everybody’s stop."
+     ]
+    ]
+   }
+  },
+  "asleep": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       262,
+       345,
+       30
+      ],
+      "say": "weird, not wrong: that’s a snore."
+     }
+    ]
+   },
+   "hard": {
+    "art": {
+     "quirk": "wonky"
+    },
+    "odd": [
+     {
+      "at": [
+       222,
+       330,
+       44
+      ],
+      "say": "weird, not wrong: it’s just wonky."
+     }
+    ]
+   }
+  },
+  "council": {
+   "all": {
+    "free": "weird, not wrong: they’re very organised."
+   }
+  },
+  "stars": {
+   "all": {
+    "free": "weird, not wrong: they’ve always been there."
+   }
+  },
+  "gulls": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       250,
+       440,
+       60
+      ],
+      "say": "weird, not wrong: he earned that chip."
+     }
+    ]
+   }
+  },
+  "garden": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       224,
+       625,
+       60
+      ],
+      "say": "weird, not wrong: best place for it."
+     }
+    ]
+   }
+  },
+  "door": {
+   "all": {
+    "free": "he’d like to go out now, please."
+   }
+  },
+  "shut": {
+   "all": {
+    "free": "closed. gone outside."
+   }
+  },
+  "x-loaf": {
+   "all": {
+    "odd": [
+     {
+      "at": [
+       200,
+       570,
+       80
+      ],
+      "say": "weird, not wrong: it’s meant to look like that."
+     }
+    ]
+   }
+  }
+ }
+}

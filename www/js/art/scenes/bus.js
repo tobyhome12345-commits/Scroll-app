@@ -2,6 +2,7 @@
 import { lerp, rnd, seg, ease, out, clamp01, W, H } from '../ink.js';
 import { shadow, hand } from '../cast.js';
 import { rain, roofs, sign } from '../props.js';
+import { hid, blip, faded } from '../odd.js';
 const S = Math.sin;
 
 function street(P, o) {
@@ -15,9 +16,11 @@ function street(P, o) {
   P.shape('248,262! 300,260! 301,404! 249,408!', off ? C.t('gold', -0.7) : 'gold', { ink: 3 }); P.at(275, 330, 0.62, 0, () => { P.shape('0,-44 34,-6! 15,-6! 15,32! -15,32! -15,-6! -34,-6!', off ? C.t('red', -0.7) : 'red', { ink: 4 }); if (!off) { P.dot(-7, 6, 3.4, 'ink'); P.dot(7, 6, 3.4, 'ink'); P.stroke('-8,16 0,21 8,16', 3.4); } }); P.letters('more.', 275, 384, 21, off ? C.t('cream', -0.7) : 'ink'); 
   P.shape('112,428! 232,422! 234,434! 112,441!', off ? C.t('brown', -0.6) : 'red', { shade: [0, 4], ink: 3 }); P.stroke('126,440 126,472', 4, 'ink', { flat: true }); P.stroke('220,434 221,468', 4, 'ink', { flat: true });
   P.shape('78,214! 326,204! 330,236! 74,248!', off ? 'ink' : C.t('teal', -0.2), { shade: [0, 8], ink: 4 }); if (!off) P.flat('100,240! 300,232! 300,240! 100,249!', C.t('gold', 0.7)); P.shape('92,246! 100,246! 100,520! 92,522!', C.t('ink', 0.12), { ink: 2 }); P.shape('306,238! 314,238! 314,506! 306,507!', C.t('ink', 0.12), { ink: 2 });
-  P.stroke('350,506 350,250', 6, 'ink', { flat: true }); P.shape('330,214! 372,212! 373,258! 331,260!', off ? C.t('red', -0.7) : 'red', { shade: 5, ink: 3.6 }); P.letters('47', 351, 250, 34, off ? C.t('cream', -0.6) : 'cream', { weight: 900 }); 
+  P.stroke('350,506 350,250', 6, 'ink', { flat: true }); P.shape('330,214! 372,212! 373,258! 331,260!', off ? C.t('red', -0.7) : 'red', { shade: 5, ink: 3.6 }); P.letters(o.odd === 'sign' ? '74' : '47', 351, 250, 34, off ? C.t('cream', -0.6) : 'cream', { weight: 900 }); 
   // Wet road, reflections, our own headlights
-  if (!off) { for (let i = 0; i < 9; i++) P.flat(`${100 + i * 23},${536 + rnd(i) * 26} ${114 + i * 23},${538 + rnd(i) * 26} ${112 + i * 23},${570 + rnd(i + 4) * 70} ${102 + i * 23},${566 + rnd(i + 4) * 70}`, i > 5 && i < 8 ? 'gold' : C.t('sage', 0.2), 0.34); P.flat('60,900! 130,600 210,572 300,590 420,900!', C.t('gold', 0.4), 0.2); }
+  if (!off) { if (!o.fair) for (let i = 0; i < 9; i++) P.flat(`${100 + i * 23},${536 + rnd(i) * 26} ${114 + i * 23},${538 + rnd(i) * 26} ${112 + i * 23},${570 + rnd(i + 4) * 70} ${102 + i * 23},${566 + rnd(i + 4) * 70}`, i > 5 && i < 8 ? 'gold' : C.t('sage', 0.2), 0.34); P.flat('60,900! 130,600 210,572 300,590 420,900!', C.t('gold', 0.4), 0.2); }
+  // The advert, upside down in the wet. (Unless.)
+  if (o.fair && !off) { P.flat('100,534 168,530 241,529 240,566 236,604 168,609 102,606 98,570', C.t('sage', 0.05), 0.5); P.flat('250,534 299,531 301,566 296,604 252,606 247,570', 'gold', 0.62); P.at(275, 567, [0.56, o.odd === 'advert' ? 0.56 : -0.56], 0, () => P.flat('0,-44 34,-6! 15,-6! 15,32! -15,32! -15,-6! -34,-6!', 'red', 0.8)); }
   P.brush('-10,520! 410,496! 410,900! -10,900!', C.t('sage', -0.1), { n: 26, a: -0.03, len: 110, w: 3.4, alpha: 0.3, seed: 8, box: [0, 530, 400, 200] });
 }
 function dash(P, o = {}) {
@@ -42,11 +45,14 @@ export default {
   'bus-stop': {
     bg(P, o) { street(P, o); },
     live(P, t, v, o) {
-      const wk = v.wake || 0; if (o.shadow !== false && !v.gone) P.clip('98,246! 306,238! 420,470! 420,620! 40,620! 60,480!', () => { shadow(P, 206, 512, 0.62, { t, wake: Math.max(0, wk * 1.2 - 0.3), wave: v.reach || 0, solid: 0.5 + 0.38 * wk, color: P.C.t('navy', -0.5) }); });
-      const sp = 1 - 0.75 * wk; P.clip('-10,40! 410,40! 410,640! -10,640!', () => rain(P, t, { n: 46, box: [0, 30, 400, 610], len: 30, speed: 1.5 * sp + 0.05, a: 0.5 }));
+      const C = P.C, wk = v.wake || 0, see = hid(o, wk), dark = C.t('navy', -0.5); if (o.shadow !== false && !v.gone && see > 0) P.clip('98,246! 306,238! 420,470! 420,620! 40,620! 60,480!', () => { shadow(P, 206, 512, 0.62, { t, wake: Math.max(0, wk * 1.2 - 0.3), wave: v.reach || 0, solid: (0.5 + 0.38 * wk) * see, color: dark }); });
+      if (o.odd === 'puddle') shadow(P, 172, 528, 0.5, { t, solid: 0.8, stretch: -0.42, still: true, color: C.t('navy', -0.62), multiply: false });   // standing there. in the water only
+      if (o.odd === 'breath') { const b = 0.5 + 0.5 * S(t * 1.25); P.g.save(); P.g.globalAlpha *= 0.3 + 0.35 * b; P.oval(134, 378, 24 + 4 * b, 20 + 3 * b, C.t('sage', 0.62), { ink: 0 }); P.g.restore(); P.letters('hi', 134, 387, 26, C.t('teal', 0.12), { alpha: 0.45 + 0.4 * b }); }
+      const lap = (t * 1.7) % (Math.PI * 2); if (o.odd === 'wiper' && lap > 1.45 && lap < 2.6) P.clip('100,250! 247,244! 249,470! 100,480!', () => shadow(P, 250, 500, 0.53, { t, solid: 0.72, still: true, color: dark, multiply: false }));   // behind the advert
+      const sp = 1 - 0.75 * wk; const up = o.odd === 'uprain'; P.clip(up ? '-10,40! 410,40! 410,640! -10,640! -10,470! 100,470! 170,470! 170,252! 100,252! 100,470! -10,470!' : '-10,40! 410,40! 410,640! -10,640!', () => rain(P, t, { n: 46, box: [0, 30, 400, 610], len: 30, speed: 1.5 * sp + 0.05, a: 0.5 })); if (up) P.clip('100,252! 170,250! 170,470! 100,474!', () => { const u = blip(t, 5.2, 2.2, 0.3) > 0; rain(P, u ? 900 - t : t, { n: 15, box: [96, 240, 70, 240], len: 26, speed: 1.5, a: 0.72, w: 2.2, slant: u ? -0.1 : 0.18, color: C.t('navy', 0.1) }); });
       const a = lerp(L, R, 0.5 - 0.5 * Math.cos(t * 1.7 * sp)); wiper(P, a);
     },
-    fg(P, o) { dash(P); wheel(P, 0); passenger(P, 0); },
+    fg(P, o) { dash(P); wheel(P, 0); P.at(o.fair ? 34 : 0, 0, 1, 0, () => passenger(P, 0)); },
     // Every pass of the wiper wipes away a bit more of what the feed painted.
     under(P, o) { street(P, Object.assign({}, o, { off: true })); P.light('-40,900! 60,560 200,512 340,560 440,900!', 0.2, P.C.t('gold', 0.3)); },
     reveal(P, t, k, v, o, S_) {

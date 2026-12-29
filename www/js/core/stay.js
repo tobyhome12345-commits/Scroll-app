@@ -1,5 +1,7 @@
 // What happens while you look at one post:
 //   calm → settle → tension → warn → panic → turn → revealed
+// Harder modes wait in "search" instead of settle: nothing at all happens
+// until somebody accuses the right detail.
 // Normal posts never leave "calm". Drives the Struggle and the distractions,
 // and shouts events; the UI listens. Never touches the screen itself.
 import { cfg } from '../config.js';
@@ -22,16 +24,21 @@ export class Stay {
     this.entry = entry;
     if (!entry.live) return;
     this.plan = plan; this.opts = opts;
-    this.state = 'settle';
+    this.state = opts.hunt ? 'search' : 'settle';
   }
   // 0..1, how close this panic is to breaking
   get progress() { return this.state === 'panic' ? Math.min(1, this.done / this.length) : 0; }
   get gripping() { return this.state === 'panic'; }
   get locked() { return this.state === 'warn' || this.state === 'panic' || this.state === 'turn'; }
 
+  // Found it. The finger that found it is the finger that holds on.
+  accuse() { if (this.state !== 'search') return false; this.to('tension'); this.on.tension(); return true; }
+  // Nothing is going on, as far as anyone can tell.
+  get still() { return this.state === 'calm' || this.state === 'search'; }
+
   // finger: {down, y} y in screens. moving: the player is dragging the feed.
   update(dt, finger, moving) {
-    if (this.state === 'calm') return;
+    if (this.state === 'calm' || this.state === 'search') return;
     this.t += dt;
     const s = cfg.stay;
     switch (this.state) {
@@ -40,8 +47,8 @@ export class Stay {
         else if (this.t >= s.settleTime) { this.to('tension'); this.on.tension(); }
         break;
       case 'tension': {
-        const full = s.tensionTime + (this.opts.first ? s.firstPostBonus : 0);
-        if (moving) this.linear = Math.max(0, this.linear - dt / full * 1.5);
+        const full = this.opts.hunt ? cfg.search.tension : s.tensionTime + (this.opts.first ? s.firstPostBonus : 0);
+        if (moving && !this.opts.hunt) this.linear = Math.max(0, this.linear - dt / full * 1.5);
         else this.linear = Math.min(1, this.linear + dt / full);
         this.tension = Math.pow(this.linear, s.tensionEase);
         if (this.linear >= 1) { this.to('warn'); this.on.warn(); }
@@ -65,7 +72,7 @@ export class Stay {
 
   startPanic(finger) {
     this.to('panic');
-    this.fight = new Struggle(this.opts.rng, Math.min(0.45, this.opts.tries * cfg.hold.helpAfterFail), this.opts.ease);
+    this.fight = new Struggle(this.opts.rng, Math.min(0.45, this.opts.tries * cfg.hold.helpAfterFail), this.opts.ease, this.opts.rough || 0);
     this.length = this.plan.reduce((a, p) => a + p.time, 0);
     this.done = 0; this.phase = -1;
     if (finger.down) this.fight.grab(finger.y);
@@ -77,7 +84,7 @@ export class Stay {
     this.quiet();
     if (!p) return false;
     this.phaseT = 0;
-    if (p.distraction) { this.dis = makeDistractions(p); this.on.distraction(this.dis); }
+    if (p.distraction) { this.dis = makeDistractions(p); this.on.distraction(this.dis); } if (p.lull && this.on.lull) this.on.lull(p.lull);
     return true;
   }
   updatePanic(dt, finger) {
@@ -95,7 +102,7 @@ export class Stay {
   }
   // Let the distractions meddle with the pull.
   fuss(dt, finger, p, t) {
-    const f = this.fight, mod = { pull: p.pull === undefined ? 1 : p.pull, help: 1, dir: 1 }, x = finger.x || 0;
+    const f = this.fight, mod = { pull: (p.pull === undefined ? 1 : p.pull) * (this.opts.pull || 1), help: 1, dir: 1 }, x = finger.x || 0;
     this.wig = f.held && this.lastX !== null && this.lastX !== undefined ? Math.abs(x - this.lastX) : 0; this.lastX = f.held ? x : null;
     // Two at once: the strongest tug counts, not both stacked, or it stops being fair.
     let hard = 1, soft = 1; if (this.dis) for (const d of this.dis) {

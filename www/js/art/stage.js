@@ -5,10 +5,16 @@
 import { Ink, W, H } from './ink.js';
 import { scenes } from './scenes/index.js';
 import { styles } from './styles.js';
+import { quirks } from './quirks.js';
 import { sketch } from './ink.js';
 
 export const OVER = 1.1; // the front sheet is a little taller, so it can slide
-const fit = (g, w, h) => { const k = Math.max(w / W, h / H), dx = (w - W * k) / 2, dy = (h - H * k) * (h / k < H ? 0.42 : 0); g.setTransform(k, 0, 0, k, dx, dy); return { k, dx, dy }; };
+// Short phones lose a bit off the top and bottom. If this picture has something
+// that must be seen (art.top … art.low), slide it clear of the words.
+const fit = (g, w, h, art = {}) => {
+  const k = Math.max(w / W, h / H), dx = (w - W * k) / 2, spare = h - H * k; let dy = spare * (h / k < H ? 0.42 : 0);
+  if (spare < -1 && art.low !== undefined) { dy = Math.min(dy, h - w * 0.43 - art.low * k); dy = Math.max(dy, w * 0.17 - art.top * k); dy = Math.max(spare, Math.min(0, dy)); }
+  g.setTransform(k, 0, 0, k, dx, dy); return { k, dx, dy }; };
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 
 export class Stage {
@@ -19,14 +25,15 @@ export class Stage {
     this.art = art || {}; this.wrong = wrong; this.def = scenes[this.art.scene]; if (!this.def) throw new Error('no scene ' + this.art.scene); this.ready = false; this.under = null; this.memo = {};
     this.style = !this.def.reveal && styles[this.art.style]; this.jobs = ['bg', 'fg']; if (this.def.under || this.style && this.style.under) this.jobs.push('under');
   }
-  ink(c, h) { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const P = new Ink(g, this.wrong); this.f = fit(g, c.width, h || c.height); if (this.art.flip) { g.translate(W, 0); g.scale(-1, 1); P.flip = -1; } return P; }
+  ink(c, h) { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const P = new Ink(g, this.wrong); this.f = fit(g, c.width, h || c.height, this.art); if (this.art.flip) { g.translate(W, 0); g.scale(-1, 1); P.flip = -1; } return P; }
   bake(what) {
     const o = this.art, D = this.def;
-    if (what === 'bg') { const P = this.ink(this.bg); P.fill('cream'); D.bg(P, o, this); this.night(P, o); P.grain(); }
-    if (what === 'fg') { const g = this.fg.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.fg.width, this.fg.height); if (D.fg) { const P = this.ink(this.fg, this.h); D.fg(P, o, this); P.grain(); } }
+    if (what === 'bg') { const P = this.ink(this.bg); P.fill('cream'); D.bg(P, o, this); this.quirk('bg', P, o); this.night(P, o); P.grain(); }
+    if (what === 'fg') { const g = this.fg.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.fg.width, this.fg.height); const q = o.quirk && quirks[o.quirk]; if (D.fg || q && q.fg) { const P = this.ink(this.fg, this.h); if (D.fg) D.fg(P, o, this); this.quirk('fg', P, o); P.grain(); } }
     if (what === 'under') { this.under = canvas(this.w, this.h); const P = this.ink(this.under); P.fill('ink'); if (this.style && this.style.under) this.style.under(P, o, this); else D.under(P, o, this); P.grain(); }
   }
   night() {}
+  quirk(where, P, o, t) { const q = o.quirk && quirks[o.quirk]; if (q && q[where]) q[where](P, t); }
   // Do one piece of the still drawing. Returns true while there's more to do.
   work() { const j = this.jobs.shift(); if (!j) return false; this.bake(j); if (j === 'fg') this.ready = true; return this.jobs.length > 0; }
   finish() { while (this.work()); }
@@ -36,7 +43,7 @@ export class Stage {
     const g = this.live.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, this.w, this.h);
     const P = this.ink(this.live), D = this.def; P.boil = v.still || v.calm ? 0 : Math.floor(t * 5) % 3; P.K = this.f.k;
     const reveal = v.r > 0 && (D.reveal || this.style && this.style.draw); this.fg.style.visibility = reveal ? 'hidden' : 'visible';
-    if (reveal) (D.reveal ? D : this.style)[D.reveal ? 'reveal' : 'draw'](P, t, v.r, v, this.art, this); else if (D.live) D.live(P, t, v, this.art, this);
+    if (reveal) (D.reveal ? D : this.style)[D.reveal ? 'reveal' : 'draw'](P, t, v.r, v, this.art, this); else { if (D.live) D.live(P, t, v, this.art, this); this.quirk('live', P, this.art, t); }
   }
   // Everything as it normally looks, in one go.
   whole(P, t, v = {}) { this.pic(P, 'bg'); if (this.def.live) this.def.live(P, t, v, this.art, this); this.pic(P, 'fg'); }

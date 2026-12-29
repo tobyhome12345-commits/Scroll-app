@@ -31,7 +31,7 @@ export class Card {
     this.slot.textContent = ''; this.talk.textContent = ''; this.said = 0; this.sayAt = 1.1; this.hush = 0; this.foot.style.opacity = '';
     const tilt = this.wrong; let h = 0; for (const c of entry.id) h = (h * 31 + c.charCodeAt(0)) % 997; const r = k => ((h * (k * 37 + 11)) % 100) / 50 - 1;
     this.el.style.setProperty('--c1', (r(1) * (0.5 + 3.4 * tilt)).toFixed(2) + 'deg'); this.el.style.setProperty('--c2', (r(2) * (3 + 15 * tilt)).toFixed(2) + 'deg'); this.el.style.setProperty('--c3', (r(3) * (1 + 9 * tilt)).toFixed(2) + 'deg');
-    if (entry.kind === 'card') { const a = o.act; this.act.querySelector('.n').textContent = `ACT ${entry.act + 1} OF ${o.acts}`; this.act.querySelector('h1').textContent = a.title; this.act.querySelector('p').textContent = a.line; return; }
+    if (entry.kind === 'card') { const a = o.act; this.act.querySelector('.n').textContent = o.kicker || `ACT ${entry.act + 1} OF ${o.acts}`; this.act.querySelector('h1').textContent = a.title; this.act.querySelector('p').textContent = a.line; return; }
     this.text = { user: post.user, caption: entry.caption || post.caption, day: entry.day }; this.write(entry.revealed ? 1 : 0); this.count();
     this.stampIt(); this.comments = entry.again ? [['more.', 'you liked this one. here it is again!']] : (post.comments || []).slice();
     if (entry.why && !entry.revealed) { const w = WHY[(entry.whyN || h) % WHY.length]; this.why.innerHTML = ''; const b = document.createElement('b'); b.textContent = entry.why; this.why.append(w[0], b, w[1]); this.why.style.display = ''; } else this.why.style.display = 'none';

@@ -4,6 +4,7 @@ import { serve } from '../../tools/serve.mjs';
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function open({ w = 412, h = 915, dpr = 1, fresh = true, out = 'tests/out', tweaks, css, level = 'tutorial', opts = {}, progress, settings } = {}) {
+  settings = Object.assign({ mode: 'easy' }, settings);   // the old players only know how to stay
   const srv = await serve(), browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: true, isMobile: true, bypassCSP: true });
   const page = await ctx.newPage(), errors = [];
@@ -31,8 +32,8 @@ export async function open({ w = 412, h = 915, dpr = 1, fresh = true, out = 'tes
   R.settled = () => R.until(() => game.scroller.mode === 'idle' || game.ended);
   R.shot = async name => { await page.screenshot({ path: `${out}/${name}.png` }); };
   // Hold like a person: react to the post sliding by dragging it back down.
-  R.fight = async ({ still = false, push = !still, x = w * 0.55, y = h * 0.5, onTick, max = 60000 } = {}) => {
-    const t0 = performance.now(); let fy = y, wx = 34; await R.down(x, fy);
+  R.fight = async ({ still = false, push = !still, x = w * 0.55, y = h * 0.5, onTick, max = 60000, down = false } = {}) => {
+    const t0 = performance.now(); let fy = y, wx = 34; if (!down) await R.down(x, fy);
     while (performance.now() - t0 < max) {
       const s = await R.s(); if (s.state !== 'panic') break; if (onTick) await onTick(s);
       if (push && s.held && (s.grip > 0.62 || (s.y > 0.07 && (s.dir > 0 ? fy > h * 0.88 : fy < h * 0.16)))) { await R.up(); await sleep(90 / R.speed); fy = h * (s.dir > 0 ? 0.42 : 0.62); await R.down(x, fy); }
@@ -41,6 +42,8 @@ export async function open({ w = 412, h = 915, dpr = 1, fresh = true, out = 'tes
     }
     await R.up(); return (await R.s()).state;
   };
+  // Where on the glass is the wrong detail (or any other place on the picture)?
+  R.where = (n = 0) => page.evaluate(n => { const g = game, c = g.cardFor(g.scroller.index), s = c.stage, k = s.w / g.W, p = g.post(g.entry), S = (p.spots || [])[n]; if (!S) return null; const X = c.art.flip ? 400 - S[0] : S[0]; return [Math.max(4, Math.min(g.W - 4, (X * s.f.k + s.f.dx) / k)), (S[1] * s.f.k + s.f.dy) / k]; }, n);
   R.close = async () => { await browser.close(); srv.close(); };
   return R;
 }

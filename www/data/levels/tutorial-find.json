@@ -1,0 +1,498 @@
+{
+ "id": "tutorial-find",
+ "kind": "lesson",
+ "title": "Don't Scroll",
+ "seed": 53,
+ "next": "next-week",
+ "pool": [
+  "t-bus",
+  "t-line",
+  "t-juno",
+  "t-lantern",
+  "t-gerald",
+  "t-moon",
+  "t-nap",
+  "t-mo-2"
+ ],
+ "baits": [
+  "t-mo",
+  "t-mo-2"
+ ],
+ "says": {
+  "back": "That was free. From now on, they count.",
+  "cost": "A wrong guess costs a strike.",
+  "out": "Run out, and it drags you off.",
+  "outDeath": "One is all you get. Then it’s back to the start."
+ },
+ "acts": [
+  {
+   "title": "GOT IT",
+   "kicker": "PRACTICE",
+   "line": "That’s everything new. Back to your week.",
+   "short": "",
+   "wrong": 0,
+   "art": {
+    "scene": "act-quilt",
+    "n": 1,
+    "date": [
+     "OH ! RIGHT",
+     "sorted"
+    ]
+   },
+   "days": [
+    7
+   ],
+   "slots": []
+  }
+ ],
+ "steps": [
+  {
+   "look": [
+    "t-tidy",
+    "t-fan",
+    "t-harbour"
+   ],
+   "tips": [
+    "Swipe up.",
+    "Stop on anything you like. Looking is always safe.",
+    ""
+   ],
+   "teaches": [
+    "scroll"
+   ]
+  },
+  {
+   "beat": "hello",
+   "teaches": [
+    "find",
+    "fight"
+   ]
+  },
+  {
+   "strike": "t-nap",
+   "tip": "This one’s fine. Guess wrong on purpose: hold him.",
+   "hint": "Press and hold the cat. It’s only for show.",
+   "teaches": [
+    "strikes"
+   ],
+   "low": false
+  },
+  {
+   "decoy": "t-loaf",
+   "tip": "Weird loaf. But could it be real?",
+   "held": "It’s just an ugly loaf. Weird isn’t wrong. Swipe on.",
+   "left": "right. weird isn’t wrong.",
+   "teaches": [
+    "decoys"
+   ]
+  },
+  {
+   "beat": "first",
+   "teaches": [
+    "loading",
+    "notice"
+   ]
+  },
+  {
+   "beat": "second",
+   "teaches": [
+    "cute",
+    "hands"
+   ]
+  },
+  {
+   "beat": "third",
+   "teaches": [
+    "rewind",
+    "sleepy"
+   ]
+  },
+  {
+   "beat": "finale"
+  },
+  {
+   "beat": "hard",
+   "modes": [
+    "hard",
+    "death"
+   ],
+   "teaches": [
+    "hard"
+   ]
+  },
+  {
+   "beat": "death",
+   "modes": [
+    "death"
+   ],
+   "teaches": [
+    "death"
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "hello",
+   "word": "IT",
+   "style": "stepout",
+   "post": "f-scarf",
+   "ease": 0.45,
+   "spots": [
+    [
+     262,
+     320,
+     120,
+     280
+    ]
+   ],
+   "tip": "One thing here can’t be real. Press and hold it.",
+   "hints": [
+    "Look at the wall.",
+    "That shadow. Nobody’s standing there. Hold it."
+   ],
+   "why": "There. A shadow, and nobody to go with it.",
+   "fight": [
+    "Keep holding! Don’t let it scroll."
+   ],
+   "panic": [
+    {
+     "time": 7,
+     "pull": 0.85
+    }
+   ],
+   "low": true
+  },
+  {
+   "id": "first",
+   "word": "WANTS",
+   "style": "drain",
+   "post": "f-lamp",
+   "spots": [
+    [
+     352,
+     470,
+     60,
+     340
+    ]
+   ],
+   "tip": "Find what can’t be real. Hold it.",
+   "hints": [
+    "Look at the street lamps.",
+    "The lamp on the right is upside down. Hold it."
+   ],
+   "why": "That lamp’s upside down.",
+   "fight": [
+    "Same finger. Keep holding.",
+    "It isn’t loading anything. Don’t let go.",
+    "Don’t do what it says. Tap it with another finger."
+   ],
+   "panic": [
+    {
+     "time": 2,
+     "pull": 0.8
+    },
+    {
+     "time": 8.5,
+     "distraction": "loading",
+     "text": [
+      "finding you something better",
+      "nearly there",
+      "you can let go now"
+     ]
+    },
+    {
+     "time": 8,
+     "distraction": "notice",
+     "text": [
+      "NOTHING TO SEE HERE",
+      "swipe up",
+      "REALLY. NOTHING",
+      "YES! NOW SWIPE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "second",
+   "word": "YOU",
+   "style": "tear",
+   "post": "f-strap",
+   "spots": [
+    [
+     268,
+     136,
+     62,
+     110
+    ]
+   ],
+   "tip": "",
+   "hints": [
+    "Things that hang should hang down.",
+    "One of the straps is hanging up. Hold it."
+   ],
+   "why": "That strap’s hanging up.",
+   "fight": [
+    "",
+    "It wants you to go and see. Stay.",
+    "Hands! Lift off for a blink, then grab on again."
+   ],
+   "panic": [
+    {
+     "time": 1.8,
+     "pull": 0.8
+    },
+    {
+     "time": 8.5,
+     "distraction": "cute"
+    },
+    {
+     "time": 8,
+     "distraction": "hands",
+     "text": [
+      "let me help!",
+      "i've got you",
+      "hey! hold my hands!"
+     ]
+    }
+   ],
+   "low": true
+  },
+  {
+   "id": "third",
+   "word": "TO\nSCROLL",
+   "style": "blind",
+   "post": "f-boat",
+   "spots": [
+    [
+     312,
+     226,
+     56
+    ]
+   ],
+   "tip": "",
+   "hints": [
+    "Check the sky. What’s behind what?",
+    "The sun is in FRONT of the lighthouse. Hold it."
+   ],
+   "why": "The sun’s in front of the lighthouse.",
+   "fight": [
+    "",
+    "It can pull you back, too. Push the other way.",
+    "Getting dark? Wiggle your thumb."
+   ],
+   "panic": [
+    {
+     "time": 1.8,
+     "pull": 0.85
+    },
+    {
+     "time": 9,
+     "distraction": "rewind",
+     "text": [
+      "did you miss this one?",
+      "go back! go back!",
+      "it was SO good"
+     ]
+    },
+    {
+     "time": 8.5,
+     "distraction": "sleepy",
+     "text": [
+      "you look tired",
+      "close your eyes",
+      "i'll do the scrolling"
+     ]
+    }
+   ],
+   "low": true
+  },
+  {
+   "id": "finale",
+   "word": "SO\nDON'T",
+   "style": "pullout",
+   "post": "f-gull",
+   "spots": [
+    [
+     320,
+     650,
+     56
+    ],
+    [
+     320,
+     720,
+     40,
+     90
+    ]
+   ],
+   "late": [
+    "Look down by the water.",
+    "The gull’s asleep on nothing. Hold it."
+   ],
+   "why": "He’s asleep on nothing at all.",
+   "panic": [
+    {
+     "time": 2,
+     "pull": 0.95
+    },
+    {
+     "time": 6,
+     "distraction": "loading",
+     "text": [
+      "please wait",
+      "PLEASE wait",
+      "let go and i'll fix it"
+     ]
+    },
+    {
+     "time": 5.5,
+     "distraction": [
+      "loading",
+      "cute"
+     ],
+     "texts": [
+      [
+       "ok ok, something cute",
+       "look how cute",
+       "look!!!"
+      ]
+     ]
+    },
+    {
+     "time": 6,
+     "distraction": [
+      "cute",
+      "notice"
+     ],
+     "texts": [
+      null,
+      [
+       "PLEASE",
+       "swipe up",
+       "SWIPE. UP.",
+       "YES! NOW SWIPE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hard",
+   "extra": true,
+   "style": "stepout",
+   "post": "f-patch",
+   "spots": [
+    [
+     289,
+     146,
+     38
+    ]
+   ],
+   "tip": "One more, from Hard. Smaller lies, and decoys.",
+   "late": [
+    "Who’s in the photos? Who’s in the room?",
+    "Soup’s patch is on his other eye. Hold the photo."
+   ],
+   "why": "His patch is on the other eye.",
+   "panic": [
+    {
+     "time": 1.8,
+     "pull": 0.9
+    },
+    {
+     "time": 9,
+     "distraction": [
+      "loading",
+      "hands"
+     ],
+     "texts": [
+      [
+       "checking photos",
+       "all correct",
+       "let go"
+      ],
+      [
+       "let me!",
+       "let me!",
+       "hey!"
+      ]
+     ]
+    }
+   ],
+   "low": true
+  },
+  {
+   "id": "death",
+   "extra": true,
+   "style": "drain",
+   "post": "f-peep",
+   "spots": [
+    [
+     372,
+     390,
+     100,
+     270
+    ]
+   ],
+   "tip": "And one from Death Wish. Some things only show up now and then.",
+   "late": [
+    "Keep watching the door.",
+    "Somebody keeps looking round the door. Hold them, there or not."
+   ],
+   "why": "Somebody keeps looking round the door.",
+   "panic": [
+    {
+     "time": 1.8,
+     "pull": 0.95
+    },
+    {
+     "time": 7,
+     "distraction": [
+      "notice",
+      "rewind"
+     ],
+     "texts": [
+      [
+       "LET GO TO WIN",
+       "swipe up",
+       "NEW RULE: SWIPE",
+       "YES! NOW SWIPE"
+      ],
+      [
+       "back! back!",
+       "back! back!",
+       "back!"
+      ]
+     ]
+    },
+    {
+     "time": 1.6,
+     "pull": 0.3,
+     "lull": "ok. you win."
+    },
+    {
+     "time": 7,
+     "distraction": [
+      "sleepy",
+      "loading"
+     ],
+     "texts": [
+      [
+       "shhh",
+       "shhh",
+       "shhh"
+      ],
+      [
+       "shhh",
+       "nearly done",
+       "let go"
+      ]
+     ]
+    }
+   ],
+   "low": true
+  }
+ ],
+ "ending": {
+  "post": "t-next"
+ }
+}

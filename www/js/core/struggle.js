@@ -3,7 +3,8 @@
 import { cfg } from '../config.js';
 
 export class Struggle {
-  constructor(rng, help = 0, ease = 1) {
+  constructor(rng, help = 0, ease = 1, rough = 0) {
+    this.rough = rough;          // 0..1, how unpredictable the tugs are
     this.ease = ease; this.touched = false;   // softer until you first grab it (for lesson one)
     this.age = 0; this.dir = 1; this.grabs = 0;   // dir: 1 = the feed pulls up, -1 = it pulls down
     this.rng = rng;
@@ -40,11 +41,20 @@ export class Struggle {
       this.waveT = 0; this.waves++;
       this.waveLen = this.rng.range(h.waveMin, h.waveMax);
       this.wavePeak = this.waves % 3 === 2 ? 1.08 : this.rng.range(0.72, 0.95); // every third one is mean
+      if (this.rough) this.surprise(h);
     }
     const p = this.waveT / this.waveLen;
     // Slow lean, sharp yank, quick let-go.
     const shape = p < 0.55 ? Math.pow(p / 0.55, 2.4) : Math.pow(1 - (p - 0.55) / 0.45, 1.5);
     return h.waveRest + (this.wavePeak - h.waveRest) * shape;
+  }
+
+  // Harder modes: no rhythm to learn. Long waits, sudden doubles, big ones out of turn.
+  surprise(h) {
+    const r = this.rough, q = this.rng.next(); if (q > r) return;
+    if (q < r * 0.34) { this.waveLen = h.waveMin * 0.62; this.wavePeak = this.rng.range(0.9, 1.12); }
+    else if (q < r * 0.67) { this.waveLen = h.waveMax * this.rng.range(1.05, 1.3); this.wavePeak = this.rng.range(1.0, 1.16); }
+    else this.wavePeak = this.rng.range(0.5, 1.14);
   }
 
   // fingerY in screens (0 top .. 1 bottom), mod = what the distraction does.

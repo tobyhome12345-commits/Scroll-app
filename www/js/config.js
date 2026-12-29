@@ -7,6 +7,16 @@
 //  Distances are in "screens" (1 = the full height of the phone),
 //  so everything feels the same on short and tall screens.
 // ───────────────────────────────────────────────────────────────
+// strikes, pull, rough, double, chain, decoys, lies
+const mode = (a, b, c, d, e, f, g) => ({
+  strikes: [a, 0, 9, 1,      'Wrong guesses before the feed drags you off (0 = no searching)'],
+  pull:    [b, 0.5, 2, 0.01, 'How strong the feed pulls, compared with easy'],
+  rough:   [c, 0, 1, 0.05,   'How hard the pull is to predict'],
+  double:  [d, 0, 1, 1,      '1 = distractions come two at a time'],
+  chain:   [e, 0, 1, 1,      '1 = beating a panic can start another'],
+  decoys:  [f, 0, 2, 1,      'Odd but innocent things: 0 none, 1 some, 2 convincing ones too'],
+  lies:    [g, 0, 1, 1,      '1 = the feed lies about the rules'],
+});
 const SPEC = {
   scroll: {
     snapSpeed:      [21,   8, 40, 0.5,  'How hard a post snaps into place'],
@@ -22,6 +32,25 @@ const SPEC = {
     tensionEase:    [1.6,  1, 4, 0.1,   'Higher = tension creeps in slower, then rushes'],
     firstPostBonus: [0.9,  0, 4, 0.1,   'Extra tension seconds on the very first shadow'],
     warnTime:       [0.55, 0, 2, 0.05,  'Held breath between full tension and the first tug'],
+  },
+  // ── difficulty ─────────────────────────────────────
+  // The four modes all have the same knobs. "easy" is the game as it first
+  // was: stop on a strange post and it opens by itself.
+  easy:   mode(0, 1,    0,    0, 0, 0, 0),
+  medium: mode(5, 1.08, 0.15, 0, 0, 0, 0),
+  hard:   mode(3, 1.17, 0.6,  1, 0, 1, 0),
+  death:  mode(1, 1.24, 1,    1, 1, 2, 1),
+  // Finding the wrong detail (every mode except easy).
+  search: {
+    ringAfter:      [0.24, 0.1, 1, 0.02, 'Seconds a finger rests before the ring starts to close'],
+    holdTime:       [1.0,  0.4, 2, 0.05, 'Seconds of holding still before it counts as a guess'],
+    wobble:         [16,   6, 40, 1,     'Pixels a holding finger may wander'],
+    reach:          [24,   0, 60, 1,     'Extra room around every wrong detail (400 = width of the phone)'],
+    least:          [46,   20, 80, 1,    'No target is ever smaller than this'],
+    tension:        [1.7,  0.4, 5, 0.1,  'Seconds from a right guess to the panic'],
+    drift:          [3,    1, 6, 1,      'Posts the feed drags you past when the strikes run out'],
+    hintOne:        [15,   4, 60, 1,     'Tutorial: seconds before a gentle hint'],
+    hintTwo:        [26,   6, 90, 1,     'Tutorial: seconds before a clear one'],
   },
   hold: {
     pullStrength:   [1.0,  0.2, 3, 0.05, 'Master strength of the feed’s pull'],
@@ -103,6 +132,15 @@ const SPEC = {
     vignette:       [0.85, 0, 1, 0.05,  'How dark the edges get with tension'],
   },
 };
+
+// The four stops on the slider, in order.
+export const MODES = [
+  { id: 'easy',   name: 'EASY',       line: 'Stop on a strange post and it opens by itself.' },
+  { id: 'medium', name: 'MEDIUM',     line: 'Find what’s wrong in the picture. Press and hold it.' },
+  { id: 'hard',   name: 'HARD',       line: 'Quiet little lies, and odd things that mean nothing.' },
+  { id: 'death',  name: 'DEATH WISH', line: 'One mistake and the act starts again. It lies to you.' },
+];
+export const rank = id => Math.max(0, MODES.findIndex(m => m.id === id));
 
 const KEY = 'dontscroll.tweaks';
 export const spec = SPEC;
