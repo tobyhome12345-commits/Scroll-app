@@ -19,7 +19,7 @@ const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
 export class Game {
   constructor(posts, level) {
     this.posts = posts; this.level = level;
-    this.root = $('#feed'); this.dark = $('#dark'); this.ringEl = $('#ring'); this.ringI = $('#ring i'); this.ringB = $('#ring b'); this.ringA = $('#ring svg'); this.ringT = $('#ring span');
+    this.root = $('#feed'); this.ringEl = $('#ring'); this.ringI = $('#ring i'); this.ringB = $('#ring b'); this.ringA = $('#ring svg'); this.ringT = $('#ring span');
     this.ghost = $('#ghost'); this.markEl = $('#mark span'); this.peek = $('#peek'); this.endEl = $('#end');
     this.cards = [0, 1, 2, 3].map(() => new Card(this.root));
     this.rng = new Rng((Date.now() & 0xffff) + 1);
@@ -52,7 +52,7 @@ export class Game {
   // ── starting and stopping ───────────────────────────
   start(feed, index = 0) {
     this.feed = feed; this.ended = false; this.endEl.className = ''; this.arrived = null; this.idle = 0; this.taps = null;
-    this.stay.clear(); this.stay.word = 0; this.touch.clear(); this.view && this.view.end(); this.view = null; this.teaser = null; this.markEl.textContent = 'more.';
+    this.stay.clear(); this.stay.word = 0; this.touch.clear(); this.view && this.view.end(); this.view = null; this.teaser = null; this.markEl.textContent = 'more.'; this.markEl.className = ''; this.said = 0;
     for (const c of this.cards) { c.entry = null; c.index = -1; }
     feed.ensure(index); this.scroller.jump(index); this.scroller.locked = false; this.since = 0; this.wordSaid = 0;
     this.swipes = feed.stats.posts;
@@ -91,7 +91,7 @@ export class Game {
     const s = this.stay;
     if (s.gripping) {
       if (this.pokeAt(f)) f.poke = true;
-      s.press(f.y / this.H); sound.grab(); haptics.thud(0.4, 20);
+      s.press(f.y / this.H); const deep = Math.min(1, s.fight.caught / 0.25); sound.grab(deep); haptics.thud(0.4 + 0.5 * deep, 20 + 30 * deep); this.catchT = this.time;
       return;
     }
     this.scroller.down(f);
@@ -130,7 +130,7 @@ export class Game {
   onTarget(i, from) {
     const old = this.feed.entries[from];
     if (old && this.arrived !== null) { this.feed.algo.left(this.feed.post(old).tags, old.revealed ? 1.5 : this.since, old.liked); }
-    this.stay.clear(); this.view = null; this.arrived = i; this.since = 0; this.idle = 0; this.wordSaid = 0; this.swipes++; this.feed.stats.posts++;
+    this.stay.clear(); this.view = null; this.darkV = 0; this.arrived = i; this.since = 0; this.idle = 0; this.wordSaid = 0; this.swipes++; this.feed.stats.posts++;
     this.feed.ensure(i);
     // Walked properly away from a secret without solving it? It's gone.
     this.feed.entries.forEach((e, k) => { if (e.live && !e.practice && Math.abs(k - i) >= 2) { this.note('missed', e.id); this.feed.lose(e, i); this.redraw(e); } });
@@ -144,17 +144,19 @@ export class Game {
   }
   arrive() {
     const e = this.entry; let plan = null, opts = null;
-    if (e.live) { const b = this.level.beats[e.beat]; plan = b.panic; opts = { rng: this.rng, tries: e.practice ? 0 : this.feed.beats[e.beat].tries, first: e.beat === 0 && this.feed.beats[0].tries === 0 }; }
+    if (e.live) { const b = this.level.beats[e.beat]; plan = b.panic; opts = { ease: b.ease || 1, rng: this.rng, tries: e.practice ? 0 : this.feed.beats[e.beat].tries, first: e.beat === 0 && this.feed.beats[0].tries === 0 }; }
     this.stay.arrive(e, plan, opts);
     if (e.kind === 'ending' && !this.teaser) { const c = this.cardFor(this.scroller.index); this.teaser = { t: 0, n: 0, text: teaserText(this.feed) }; c.user.textContent = this.teaser.text.user; c.cap.textContent = ''; }
   }
+  // The feed's own logo reacts. It's the closest thing it has to a face.
+  say(word, secs = 1.6) { this.said = this.time + secs; this.markEl.textContent = word; this.markEl.className = 'say'; }
   redraw(e) { for (const c of this.cards) if (c.entry === e) c.dirty = true; }
   note(what, id) { this.log.push({ what, id, t: +this.time.toFixed(2) }); }
 
   // ── tension → panic → reveal ────────────────────────
   onPanic() {
     const sc = this.scroller; sc.grab = null; sc.mode = 'held'; sc.snap = null; sc.pos = sc.index; this.note('panic', this.entry.id);
-    this.waves = -1; this.view = null; sound.yank(1); haptics.thud(0.9, 60);
+    this.waves = -1; this.view = null; this.say('swipe.', 1.2); sound.yank(1); haptics.thud(0.9, 60);
   }
   onDistraction(d) {
     if (this.view) { this.view.end(); this.view = null; }
@@ -173,7 +175,7 @@ export class Game {
     if (n) n.glimpsed = false;            // nobody will believe you saw it
     this.note('survived', this.entry.id); this.view = null;
     this.feed.reveal(this.entry, i); this.releaseFeed(true); sc.locked = true;
-    sound.glitch(); haptics.reveal(cfg.buzz.reveal); this.store();
+    this.say('no', 1.2); sound.glitch(); haptics.reveal(cfg.buzz.reveal); this.store();
   }
   onRevealed() {
     const c = this.cardFor(this.scroller.index); c.el.classList.add('true'); c.why.style.display = 'none'; c.write(1);
@@ -181,6 +183,7 @@ export class Game {
   }
   onLost(how, v) {
     const e = this.entry, sc = this.scroller, i = sc.index; this.note('lost:' + how, e.id); this.view = null;
+    this.say(how === 'swiped' ? 'good.' : 'yum.', 1.8);
     this.feed.lose(e, i); this.feed.ensure(i + 1); sc.grab = null; sc.mode = 'idle';
     sound.lose(); haptics.send([40, 60, 90], [.9, 0, .5]); sc.go(i + 1, Math.max(1.2, v)); this.redraw(e);
   }
@@ -267,7 +270,8 @@ export class Game {
   hud(dt, f) {
     const st = this.stay, H = this.H, grip = st.gripping;
     const dark = (st.state === 'panic' ? 0.82 : st.state === 'warn' ? 1 : st.state === 'revealed' ? 0 : st.tension) * cfg.look.vignette;
-    this.darkV = (this.darkV || 0) + (dark - (this.darkV || 0)) * Math.min(1, dt * 8); const o = this.darkV < 0.004 ? 0 : this.darkV; if (o !== this.darkO) { this.darkO = o; this.dark.style.opacity = o.toFixed(3); }
+    this.darkV = (this.darkV || 0) + (dark - (this.darkV || 0)) * Math.min(1, dt * 8);
+    for (const c of this.cards) if (c.entry) c.dim(c.index === this.scroller.index ? this.darkV : c.darkO * Math.max(0, 1 - dt * 5));
     if (this.view) this.view.frame(dt, grip ? st.fight.y : 0, H);
     // Ring under the finger: squashes with the pull, turns red when slipping.
     const R = this.ringEl;
@@ -275,7 +279,8 @@ export class Game {
       const F = st.fight, p = Math.min(1.3, F.pull), x = f ? f.x : this.W / 2, y = f ? f.y : H * 0.56, slip = f && F.pull > cfg.hold.gripLimit;
       R.style.opacity = '1'; R.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
       R.classList.toggle('ask', !f); R.classList.toggle('slip', !!slip);
-      this.ringI.style.transform = f ? `translateY(${(-p * 15).toFixed(1)}px) scale(${(1 - p * 0.1).toFixed(3)},${(1 + p * 0.2).toFixed(3)})` : '';
+      const snap = 1 + 0.5 * Math.max(0, 1 - (this.time - (this.catchT || 0)) / 0.22); // ring claps shut around a fresh grab
+      this.ringI.style.transform = f ? `translateY(${(-p * 15).toFixed(1)}px) scale(${((1 - p * 0.1) * snap).toFixed(3)},${((1 + p * 0.2) * snap).toFixed(3)})` : '';
       this.ringB.style.transform = `translateY(${(-p * 6).toFixed(1)}px) scale(${(0.7 + 0.42 * (1 - Math.min(1, F.y / cfg.hold.loseAt))).toFixed(3)})`;
       const needPush = f && F.y > 0.13; this.ringA.style.opacity = needPush ? '1' : '0'; if (needPush) this.ringA.style.transform = `translateY(${(Math.abs(Math.sin(this.time * 6)) * 14).toFixed(1)}px)`;
       const word = f ? '' : 'hold'; if (this.ringT.textContent !== word) this.ringT.textContent = word;
@@ -286,6 +291,7 @@ export class Game {
     const show = !this.ended && this.entry.kind !== 'ending' && !f && this.idle > early && (st.state === 'calm' || st.state === 'revealed');
     if (show) { const p = ((this.idle - early) % 1.7) / 1.7, k = p < 0.62 ? 1 - Math.pow(1 - p / 0.62, 2.4) : 1; this.ghost.style.opacity = (p < 0.1 ? p * 10 : p > 0.62 ? Math.max(0, 1 - (p - 0.62) * 5) : 1).toFixed(2); this.ghost.style.transform = `translate3d(${this.W / 2}px,${(H * (0.72 - 0.36 * k)).toFixed(1)}px,0)`; this.ghostOn = true; }
     else if (this.ghostOn) { this.ghostOn = false; this.ghost.style.opacity = '0'; }
+    if (this.said && this.time > this.said) { this.said = 0; this.markEl.className = ''; this.markEl.textContent = 'more.'; }
     if (this.markT === undefined || this.time > this.markT) { this.markT = this.time + 0.09; const j = st.state === 'glitch' ? 9 : grip ? 2.5 : 0; this.markEl.style.transform = j ? `translate(${((Math.random() - 0.5) * j).toFixed(1)}px,${((Math.random() - 0.5) * j).toFixed(1)}px)` : ''; }
   }
 

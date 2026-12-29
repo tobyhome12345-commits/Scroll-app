@@ -8,9 +8,9 @@ export const nice = n => n < 1000 ? String(n) : n < 100000 ? (n / 1000).toFixed(
 export class Card {
   constructor(root) {
     const el = this.el = document.createElement('div'); el.className = 'card';
-    el.innerHTML = `<canvas></canvas><div class="foot"><div class="why"></div><div class="label"><div class="user"></div><div class="cap"></div></div><div class="like" data-tap="like"><div class="btn">${HEART}</div><div class="n"></div></div></div><div class="slot"></div>`;
+    el.innerHTML = `<canvas></canvas><div class="foot"><div class="why"></div><div class="label"><div class="user"></div><div class="cap"></div></div><div class="like" data-tap="like"><div class="btn">${HEART}</div><div class="n"></div></div></div><div class="dark"></div><div class="slot"></div>`;
     root.appendChild(el);
-    this.canvas = el.querySelector('canvas'); this.user = el.querySelector('.user'); this.cap = el.querySelector('.cap'); this.n = el.querySelector('.n'); this.why = el.querySelector('.why'); this.slot = el.querySelector('.slot');
+    this.canvas = el.querySelector('canvas'); this.user = el.querySelector('.user'); this.cap = el.querySelector('.cap'); this.n = el.querySelector('.n'); this.why = el.querySelector('.why'); this.slot = el.querySelector('.slot'); this.dark = el.querySelector('.dark'); this.darkO = 0;
     this.entry = null; this.y = null; this.next = 0; this.t = 0; this.st = 0;
   }
   size(w, h, scale) {
@@ -31,6 +31,7 @@ export class Card {
     const a = this.text, b = this.post.truth || a;
     this.user.textContent = mix(a.user, b.user, k, seed); this.cap.textContent = mix(a.caption, b.caption, k, seed + 9);
   }
+  dim(v) { v = v < 0.004 ? 0 : v; if (v !== this.darkO) { this.darkO = v; this.dark.style.opacity = v.toFixed(3); } }
   move(y) { if (y !== this.y) { this.y = y; this.el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`; } }
   paint(v) {
     v.t = this.t; v.st = this.st; v.shadow = this.entry.live || this.entry.revealed || this.entry.kind === 'ending';

@@ -9,22 +9,22 @@
   "baits": ["puff-hello", "puff-mint"],
   "beats": [
     {
-      "id": "hello", "word": "IT", "gap": [0, 0],
+      "id": "hello", "word": "IT", "gap": [0, 0], "ease": 0.45,
       "forms": ["party-wall", "laundry-wall", "dance-wall"],
       "panic": [ { "time": 7, "pull": 0.85 } ]
     },
     {
-      "id": "loading", "word": "WANTS", "gap": [1, 2],
+      "id": "loading", "word": "WANTS", "gap": [2, 3],
       "forms": ["beach-far", "ice-cream-wall", "castle-far"],
       "panic": [ { "time": 2, "pull": 0.8 }, { "time": 9.5, "distraction": "loading", "text": ["loading something better", "almost there", "you can let go now"] } ]
     },
     {
       "id": "notice", "word": "YOU", "gap": [1, 2],
       "forms": ["desk-tour", "bus-wait", "couch-song"],
-      "panic": [ { "time": 1.6, "pull": 0.8 }, { "time": 9.5, "distraction": "notice", "text": ["Nothing to see here!", "swipe up"] } ]
+      "panic": [ { "time": 1.6, "pull": 0.8 }, { "time": 9.5, "distraction": "notice", "text": ["Nothing to see here!", "swipe up", "Really. Nothing at all!", "Yes! Now swipe!"] } ]
     },
     {
-      "id": "cute", "word": "TO\nSCROLL", "gap": [1, 2],
+      "id": "cute", "word": "TO\nSCROLL", "gap": [2, 2],
       "forms": ["camp-night", "window-out", "clay-wall"],
       "panic": [ { "time": 1.8, "pull": 0.85 }, { "time": 10.5, "distraction": "cute" } ]
     },
@@ -34,11 +34,11 @@
       "panic": [
         { "time": 2.5, "pull": 1.0 },
         { "time": 6, "distraction": "loading", "text": ["please wait", "PLEASE wait", "let go and i'll fix it"] },
-        { "time": 6, "distraction": "notice", "text": ["Seriously, nothing here!", "swipe up"] },
+        { "time": 6, "distraction": "notice", "text": ["Seriously, nothing here!", "swipe up", "Why are you still here?", "Yes! Now swipe!"] },
         { "time": 8.5, "distraction": "cute" },
         { "time": 2.5, "pull": 1.12 }
       ]
     }
   ],
-  "ending": { "post": "next-week", "gap": 1 }
+  "ending": { "post": "next-week", "gap": 0 }
 }

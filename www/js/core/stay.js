@@ -62,7 +62,7 @@ export class Stay {
 
   startPanic(finger) {
     this.to('panic');
-    this.fight = new Struggle(this.opts.rng, Math.min(0.45, this.opts.tries * cfg.hold.helpAfterFail));
+    this.fight = new Struggle(this.opts.rng, Math.min(0.45, this.opts.tries * cfg.hold.helpAfterFail), this.opts.ease);
     this.length = this.plan.reduce((a, p) => a + p.time, 0);
     this.done = 0; this.phase = -1;
     if (finger.down) this.fight.grab(finger.y);

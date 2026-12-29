@@ -9,6 +9,7 @@ const players = {
   never:   { read: 2,   fight: () => 'none' },
   swiper:  { read: 0,   fight: () => 'none' },
   quitter: { read: 2,   fight: s => s.beats[s.beat].tries === 0 ? 'flick' : 'push' },
+  newbie:  { read: 4,   react: 1.7, fight: () => 'push' },
   poker:   { read: 5,   fight: () => 'push', like: true, poke: true },
 };
 async function play(name) {
@@ -24,7 +25,7 @@ async function play(name) {
       s = await R.s(); const how = P.fight(s);
       if (how === 'none') { await R.until(i => game.scroller.index !== i, s.i, 9000); continue; }
       if (how === 'flick') { await wait(1); await R.swipe(300, 70); await R.until(i => game.scroller.index !== i, s.i, 9000); continue; }
-      let pokes = 0; await wait(0.35); await R.fight({ push: how === 'push', onTick: async s => { if (P.poke && s.dis === 'notice' && pokes++ < 2) { await R.down(R.w / 2, R.h * 0.4, 5); await sleep(30); await R.up(5); } } }); await wait(0.3); continue;
+      let pokes = 0; await wait(P.react || 0.35); await R.fight({ push: how === 'push', onTick: async s => { if (P.poke && s.dis === 'notice' && pokes++ < 2) { await R.down(R.w / 2, R.h * 0.4, 5); await sleep(30); await R.up(5); } } }); await wait(0.3); continue;
     }
     if (s.state === 'glitch') { await sleep(40); continue; }
     if (s.state === 'revealed') { await R.until(() => game.stay.word >= 1); await wait(2); }

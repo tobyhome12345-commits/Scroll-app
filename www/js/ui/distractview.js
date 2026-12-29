@@ -2,7 +2,7 @@
 // is drawn in the game's own style: never a real phone alert.
 import { Pen } from '../art/pen.js';
 import { sound } from '../audio.js';
-import { cfg } from '../config.js';
+import { haptics } from '../haptics.js';
 
 const DOTS = ['#ff7a9c', '#ffd34d', '#4ecdc4', '#7c5cff', '#7cc7ff'];
 
@@ -25,10 +25,12 @@ class Notice {
   constructor(d, card) {
     this.d = d; const el = this.el = document.createElement('div'); el.className = 'notice'; el.dataset.poke = 'notice'; const T = d.plan.text || ['Nothing to see here!', 'swipe up'];
     el.innerHTML = `<div class="pop"><svg class="go" viewBox="0 0 100 100"><path d="M50 5 92 50H70v40a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V50H8z" fill="#ff7a59" stroke="#ff7a59" stroke-width="6" stroke-linejoin="round"/><circle cx="41" cy="50" r="4.6" fill="#2b2140"/><circle cx="59" cy="50" r="4.6" fill="#2b2140"/><path d="M41 62q9 11 18 0" fill="none" stroke="#2b2140" stroke-width="4" stroke-linecap="round"/></svg><h2></h2><p></p></div>`;
-    el.querySelector('h2').textContent = T[0]; el.querySelector('p').textContent = T[1]; card.slot.appendChild(el); this.t = 0; this.b = 0;
+    el.querySelector('h2').textContent = T[0]; el.querySelector('p').textContent = T[1]; card.slot.appendChild(el); this.t = 0; this.b = 0; this.go = el.querySelector('.go'); this.h = el.querySelector('h2'); this.T = T;
   }
   frame(dt, y) {
-    this.t += dt; const a = Math.min(1.4, this.d.anger), n = Math.floor(this.t / 0.72); if (n !== this.b) { this.b = n; sound.bip(n % 2); }
+    const d = this.d; this.t += dt; const a = Math.min(1.4, d.anger), n = d.hops || 0, h = d.hop || 0; if (n !== this.b) { this.b = n; sound.bip(n % 2); haptics.tick(0.3); }
+    this.go.style.transform = `translateY(${(9 - h * 26).toFixed(1)}px) scale(${(1.06 - h * 0.1).toFixed(3)},${(0.92 + h * 0.16).toFixed(3)})`;
+    const say = d.pokes ? this.T[3] || this.T[0] : d.push > 0.55 ? this.T[2] || this.T[0] : this.T[0]; if (say !== this.say) { this.say = say; this.h.textContent = say; }
     if (this.d.pokes !== this.pk) { if (this.pk !== undefined) sound.angry(); this.pk = this.d.pokes; }
     this.el.style.transform = `translate3d(${(Math.sin(this.t * 1.3) * 12 + Math.sin(this.t * 41) * 7 * a).toFixed(1)}px,${(Math.sin(this.t * 2.1) * 7).toFixed(1)}px,0) scale(${(1 + a * 0.2).toFixed(3)}) rotate(${(Math.sin(this.t * 1.7) * 2.4 + Math.sin(this.t * 37) * 3 * a).toFixed(2)}deg)`;
   }

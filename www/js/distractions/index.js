@@ -1,7 +1,7 @@
 // Each distraction changes the pull its own way. How they LOOK is in
 // ui/distractview.js; how they FEEL is here.
 //   mod.pull = strength of the tug, mod.help = how much an upward finger is
-//   exaggerated, mod.slip = how slippery the post gets when the pull beats your grip
+//   exaggerated, mod.add = extra tug on top, mod.slip = how slippery the post gets when the pull beats your grip
 import { cfg } from '../config.js';
 
 const kinds = {
@@ -25,10 +25,15 @@ const kinds = {
   // movement, and touching the prompt makes it louder and stronger.
   // Answer: ignore it. Keep still, don't touch it.
   notice: class {
-    constructor() { this.anger = 0; this.pokes = 0; }
+    constructor() { this.anger = 0; this.pokes = 0; this.t = 0; this.hop = 0; }
     update(dt, s, mod) {
       const c = cfg.distract;
       this.anger = Math.max(0, this.anger - dt / 2.2);
+      this.t += dt * (1 + 0.5 * Math.min(1, s.t / s.time));        // hops speed up as it gets desperate
+      const beat = (this.t / 0.72) % 1; this.hops = Math.floor(this.t / 0.72);
+      this.hop = Math.pow(Math.max(0, Math.sin(beat * Math.PI)), 3); // 0 on the ground, 1 at the top
+      this.push = Math.min(1, s.t / s.time);
+      mod.add = c.noticeHop * this.hop * (0.6 + 0.4 * this.push);
       mod.pull *= c.noticePull + (c.noticeTouched - c.noticePull) * Math.min(1, this.anger);
       mod.help = c.noticeHelp;
     }

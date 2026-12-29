@@ -5,7 +5,7 @@
 html, body { height: 100%; overflow: hidden; background: var(--night); overscroll-behavior: none; }
 body { font-family: Fredoka, system-ui, sans-serif; color: var(--ink); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 #app { position: fixed; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; touch-action: none; }
-#feed, #dark, #end { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#feed, #end { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 
 /* ── posts ───────────────────────────── */
 .card { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; will-change: transform; background: var(--night); contain: strict; }
@@ -35,7 +35,7 @@ body { font-family: Fredoka, system-ui, sans-serif; color: var(--ink); -webkit-u
 @keyframes burst { 0% { transform: scale(.2) rotate(-16deg); opacity: 0; } 25% { transform: scale(1.15) rotate(-6deg); opacity: 1; } 45% { transform: scale(1) rotate(-8deg); opacity: 1; } 100% { transform: scale(1.1) translateY(-46px) rotate(-8deg); opacity: 0; } }
 
 /* ── tension ─────────────────────────── */
-#dark { pointer-events: none; opacity: 0; will-change: opacity; background: radial-gradient(ellipse 72% 58% at 50% 48%, rgba(11,7,28,0) 30%, rgba(11,7,28,.62) 78%, rgba(11,7,28,.97) 112%); }
+#feed .dark { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; will-change: opacity; background: radial-gradient(ellipse 72% 58% at 50% 48%, rgba(11,7,28,0) 30%, rgba(11,7,28,.62) 78%, rgba(11,7,28,.97) 112%); }
 
 /* ── what your finger does ───────────── */
 #ring, #ghost { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; will-change: transform, opacity; }
@@ -71,8 +71,6 @@ body { font-family: Fredoka, system-ui, sans-serif; color: var(--ink); -webkit-u
 .notice svg { width: 108px; height: 108px; }
 .notice h2 { font-size: 27px; font-weight: 600; line-height: 1.08; }
 .notice p { font-size: 20px; font-weight: 600; margin-top: 6px; color: #b0483a; }
-.notice .go { animation: up .72s cubic-bezier(.5,0,.4,1) infinite; }
-@keyframes up { 0%, 100% { transform: translateY(9px); } 50% { transform: translateY(-11px); } }
 #peek { position: absolute; left: 50%; top: 0; width: 300px; height: 300px; margin-left: -150px; pointer-events: none; display: none; will-change: transform; }
 #peek canvas { width: 300px; height: 300px; display: block; }
 
@@ -114,3 +112,5 @@ button.quiet { background: #2b2450; color: #e9e6ff; }
 #debug label { display: block; padding: 6px 0 8px; } #debug label span { display: flex; justify-content: space-between; } #debug label span b { font-weight: 600; font-variant-numeric: tabular-nums; } #debug label.mod b { color: #ffe66d; } #debug label small { color: #9088c4; font-size: 12.5px; display: block; line-height: 1.25; }
 #debug input { width: 100%; height: 32px; accent-color: #ffe66d; touch-action: pan-y; }
 #debug .jump button, #debug .tools button { margin: 0 6px 7px 0; } #debug .jump button.s { background: #54295f; }
+
+#mark span.say { color: #ffe66d; }

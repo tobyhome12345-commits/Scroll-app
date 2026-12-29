@@ -3,7 +3,9 @@
 import { cfg } from '../config.js';
 
 export class Struggle {
-  constructor(rng, help = 0) {
+  constructor(rng, help = 0, ease = 1) {
+    this.ease = ease; this.touched = false;   // softer until you first grab it (for lesson one)
+    this.age = 0;
     this.rng = rng;
     this.y = 0; this.v = 0;
     this.anchor = 0;             // where the finger is asking the post to be
@@ -16,7 +18,9 @@ export class Struggle {
   }
   grab(fingerY) {
     // Catch the post where it is; a good catch kills most of its speed.
-    this.anchor = Math.max(this.anchor * 0, this.y); this.v *= 0.25;
+    this.caught = this.y;                    // how deep the catch was, for sound and buzz
+    this.anchor = Math.max(0, this.y - cfg.hold.catchBack); this.v *= 0.2;
+    this.touched = true;
     this.held = true; this.lastFinger = fingerY; this.freeTime = 0;
   }
   release() { this.held = false; }
@@ -39,8 +43,11 @@ export class Struggle {
   // fingerY in screens (0 top .. 1 bottom), mod = what the distraction does.
   update(dt, fingerY, mod) {
     const h = cfg.hold;
-    const wave = this.wave(dt) * h.pullStrength * (1 - this.help);
-    this.pull = wave * mod.pull;
+    this.age += dt;
+    // The first tug of every panic leans in rather than snapping.
+    const lean = Math.min(1, 0.45 + this.age / Math.max(0.01, h.leanIn));
+    const wave = this.wave(dt) * h.pullStrength * (1 - this.help) * lean;
+    this.pull = wave * mod.pull + (mod.add || 0) * h.pullStrength * (1 - this.help) * lean;
     const steps = Math.max(1, Math.ceil(dt / 0.008)), d = dt / steps;
     if (this.held) {
       this.heldTime += dt;
@@ -56,7 +63,7 @@ export class Struggle {
       }
     } else {
       this.freeTime += dt;
-      const a = h.freeFall * Math.max(this.pull, 0.6 * h.pullStrength);
+      const a = (this.touched ? 1 : this.ease * h.untouched * lean) * (1 - this.help) * h.freeFall * Math.max(this.pull, 0.6 * h.pullStrength);
       for (let i = 0; i < steps; i++) { this.v += (a - 0.8 * this.v) * d; this.y += this.v * d; }
     }
     return this.y >= h.loseAt;
