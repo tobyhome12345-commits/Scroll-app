@@ -486,7 +486,7 @@
       [
        193,
        222,
-       40,
+       50,
        120
       ]
      ],
@@ -1638,7 +1638,7 @@
        74,
        102,
        130,
-       40
+       48
       ]
      ],
      "why": "“new post”. three years ago.",
@@ -2326,6 +2326,22 @@
        60
       ],
       "say": "weird, not wrong: the last piece is under the cat."
+     },
+     {
+      "at": [
+       36,
+       505,
+       40
+      ],
+      "say": "weird, not wrong: that one’s from a different jigsaw."
+     },
+     {
+      "at": [
+       355,
+       734,
+       40
+      ],
+      "say": "weird, not wrong: that one’s from a different jigsaw."
      }
     ],
     "caption": "Finished it! All but one. It’s always one. love Nana Bo"

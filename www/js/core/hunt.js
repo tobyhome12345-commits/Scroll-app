@@ -26,8 +26,9 @@ export function dress(post, ...looks) {
 
 // ── harder panics ──────────────────────────────────────
 // Which distraction to stack on which, and what it says.
+// (Two at once is a lot, so it never lasts longer than 7.5 seconds.)
 const PARTNER = {
-  loading: ['cute', null], cute: ['loading', ['look at me!', 'look! look!', 'LOOK!']], notice: ['hands', ['this way!', 'come on!', 'hey!']],
+  loading: ['cute', null], cute: ['hands', null], notice: ['hands', ['this way!', 'come on!', 'hey!']],
   hands: ['loading', ['let me!', 'nearly got you', 'let go']], rewind: ['loading', ['going back', 'nearly there', 'let go']], sleepy: ['loading', ['shhh', 'shhh', 'shhh']],
 };
 const LULLS = ['ok. you win.', 'fine. all done.', 'that’s it. well done.'];
@@ -35,11 +36,11 @@ const LULLS = ['ok. you win.', 'fine. all done.', 'that’s it. well done.'];
 export function harden(panic, rules, next, n = 0) {
   const two = p => {
     if (!rules.double || !p.distraction || Array.isArray(p.distraction)) return p;
-    const [name, says] = PARTNER[p.distraction]; return Object.assign({}, p, { distraction: [p.distraction, name], texts: [p.text || null, says] });
+    const [name, says] = PARTNER[p.distraction]; return Object.assign({}, p, { time: Math.min(p.time, 7.5), distraction: [p.distraction, name], texts: [p.text || null, says] });
   };
   let out = panic.map((p, i) => i === panic.length - 1 || !p.distraction ? two(p) : p);
   // It says you've won. You haven't.
   if (rules.chain && next) out = out.concat([{ time: 1.7, pull: 0.3, lull: LULLS[n % LULLS.length] }], next.filter(p => p.distraction).slice(0, 2).map(p => Object.assign({}, p, { time: Math.min(p.time, 7) })));
   return out;
 }
-export const LIES = ['LET GO TO WIN', 'NEW RULE: SWIPE', 'WRONG POST', 'THIS ONE’S FINE', 'YOU MISSED IT', 'LIFT YOUR FINGER'];
+export const LIES = ['LET GO TO WIN', 'NEW RULE: SWIPE', 'WRONG POST', 'THIS ONE’S FINE', 'YOU MISSED IT', 'FINGERS OFF'];

@@ -16,7 +16,7 @@ const mitten = (P, x, y, s, a, shut) => { const c = P.C.t(G, -0.06); P.at(x, y, 
 // Mo in a hamster wheel, "loading". 99%, forever.
 class Loading {
   constructor(d, card) {
-    this.d = d; const n = card.slot.querySelectorAll('.cover').length; this.el = div('cover loading', card.slot); this.s = new Sheet(this.el, 320, 330, { fps: 18 }); this.p = div('says', this.el); this.pc = div('pc', this.el); this.a = 0; this.last = -1; this.tick = 0;
+    this.d = d; const n = card.slot.querySelectorAll('.cover').length; this.el = div('cover loading', card.slot); card.slot.prepend(this.el);   /* never in front of anything that can grab you */ this.s = new Sheet(this.el, 320, 330, { fps: 18 }); this.p = div('says', this.el); this.pc = div('pc', this.el); this.a = 0; this.last = -1; this.tick = 0;
   }
   frame(dt) {
     const d = this.d, k = d.surge; this.a += dt * (2.4 + k * 9); // When it pulls hardest the whole poster slips, and there's the real post behind it.

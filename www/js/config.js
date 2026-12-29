@@ -38,8 +38,8 @@ const SPEC = {
   // was: stop on a strange post and it opens by itself.
   easy:   mode(0, 1,    0,    0, 0, 0, 0),
   medium: mode(5, 1.12, 0.2,  0, 0, 0, 0),
-  hard:   mode(3, 1.2,  0.6,  1, 0, 1, 0),
-  death:  mode(1, 1.36, 1,    1, 1, 2, 1),
+  hard:   mode(3, 1.18, 0.6,  1, 0, 1, 0),
+  death:  mode(1, 1.33, 1,    1, 1, 2, 1),
   // Finding the wrong detail (every mode except easy).
   search: {
     ringAfter:      [0.24, 0.1, 1, 0.02, 'Seconds a finger rests before the ring starts to close'],
