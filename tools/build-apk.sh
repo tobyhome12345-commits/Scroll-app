@@ -13,5 +13,6 @@ export ANDROID_HOME="${ANDROID_HOME:-/opt/android-sdk}"
 npx cap sync android >/dev/null
 GRADLE="${GRADLE:-android/gradlew}"
 "$GRADLE" -p android :app:assembleRelease -q
-mkdir -p dist && cp android/app/build/outputs/apk/release/app-release.apk dist/dont-scroll.apk
+mkdir -p dist download && cp android/app/build/outputs/apk/release/app-release.apk dist/dont-scroll.apk
+cp dist/dont-scroll.apk download/dont-scroll.apk   # the README links to this one
 echo "dist/dont-scroll.apk  $(cat version.json)"

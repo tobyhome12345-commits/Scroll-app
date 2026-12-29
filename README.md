@@ -1,6 +1,6 @@
 # Don't Scroll *(working title)*
 
-### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/releases/latest/download/dont-scroll.apk)
+### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/claude/cool-brahmagupta-9t4wfi/download/dont-scroll.apk)
 
 Open that link on an Android phone (7.0 or newer), tap the file, and allow installs from your browser if it asks. New versions install right over the old one.
 
@@ -35,7 +35,7 @@ npm install
 npm start               # play in a browser
 npm test                # rules and difficulty
 npm run play            # robot players finish the whole tutorial
-tools/build-apk.sh      # raises the version, builds dist/dont-scroll.apk
+tools/build-apk.sh      # raises the version, builds download/dont-scroll.apk
 ```
 
 Building needs JDK 21, the Android SDK, and the **original signing key** in `~/.dontscroll-signing/`. The key is never in this repo. Without it, a new build can't update an installed game.
