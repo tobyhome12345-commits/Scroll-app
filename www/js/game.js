@@ -120,9 +120,9 @@ export class Game {
   wrong(h, e, odd) {
     this.note(odd ? 'decoy' : 'wrong', e.id); this.pop('cross', h.x, h.y); sound.nope(); haptics.send([50, 60, 80], [.8, 0, .6]); const F = this.feed, R = F.rules || {}, n = this.wrongs = (this.wrongs || 0) + 1;
     const free = !R.strikes || odd && odd.free || F.free && F.free(e), left = free ? 1 : F.strike(); this.showStrikes(!free);
-    if (!F.demo && !(e.does === 'strike' && !e.ok)) this.toast(odd ? odd.say : ['nothing wrong there', 'that bit’s fine', 'no. not that'][n % 3], odd ? 2600 : 1500); if (F.guessed) F.guessed(e, odd); if (F.demo) { this.scroller.locked = true; this.scroller.grab = null; }
+    if (!F.demo && !(e.does === 'strike' && !e.ok) && (left > 0 || odd)) this.toast(odd ? odd.say : ['nothing wrong there', 'that bit’s fine', 'no. not that'][n % 3], odd ? 2600 : 1500); if (F.guessed) F.guessed(e, odd); if (F.demo) { this.scroller.locked = true; this.scroller.grab = null; }
     if (left > 0) { this.say('nope.', 1.1); return; }
-    this.say('mine now.', 2.4); this.scroller.locked = true; this.scroller.grab = null; if (e.mode === 'death') this.fall(); else this.drift();
+    if (!odd) this.toastEl.classList.remove('on'); this.say('mine now.', 2.4); this.scroller.locked = true; this.scroller.grab = null; if (e.mode === 'death') this.fall(); else this.drift();
   }
   showStrikes(hurt) {
     const F = this.feed, e = this.entry, n = F.rules && !(F.coy && F.coy(e)) && e.mode !== 'easy' && ['normal', 'secret', 'card'].includes(e.kind) ? F.rules.strikes : 0, el = this.strikeEl, key = n + '/' + F.strikes; if (this.strikeK !== key) { this.strikeK = key; el.textContent = ''; for (let i = 0; i < n; i++) { const s = document.createElement('i'); if (i >= F.strikes) s.className = 'x' + (hurt && i === F.strikes ? ' now' : ''); el.append(s); } }
@@ -163,7 +163,7 @@ export class Game {
   }
   arrive() {
     const e = this.entry, c = this.cardFor(this.scroller.index);
-    if (e.kind === 'finale') { this.stay = this.finale; this.finale.arrive(e, this.level.finale, { rng: this.rng, loop: e.loop, begs: this.begs || 0 }); return; }
+    if (e.kind === 'finale') { this.stay = this.finale; this.finale.arrive(e, this.level.finale, { rng: this.rng, loop: e.loop, begs: this.begs || 0 }); this.hold = null; this.showStrikes(); return; }
     this.stay = this.watch; let plan = null, opts = null; if (e.live) { [plan, opts] = this.feed.plan(e); opts.rng = this.rng; } this.stay.arrive(e, plan, opts);
     this.hold = null; this.feed.met(e); if (e.kind === 'card' && this.feed.fresh && !this.haul) this.feed.fresh(); this.showStrikes(); if (this.haul) return;
     if (e.kind === 'card') { sound.act(e.act); haptics.send([30, 90, 50], [.5, 0, .8]); if (this.feed.story) save.reach(this.level.id, e.act); if (this.feed.story && (e.act || this.feed.only)) this.toast('progress saved'); this.begs = 0; }

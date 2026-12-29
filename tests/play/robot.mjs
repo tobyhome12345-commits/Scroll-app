@@ -34,12 +34,13 @@ export async function open({ w = 412, h = 915, dpr = 1, fresh = true, out = 'tes
   R.settled = () => R.until(() => game.scroller.mode === 'idle' || game.ended);
   R.shot = async name => { await page.screenshot({ path: `${out}/${name}.png` }); };
   // Hold like a person: react to the post sliding by dragging it back down.
+  // (about one screen a second, whatever the speed of the clock)
   R.fight = async ({ still = false, push = !still, x = w * 0.55, y = h * 0.5, onTick, max = 60000, down = false } = {}) => {
     const t0 = performance.now(); let fy = y, wx = 34; if (!down) await R.down(x, fy);
     while (performance.now() - t0 < max) {
       const s = await R.s(); if (s.state !== 'panic') break; if (onTick) await onTick(s);
       if (push && s.held && (s.grip > 0.62 || (s.y > 0.07 && (s.dir > 0 ? fy > h * 0.88 : fy < h * 0.16)))) { await R.up(); await sleep(90 / R.speed); fy = h * (s.dir > 0 ? 0.42 : 0.62); await R.down(x, fy); }
-      else if (push && s.held) { if (s.y > 0.07) fy += s.dir * Math.min(26, (s.y - 0.03) * h * 0.35); if (s.lids > 0.3) wx = -wx; await R.move(x + (s.lids > 0.25 ? wx : 0), fy); }
+      else if (push && s.held) { if (s.y > 0.07) fy += s.dir * Math.min(38 * R.speed, (s.y - 0.03) * h * Math.min(0.9, 0.35 * R.speed)); if (s.lids > 0.3) wx = -wx; await R.move(x + (s.lids > 0.25 ? wx : 0), fy); }
       await sleep(28);
     }
     await R.up(); return (await R.s()).state;
