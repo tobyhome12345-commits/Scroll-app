@@ -15,6 +15,7 @@ class Loading {
   frame(dt) {
     const d = this.d; this.t += dt * (0.6 + d.surge * 2.2);
     this.dots.forEach((e, i) => { const a = this.t * 3.4 + i * 1.257, r = 48 + Math.sin(this.t * 5 + i) * (4 + d.surge * 16); e.style.transform = `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px) scale(${0.85 + 0.3 * Math.sin(this.t * 6 + i)})`; });
+    this.el.style.opacity = (1 - 0.42 * d.surge * (0.75 + 0.25 * Math.sin(this.t * 4))).toFixed(3);
     this.bar.style.transform = `scaleX(${d.bar.toFixed(3)})`; const pc = Math.round(d.bar * 100); if (pc !== this.last) { this.last = pc; this.pc.textContent = pc + '%'; }
     const T = d.plan.text || ['loading']; const s = !d.lull ? T[0] : d.bar > 0.965 ? T[2] || T[0] : d.bar > 0.8 ? T[1] || T[0] : T[0];
     if (s !== this.s) { this.s = s; this.p.textContent = s; if (s === T[2]) sound.ding(); }

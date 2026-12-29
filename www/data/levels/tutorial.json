@@ -21,7 +21,7 @@
     {
       "id": "notice", "word": "YOU", "gap": [1, 2],
       "forms": ["desk-tour", "bus-wait", "couch-song"],
-      "panic": [ { "time": 1.6, "pull": 0.8 }, { "time": 9.5, "distraction": "notice", "text": ["Nothing to see here!", "swipe up", "Really. Nothing at all!", "Yes! Now swipe!"] } ]
+      "panic": [ { "time": 1.6, "pull": 0.8 }, { "time": 9.5, "distraction": "notice", "text": ["Nothing to see here!", "swipe up", "Really. Nothing!", "Yes! Now swipe!"] } ]
     },
     {
       "id": "cute", "word": "TO\nSCROLL", "gap": [2, 2],

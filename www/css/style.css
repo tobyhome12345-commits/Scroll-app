@@ -51,13 +51,13 @@ body { font-family: Fredoka, system-ui, sans-serif; color: var(--ink); -webkit-u
 /* ── chrome of the pretend app ───────── */
 #hud { position: absolute; left: 0; right: 0; top: calc(6px + var(--top)); height: 50px; }
 #mark { position: absolute; left: 50%; width: 130px; margin-left: -65px; height: 50px; display: flex; align-items: center; justify-content: center; }
-#mark span { font-weight: 600; font-size: 25px; color: #fff; text-shadow: 0 2px 0 rgba(28,18,51,.28); letter-spacing: .3px; white-space: nowrap; }
+#mark span { font-weight: 600; font-size: 25px; color: #fff; text-shadow: 0 2px 0 rgba(28,18,51,.4), 0 0 14px rgba(28,18,51,.4); letter-spacing: .3px; white-space: nowrap; }
 #menu { position: absolute; right: 6px; width: 54px; height: 50px; display: flex; align-items: center; justify-content: center; }
-#menu i { width: 7px; height: 7px; border-radius: 50%; background: #fff; margin: 0 2.4px; box-shadow: 0 2px 0 rgba(28,18,51,.28); }
+#menu i { width: 7px; height: 7px; border-radius: 50%; background: #fff; margin: 0 2.4px; box-shadow: 0 2px 0 rgba(28,18,51,.4), 0 0 10px rgba(28,18,51,.35); }
 
 /* ── distractions (all inside the post) ─ */
 .cover { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-.loading { background: #ffe3f1; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: coverIn .22s ease-out; }
+.loading { background: #ffe3f1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 @keyframes coverIn { from { opacity: 0; } to { opacity: 1; } }
 .loading .dots { position: relative; width: 150px; height: 150px; }
 .loading .dots i { position: absolute; left: 60px; top: 60px; width: 30px; height: 30px; border-radius: 50%; }
@@ -78,7 +78,8 @@ body { font-family: Fredoka, system-ui, sans-serif; color: var(--ink); -webkit-u
 #end { background: #0d0a1e; color: #e9e6ff; display: none; flex-direction: column; justify-content: center; padding: calc(34px + var(--top)) 28px calc(34px + var(--bottom)); }
 #end.on { display: flex; animation: coverIn .9s ease-out; }
 #end .words { font-weight: 600; font-size: 52px; line-height: 1; }
-#end .words span { display: inline-block; margin: 0 12px 7px 0; }
+#end .words span { display: inline-block; margin: 0 2px 7px 0; }
+#end .words br + span { margin-top: 12px; }
 #end .words .gone { color: transparent; background: #2b2450; border-radius: 9px; }
 #end .sum { font-size: 19px; line-height: 1.42; margin-top: 28px; color: #b9b2e6; }
 #end .sum b { color: #ffe66d; font-weight: 600; }
@@ -98,7 +99,7 @@ button.quiet { background: #2b2450; color: #e9e6ff; }
 .sw.on { background: #35b58f; } .sw.on::after { transform: translateX(28px); }
 #panel .sheet button { margin-top: 14px; }
 #panel .sheet button.quiet { background: #eadfd3; color: var(--ink); }
-#debug { position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: rgba(13,10,30,.94); color: #e9e6ff; display: none; flex-direction: column; font-size: 14px; border-radius: 20px 20px 0 0; }
+#debug { position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: rgba(13,10,30,.98); color: #e9e6ff; display: none; flex-direction: column; font-size: 14px; border-radius: 20px 20px 0 0; }
 #debug.on { display: flex; } #debug.small { height: auto; }
 #debug.small .body { display: none; }
 #debug .head { display: flex; align-items: center; padding: 8px 10px; flex: none; }
@@ -108,7 +109,8 @@ button.quiet { background: #2b2450; color: #e9e6ff; }
 #debug .live { font-variant-numeric: tabular-nums; line-height: 1.5; padding: 4px 0 8px; color: #b9b2e6; }
 #debug .tag { display: flex; align-items: center; height: 22px; } #debug .tag span { width: 84px; } #debug .tag em { width: 46px; text-align: right; font-style: normal; font-variant-numeric: tabular-nums; }
 #debug .tag u { flex: 1; height: 10px; background: #231c45; position: relative; border-radius: 5px; overflow: hidden; } #debug .tag u i { position: absolute; top: 0; bottom: 0; background: #ffe66d; } #debug .tag u i.neg { background: var(--hot); }
-#debug summary { font-weight: 600; font-size: 16px; padding: 12px 0 8px; text-transform: capitalize; }
+#debug summary { font-weight: 600; font-size: 16px; padding: 12px 0 8px; }
+#debug summary::first-letter { text-transform: uppercase; }
 #debug label { display: block; padding: 6px 0 8px; } #debug label span { display: flex; justify-content: space-between; } #debug label span b { font-weight: 600; font-variant-numeric: tabular-nums; } #debug label.mod b { color: #ffe66d; } #debug label small { color: #9088c4; font-size: 12.5px; display: block; line-height: 1.25; }
 #debug input { width: 100%; height: 32px; accent-color: #ffe66d; touch-action: pan-y; }
 #debug .jump button, #debug .tools button { margin: 0 6px 7px 0; } #debug .jump button.s { background: #54295f; }

@@ -24,6 +24,8 @@ export class Stay {
     this.plan = plan; this.opts = opts;
     this.state = 'settle';
   }
+  // 0..1, how close this panic is to breaking
+  get progress() { return this.state === 'panic' ? Math.min(1, this.done / this.length) : 0; }
   get gripping() { return this.state === 'panic'; }
   get locked() { return this.state === 'warn' || this.state === 'panic' || this.state === 'glitch'; }
 
@@ -46,7 +48,8 @@ export class Stay {
         break;
       }
       case 'warn':
-        if (this.t >= s.warnTime) this.startPanic(finger);
+        if (moving) this.t = 0;                              // leaving right now? go on then
+        else if (this.t >= s.warnTime) this.startPanic(finger);
         break;
       case 'panic': this.updatePanic(dt, finger); break;
       case 'glitch':

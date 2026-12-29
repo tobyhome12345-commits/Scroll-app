@@ -96,6 +96,7 @@ class Sound {
   hush1() { this.fxAt(t => this.hiss(t, 0.5, 400, 0.1, this.dread, 2, 3400)); }
   yank(k) { this.fxAt(t => { this.note(150, t, 0.2, 'sawtooth', 0.1 * k, null, 62); this.hiss(t, 0.16, 900, 0.1 * k, null, 2, 300); }); }
   grab(k = 0) { this.fxAt(t => { this.note(130 - 40 * k, t, 0.08 + 0.09 * k, 'triangle', 0.32 + 0.2 * k, null, 210); this.hiss(t, 0.05 + 0.05 * k, 1300, 0.13 + 0.12 * k); }); }
+  crack(k) { this.fxAt(t => { this.hiss(t, 0.05 + 0.05 * k, 3000, 0.1 + 0.16 * k, null, 1.5, 700); this.note(110 + 60 * k, t, 0.12, 'square', 0.05 + 0.06 * k, null, 50); }); }
   slip() { this.fxAt(t => this.hiss(t, 0.2, 2400, 0.13, null, 7, 900)); }
   lose() { this.fxAt(t => { this.hiss(t, 0.34, 380, 0.36, null, 1.6, 2500); this.note(330, t + 0.02, 0.3, 'triangle', 0.17, null, 82); this.note(96, t + 0.34, 0.13, 'sine', 0.55, null, 48); }); }
   glitch() { this.fxAt(t => { for (let i = 0; i < 20; i++) { const a = t + i * 0.062 + Math.random() * 0.03; Math.random() < 0.5 ? this.note(90 + Math.random() * 1500, a, 0.03 + Math.random() * 0.04, 'square', 0.07) : this.hiss(a, 0.045, 500 + Math.random() * 4200, 0.17, null, 3); } this.note(48, t, 1.2, 'sawtooth', 0.12, null, 30); }); }

@@ -25,7 +25,7 @@ export async function open({ w = 412, h = 915, dpr = 1, fresh = true, out = 'tes
     await R.up();
   };
   R.tap = async (x, y) => { await R.down(x, y); await sleep(40); await R.up(); };
-  R.s = () => page.evaluate(() => { const g = window.game, s = g.stay, f = s.fight; return { i: g.scroller.index, pos: g.scroller.pos, mode: g.scroller.mode, id: g.entry.id, kind: g.entry.kind, live: !!g.entry.live, revealed: !!g.entry.revealed, state: s.state, T: s.tension, y: f ? f.y : 0, pull: f && s.gripping ? f.pull : 0, held: f ? f.held : false, dis: s.dis ? s.dis.name : null, done: s.done, phase: s.phase, beat: g.feed.beat, scores: g.feed.algo.scores, ended: g.ended, time: g.feed.stats.time, why: g.entry.why, log: g.log, beats: g.feed.beats }; });
+  R.s = () => page.evaluate(() => { const g = window.game, s = g.stay, f = s.fight; return { i: g.scroller.index, pos: g.scroller.pos, mode: g.scroller.mode, id: g.entry.id, kind: g.entry.kind, live: !!g.entry.live, revealed: !!g.entry.revealed, state: s.state, T: s.tension, y: f ? f.y : 0, pull: f && s.gripping ? f.pull : 0, held: f ? f.held : false, dis: s.dis ? s.dis.name : null, surge: s.dis ? s.dis.surge : 0, done: s.done, phase: s.phase, beat: g.feed.beat, scores: g.feed.algo.scores, ended: g.ended, time: g.feed.stats.time, why: g.entry.why, log: g.log, beats: g.feed.beats }; });
   R.until = (fn, arg, timeout = 15000) => page.waitForFunction(fn, arg, { timeout, polling: 30 });
   R.settled = () => R.until(() => game.scroller.mode === 'idle' || game.ended);
   R.shot = async name => { await page.screenshot({ path: `${out}/${name}.png` }); };

@@ -248,7 +248,7 @@ export class Game {
   }
   paint(c) {
     const st = this.stay, v = {}, cur = st.entry === c.entry && c.entry;
-    if (cur && c.entry.live) { v.wake = st.state === 'panic' || st.state === 'warn' ? 1 : st.tension; v.reach = st.gripping ? clamp01(0.4 + st.fight.y * 2) : 0; if (st.gripping) v.glitch = Math.max(0, st.fight.pull - 0.55) * 0.35; else if (st.state === 'warn') v.glitch = 0.12; }
+    if (cur && c.entry.live) { v.wake = st.state === 'panic' || st.state === 'warn' ? 1 : st.tension; v.reach = st.gripping ? clamp01(0.4 + st.fight.y * 2) : 0; if (st.gripping) this.crack(v, st); else if (st.state === 'warn') v.glitch = 0.12; }
     if (cur && c.entry.revealed) {
       v.word = this.level.beats[c.entry.beat].word; v.wake = 1;
       if (st.state === 'glitch') { const k = st.t / cfg.reveal.glitchTime, f = Math.floor(st.t * 9); v.glitch = 0.35 + 0.65 * Math.sin(k * Math.PI); v.truth = clamp01((k - 0.25) / 0.5 + (Math.sin(f * 5.1) * 0.22)); v.step = clamp01((k - 0.45) / 0.5); v.write = 0; c.write(k, f); }
@@ -256,6 +256,16 @@ export class Game {
     } else if (c.entry.revealed) v.word = this.level.beats[c.entry.beat].word;
     if (c.entry.kind === 'ending') { const t = this.teaser ? this.teaser.t : 0; v.wake = clamp01((t - 2.5) / 5); v.reach = clamp01((t - 6) / 2); v.glitch = t > 8 ? Math.min(0.7, (t - 8) * 0.4) : 0; }
     c.paint(v);
+  }
+
+  // Holding on is working: once per tug the post cracks and shows what's
+  // underneath, longer and darker the closer you are. (Never faster than the
+  // tugs themselves, so it can't strobe.)
+  crack(v, st) {
+    const F = st.fight, k = st.progress, p = F.waveT / F.waveLen, len = 0.05 + 0.17 * k;
+    v.glitch = Math.max(0, F.pull - 0.55) * (0.22 + 0.5 * k);
+    if (F.held && k > 0.12 && p > 0.5 && p < 0.5 + len) { const e = Math.sin((p - 0.5) / len * Math.PI); v.truth = Math.min(1, e * (0.45 + 0.75 * k)); v.glitch += 0.25 * e; if (!this.cracked) { this.cracked = true; sound.crack(k); haptics.thud(0.35 + 0.6 * k, 26); } }
+    else this.cracked = false;
   }
 
   updateTeaser(dt) {
