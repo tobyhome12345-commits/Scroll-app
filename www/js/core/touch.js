@@ -29,7 +29,8 @@ export class Touch {
     else this.sample(f, e.timeStamp, e.clientY);
     f.x = e.clientX; f.y = e.clientY;
     if (f === this.lead) this.h.move(f);
-    else if (this.lead && this.h.other && this.h.other(f)) { this.lead = f; this.h.down(f); }
+    // The leading finger is only resting and this one is really swiping: swap.
+    else if (this.lead && this.h.wants && this.h.wants(f)) { this.lead = f; this.h.take(f); }
   }
   up(e, cancelled) {
     const f = this.fingers.get(e.pointerId);

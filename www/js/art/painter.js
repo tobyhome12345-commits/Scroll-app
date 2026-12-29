@@ -4,7 +4,7 @@ import { scenes } from './scenes.js';
 import { drawShadow, drawWord } from './shadow.js';
 
 const pens = new WeakMap();
-// v: {t, wake, reach, truth, step, word, write, glitch, shadow (bool), seed}
+// v: {t, wake, reach, truth, step, word, write, clear, glitch, shadow (bool), seed}
 export function paint(canvas, post, v) {
   const ctx = canvas.getContext('2d', { alpha: false });
   const w = canvas.width, h = canvas.height, k = w / 400;
@@ -16,7 +16,7 @@ export function paint(canvas, post, v) {
   const mid = () => { if (a && v.shadow && !(v.step > 0.02)) drawShadow(P, a, sv); };
   scenes[o.type](P, v.t, o, mid);
   // Once revealed it steps out in front of everything.
-  if (a && v.shadow && v.step > 0.02) { ctx.fillStyle = `rgba(9,8,22,${0.2 * v.step})`; ctx.fillRect(-60, -60, 520, P.H + 120); if (v.write > 0) drawWord(P, v.word, v.write, sv.t); P.glow(200, P.H * 0.5, 230, '#6f66c9', 0.42 * v.step); drawShadow(P, a, sv); }
+  if (a && v.shadow && v.step > 0.02) { ctx.fillStyle = `rgba(9,8,22,${0.2 * v.step})`; ctx.fillRect(-60, -60, 520, P.H + 120); if (v.write > 0) drawWord(P, v.word, v.write, sv.t, v.clear); P.glow(200, P.H * 0.5, 230, '#6f66c9', 0.42 * v.step); drawShadow(P, a, sv); }
   if (v.glitch > 0) glitch(ctx, w, h, v.glitch, v.t);
 }
 

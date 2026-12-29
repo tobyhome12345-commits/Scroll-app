@@ -29,6 +29,15 @@ export class Scroller {
   // ── finger ───────────────────────────────────────────
   down(f) { this.grab = { f, y: f.y, x: f.x, moved: false, base: 0 }; }
 
+  // Should this other finger take over? Only if the first one is just resting.
+  wants(f) {
+    const dy = Math.abs(f.y - f.y0);
+    return this.mode !== 'held' && !this.locked && !(this.grab && this.grab.moved) && dy > cfg.scroll.touchSlop && dy > Math.abs(f.x - f.x0) * 0.6;
+  }
+  // It has already moved, so it starts dragging right away. (If it had to
+  // begin again, two fingers swiping together would swap forever.)
+  take(f) { this.down(f); this.grab.y = f.y - Math.sign(f.y - f.y0) * (cfg.scroll.touchSlop + 1); this.move(f); }
+
   // Whoever is still touching starts a fresh gesture from here.
   regrab(f) { this.grab = f ? { f, y: f.y, x: f.x, moved: false, base: 0 } : null; }
 

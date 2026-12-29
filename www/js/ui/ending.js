@@ -1,5 +1,5 @@
 // The teaser post from next week, and the end screen.
-const SAY = { cute: 'anything cute', animals: 'animals', food: 'food', satisfying: 'something satisfying', outside: 'the outdoors', cosy: 'cosy things', making: 'watching people make things', space: 'space', party: 'a party', music: 'a song' };
+const SAY = { shadow: 'shadows', cute: 'anything cute', animals: 'animals', food: 'food', satisfying: 'something satisfying', outside: 'the outdoors', cosy: 'cosy things', making: 'watching people make things', space: 'space', party: 'a party', music: 'a song' };
 const two = n => String(n).padStart(2, '0');
 
 export function teaserText(feed, now = new Date()) {
@@ -13,7 +13,7 @@ export function teaserText(feed, now = new Date()) {
 
 export function showEnd(el, feed, again) {
   const beats = feed.level.beats, got = feed.beats.map(b => b.result === 'revealed'), n = got.filter(Boolean).length, missed = beats.length - n;
-  const tags = feed.algo.top(3).map(e => e[0]);
+  const tags = feed.algo.top(3).map(e => SAY[e[0]] || e[0]);
   const m = Math.floor(feed.stats.time / 60), s = Math.round(feed.stats.time % 60);
   el.innerHTML = `<div class="words"></div><div class="sum"></div><div class="btnrow"></div>`;
   const W = el.querySelector('.words');

@@ -4,15 +4,15 @@
 // and shouts events; the UI listens. Never touches the screen itself.
 import { cfg } from '../config.js';
 import { Struggle } from './struggle.js';
-import { makeDistraction } from '../distractions/index.js';
+import { makeDistractions } from '../distractions/index.js';
 
 export class Stay {
   constructor(hooks) {
-    this.on = hooks;     // tension(), warn(), panic(), distraction(name|null), survived(), revealed(), lost(how, v), reset()
+    this.on = hooks;     // tension(), warn(), panic(), distractions([list]), survived(), revealed(), lost(how, v), reset()
     this.clear();
   }
   clear() {
-    if (this.dis) { this.dis = null; this.on.distraction(null); }
+    this.quiet();
     this.state = 'calm'; this.t = 0; this.tension = 0;
     this.entry = null; this.plan = null; this.fight = null; this.done = 0; this.phase = -1; this.word = 0;
   }
@@ -74,16 +74,19 @@ export class Stay {
   }
   nextPhase() {
     const p = this.plan[++this.phase];
-    if (this.dis) { this.dis = null; this.on.distraction(null); }
+    this.quiet();
     if (!p) return false;
     this.phaseT = 0;
-    if (p.distraction) { this.dis = makeDistraction(p); this.on.distraction(this.dis); }
+    if (p.distraction) { this.dis = makeDistractions(p); this.on.distraction(this.dis); }
     return true;
   }
   updatePanic(dt, finger) {
     const p = this.plan[this.phase], f = this.fight;
     const mod = { pull: p.pull === undefined ? 1 : p.pull, help: 1 };
-    if (this.dis) this.dis.update(dt, { held: f.held, y: f.y, t: this.phaseT, time: p.time }, mod);
+    if (this.dis) for (const d of this.dis) d.update(dt, { held: f.held, y: f.y, t: this.phaseT, time: p.time }, mod);
+    // The last tug is the biggest, and winning lands right on top of it.
+    const left = p.time - this.phaseT;
+    if (this.phase === this.plan.length - 1 && !f.last && left <= cfg.hold.lastTug) f.lastTug(left);
     // The clock only runs while you're holding on.
     if (f.held) { this.phaseT += dt; this.done += dt; }
     if (f.update(dt, finger.y, mod)) return this.lose(f.held ? 'slipped' : 'let go', f.v);
@@ -98,9 +101,10 @@ export class Stay {
     this.fight.release();
     if (speed > cfg.scroll.flickVelocity && travel > 0.03) this.lose('swiped', speed);
   }
-  poke(what) { return this.dis && this.dis.poke ? this.dis.poke(what) : false; }
+  poke(what) { return !!this.dis && this.dis.some(d => d.poke && d.poke(what)); }
+  quiet() { if (this.dis) { this.dis = null; this.on.distraction([]); } }
   lose(how, v) {
-    if (this.dis) { this.dis = null; this.on.distraction(null); }
+    this.quiet();
     this.state = 'lost'; this.t = 0;
     this.on.lost(how, v);
   }

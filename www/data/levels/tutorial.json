@@ -32,11 +32,11 @@
       "id": "finale", "word": "SO\nDON'T", "gap": [1, 2],
       "forms": ["last-room", "last-street", "last-field"],
       "panic": [
-        { "time": 2.5, "pull": 1.0 },
+        { "time": 2.2, "pull": 1.0 },
         { "time": 6, "distraction": "loading", "text": ["please wait", "PLEASE wait", "let go and i'll fix it"] },
-        { "time": 6, "distraction": "notice", "text": ["Seriously, nothing here!", "swipe up", "Why are you still here?", "Yes! Now swipe!"] },
-        { "time": 8.5, "distraction": "cute" },
-        { "time": 2.5, "pull": 1.12 }
+        { "time": 5, "distraction": "notice", "text": ["Seriously, nothing here!", "swipe up", "Why are you still here?", "Yes! Now swipe!"] },
+        { "time": 5.5, "distraction": ["loading", "cute"], "texts": [["ok ok, something cute", "look how cute", "look!!!"]] },
+        { "time": 6.5, "distraction": ["cute", "notice"], "texts": [null, ["PLEASE!", "swipe up", "SWIPE. UP.", "Yes! Now swipe!"]] }
       ]
     }
   ],

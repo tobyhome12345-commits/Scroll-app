@@ -34,7 +34,7 @@ export class Game {
       tension: () => { this.beatIn = 0.1; },
       warn: () => { sound.hush1(); haptics.stop(); },
       panic: () => this.onPanic(),
-      distraction: d => this.onDistraction(d),
+      distraction: list => this.onDistraction(list),
       survived: () => this.onSurvived(),
       revealed: () => this.onRevealed(),
       lost: (how, v) => this.onLost(how, v),
@@ -43,7 +43,7 @@ export class Game {
     this.touch = new Touch($('#app'), {
       down: f => this.fingerDown(f), move: f => this.fingerMove(f), up: (f, c) => this.fingerUp(f, c),
       extra: f => this.fingerExtra(f),
-      other: f => !this.stay.gripping && !(this.scroller.grab && this.scroller.grab.moved) && Math.abs(f.y - f.y0) > cfg.scroll.touchSlop,
+      wants: f => !this.stay.gripping && this.scroller.wants(f), take: f => { this.idle = 0; this.downTarget = f.target; this.scroller.take(f); },
     });
     window.addEventListener('resize', () => this.resize());
     this.resize();
@@ -52,7 +52,7 @@ export class Game {
   // ── starting and stopping ───────────────────────────
   start(feed, index = 0) {
     this.feed = feed; this.ended = false; this.endEl.className = ''; this.arrived = null; this.idle = 0; this.taps = null;
-    this.stay.clear(); this.stay.word = 0; this.touch.clear(); this.view && this.view.end(); this.view = null; this.teaser = null; this.markEl.textContent = 'more.'; this.markEl.className = ''; this.said = 0;
+    this.stay.clear(); this.stay.word = 0; this.touch.clear(); this.unview(); this.teaser = null; this.markEl.textContent = 'more.'; this.markEl.className = ''; this.said = 0;
     for (const c of this.cards) { c.entry = null; c.index = -1; }
     feed.ensure(index); this.scroller.jump(index); this.scroller.locked = false; this.since = 0; this.wordSaid = 0;
     this.swipes = feed.stats.posts;
@@ -78,8 +78,10 @@ export class Game {
 
   resize() {
     this.W = $('#app').clientWidth || 400; this.H = $('#app').clientHeight || 800;
-    this.scroller.height = this.H; this.applyScale(); for (const c of this.cards) c.y = null;
+    this.scroller.height = this.H; this.applyScale(); for (const c of this.cards) c.y = null; this.measure();
   }
+  // Where the logo ends, in drawing units. Camera cutouts push it down.
+  measure() { this.clear = ($('#hud').offsetTop + 48) * 400 / this.W; }
   applyScale() {
     const s = Math.min(this.scale || cfg.look.renderScale, window.devicePixelRatio || 1, 3);
     for (const c of this.cards) c.size(this.W, this.H, Math.max(0.6, s));
@@ -130,13 +132,14 @@ export class Game {
   onTarget(i, from) {
     const old = this.feed.entries[from];
     if (old && this.arrived !== null) { this.feed.algo.left(this.feed.post(old).tags, old.revealed ? 1.5 : this.since, old.liked); }
-    this.stay.clear(); this.view = null; this.darkV = 0; this.arrived = i; this.since = 0; this.idle = 0; this.wordSaid = 0; this.swipes++; this.feed.stats.posts++;
+    this.stay.clear(); this.unview(); this.darkV = 0; this.arrived = i; this.since = 0; this.idle = 0; this.wordSaid = 0; this.swipes++; this.feed.stats.posts++;
     this.feed.ensure(i);
     // Walked properly away from a secret without solving it? It's gone.
     this.feed.entries.forEach((e, k) => { if (e.live && !e.practice && Math.abs(k - i) >= 2) { this.note('missed', e.id); this.feed.lose(e, i); this.redraw(e); } });
     sound.play(this.feed.post(this.entry).tune);
   }
   onLand(i) {
+    this.measure();
     if (this.arrived !== i || this.arrived === null) { this.arrived = i; this.since = 0; }
     sound.play(this.feed.post(this.entry).tune); sound.land(); haptics.tick(cfg.buzz.snapTick);
     if (this.stay.entry !== this.entry) this.arrive();
@@ -156,15 +159,17 @@ export class Game {
   // ── tension → panic → reveal ────────────────────────
   onPanic() {
     const sc = this.scroller; sc.grab = null; sc.mode = 'held'; sc.snap = null; sc.pos = sc.index; this.note('panic', this.entry.id);
-    this.waves = -1; this.view = null; this.say('swipe.', 1.2); sound.yank(1); haptics.thud(0.9, 60);
+    this.waves = -1; this.say('swipe.', 1.2); sound.yank(1); haptics.thud(0.9, 60);
   }
-  onDistraction(d) {
-    if (this.view) { this.view.end(); this.view = null; }
-    if (!d) return;
-    if (d.name === 'cute') this.bait(d);
-    this.note('distraction:' + d.name, this.entry.id);
-    this.view = makeView(d, this.cardFor(this.scroller.index), this.peek);
+  onDistraction(list) {
+    this.unview();
+    for (const d of list) {
+      if (d.name === 'cute') this.bait();
+      this.note('distraction:' + d.name, this.entry.id);
+      this.views.push(makeView(d, this.cardFor(this.scroller.index), this.peek));
+    }
   }
+  unview() { for (const v of this.views || []) v.end(); this.views = []; }
   // The post peeking up is a real one: lose, and that's where you land.
   bait() {
     const i = this.scroller.index + 1, n = this.feed.entries[i], ids = this.level.baits;
@@ -173,7 +178,7 @@ export class Game {
   onSurvived() {
     const sc = this.scroller, i = sc.index, n = this.feed.entries[i + 1];
     if (n) n.glimpsed = false;            // nobody will believe you saw it
-    this.note('survived', this.entry.id); this.view = null;
+    this.note('survived', this.entry.id); this.slamT = 0;
     this.feed.reveal(this.entry, i); this.releaseFeed(true); sc.locked = true;
     this.say('no', 1.2); sound.glitch(); haptics.reveal(cfg.buzz.reveal); this.store();
   }
@@ -182,7 +187,7 @@ export class Game {
     this.scroller.locked = false; sound.reveal(); haptics.thud(cfg.buzz.reveal, 120); this.idle = 0; this.note('revealed', this.entry.id);
   }
   onLost(how, v) {
-    const e = this.entry, sc = this.scroller, i = sc.index; this.note('lost:' + how, e.id); this.view = null;
+    const e = this.entry, sc = this.scroller, i = sc.index; this.note('lost:' + how, e.id);
     this.say(how === 'swiped' ? 'good.' : 'yum.', 1.8);
     this.feed.lose(e, i); this.feed.ensure(i + 1); sc.grab = null; sc.mode = 'idle';
     sound.lose(); haptics.send([40, 60, 90], [.9, 0, .5]); sc.go(i + 1, Math.max(1.2, v)); this.redraw(e);
@@ -198,7 +203,7 @@ export class Game {
     if (this.paused) return;
     const real = this.last ? (now - this.last) / 1000 : 1 / 60; this.last = now;
     const dt = Math.min(0.05, Math.max(0, real)); this.time += dt; this.since += dt;
-    this.watchSpeed(real);
+    this.watchSpeed(real); if (this.slamT !== undefined) this.slamT += dt;
     const sc = this.scroller, st = this.stay, f = this.touch.lead;
     if (!this.ended) {
       const fy = f ? f.y / this.H : 0; sc.update(Math.min(0.1, real)); st.update(dt, { down: !!f, y: fy }, sc.moving);
@@ -224,7 +229,8 @@ export class Game {
     for (let i = Math.max(0, lo); i <= hi; i++) { if (!this.feed.ensure(i)) continue; this.place(i); this.feed.entries[i].glimpsed = true; }
     // Get the neighbours ready while nothing is moving, so swipes never stutter.
     if (sc.mode === 'idle' || (sc.grab && sc.mode !== 'snap')) { const i = sc.index; if (this.feed.ensure(i + 1)) this.place(i + 1); if (i > 0) this.place(i - 1); }
-    for (const c of this.cards) { if (!c.entry) { c.move(this.H * 2); continue; } const y = (c.index - sc.pos) * this.H; c.move(Math.abs(y) > this.H * 1.5 ? this.H * 2 : y); }
+    const st = this.slamT; const rattle = st !== undefined && st < 0.7 ? cfg.reveal.slam * Math.exp(-7 * st) * Math.sin(st * 48) : 0;
+    for (const c of this.cards) { if (!c.entry) { c.move(this.H * 2); continue; } const y = (c.index - sc.pos) * this.H + rattle; c.move(Math.abs(y) > this.H * 1.5 ? this.H * 2 : y); }
   }
   cardFor(i) { return this.place(i); }
   place(i) {
@@ -248,7 +254,7 @@ export class Game {
     best.next = Math.max(best.next + every, every * 0.4); this.paint(best);
   }
   paint(c) {
-    const st = this.stay, v = {}, cur = st.entry === c.entry && c.entry;
+    const st = this.stay, v = { clear: this.clear }, cur = st.entry === c.entry && c.entry;
     if (cur && c.entry.live) { v.wake = st.state === 'panic' || st.state === 'warn' ? 1 : st.tension; v.reach = st.gripping ? clamp01(0.4 + st.fight.y * 2) : 0; if (st.gripping) this.crack(v, st); else if (st.state === 'warn') v.glitch = 0.12; }
     if (cur && c.entry.revealed) {
       v.word = this.level.beats[c.entry.beat].word; v.wake = 1;
@@ -283,7 +289,7 @@ export class Game {
     const dark = (st.state === 'panic' ? 0.82 : st.state === 'warn' ? 1 : st.state === 'revealed' ? 0 : st.tension) * cfg.look.vignette;
     this.darkV = (this.darkV || 0) + (dark - (this.darkV || 0)) * Math.min(1, dt * 8);
     for (const c of this.cards) if (c.entry) c.dim(c.index === this.scroller.index ? this.darkV : c.darkO * Math.max(0, 1 - dt * 5));
-    if (this.view) this.view.frame(dt, grip ? st.fight.y : 0, H);
+    for (const v of this.views) v.frame(dt, grip ? st.fight.y : 0, H);
     // Ring under the finger: squashes with the pull, turns red when slipping.
     const R = this.ringEl;
     if (grip) {

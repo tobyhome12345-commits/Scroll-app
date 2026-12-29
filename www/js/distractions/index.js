@@ -54,9 +54,12 @@ const kinds = {
   },
 };
 
-export function makeDistraction(plan) {
-  const d = new kinds[plan.distraction]();
-  d.name = plan.distraction; d.plan = plan;
-  return d;
+// A phase names one distraction, or a list to run them on top of each other.
+export function makeDistractions(plan) {
+  return [].concat(plan.distraction || []).map((name, i) => {
+    const d = new kinds[name]();
+    d.name = name; d.text = Array.isArray(plan.distraction) ? (plan.texts || [])[i] : plan.text;
+    return d;
+  });
 }
 export const distractionNames = Object.keys(kinds);

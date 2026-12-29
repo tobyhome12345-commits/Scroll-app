@@ -17,14 +17,14 @@ class Loading {
     this.dots.forEach((e, i) => { const a = this.t * 3.4 + i * 1.257, r = 48 + Math.sin(this.t * 5 + i) * (4 + d.surge * 16); e.style.transform = `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px) scale(${0.85 + 0.3 * Math.sin(this.t * 6 + i)})`; });
     this.el.style.opacity = (1 - 0.42 * d.surge * (0.75 + 0.25 * Math.sin(this.t * 4))).toFixed(3);
     this.bar.style.transform = `scaleX(${d.bar.toFixed(3)})`; const pc = Math.round(d.bar * 100); if (pc !== this.last) { this.last = pc; this.pc.textContent = pc + '%'; }
-    const T = d.plan.text || ['loading']; const s = !d.lull ? T[0] : d.bar > 0.965 ? T[2] || T[0] : d.bar > 0.8 ? T[1] || T[0] : T[0];
+    const T = d.text || ['loading']; const s = !d.lull ? T[0] : d.bar > 0.965 ? T[2] || T[0] : d.bar > 0.8 ? T[1] || T[0] : T[0];
     if (s !== this.s) { this.s = s; this.p.textContent = s; if (s === T[2]) sound.ding(); }
   }
   end() { this.el.remove(); }
 }
 class Notice {
   constructor(d, card) {
-    this.d = d; const el = this.el = document.createElement('div'); el.className = 'notice'; el.dataset.poke = 'notice'; const T = d.plan.text || ['Nothing to see here!', 'swipe up'];
+    this.d = d; const el = this.el = document.createElement('div'); el.className = 'notice'; el.dataset.poke = 'notice'; const T = d.text || ['Nothing to see here!', 'swipe up'];
     el.innerHTML = `<div class="pop"><svg class="go" viewBox="0 0 100 100"><path d="M50 5 92 50H70v40a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V50H8z" fill="#ff7a59" stroke="#ff7a59" stroke-width="6" stroke-linejoin="round"/><circle cx="41" cy="50" r="4.6" fill="#2b2140"/><circle cx="59" cy="50" r="4.6" fill="#2b2140"/><path d="M41 62q9 11 18 0" fill="none" stroke="#2b2140" stroke-width="4" stroke-linecap="round"/></svg><h2></h2><p></p></div>`;
     el.querySelector('h2').textContent = T[0]; el.querySelector('p').textContent = T[1]; card.slot.appendChild(el); this.t = 0; this.b = 0; this.go = el.querySelector('.go'); this.h = el.querySelector('h2'); this.T = T;
   }

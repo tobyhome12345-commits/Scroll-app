@@ -25,6 +25,9 @@ export class Struggle {
   }
   release() { this.held = false; }
 
+  // One long lean that peaks exactly when the time runs out.
+  lastTug(secs) { this.last = true; this.waveT = 0; this.waveLen = secs / 0.55 + 0.05; this.wavePeak = cfg.hold.lastPeak; }
+
   // One breath in, one tug. Returns 0..~1.1
   wave(dt) {
     const h = cfg.hold;
@@ -54,7 +57,7 @@ export class Struggle {
       const up = this.lastFinger - fingerY;       // finger moved up by this much
       this.lastFinger = fingerY;
       this.anchor += up > 0 ? up * mod.help : up;
-      this.anchor += h.slipSpeed * (mod.slip || 1) * Math.max(0, this.pull - h.gripLimit) * dt;
+      this.anchor += h.slipSpeed * (mod.slip || 1) * Math.min(h.slipCap, Math.max(0, this.pull - h.gripLimit)) * dt;
       this.anchor = Math.max(-0.14, this.anchor);
       const goal = this.anchor + h.strain * this.pull, w = h.gripStiffness;
       for (let i = 0; i < steps; i++) {

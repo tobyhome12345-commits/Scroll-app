@@ -29,11 +29,14 @@ const SPEC = {
     waveMin:        [1.25, 0.4, 4, 0.05, 'Shortest pull wave (s)'],
     waveMax:        [2.1,  0.4, 5, 0.05, 'Longest pull wave (s)'],
     waveRest:       [0.28, 0, 1, 0.01,  'Pull left between waves (0 = lets go completely)'],
+    lastTug:        [1.7,  0.5, 4, 0.1,  'Length of the final, biggest tug'],
+    lastPeak:       [1.45, 0.5, 3, 0.05, 'Strength of the final tug'],
     strain:         [0.062, 0, 0.2, 0.002, 'How far a held post stretches at full pull'],
     gripStiffness:  [17,   5, 60, 1,    'How tightly the post follows your finger'],
     gripDamping:    [0.62, 0.2, 1.5, 0.02, 'Low = wobbly, high = stiff'],
     gripLimit:      [0.92, 0.2, 3, 0.02, 'Pull stronger than this starts to slip'],
     slipSpeed:      [0.34, 0, 1.5, 0.01, 'How fast it slips past the limit'],
+    slipCap:        [0.3,  0.05, 2, 0.05, 'Slipping never gets faster than this (keeps it fair)'],
     freeFall:       [1.25, 0.1, 4, 0.05, 'How fast the post leaves when nobody holds it'],
     untouched:      [0.75, 0.1, 1, 0.05, 'Gentler escape until you first touch the post'],
     catchBack:      [0.035, 0, 0.2, 0.005, 'How far a fresh grab hauls the post back'],
@@ -55,6 +58,7 @@ const SPEC = {
   },
   reveal: {
     glitchTime:     [1.35, 0.4, 4, 0.05, 'Length of the glitch'],
+    slam:           [16,   0, 60, 1,    'Pixels the post rattles when it breaks free'],
     wordTime:       [1.2,  0.2, 4, 0.05, 'Time for the hidden word to be written'],
   },
   watch: {

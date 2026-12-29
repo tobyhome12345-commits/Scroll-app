@@ -72,11 +72,14 @@ function arm(g, x0, y0, x1, y1, x2, y2, grow) {
 }
 
 // The word it was trying to show you, scratched on in chalk.
-export function drawWord(P, word, write, t) {
+// `clear` is how far down the logo reaches (camera cutouts push it lower): the
+// word always fits between that and the top of the shadow's head.
+export function drawWord(P, word, write, t, clear = 44) {
   if (!word || write <= 0) return;
   const g = P.g, lines = word.split('\n');
-  const size = Math.min(92, 330 / (Math.max(...lines.map(l => l.length)) * 0.62));
-  const top = P.H * 0.178 - (lines.length - 1) * size * 0.42;
+  const head = P.H * 0.263, tall = (lines.length - 1) * 0.92 + 0.72;
+  const size = Math.max(44, Math.min(92, 330 / (Math.max(...lines.map(l => l.length)) * 0.62), (head - clear - 6) / tall));
+  const top = (clear + head) / 2 - (lines.length - 1) * size * 0.46;
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 ${size}px Fredoka, sans-serif`;
   const total = lines.join('').length; let n = 0;
   lines.forEach((l, i) => {

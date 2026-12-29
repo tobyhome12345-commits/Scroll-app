@@ -1,9 +1,14 @@
 package com.dontscroll.feed;
 
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 import androidx.activity.OnBackPressedCallback;
 import androidx.core.graphics.Insets;
@@ -18,6 +23,9 @@ import java.util.Locale;
 public class MainActivity extends BridgeActivity {
 
     private float top = 0, bottom = 0;
+    private boolean engineGone = false, inFront = false;
+    private static long firstCrash = 0;
+    private static int crashes = 0;
 
     @Override
     public void onCreate(Bundle state) {
@@ -59,12 +67,22 @@ public class MainActivity extends BridgeActivity {
 
             @Override
             public void onPageLoaded(WebView view) { sendInsets(); }
+
+            // Android may kill the web engine when memory is tight. Start the
+            // screen again: the game picks up from its save.
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                engineGone = true;
+                new Handler(Looper.getMainLooper()).post(() -> { if (inFront) startAgain(); });
+                return true;
+            }
         });
 
         // Back: the game gets first refusal (close a panel, open settings).
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                if (engineGone) { moveTaskToBack(true); return; }
                 getBridge().getWebView().evaluateJavascript("window.onAndroidBack ? onAndroidBack() : false", r -> {
                     if (!"true".equals(r)) moveTaskToBack(true);
                 });
@@ -73,7 +91,32 @@ public class MainActivity extends BridgeActivity {
         hideBars();
     }
 
+    // Three crashes within a minute means it won't get better: close instead
+    // of restarting forever.
+    private void startAgain() {
+        if (!engineGone || isFinishing() || isDestroyed()) return;
+        long now = SystemClock.elapsedRealtime();
+        if (now - firstCrash > 60000) { firstCrash = now; crashes = 0; }
+        if (++crashes > 3) { finishAndRemoveTask(); return; }
+        startActivity(new Intent(this, MainActivity.class)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        inFront = true;
+        startAgain();
+    }
+
+    @Override
+    public void onPause() {
+        inFront = false;
+        super.onPause();
+    }
+
     private void sendInsets() {
+        if (engineGone) return;
         String js = String.format(Locale.US,
             "document.documentElement.style.setProperty('--top','%.1fpx');document.documentElement.style.setProperty('--bottom','%.1fpx');", top, bottom);
         runOnUiThread(() -> getBridge().getWebView().evaluateJavascript(js, null));
