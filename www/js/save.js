@@ -13,5 +13,9 @@ export const save = {
   reach: (level, act) => save.edit(p => { p.acts[level] = Math.max(p.acts[level] || 0, act); }),
   find: (id, mode) => save.edit(p => { p.found[id] = true; p.best[id] = Math.max(p.best[id] || 0, rank(mode)); }),
   learn: list => save.edit(p => { for (const t of list) p.learned[t] = true; }),
+  // Has anyone ever moved past the difficulty slider on this phone?
+  chosen: () => !!(get(O) || {}).mode,
+  // From before there were difficulties: the old tutorial already taught these.
+  upgrade() { const p = save.progress(); if ((p.tutorial || Object.keys(p.found).length) && !Object.keys(p.learned).length) save.learn(['scroll', 'fight', 'loading', 'notice', 'cute']); },
   wipe() { put(S, null); put(P, null); },
 };

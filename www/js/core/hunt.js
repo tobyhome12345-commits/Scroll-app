@@ -26,7 +26,8 @@ export function dress(post, ...looks) {
 
 // ── harder panics ──────────────────────────────────────
 // Which distraction to stack on which, and what it says.
-// (Two at once is a lot, so it never lasts longer than 7.5 seconds.)
+// (Two at once is a lot, so it never lasts longer than 7.5 seconds. Pop-up
+// plus hands is the meanest pair, so 5.)
 const PARTNER = {
   loading: ['cute', null], cute: ['hands', null], notice: ['hands', ['this way!', 'come on!', 'hey!']],
   hands: ['loading', ['let me!', 'nearly got you', 'let go']], rewind: ['loading', ['going back', 'nearly there', 'let go']], sleepy: ['loading', ['shhh', 'shhh', 'shhh']],
@@ -36,7 +37,7 @@ const LULLS = ['ok. you win.', 'fine. all done.', 'that’s it. well done.'];
 export function harden(panic, rules, next, n = 0) {
   const two = p => {
     if (!rules.double || !p.distraction || Array.isArray(p.distraction)) return p;
-    const [name, says] = PARTNER[p.distraction]; return Object.assign({}, p, { time: Math.min(p.time, 7.5), distraction: [p.distraction, name], texts: [p.text || null, says] });
+    const [name, says] = PARTNER[p.distraction]; return Object.assign({}, p, { time: Math.min(p.time, p.distraction === 'cute' ? 5 : 7.5), distraction: [p.distraction, name], texts: [p.text || null, says] });
   };
   let out = panic.map((p, i) => i === panic.length - 1 || !p.distraction ? two(p) : p);
   // It says you've won. You haven't.

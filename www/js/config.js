@@ -38,8 +38,8 @@ const SPEC = {
   // was: stop on a strange post and it opens by itself.
   easy:   mode(0, 1,    0,    0, 0, 0, 0),
   medium: mode(5, 1.12, 0.2,  0, 0, 0, 0),
-  hard:   mode(3, 1.18, 0.6,  1, 0, 1, 0),
-  death:  mode(1, 1.33, 1,    1, 1, 2, 1),
+  hard:   mode(3, 1.22, 0.6,  1, 0, 1, 0),
+  death:  mode(1, 1.45, 1,    1, 1, 2, 1),
   // Finding the wrong detail (every mode except easy).
   search: {
     ringAfter:      [0.24, 0.1, 1, 0.02, 'Seconds a finger rests before the ring starts to close'],
@@ -50,6 +50,7 @@ const SPEC = {
     tension:        [1.7,  0.4, 5, 0.1,  'Seconds from a right guess to the panic'],
     drift:          [3,    1, 6, 1,      'Posts the feed drags you past when the strikes run out'],
     fewer:          [1,    0, 3, 1,      'Strikes you don’t get back each time that happens (until the next act)'],
+    twist:          [0.3,  0, 1, 0.05,   'How much of a mode’s extra pull counts during going-back and pop-ups (already the hardest two)'],
     hintOne:        [15,   4, 60, 1,     'Tutorial: seconds before a gentle hint'],
     hintTwo:        [26,   6, 90, 1,     'Tutorial: seconds before a clear one'],
   },

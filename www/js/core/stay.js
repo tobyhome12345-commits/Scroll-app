@@ -102,7 +102,7 @@ export class Stay {
   }
   // Let the distractions meddle with the pull.
   fuss(dt, finger, p, t) {
-    const f = this.fight, mod = { pull: (p.pull === undefined ? 1 : p.pull) * (this.opts.pull || 1), help: 1, dir: 1 }, x = finger.x || 0;
+    const f = this.fight, twisty = this.dis && this.dis.some(d => d.name === 'rewind' || d.name === 'cute'), extra = ((this.opts.pull || 1) - 1) * (twisty ? cfg.search.twist : 1), mod = { pull: (p.pull === undefined ? 1 : p.pull) * (1 + extra), help: 1, dir: 1 }, x = finger.x || 0;
     this.wig = f.held && this.lastX !== null && this.lastX !== undefined ? Math.abs(x - this.lastX) : 0; this.lastX = f.held ? x : null;
     // Two at once: the strongest tug counts, not both stacked, or it stops being fair.
     let hard = 1, soft = 1; if (this.dis) for (const d of this.dis) {

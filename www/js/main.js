@@ -43,11 +43,11 @@ class App {
 
   home() {
     const p = save.progress(), old = this.saved(), tut = p.tutorial, k = Object.keys(p.found).length, all = p.endings.true, art = { scene: 'room', time: all ? 'dawn' : k > 3 ? 'late' : 'night', title: 1, who: k && !all ? 1 : 0 };
-    const L = []; if (old) L.push(['Continue', () => this.title.dive(() => this.resume(old))]); else if (tut) L.push(['Next week', () => this.ask('Next week', () => this.play('next-week'))]); else L.push(['Start', () => this.ask('How hard?', () => this.play('tutorial'))]);
+    const L = []; const on = () => this.resume(old); if (old) L.push(['Continue', () => save.chosen() ? this.title.dive(on) : this.ask('How hard?', on)]); else if (tut) L.push(['Next week', () => this.ask('Next week', () => this.play('next-week'))]); else L.push(['Start', () => this.ask('How hard?', () => this.play('tutorial'))]);
     if (tut || old) L.push(['Chapters', () => this.chapters(), 'quiet']); this.title.show(art, L, [['Settings', () => this.settings.show(), 'quiet']]); sound.play('title', 0);
   }
   // The slider, then in you go.
-  ask(title, fn) { this.settings.choose(title, () => this.title.open ? this.title.dive(fn) : this.fade(fn)); }
+  ask(title, fn) { this.settings.choose(title, () => { save.setSettings(save.settings()); return this.title.open ? this.title.dive(fn) : this.fade(fn); }); }
   chapters() {
     const p = save.progress(), L = this.levels['next-week'], top = p.acts['next-week'], keys = a => L.beats.filter(b => b.key && L.acts[a].slots.includes('!' + b.id)), got = a => keys(a).filter(b => p.found[b.id]).length;
     this.settings.chapters([{ name: 'Tutorial', note: p.tutorial ? 'play it again' : '', go: () => this.ask('Tutorial', () => this.play('tutorial')) }, ...L.acts.map((a, i) => ({ name: a.title, note: `${got(i)} of ${keys(i).length} key posts`, locked: !p.tutorial || i > (top === undefined ? 0 : top), go: () => this.ask(a.title, () => this.play('next-week', { act: i })) }))]);
@@ -88,7 +88,7 @@ class App {
 }
 
 async function boot() {
-  loadTweaks(); const [posts, names] = await Promise.all([json('data/posts.json').then(inherit), json('data/levels/index.json')]), levels = {}; for (const n of names) levels[n] = await json(`data/levels/${n}.json`); Object.assign(levels['next-week'], await json('data/hunts.json'));
+  loadTweaks(); save.upgrade(); const [posts, names] = await Promise.all([json('data/posts.json').then(inherit), json('data/levels/index.json')]), levels = {}; for (const n of names) levels[n] = await json(`data/levels/${n}.json`); Object.assign(levels['next-week'], await json('data/hunts.json'));
   await Promise.all(['400 20px "Londrina Solid"', '900 20px "Londrina Solid"', '900 20px Londrina', '500 20px "Shantell Sans"', '700 20px "Shantell Sans"'].map(f => document.fonts.load(f))).catch(() => {}); skins();
   const app = new App(posts, levels), game = app.game; app.home();
   const hidden = () => document.hidden ? game.pause() : game.resume(); document.addEventListener('visibilitychange', hidden); window.addEventListener('pagehide', () => game.pause()); window.addEventListener('pageshow', hidden);
