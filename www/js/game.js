@@ -133,7 +133,7 @@ export class Game {
   }
   onDistraction(list) {
     this.unview(); const c = this.cardFor(this.scroller.index);
-    for (const d of list) { if (d.name === 'cute' && !this.stay.def) this.feed.bait(this.scroller.index); this.note('distraction:' + d.name, this.entry.id); sound.enter(d.name); this.views.push(makeView(d, c, this.peek, this.over)); }
+    for (const d of list) { if (d.name === 'cute' && !this.stay.def) this.feed.bait(this.scroller.index); this.note('distraction:' + d.name, this.entry.id); sound.enter(d.name); d.calm = this.calm; this.views.push(makeView(d, c, this.peek, this.over)); }
     if (list.some(d => d.name === 'notice' || d.name === 'rewind')) for (const v of this.views) v.quiet = true; // one sign at a time
   }
   unview() { for (const v of this.views) v.end(); this.views = []; }

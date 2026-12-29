@@ -8,7 +8,7 @@ export function sheet(w, h, k, fn) { const c = document.createElement('canvas');
 const pic = (w, h, k, fn) => `url(${sheet(w, h, k, fn).toDataURL('image/png')})`;
 
 // A wobbly paper box that stretches (used as a border-image: 24px corners).
-const box = (fill, line = 'ink', shade = 5, ink = 3.2) => pic(96, 96, 3, P => { P.amp = 1.1; P.shape([[5, 6, true], [30, 4], [62, 5], [90, 4, true], [92, 34], [90, 64], [91, 90, true], [60, 92], [30, 90], [5, 91, true], [4, 60], [6, 30]], fill, { shade: [0, shade], ink, line }); });
+const box = (fill, line = 'ink', shade = 5, ink = 4.2) => pic(96, 96, 3, P => { P.amp = 1.1; P.shape([[5, 6, true], [30, 4], [62, 5], [90, 4, true], [92, 34], [90, 64], [91, 90, true], [60, 92], [30, 90], [5, 91, true], [4, 60], [6, 30]], fill, { shade: [0, shade], ink, line }); });
 
 export function drawHeart(P, full, line = 'ink') { P.shape('0,34 -30,6 -34,-14 -20,-28 -4,-22 1,-12 8,-24 24,-28 35,-12 30,8', full ? 'red' : 'white', { ink: 5, shade: full ? 5 : 4, line, dark: 0.22 }); if (full) P.stroke('-22,-14 -17,-19 -11,-19', 4, 'pink', { flat: true }); }
 

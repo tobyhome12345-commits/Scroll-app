@@ -18,7 +18,7 @@ const buttons = (R, list, go) => { const row = el('div', { className: 'btnrow' }
 // go('next' | 'missed' | 'again' | 'title')
 export function showTutorialEnd(feed, go) {
   const E = $('#end'), beats = feed.level.beats, got = feed.beats.map(b => b.result === 'revealed'), n = got.filter(Boolean).length, missed = beats.length - n, m = Math.floor(feed.stats.time / 60), s = Math.round(feed.stats.time % 60);
-  hideEnd(); E.className = 'native short on'; back = new Scene(E, { scene: 'lantern', night: 1 }, 0.1); const W = el('div', { className: 'words' });
+  hideEnd(); E.className = 'native short on'; back = new Scene(E, { scene: 'lantern', night: 1, alone: 1 }, 0.1); const W = el('div', { className: 'words' });
   let row = W; beats.forEach((b, i) => { const end = i === beats.length - 1, L = b.word.split('\n'); if (end) W.append(row = el('div')); L.forEach((w, k) => { const x = el('span', { textContent: w + (k === L.length - 1 && i >= beats.length - 2 ? '.' : '') }); if (!got[i]) x.className = 'gone'; row.append(x); }); });
   const S = el('p', { className: 'sum' }); S.innerHTML = `${missed ? (n ? `You uncovered <b>${n} of ${beats.length}</b>. The feed kept the rest.` : 'The feed kept <b>everything</b>.') : 'You uncovered <b>all of it</b>.'} It took you ${m ? m + ' min ' : ''}${s} sec.<br>But that last post was dated <b>next week</b>.`;
   E.append(W, S); const L = [['Next week', 'next', 'hot']]; if (missed) L.push([missed > 1 ? `Go back for the ${missed} you missed` : 'Go back for the one you missed', 'missed']); L.push(['Play this again', 'again', 'quiet']); buttons(E, L, go);

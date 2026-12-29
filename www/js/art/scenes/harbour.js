@@ -19,6 +19,15 @@ function gull(P, x, y, s, t) {
   });
 }
 
+// The same gull, off duty. Head tucked in, one leg up.
+function gullNap(P, x, y, s, t) {
+  const C = P.C, b = S(t * 1.1) * 1.6; P.at(x, y, s, S(t * 0.5) * 0.02, () => {
+    P.limb('4,-34 4,-3', [5.4, 5], 'gold', { ink: 2 }); P.shape('-7,1 4,-6 17,1 6,-1', 'gold', { ink: 2 });
+    P.shape([-46, -46, -36, -78 - b, -8, -92 - b, 24, -90 - b, 46, -68, 40, -42, 8, -30, -24, -34], 'white', { shade: 9, dark: 0.3, ink: 3 }); P.shape('16,-66 14,-88 26,-102 44,-102 56,-88 54,-68 38,-58', 'white', { shade: 5, dark: 0.25, ink: 3 }); P.stroke('32,-84 39,-80 46,-84', 2.6);
+    P.shape([-88, -36, -60, -60, -28, -80 - b, 10, -82 - b, 34, -70, 30, -50, -6, -40, -42, -36], C.t('stone', 0.42), { shade: 6, ink: 3 }); P.shape('-88,-36 -62,-52 -46,-46 -58,-36', 'ink', { ink: 2 }); P.stroke('-28,-56 -6,-52 12,-58', 1.8, C.t('stone', 0)); P.shape('26,-66 38,-70 42,-64 32,-58', 'gold', { ink: 2.2 });
+  }); const u = (t * 0.28) % 1; P.letters('z', x + 46 + u * 20, y - 96 - u * 56, 20 + u * 16, 'cream', { alpha: S(u * Math.PI), edge: 5 });
+}
+
 export default {
   'harbour-dusk': {
     bg(P, o) {
@@ -51,7 +60,7 @@ export default {
   },
   lighthouse: {
     bg(P, o) { const C = P.C; P.fill('night'); P.brush(null, C.t('navy', 0.16), { n: 22, len: 240, w: 26, alpha: 0.5, seed: 6, a: -0.1, box: [0, 0, 400, 420] }); for (let i = 0; i < 34; i++) P.dot(rnd(i) * 400, 40 + rnd(i * 3) * 330, 0.9 + rnd(i * 5) * 1.3, 'cream'); P.oval(74, 168, 26, 26, 'cream', { ink: 0 }); P.oval(86, 160, 24, 24, 'night', { ink: 0 }); sea(P, 430, 900, C.t('teal', -0.55), { light: C.t('teal', -0.2) }); P.shape('120,470 150,430 196,408 262,404 318,424 372,470 380,506 110,510', 'ink', { ink: 3, line: C.t('navy', 0.25) }); P.brush('130,466 160,432 200,412 262,408 316,428 366,470', C.t('navy', 0.25), { n: 14, len: 40, w: 4, a: -0.5, alpha: 0.7, box: [130, 410, 230, 80] }); lighthouse(P, 242, 420, 1.36, true); P.shape('278,430! 278,398! 298,380! 320,398! 320,432!', 'red', { shade: 5 }); P.flat('290,410! 302,410! 302,424! 290,424!', 'gold'); },
-    live(P, t, v, o) { const C = P.C, a = t * 0.8, k = Math.cos(a), sx = S(a); P.g.save(); P.g.globalAlpha *= 0.34 * (0.35 + 0.65 * Math.abs(sx)); P.flat([242, 180, 242 + sx * 420, 168 - 46 * Math.abs(sx) - 14, 242 + sx * 420, 208 + 46 * Math.abs(sx)], C.t('gold', 0.6)); P.g.restore(); if (k > 0) { P.g.save(); P.g.globalAlpha *= k * 0.6; P.dot(242, 187, 20 + 26 * k, C.t('gold', 0.6)); P.g.restore(); } P.dot(242, 187, 7, 'white'); const wave = (y, c, sp, h) => { const p = [-20, 900]; for (let x = -20; x <= 430; x += 25) p.push(x, y + S(x * 0.03 + t * sp) * h + S(x * 0.07 - t) * h * 0.4); p.push(430, 900); P.shape(p, c, { ink: 2.8, line: C.t('sage', -0.2) }); }; wave(526, C.t('teal', -0.5), 0.9, 8); boat(P, 92, 560, 0.7, 'gold', t); wave(572, C.t('teal', -0.6), 1.2, 11); wave(640, C.t('navy', -0.45), 1.5, 14); },
+    live(P, t, v, o) { const C = P.C, a = t * 0.8, k = Math.cos(a), sx = S(a); P.g.save(); P.g.globalAlpha *= 0.34 * (0.35 + 0.65 * Math.abs(sx)); P.flat([242, 180, 242 + sx * 420, 168 - 46 * Math.abs(sx) - 14, 242 + sx * 420, 208 + 46 * Math.abs(sx)], C.t('gold', 0.6)); P.g.restore(); if (k > 0) { P.g.save(); P.g.globalAlpha *= k * 0.6; P.dot(242, 187, 20 + 26 * k, C.t('gold', 0.6)); P.g.restore(); } P.dot(242, 187, 7, 'white'); const wave = (y, c, sp, h) => { const p = [-20, 900]; for (let x = -20; x <= 430; x += 25) p.push(x, y + S(x * 0.03 + t * sp) * h + S(x * 0.07 - t) * h * 0.4); p.push(430, 900); P.shape(p, c, { ink: 2.8, line: C.t('sage', -0.2) }); }; wave(526, C.t('teal', -0.5), 0.9, 8); boat(P, 92, 560, 0.7, 'gold', t); wave(572, C.t('teal', -0.6), 1.2, 11); wave(640, C.t('navy', -0.45), 1.5, 14); P.limb('322,800 320,672', [38, 34], C.t('brown', -0.3), { ink: 3.6, shade: 6 }); P.oval(320, 666, 21, 8, C.t('brown', -0.05), { ink: 3 }); for (const y of [708, 718]) P.stroke([302, y - 3, 321, y + 2, 342, y - 3], 5, C.t('gold', -0.2), { flat: true }); gullNap(P, 320, 664, 0.86, t); },
     fg(P, o) { const C = P.C; P.shape('-20,760 60,716 120,740 190,716 260,744 340,712 420,742 420,900! -20,900!', 'ink', { ink: 3, line: C.t('navy', 0.25) }); P.brush('-20,760 60,716 120,740 190,716 260,744 340,712 420,742 420,900! -20,900!', C.t('navy', 0.18), { n: 24, len: 50, w: 4, a: -0.4, alpha: 0.7, box: [0, 730, 400, 90] }); },
   },
   // Follow the footprints. They stop. Then the tide comes in and writes.

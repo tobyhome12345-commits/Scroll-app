@@ -89,7 +89,7 @@ export class Ink {
       else if (!o.flat) k *= o.lead ? Math.pow(1 - u, 0.6) : Math.min(1, 0.22 + 1.05 * Math.pow(Math.sin(Math.PI * (0.04 + u * 0.92)), 0.7));
       const h = w * k / 2; L.push(q[i * 2] + nx * h, q[i * 2 + 1] + ny * h); R.push(q[i * 2] - nx * h, q[i * 2 + 1] - ny * h);
     }
-    g.fillStyle = color || this.C.ink; g.beginPath(); g.moveTo(L[0], L[1]); for (let i = 2; i < L.length; i += 2) g.lineTo(L[i], L[i + 1]);
+    g.fillStyle = this.C[color] || color || this.C.ink; g.beginPath(); g.moveTo(L[0], L[1]); for (let i = 2; i < L.length; i += 2) g.lineTo(L[i], L[i + 1]);
     if (q.closed) { g.closePath(); g.moveTo(R[R.length - 2], R[R.length - 1]); } for (let i = R.length - 2; i >= 0; i -= 2) g.lineTo(R[i], R[i + 1]); g.closePath(); g.fill(q.closed ? 'evenodd' : 'nonzero');
   }
 
@@ -128,7 +128,7 @@ export class Ink {
     const union = (e, dx, dy) => { g.beginPath(); for (let i = 0; i < n; i++) { const x = q[i * 2] + dx, y = q[i * 2 + 1] + dy, a = r[i] + e; if ((!o.cut || all - len[i] > r[i] * 0.98) && (o.cut !== 2 || len[i] > r[i] * 0.98)) { g.moveTo(x + a, y); g.arc(x, y, a, 0, TAU); }
       if (i < n - 1) { const X = q[i * 2 + 2] + dx, Y = q[i * 2 + 3] + dy, b = r[i + 1] + e, l = Math.hypot(X - x, Y - y) || 1, ux = (X - x) / l, uy = (Y - y) / l, k = o.cut && i === n - 2 ? e : 0, k0 = o.cut === 2 && i === 0 ? e : 0; g.moveTo(x - uy * a - ux * k0, y + ux * a - uy * k0); g.lineTo(x + uy * a - ux * k0, y - ux * a - uy * k0); g.lineTo(X + uy * b + ux * k, Y - ux * b + uy * k); g.lineTo(X - uy * b + ux * k, Y + ux * b + uy * k); g.closePath(); } } };
     if (o.alpha !== undefined) { g.save(); g.globalAlpha *= o.alpha; }
-    const w = (o.ink === undefined ? 3 : o.ink) * this.lw / this.scale, fl = this.flip || 1; if (w) { g.fillStyle = o.line || C.ink; union(w * 0.52, w * 0.16 * fl, w * 0.2); g.fill('nonzero'); }
+    const w = (o.ink === undefined ? 3 : o.ink) * this.lw / this.scale, fl = this.flip || 1; if (w) { g.fillStyle = C[o.line] || o.line || C.ink; union(w * 0.52, w * 0.16 * fl, w * 0.2); g.fill('nonzero'); }
     const base = C[fill] || fill; if (o.shade) { const f = rgb(base), warm = f[0] > f[2] + 40 && f[0] + f[1] < 440, s = Array.isArray(o.shade) ? o.shade : [o.shade, o.shade * 1.15]; g.fillStyle = mix(base, warm ? C.t('brown', -0.45) : C.navy, (o.dark || 0.3) * (warm ? 1.12 : 1)); union(0, 0, 0); g.fill('nonzero'); g.save(); union(0, 0, 0); g.clip('nonzero'); g.fillStyle = base; union(0, -s[0] * fl, -s[1]); g.fill('nonzero'); if (o.inside) o.inside(); g.restore(); }
     else { g.fillStyle = base; union(0, 0, 0); g.fill('nonzero'); if (o.inside) { g.save(); union(0, 0, 0); g.clip('nonzero'); o.inside(); g.restore(); } }
     if (o.alpha !== undefined) g.restore();
