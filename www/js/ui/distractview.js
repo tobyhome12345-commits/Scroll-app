@@ -19,7 +19,8 @@ class Loading {
     this.d = d; const n = card.slot.querySelectorAll('.cover').length; this.el = div('cover loading', card.slot); this.s = new Sheet(this.el, 320, 330, { fps: 18 }); this.p = div('says', this.el); this.pc = div('pc', this.el); this.a = 0; this.last = -1; this.tick = 0;
   }
   frame(dt) {
-    const d = this.d, k = d.surge; this.a += dt * (2.4 + k * 9); this.el.style.opacity = (1 - 0.34 * k).toFixed(3);
+    const d = this.d, k = d.surge; this.a += dt * (2.4 + k * 9); // When it pulls hardest the whole poster slips, and there's the real post behind it.
+    this.z = (this.z || 0) + dt; this.el.style.transform = k < 0.004 ? '' : `translate3d(0,${(k * 37 + (d.calm ? 0 : S(this.z * 23) * 0.5 * k)).toFixed(2)}%,0) rotate(${(-4.6 * k + (d.calm ? 0 : S(this.z * 17) * 0.5 * k)).toFixed(2)}deg)`;
     this.s.draw(dt, (P, t) => {
       const C = P.C, cx = 160, cy = 138, R = 112; P.limb([cx - 6, cy, cx - 74, 262], [13, 15], 'wood', { shade: 4 }); P.limb([cx + 6, cy, cx + 74, 262], [13, 15], 'wood', { shade: 4 }); P.limb([cx - 100, 264, cx + 100, 262], [14, 14], 'wood', { shade: 4 });
       P.oval(cx, cy, R, R, C.t('teal', -0.08), { shade: 9, ink: 5 }); P.oval(cx, cy, R - 14, R - 14, C.t('teal', 0.42), { ink: 3.4 }); for (let i = 0; i < 12; i++) { const a = this.a + i / 12 * TAU; P.stroke([cx + Math.cos(a) * (R - 13), cy + S(a) * (R - 13), cx + Math.cos(a) * (R - 3), cy + S(a) * (R - 3)], 5, 'cream', { flat: true }); }
@@ -30,7 +31,7 @@ class Loading {
     this.tick -= dt * (1 + k * 2); if (this.tick < 0) { this.tick = 0.26; sound.wheel(k); }
     const T = d.text || ['loading'], s = !d.lull ? T[0] : d.bar > 0.965 ? T[2] || T[0] : d.bar > 0.8 ? T[1] || T[0] : T[0]; if (s !== this.w) { this.w = s; this.p.textContent = s; if (s === T[2]) { sound.ding(); haptics.tick(0.35); } }
   }
-  end() { this.s.end(); this.el.remove(); }
+  end() { this.s.end(); this.el.style.transition = 'transform .3s cubic-bezier(.5,0,.9,.5)'; this.el.style.transform = 'translate3d(0,112%,0) rotate(-9deg)'; setTimeout(() => this.el.remove(), 320); }
 }
 
 // A sign on two strings, with Mo peeking over the top of it.
@@ -55,10 +56,10 @@ class Notice {
 
 // The next post. It's Mo. It is so pleased to see you.
 class Cute {
-  constructor(d, card, peek) { this.d = d; this.el = peek; peek.style.display = 'block'; this.s = new Sheet(peek, 320, 300, { fps: 20 }); this.t = 0; this.sq = 0.5; }
+  constructor(d, card, peek) { this.d = d; this.el = peek; peek.style.display = 'block'; this.s = new Sheet(peek, 372, 300, { fps: 20 }); this.t = 0; this.sq = 0.5; }
   frame(dt, y, H) {
     const d = this.d; this.t += dt; this.sq -= dt; const sad = d.sad > 0.7; if (this.sq < 0) { this.sq = sad ? 1.5 + Math.random() : 0.8 + Math.random() * 0.9; sound.squeak(sad); }
-    this.s.draw(dt, (P, t) => { P.at(160, 286, 1.62, S(t * 3) * 0.06 * (sad ? 0.4 : 1), () => mo(P, 0, 0, 1, { t: t * (sad ? 0.7 : 1.5), mood: sad ? 'cry' : 'happy', armL: sad ? 0 : 1, armR: sad ? 0 : 1, hands: true, want: sad ? 0 : 0.12 })); });
+    this.s.draw(dt, (P, t) => { P.at(186, 286, 1.62, S(t * 3) * 0.06 * (sad ? 0.4 : 1), () => mo(P, 0, 0, 1, { t: t * (sad ? 0.7 : 1.5), mood: sad ? 'cry' : 'happy', armL: sad ? 0 : 1, armR: sad ? 0 : 1, hands: true, want: sad ? 0 : 0.12 })); });
     const up = 74 + d.peek * H + Math.abs(S(this.t * 4.4)) * (sad ? 5 : 20) + Math.min(70, Math.max(0, y) * H * 0.35);
     this.el.style.transform = `translate3d(0,${((1 - Math.max(0, y)) * H - up).toFixed(1)}px,0)`;
   }

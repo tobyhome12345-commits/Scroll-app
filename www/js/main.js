@@ -11,7 +11,7 @@ import { haptics } from './haptics.js';
 import { skins } from './ui/skins.js';
 import { Title } from './ui/title.js';
 import { Settings, Debug } from './ui/panels.js';
-import { showTutorialEnd, showRecap, hideEnd, Ending } from './ui/ending.js';
+import { showTutorialEnd, showRecap, hideEnd, endFrame, Ending } from './ui/ending.js';
 
 const json = async u => (await fetch(u)).json(), $ = s => document.querySelector(s);
 class App {
@@ -45,7 +45,7 @@ class App {
   }
   recap(kind) { const p = save.progress(), L = this.levels['next-week'], miss = L.beats.filter(b => b.key && !p.found[b.id]).map(b => b.id); showRecap(L, this.posts, p.found, kind, k => this.fade(() => { if (k === 'missed') this.play('next-week', { only: miss, act: 0 }); else { hideEnd(); this.home(); } })); }
 
-  frame(now) { const dt = Math.min(0.05, Math.max(0, (now - (this.last || now)) / 1000)); this.last = now; if (!this.game.paused) { this.title.frame(dt); if (this.cut) this.cut.frame(dt); } this.game.frame(now); }
+  frame(now) { const dt = Math.min(0.05, Math.max(0, (now - (this.last || now)) / 1000)); this.last = now; if (!this.game.paused) { this.title.frame(dt); if (this.cut) this.cut.frame(dt); endFrame(dt); } this.game.frame(now); }
   // Android back: close whatever's open, then settings, then let go of the app.
   back() { if (this.debug.open) { this.debug.close(); return true; } if (this.settings.open) { this.settings.close(); return this.playing || !this.title.open; } if (this.title.open) return false; this.settings.show(); return true; }
 }
