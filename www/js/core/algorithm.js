@@ -31,9 +31,9 @@ export class Algorithm {
   interest(post) {
     const tags = post.tags || [];
     if (!tags.length) return 0;
-    let best = -Infinity, sum = 0;
-    for (const t of tags) { const s = this.score(t); sum += s; if (s > best) best = s; }
-    return best * 0.7 + (sum / tags.length) * 0.3;
+    let love = 0, hate = 0, sum = 0;
+    for (const t of tags) { const s = this.score(t); sum += s; love = Math.max(love, s); hate = Math.min(hate, s); }
+    return (love + hate) * 0.7 + (sum / tags.length) * 0.3; // one strong feeling beats three lukewarm ones
   }
 
   // seen: Map/obj id -> how many posts ago it was last shown (undefined = never)

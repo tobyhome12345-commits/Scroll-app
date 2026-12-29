@@ -1,0 +1,8 @@
+{
+  "appId": "com.dontscroll.feed",
+  "appName": "Don't Scroll",
+  "webDir": "www",
+  "backgroundColor": "#14102b",
+  "android": { "backgroundColor": "#14102b", "webContentsDebuggingEnabled": false },
+  "plugins": { "SystemBars": { "insetsHandling": "disable" } }
+}

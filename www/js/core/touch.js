@@ -11,7 +11,7 @@ export class Touch {
     window.addEventListener('pointerup', e => this.up(e, false), opt);
     window.addEventListener('pointercancel', e => this.up(e, true), opt);
     // Stop the webview's own scrolling, zooming and long-press menus.
-    el.addEventListener('touchstart', e => { if (!e.target.closest('.native')) e.preventDefault(); }, opt);
+    el.addEventListener('touchstart', e => { if (e.cancelable && !e.target.closest('.native')) e.preventDefault(); }, opt);
     el.addEventListener('contextmenu', e => e.preventDefault());
   }
   down(e) {

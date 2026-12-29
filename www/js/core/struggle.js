@@ -47,7 +47,7 @@ export class Struggle {
       const up = this.lastFinger - fingerY;       // finger moved up by this much
       this.lastFinger = fingerY;
       this.anchor += up > 0 ? up * mod.help : up;
-      this.anchor += h.slipSpeed * Math.max(0, this.pull - h.gripLimit) * dt;
+      this.anchor += h.slipSpeed * (mod.slip || 1) * Math.max(0, this.pull - h.gripLimit) * dt;
       this.anchor = Math.max(-0.14, this.anchor);
       const goal = this.anchor + h.strain * this.pull, w = h.gripStiffness;
       for (let i = 0; i < steps; i++) {

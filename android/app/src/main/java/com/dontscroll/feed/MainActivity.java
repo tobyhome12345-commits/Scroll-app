@@ -1,0 +1,93 @@
+package com.dontscroll.feed;
+
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.WindowManager;
+import android.webkit.WebView;
+import androidx.activity.OnBackPressedCallback;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
+import java.util.Locale;
+
+public class MainActivity extends BridgeActivity {
+
+    private float top = 0, bottom = 0;
+
+    @Override
+    public void onCreate(Bundle state) {
+        registerPlugin(FeelPlugin.class);
+        super.onCreate(state);
+
+        // Draw edge to edge, including around the camera cutout.
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
+
+        WebView web = getBridge().getWebView();
+        web.getSettings().setTextZoom(100);
+        web.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.setVerticalScrollBarEnabled(false);
+        web.setHapticFeedbackEnabled(false);
+        web.setLongClickable(false);
+        web.setOnLongClickListener(v -> true);
+
+        // Tell the page how much room the cutout and gesture bar need.
+        ViewCompat.setOnApplyWindowInsetsListener(getWindow().getDecorView(), (v, insets) -> {
+            float d = getResources().getDisplayMetrics().density;
+            Insets cut = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
+            Insets nav = insets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.navigationBars());
+            top = cut.top / d;
+            bottom = Math.max(cut.bottom / d, Math.min(24, nav.bottom / d));
+            sendInsets();
+            return WindowInsetsCompat.CONSUMED;
+        });
+        getBridge().addWebViewListener(new WebViewListener() {
+            @Override
+            public void onPageCommitVisible(WebView view, String url) { sendInsets(); }
+
+            @Override
+            public void onPageLoaded(WebView view) { sendInsets(); }
+        });
+
+        // Back: the game gets first refusal (close a panel, open settings).
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                getBridge().getWebView().evaluateJavascript("window.onAndroidBack ? onAndroidBack() : false", r -> {
+                    if (!"true".equals(r)) moveTaskToBack(true);
+                });
+            }
+        });
+        hideBars();
+    }
+
+    private void sendInsets() {
+        String js = String.format(Locale.US,
+            "document.documentElement.style.setProperty('--top','%.1fpx');document.documentElement.style.setProperty('--bottom','%.1fpx');", top, bottom);
+        runOnUiThread(() -> getBridge().getWebView().evaluateJavascript(js, null));
+    }
+
+    private void hideBars() {
+        WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        c.hide(WindowInsetsCompat.Type.systemBars());
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean focus) {
+        super.onWindowFocusChanged(focus);
+        if (focus) hideBars();
+    }
+}

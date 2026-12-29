@@ -1,6 +1,7 @@
 // Each distraction changes the pull its own way. How they LOOK is in
 // ui/distractview.js; how they FEEL is here.
-//   mod.pull = strength of the tug, mod.help = how much an upward finger is exaggerated
+//   mod.pull = strength of the tug, mod.help = how much an upward finger is
+//   exaggerated, mod.slip = how slippery the post gets when the pull beats your grip
 import { cfg } from '../config.js';
 
 const kinds = {
@@ -41,6 +42,7 @@ const kinds = {
       const c = cfg.distract;
       const grow = Math.min(1, s.t / 1.6);
       mod.pull *= 0.75 + (c.cutePull - 0.75) * grow;
+      mod.slip = 1 + (c.cuteSlip - 1) * grow;
       this.peek += (c.cutePeek * grow - this.peek) * Math.min(1, dt * 4);
       this.sad += ((s.held && s.y < 0.02 ? 1 : 0) - this.sad) * Math.min(1, dt * 5);
     }

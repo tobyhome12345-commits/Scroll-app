@@ -45,6 +45,7 @@ const SPEC = {
     noticeTouched:  [1.75, 0.5, 3, 0.05, 'Pull if you poke the prompt'],
     noticeHelp:     [1.9,  1, 4, 0.1,   'How much the prompt exaggerates an upward finger'],
     cutePull:       [1.34, 0.5, 3, 0.01, 'Pull while the cute post is peeking'],
+    cuteSlip:       [5.5,  1, 12, 0.1, 'How much slippier the post gets with the cute one below'],
     cutePeek:       [0.17, 0.05, 0.4, 0.01, 'How far the cute post pokes up'],
   },
   reveal: {

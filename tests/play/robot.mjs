@@ -5,7 +5,7 @@ export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function open({ w = 412, h = 915, dpr = 1, fresh = true, out = 'tests/out', tweaks, css } = {}) {
   const srv = await serve(), browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: true, isMobile: true });
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: true, isMobile: true, bypassCSP: true });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', e => { errors.push(e.message); console.log('PAGE ERROR', e.stack); }); page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); console.log('CONSOLE', m.text()); } });
   if (tweaks) await ctx.addInitScript(t => localStorage.setItem('dontscroll.tweaks', JSON.stringify(t)), tweaks);
@@ -13,8 +13,10 @@ export async function open({ w = 412, h = 915, dpr = 1, fresh = true, out = 'tes
   const cdp = await ctx.newCDPSession(page); const R = { page, ctx, browser, errors, w, h, cdp, fingers: new Map(), shots: 0 };
   const send = type => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...R.fingers.entries()].map(([id, p]) => ({ x: p[0], y: p[1], id })) });
   R.down = (x, y, id = 0) => { R.fingers.set(id, [x, y]); return send('touchStart'); };
-  R.move = (x, y, id = 0) => { R.fingers.set(id, [x, y]); return send('touchMove'); };
-  R.up = (id = 0) => { R.fingers.delete(id); return send('touchEnd'); };
+  // Moves are fired without waiting for the page, like a real touchscreen.
+  R.move = async (x, y, id = 0) => { R.fingers.set(id, [x, y]); send('touchMove').catch(() => {}); };
+  // touchEnd lists the fingers being lifted (empty = all of them).
+  R.up = (id = 0) => { const p = R.fingers.get(id); R.fingers.delete(id); return cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: R.fingers.size && p ? [{ x: p[0], y: p[1], id }] : [] }); };
   R.cancel = () => { R.fingers.clear(); return cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }); };
   // dist in px (positive = finger goes up), ms = how long the finger is on glass
   R.swipe = async (dist = 380, ms = 120, { x = w / 2, y = dist > 0 ? h * 0.72 : h * 0.3, arc = 0, curve = 1 } = {}) => {
