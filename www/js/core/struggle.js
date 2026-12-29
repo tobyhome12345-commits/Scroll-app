@@ -5,7 +5,7 @@ import { cfg } from '../config.js';
 export class Struggle {
   constructor(rng, help = 0, ease = 1) {
     this.ease = ease; this.touched = false;   // softer until you first grab it (for lesson one)
-    this.age = 0;
+    this.age = 0; this.dir = 1; this.grabs = 0;   // dir: 1 = the feed pulls up, -1 = it pulls down
     this.rng = rng;
     this.y = 0; this.v = 0;
     this.anchor = 0;             // where the finger is asking the post to be
@@ -16,7 +16,11 @@ export class Struggle {
     this.pull = 0;               // current pull, for sound/vibration/visuals
     this.freeTime = 0; this.heldTime = 0;
   }
+  // Turn the pull upside down. Everything below thinks "positive = away".
+  turn(dir) { if (dir === this.dir) return; this.dir = dir; this.y = -this.y; this.v = -this.v; this.anchor = -this.anchor; this.lastFinger = 1 - this.lastFinger; this.caught = 0; }
+  side(fingerY) { return this.dir > 0 ? fingerY : 1 - fingerY; }
   grab(fingerY) {
+    fingerY = this.side(fingerY); this.grabs++;
     // Catch the post where it is; a good catch kills most of its speed.
     this.caught = this.y;                    // how deep the catch was, for sound and buzz
     this.anchor = Math.max(0, this.y - cfg.hold.catchBack); this.v *= 0.2;
@@ -45,7 +49,7 @@ export class Struggle {
 
   // fingerY in screens (0 top .. 1 bottom), mod = what the distraction does.
   update(dt, fingerY, mod) {
-    const h = cfg.hold;
+    const h = cfg.hold; fingerY = this.side(fingerY);
     this.age += dt;
     // The first tug of every panic leans in rather than snapping.
     const lean = Math.min(1, 0.45 + this.age / Math.max(0.01, h.leanIn));
@@ -78,5 +82,5 @@ export class Struggle {
   // 0..1, how close to losing it you are
   get danger() { return Math.max(0, Math.min(1, (this.y / cfg.hold.loseAt - 0.45) / 0.45)); }
   // What the screen shows: pushing below home is rubbery.
-  get shown() { return this.y < 0 ? this.y * cfg.hold.pushRubber : this.y; }
+  get shown() { return this.dir * (this.y < 0 ? this.y * cfg.hold.pushRubber : this.y); }
 }

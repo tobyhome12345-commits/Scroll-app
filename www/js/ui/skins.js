@@ -1,0 +1,44 @@
+// Every button, label, icon and ink edge is drawn by the same brush as the
+// posts, once, at start-up, and handed to the stylesheet as pictures.
+import { Ink, poly, rnd, TAU } from '../art/ink.js';
+import { hand } from '../art/cast.js';
+
+const S = Math.sin;
+export function sheet(w, h, k, fn) { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); fn(new Ink(g, 0), g); return c; }
+const pic = (w, h, k, fn) => `url(${sheet(w, h, k, fn).toDataURL('image/png')})`;
+
+// A wobbly paper box that stretches (used as a border-image: 24px corners).
+const box = (fill, line = 'ink', shade = 5, ink = 3.2) => pic(96, 96, 3, P => { P.amp = 1.1; P.shape([[5, 6, true], [30, 4], [62, 5], [90, 4, true], [92, 34], [90, 64], [91, 90, true], [60, 92], [30, 90], [5, 91, true], [4, 60], [6, 30]], fill, { shade: [0, shade], ink, line }); });
+
+export function drawHeart(P, full, line = 'ink') { P.shape('0,34 -30,6 -34,-14 -20,-28 -4,-22 1,-12 8,-24 24,-28 35,-12 30,8', full ? 'red' : 'white', { ink: 5, shade: full ? 5 : 4, line, dark: 0.22 }); if (full) P.stroke('-22,-14 -17,-19 -11,-19', 4, 'pink', { flat: true }); }
+
+export function skins() {
+  const R = document.documentElement.style, set = (n, v) => R.setProperty('--' + n, v), C = new Ink(document.createElement('canvas').getContext('2d')).C;
+  set('box', box('cream')); set('box-red', box('red')); set('box-gold', box('gold')); set('box-teal', box('teal')); set('box-ink', box('ink', C.t('cream', -0.1), 0, 2.6)); set('box-dim', box(C.t('navy', -0.2), 'ink', 4)); set('box-stone', box(C.t('cream', -0.16)));
+  set('heart', pic(84, 84, 3, P => P.at(42, 41, 1, -0.05, () => drawHeart(P, false)))); set('heart-on', pic(84, 84, 3, P => P.at(42, 41, 1, -0.05, () => drawHeart(P, true))));
+  set('dots', pic(54, 50, 3, P => { for (const [x, y, r] of [[11, 26, 5.4], [27, 24, 5.8], [43, 26, 5.2]]) P.oval(x, y, r, r * 1.05, 'cream', { ink: 3.4 }); }));
+  // The ring under your finger, and the one that asks for it.
+  const ring = (c, w) => pic(140, 140, 3, P => { const p = []; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, r = 56 + S(i * 2.3) * 1.8; p.push([70 + Math.cos(a) * r, 70 + S(a) * r]); } P.stroke([...p, p[0], p[1]], w + 6, 'ink', { flat: true }); P.stroke([...p, p[0], p[1]], w, c); });
+  set('ring', ring('cream', 7)); set('ring-hot', ring('red', 9)); set('ring-in', pic(140, 140, 3, P => { const p = []; for (let i = 0; i <= 26; i++) { const a = i / 26 * TAU; p.push([70 + Math.cos(a) * 42, 70 + S(a) * 42]); } for (let i = 0; i < 26; i += 2) P.stroke([p[i], p[i + 1]].map(q => [q[0], q[1]]), 4, 'cream', { flat: true }); }));
+  const arrow = (c, a) => pic(64, 64, 3, P => P.at(32, 32, 1, a, () => P.shape(poly(0, 24, 22, 0, 9, 1, 9, -24, -9, -24, -9, 1, -22, 0), c, { ink: 4, shade: 3 }))); set('push', arrow('cream', 0)); set('sides', pic(110, 50, 3, P => { for (const s of [-1, 1]) P.at(55 + s * 26, 25, [s, 1], 0, () => P.shape(poly(24, 0, 2, -20, 3, -8, -16, -8, -16, 8, 3, 8, 2, 20), 'cream', { ink: 4, shade: 3 })); }));
+  set('finger', pic(120, 150, 3, P => { P.at(48, 74, 1.5, -1.45, () => hand(P, 0, 0, 0, 'cream', 'point', 1.35)); P.limb('50,82 54,120 62,170', [30, 34, 40], 'navy', { shade: 5 }); }));
+  // Ink creeping in from the edges.
+  set('edge', pic(200, 444, 1.6, (P, g) => {
+    P.amp = 2; const e = g.createRadialGradient(100, 214, 60, 100, 214, 252); e.addColorStop(0, 'rgba(24,18,24,0)'); e.addColorStop(0.5, 'rgba(24,18,24,.42)'); e.addColorStop(1, 'rgba(24,18,24,.94)'); g.fillStyle = e; g.fillRect(0, 0, 200, 444);
+    for (let i = 0; i < 92; i++) { const a = i / 92 * TAU, x = 100 + Math.cos(a) * 116, y = 222 + S(a) * 242, l = 24 + rnd(i) * 46, dx = 100 - x, dy = 214 - y, d = Math.hypot(dx, dy), n = 5 + rnd(i * 3) * 7; P.flat([[x - dy / d * n, y + dx / d * n, true], [x + dx / d * l, y + dy / d * l, true], [x + dy / d * n, y - dx / d * n, true]], 'ink', 0.86); }
+  }));
+  set('paper', pic(200, 200, 1, P => { P.fill('cream'); P.brush(null, C.t('cream', -0.06), { n: 22, len: 80, w: 10, alpha: 0.6, seed: 3, box: [0, 0, 200, 200] }); }));
+}
+
+// The feed's logo, or whatever it feels like saying instead.
+export function logo(canvas, word, hot, wrong = 0) { const k = 3, w = 170, h = 50; if (canvas.width !== w * k) { canvas.width = w * k; canvas.height = h * k; } const g = canvas.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.setTransform(k, 0, 0, k, 0, 0); const P = new Ink(g, 0); P.letters(word, 85, 36, word.length > 9 ? 27 : 34, hot ? 'gold' : 'cream', { edge: 6, weight: 900, tilt: wrong ? (rnd(word.length + wrong * 9) - 0.5) * 0.24 * wrong : 0 }); }
+
+// The front page (the feed's cover) tearing as you hold on. k = 0..1.
+const TEARS = [[0, 210, 0.25], [400, 330, 2.95], [400, 640, 3.6], [0, 560, -0.35], [150, -10, 1.35], [268, 900, -1.75], [0, 372, 0.1], [400, 170, 2.6], [90, 900, -1.2]];
+export function tears(P, k) {
+  TEARS.forEach(([x, y, a], i) => {
+    const g = Math.min(1, Math.max(0, k * 1.5 - i * 0.075)); if (g <= 0) return; const n = 9, len = (120 + rnd(i) * 70) * g, L = [], R = []; let X = x - Math.cos(a) * 12, Y = y - S(a) * 12;
+    for (let j = 0; j <= n; j++) { const u = j / n, w = (1 - u) * (5 + 9 * g) + 0.5, b = a + (rnd(i * 31 + j) - 0.5) * 1.7; L.push([X - S(a) * w, Y + Math.cos(a) * w, true]); R.push([X + S(a) * w * 0.8, Y - Math.cos(a) * w * 0.8, true]); X += Math.cos(b) * len / n; Y += S(b) * len / n; }
+    const d = [...L, ...R.reverse()]; P.shape(d, 'ink', { ink: 7, line: 'white' }); P.flat(d, 'ink'); P.pen(P.line(d, true), 1.6);
+  });
+}

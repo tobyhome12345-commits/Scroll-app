@@ -4,20 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline'; connect-src 'self'">
-<meta name="theme-color" content="#14102b">
+<meta name="theme-color" content="#201a20">
 <title>Don't Scroll</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="app">
   <div id="feed"></div>
-  <div id="peek"><canvas></canvas></div>
-  <div id="ring"><i></i><b></b><svg viewBox="0 0 24 24"><path d="M4 7l8 8 8-8"/></svg><span></span></div>
-  <div id="ghost"><i></i><span></span></div>
-  <div id="hud"><div id="mark" data-tap="mark"><span>more.</span></div><div id="menu" data-tap="menu"><i></i><i></i><i></i></div></div>
-  <div id="end"></div>
+  <div id="peek"></div>
+  <div id="ring"><i></i><b></b><u></u><em></em><span></span></div>
+  <div id="ghost"></div>
+  <div id="hud"><div id="mark" data-tap="mark"><canvas></canvas></div><div id="menu" data-tap="menu"></div></div>
+  <div id="over"></div>
+  <div id="beg"></div>
+  <div id="toast"></div>
+  <div id="cut" class="native"></div>
+  <div id="end" class="native"></div>
+  <div id="title" class="native"></div>
   <div id="panel" class="native"></div>
   <div id="debug" class="native"></div>
+  <div id="veil"></div>
 </div>
 <script type="module" src="js/main.js"></script>
 </body>

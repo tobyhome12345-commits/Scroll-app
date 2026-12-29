@@ -1,46 +1,70 @@
-// One post on screen: a canvas for the picture, a paper label and a like button.
-import { paint } from '../art/painter.js';
+// One post on screen: three sheets of picture, a paper label, comments that
+// drift in, a date and a like button.
+import { Stage } from '../art/stage.js';
+import { Ink } from '../art/ink.js';
+import { tears } from './skins.js';
 import { cfg } from '../config.js';
 
-export const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20.6C5.6 15.9 2.7 12.6 2.7 8.9 2.7 6.1 4.8 4 7.4 4c1.8 0 3.5.9 4.6 2.6C13.1 4.9 14.8 4 16.6 4c2.6 0 4.7 2.1 4.7 4.9 0 3.7-2.9 7-9.3 11.7z"/></svg>';
 export const nice = n => n < 1000 ? String(n) : n < 100000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : n < 999500 ? Math.round(n / 1000) + 'k' : (n / 1e6).toFixed(1).replace('.0', '') + 'm';
+const DAY = 864e5;
+export const dateOf = day => new Date(Date.now() + day * DAY);
+const stamp = day => { const d = dateOf(day); return [d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '').toUpperCase(), day > 1 ? `in ${day} days` : day === 1 ? 'tomorrow' : 'today']; };
+const fill = (s, day) => s.replace('{day}', dateOf(day || 0).toLocaleDateString('en-GB', { weekday: 'long' }));
 
 export class Card {
   constructor(root) {
     const el = this.el = document.createElement('div'); el.className = 'card';
-    el.innerHTML = `<canvas></canvas><div class="foot"><div class="why"></div><div class="label"><div class="user"></div><div class="cap"></div></div><div class="like" data-tap="like"><div class="btn">${HEART}</div><div class="n"></div></div></div><div class="dark"></div><div class="slot"></div>`;
-    root.appendChild(el);
-    this.canvas = el.querySelector('canvas'); this.user = el.querySelector('.user'); this.cap = el.querySelector('.cap'); this.n = el.querySelector('.n'); this.why = el.querySelector('.why'); this.slot = el.querySelector('.slot'); this.dark = el.querySelector('.dark'); this.darkO = 0;
-    this.entry = null; this.y = null; this.next = 0; this.t = 0; this.st = 0;
+    el.innerHTML = `<div class="pic"><canvas class="bg"></canvas><canvas class="live"></canvas><canvas class="fg"></canvas></div><canvas class="tear"></canvas><div class="dark"></div><div class="act"><b class="n"></b><h1></h1><p></p><i></i></div><div class="foot"><div class="talk"></div><div class="tags"><span class="date"><b></b><i></i></span><span class="why"></span></div><div class="row"><div class="label"><div class="user"></div><div class="cap"></div></div><div class="like" data-tap="like"><div class="btn"></div><div class="n"></div></div></div></div><div class="slot"></div>`;
+    root.appendChild(el); const q = s => el.querySelector(s);
+    this.bg = q('.bg'); this.live = q('.live'); this.fg = q('.fg'); this.tear = q('.tear'); this.user = q('.user'); this.cap = q('.cap'); this.n = q('.like .n'); this.why = q('.why'); this.date = q('.date'); this.slot = q('.slot'); this.dark = q('.dark'); this.talk = q('.talk'); this.act = q('.act'); this.foot = q('.foot');
+    this.stage = new Stage(this.bg, this.live, this.fg); this.darkO = 0; this.entry = null; this.y = null; this.next = 0; this.t = 0; this.said = 0; this.torn = 0; this.hush = 0;
   }
   size(w, h, scale) {
-    const cw = Math.round(w * scale), ch = Math.round(h * scale);
-    if (this.canvas.width !== cw || this.canvas.height !== ch) { this.canvas.width = cw; this.canvas.height = ch; this.dirty = true; }
+    const cw = Math.round(w * scale), ch = Math.round(h * scale); this.w = w; this.h = h;
+    if (this.bg.width !== cw || this.bg.height !== ch) { this.stage.size(cw, ch); if (this.entry) { this.stage.set(this.art, this.wrong); this.dirty = true; } }
   }
-  bind(entry, post, text) {
-    this.entry = entry; this.post = post; this.t = Math.random() * 2 + 0.5; this.st = this.t; this.dirty = true;
-    this.text = text || post;
-    this.el.className = 'card' + (entry.liked ? ' liked' : '') + (entry.revealed ? ' true' : '') + (entry.kind === 'ending' ? ' ending' : '');
-    this.write(entry.revealed ? 1 : 0); this.count();
-    this.slot.textContent = '';
-    if (entry.why && !entry.revealed) { const w = WHY[(entry.whyN || 0) % WHY.length]; this.why.innerHTML = w[0] + '<b></b>' + w[1]; this.why.querySelector('b').textContent = entry.why; this.why.style.display = 'block'; } else this.why.style.display = 'none';
+  // o: {art, wrong, calm, act}
+  bind(entry, post, o = {}) {
+    this.entry = entry; this.post = post; this.t = Math.random() * 2 + 0.5; this.dirty = true; this.art = o.art || post.art; this.wrong = o.wrong || 0; this.calm = !!o.calm; this.o = o;
+    this.stage.set(this.art, this.wrong); this.fgY = null; this.clearTears();
+    this.el.className = 'card' + (entry.liked ? ' liked' : '') + (entry.revealed ? ' true' : '') + (entry.kind === 'ending' ? ' ending' : '') + (entry.kind === 'card' ? ' chapter' : '') + (entry.kind === 'finale' ? ' last' : '');
+    this.slot.textContent = ''; this.talk.textContent = ''; this.said = 0; this.sayAt = 1.1; this.hush = 0; this.foot.style.opacity = '';
+    const tilt = this.wrong; let h = 0; for (const c of entry.id) h = (h * 31 + c.charCodeAt(0)) % 997; const r = k => ((h * (k * 37 + 11)) % 100) / 50 - 1;
+    this.el.style.setProperty('--c1', (r(1) * (0.5 + 3.4 * tilt)).toFixed(2) + 'deg'); this.el.style.setProperty('--c2', (r(2) * (3 + 15 * tilt)).toFixed(2) + 'deg'); this.el.style.setProperty('--c3', (r(3) * (1 + 9 * tilt)).toFixed(2) + 'deg');
+    if (entry.kind === 'card') { const a = o.act; this.act.querySelector('.n').textContent = `ACT ${entry.act + 1} OF ${o.acts}`; this.act.querySelector('h1').textContent = a.title; this.act.querySelector('p').textContent = a.line; return; }
+    this.text = { user: post.user, caption: entry.caption || post.caption, day: entry.day }; this.write(entry.revealed ? 1 : 0); this.count();
+    this.stampIt(); this.comments = entry.again ? [['more.', 'you liked this one. here it is again!']] : (post.comments || []).slice();
+    if (entry.why && !entry.revealed) { const w = WHY[(entry.whyN || h) % WHY.length]; this.why.innerHTML = ''; const b = document.createElement('b'); b.textContent = entry.why; this.why.append(w[0], b, w[1]); this.why.style.display = ''; } else this.why.style.display = 'none';
+  }
+  stampIt() {
+    const e = this.entry, b = this.date.querySelector('b'), i = this.date.querySelector('i'); this.date.style.display = '';
+    if (e.day !== undefined) { const s = stamp(e.day); b.textContent = s[0]; i.textContent = s[1]; } else if (e.ago !== undefined) { b.textContent = ''; i.textContent = e.ago < 1 ? 'just now' : `${e.ago} min ago`; } else this.date.style.display = 'none';
   }
   count() { this.n.textContent = nice(this.post.likes + (this.entry.liked ? 1 : 0)); }
   // k: 0 = what the feed says, 1 = the truth, between = scrambled
-  write(k, seed = 0) {
-    const a = this.text, b = this.post.truth || a;
-    this.user.textContent = mix(a.user, b.user, k, seed); this.cap.textContent = mix(a.caption, b.caption, k, seed + 9);
+  write(k, seed = 0) { const a = this.text, b = this.post.truth || this.post; if (this.calm) k = k < 0.5 ? 0 : 1; this.user.textContent = mix(a.user, b.user, k, seed); this.cap.textContent = mix(fill(a.caption, a.day), b.caption, k, seed + 9); }
+  // Usernames slip now and then, more often the wronger things get.
+  slip(dt) {
+    if (!this.wrong || this.entry.revealed || this.entry.kind !== 'normal' && this.entry.kind !== 'secret') return; this.slipT = (this.slipT || 2) - dt; if (this.slipT > 0) return;
+    if (this.slipped) { this.user.textContent = this.text.user; this.slipped = false; this.slipT = 1.2 + 4.5 * (1 - this.wrong) * (0.4 + Math.random()); } else { const u = this.text.user, i = Math.floor(Math.random() * u.length), odd = 'ƨɘɒʇɔʌɹʎ'; this.user.textContent = this.calm ? u : u.slice(0, i) + (Math.random() < 0.5 ? odd[Math.floor(Math.random() * odd.length)] : 'you'[i % 3]) + u.slice(i + 1); this.slipped = true; this.slipT = 0.16 + 0.3 * this.wrong; }
   }
-  dim(v) { v = v < 0.004 ? 0 : v; if (v !== this.darkO) { this.darkO = v; this.dark.style.opacity = v.toFixed(3); } }
-  move(y) { if (y !== this.y) { this.y = y; this.el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`; } }
-  paint(v) {
-    v.t = this.t; v.st = this.st; v.shadow = this.entry.live || this.entry.revealed || this.entry.kind === 'ending';
-    if (this.entry.revealed && v.step === undefined) { v.truth = 1; v.step = 1; v.write = 1; v.wake = 1; }
-    paint(this.canvas, this.post, v); this.dirty = false;
+  // Comments arrive one by one, two at most, then leave the picture alone.
+  chat(dt, on) {
+    if (!this.comments || this.entry.kind === 'card') return 0; const T = this.talk; if (!on) { if (!this.hush) { this.hush = 1; T.classList.add('hush'); } return 0; } if (this.hush) { this.hush = 0; T.classList.remove('hush'); }
+    this.sayAt -= dt; if (this.sayAt > 0) return 0;
+    if (this.said >= this.comments.length) { if (this.said < 99) { this.said = 99; for (const c of [...T.children]) c.classList.add('go'); } return 0; }
+    const [u, t] = this.comments[this.said++], e = document.createElement('div'); e.className = 'say'; const b = document.createElement('b'); b.textContent = u; e.append(b, ' ' + t); if (/^y/.test(u)) e.classList.add('you'); T.append(e);
+    const live = [...T.children].filter(c => !c.classList.contains('go')); if (live.length > 2) { live[0].classList.add('go'); setTimeout(() => live[0].remove(), 500); }
+    this.sayAt = (this.said < this.comments.length ? 1.5 : 3.4) + t.length * 0.042; return 1;
   }
+  dim(v) { v = v < 0.004 ? 0 : v; if (Math.abs(v - this.darkO) > 0.003 || v === 0 && this.darkO) { this.darkO = v; this.dark.style.opacity = v.toFixed(3); } }
+  move(y) { if (y === this.y) return; this.y = y; this.el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`; const f = -Math.max(-1, Math.min(1, y / this.h)) * this.h * 0.075 * cfg.look.slideLook; const d = f - this.h * 0.0; if (d !== this.fgY) { this.fgY = d; this.fg.style.transform = d ? `translate3d(0,${(-d).toFixed(1)}px,0)` : ''; } }
+  rip(k) { const n = Math.round(k * 22) / 22; if (n === this.torn) return; this.torn = n; const c = this.tear, s = 1.25, w = Math.round(this.w * s), h = Math.round(this.h * s); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); if (!n) return; g.setTransform(w / 400, 0, 0, h / 888, 0, 0); c.style.opacity = '1'; tears(new Ink(g, 0), n); }
+  clearTears() { if (!this.torn) return; this.torn = 0; const c = this.tear; c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+  paint(v) { v.calm = this.calm; if (this.entry.revealed && v.r === undefined) v.r = 1; this.stage.paint(this.t, v); this.dirty = false; }
 }
 // It starts out helpful. It doesn't stay that way.
-const WHY = [['because you like ', ''], ['more ', ' for you'], ['you stopped for ', ''], ['you can’t resist ', ''], ['', ' again. we know'], ['we saw you looking at ', '']];
+const WHY = [['because you stayed for ', ''], ['more ', ' for you!'], ['you can’t resist ', '']];
 const JUNK = '#%&?/=+*<>_-!';
 function mix(a, b, k, seed) {
   if (k <= 0) return a; if (k >= 1) return b;

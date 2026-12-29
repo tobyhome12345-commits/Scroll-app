@@ -76,7 +76,7 @@ export default {
   gerald: {
     bg(P, o) { const C = P.C; P.fill(C.t('sage', 0.4)); P.oval(120, 210, 44, 44, 'gold', { ink: 0 }); cloud(P, 292, 200, 1.2); roofs(P, 470, { seed: 3, s: 1.4, color: 'pink', win: 'gold', lit: 0 }); roofs(P, 560, { seed: 7, s: 1.5, color: 'red', win: 'gold', lit: 0.08 }); for (const x of [200]) P.shape(poly(x - 9, -20, x + 9, -20, x + 9, 620, x - 9, 620), 'cream', { shade: 4 }); P.shape(poly(-20, 322, 420, 318, 420, 338, -20, 342), 'cream', { shade: 4 }); P.shape(poly(-20, 614, 420, 608, 420, 700, -20, 708), 'cream', { shade: [0, 14], ink: 4 }); P.flat(poly(-20, 706, 420, 698, 420, 900, -20, 900), C.t('teal', 0.38)); for (let i = 0; i < 9; i++) P.flat(poly(i * 48 - 8, 704, i * 48 + 6, 704, i * 48 + 6, 900, i * 48 - 8, 900), C.t('teal', 0.18), 0.5); P.dark('130,650 220,636 330,650 340,672 150,676', 0.35); },
     live(P, t, v, o) { gerald(P, 206, 662, 3.1, { t, droop: 0.12 + 0.1 * S(t * 0.7) }); const u = (t * 0.13) % 1; P.at(lerp(330, 356, S(u * 7)), 560 - u * 380, 1, S(t * 3) * 0.3, () => { P.shape('0,0 -12,-9 -14,3 -4,7', 'red', { ink: 2 }); P.shape('0,0 12,-9 14,3 4,7', 'red', { ink: 2 }); }); },
-    fg(P, o) { const C = P.C; sign(P, 84, 596, 108, 62, o.label || 'GERALD\nDO NOT MOVE', 18, { bg: 'gold', color: 'ink', tilt: -0.03 }); mug(P, 340, 668, 1.3, {}); if (o.dust !== false) for (let i = 0; i < 26; i++) P.dot(20 + rnd(i) * 370, 690 - rnd(i * 2) * 14, 1.3, C.t('stone', 0.1)); clockIn(P, 340, 640); },
+    fg(P, o) { const C = P.C; sign(P, 84, 596, 108, 62, o.label || 'GERALD\nDO NOT MOVE', 18, { bg: 'gold', color: 'ink', tilt: -0.03 }); mug(P, 340, 668, 1.3, {}); if (o.dust !== false) for (let i = 0; i < 26; i++) P.dot(20 + rnd(i) * 370, 690 - rnd(i * 2) * 14, 1.3, C.t('stone', 0.1));  },
   },
   // Pancakes! Count the fingers, though.
   'juno-pancakes': {
@@ -123,6 +123,24 @@ export default {
     },
   },
   // The wall behind her has been the same wall for three years.
+  // The wrong picture. A drawer full of Junos, filed by mood.
+  'juno-drawer': {
+    bg(P, o) {
+      const C = P.C; warm(P, 'juno'); P.fill(C.t('teal', -0.42)); P.brush(null, C.t('teal', -0.52), { n: 30, len: 180, w: 10, alpha: 0.6, seed: 3, box: [0, 0, 400, 420] }); P.light('200,30! 470,470! -70,470!', 0.13, C.t('gold', 0.5));
+      P.shape(poly(-10, 236, 410, 230, 410, 250, -10, 256), 'wood', { shade: [0, 6], ink: 3.6 }); P.dark(poly(-10, 256, 410, 250, 410, 268, -10, 274), 0.35);
+      [[52, 'SUN', 'gold'], [128, 'RAIN', 'teal'], [300, 'STEAM', 'cream']].forEach(([x, n, c], i) => { P.shape([x - 28, 236, x - 30, 170, x - 22, 160, x + 22, 160, x + 30, 170, x + 28, 236], C.t('sage', 0.45), { shade: 5 }); P.shape([x - 25, 233, x - 26, 196, x, 190, x + 26, 196, x + 25, 233], c, { ink: 0 }); P.shape(poly(x - 24, 150, x + 24, 150, x + 24, 164, x - 24, 164), 'red', { shade: 3, ink: 3 }); sign(P, x, 212, 48, 24, n, 17, { bg: 'cream', color: 'ink', tilt: (i - 1) * 0.04 }); });
+      for (const x of [198, 224, 250, 356, 380]) P.shape([x - 10, 236, x - 11, 176 + (x % 7) * 3, x + 9, 174 + (x % 7) * 3, x + 10, 236], ['pink', 'red', 'gold', 'navy', 'cream'][x % 5], { shade: 4, ink: 3 }); clock(P, 268, 96, 24, {}); clock(P, 330, 116, 30, {}); clock(P, 380, 74, 22, {});
+      P.shape(poly(10, 330, 390, 326, 410, 700, -10, 704), C.t('brown', -0.5), { ink: 4 });
+    },
+    live(P, t, v, o) {
+      const C = P.C, rows = [['SINGING', 'WAVING', 396, 0.62, 62], ['BIRTHDAY', 'SO COSY', 476, 0.74, 24], ['HAPPY', 'HAPPIER', 566, 0.88, 0]], u = S(t * 0.8) * 0.5 + 0.5; P.light('200,60! 420,520! -20,520!', 0.05 + 0.03 * S(t * 9) * S(t * 1.3), C.t('gold', 0.5));
+      rows.forEach(([a, b, y, s, pad], r) => {
+        const xs = r === 0 ? [84, 160, 236, 312] : r === 1 ? [74, 198, 322] : [104, 292]; xs.forEach((x, i) => { const mine = r === 1 && i === 1, up = mine ? -46 * u : 0; P.clip(poly(-40, -100, 440, -100, 440, y + 62, -40, y + 62), () => cutout(P, x + (mine ? 4 : 0), y + 18 + up, s, { stick: false, a: S(t * 1.1 + x) * 0.012 + (i % 2 ? 0.03 : -0.03) })); if (mine) { P.limb([420, y - 190 + up, 350, y - 156 + up, x + 58, y - 78 + up], [70, 56, 46], C.t('gold', -0.05), { shade: 8, ink: 4 }); for (const b of [-16, 2, 20]) P.limb([x + 62, y - 78 + b + up, x + 34, y - 80 + b * 1.1 + up], [20, 16], C.t('gold', -0.05), { shade: 3, ink: 3.2 }); } });
+        const w = 190 - pad * 0.3, y1 = y + 58; P.shape(poly(200 - w, y1, 200 + w, y1 - 3, 200 + w + 6, y1 + 84, 200 - w - 6, y1 + 86), C.t('cream', -0.05 - 0.05 * (2 - r)), { shade: [0, 5], ink: 3.6 }); [[a, -0.48], [b, 0.48]].forEach(([n, k]) => { const X = 200 + k * w; P.shape(poly(X - 54, y1 + 2, X - 48, y1 - 24, X + 48, y1 - 25, X + 54, y1 + 1), C.t('cream', -0.05 - 0.05 * (2 - r)), { ink: 3.2 }); P.letters(n, X, y1 - 3, 20, 'ink'); });
+      });
+    },
+    fg(P, o) { const C = P.C; P.shape(poly(-14, 676, 414, 670, 424, 920, -24, 920), 'wood', { shade: [8, 10], ink: 4.6 }); P.brush(poly(-14, 676, 414, 670, 424, 920, -24, 920), C.t('wood', -0.16), { n: 20, len: 150, w: 4, alpha: 0.5, seed: 12, box: [0, 680, 400, 220] }); P.shape(poly(-20, 662, 420, 656, 420, 684, -20, 690), C.t('wood', 0.16), { shade: [0, 5], ink: 4 }); sign(P, 200, 730, 156, 50, 'JUNO  1-412', 30, { bg: 'cream', color: 'ink', tilt: -0.012 }); },
+  },
   'photo-wall': {
     bg(P, o) { const C = P.C; P.fill(C.t('teal', -0.2)); P.brush(null, C.t('teal', -0.05), { n: 18, a: 1.2, len: 200, w: 26, alpha: 0.4, seed: 5, box: [0, 0, 400, 700] }); for (const [y, s] of [[150, 1], [318, 2], [486, 3]]) { P.stroke([-10, y - 14, 120, y + 2 * s, 280, y - s * 3, 410, y - 12], 2.4, C.t('cream', -0.3)); } P.flat(poly(-10, 640, 410, 632, 410, 900, -10, 900), C.t('brown', -0.1)); },
     live(P, t, v, o) { for (let i = 0; i < 9; i++) polaroid(P, i, t, 0, v.wake || 0); },
@@ -155,7 +173,6 @@ export default {
   },
 };
 const GLASS = '186,140 220,112 268,104 316,112 352,140 358,300 352,470 268,484 184,470 178,300';
-function clockIn(P, x, y) {}
 function pancakes(P, t) { const u = (t * 0.55) % 1, y = 600 - S(u * Math.PI) * 300; P.at(338, y, 1, u * 9, () => { P.shape([-28, 0, -20, -8, 0, -10, 20, -8, 28, 0, 18, 8, -18, 8], P.C.t('gold', -0.1), { shade: 4 }); }); }
 function guest(P, who, x, t, turn = 0) { cutout(P, x, 540, who === 'dez' ? 0.94 : 0.9, { who, turn: Math.cos(turn * Math.PI), a: S(t * 1.3 + x) * 0.012, back: who === 'dez' ? 'FRIEND\n(TALL)' : 'FRIEND\n(OLD)' }); }
 function cake(P, x, y, s) { const C = P.C; P.at(x, y, s, 0, () => { P.oval(0, 6, 92, 14, 'teal', { ink: 3, shade: 3 }); P.shape(poly(-70, -58, 70, -58, 70, 2, -70, 2), 'pink', { shade: 9, ink: 3.8 }); P.shape('-72,-58 0,-66 72,-58 72,-36 58,-26 44,-38 28,-24 10,-38 -10,-22 -28,-38 -46,-26 -60,-40 -72,-34', 'white', { ink: 3, shade: 3 }); P.letters('15', 0, -4, 30, 'red'); for (const k of [-30, 0, 30]) { P.limb([k, -62, k, -92], [7, 7], k ? 'gold' : 'red', { ink: 2.2 }); P.shape([k, -96, k - 6, -104, k, -118, k + 6, -104], 'gold', { ink: 2 }); } }); }

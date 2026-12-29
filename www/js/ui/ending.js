@@ -1,29 +1,46 @@
-// The teaser post from next week, and the end screen.
-const SAY = { shadow: 'shadows', cute: 'anything cute', animals: 'animals', food: 'food', satisfying: 'something satisfying', outside: 'the outdoors', cosy: 'cosy things', making: 'watching people make things', space: 'space', party: 'a party', music: 'a song' };
-const two = n => String(n).padStart(2, '0');
+// Everything after the last swipe: the teaser from next week, the tutorial's
+// end page, the three endings and the page that shows which posts you missed.
+import { Scene, snapshot } from './scene.js';
+import { sound } from '../audio.js';
+import { haptics } from '../haptics.js';
+
+const SAY = { shadow: 'shadows', cat: 'that cat', food: 'bread', outside: 'the outdoors', pretty: 'pretty things', cosy: 'cosy things', making: 'watching people fix things', dez: 'watching dez break things', nana: 'nana bo', town: 'the night bus', juno: 'juno', mo: 'me' };
+const two = n => String(n).padStart(2, '0'), $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 export function teaserText(feed, now = new Date()) {
-  const d = new Date(now.getTime() + 7 * 864e5);
-  const day = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-  const fav = feed.algo.top(5).map(e => e[0]).find(t => t !== feed.level.watchTag && t !== 'you');
-  const n = feed.beats.filter(b => b.result === 'revealed').length;
+  const d = new Date(now.getTime() + 7 * 864e5), day = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), fav = feed.algo.top(5).map(e => e[0]).find(t => t !== feed.level.watchTag && SAY[t]), n = feed.beats.filter(b => b.result === 'revealed').length;
   const start = n ? `they stopped scrolling ${n} time${n > 1 ? 's' : ''} last week. they think that was the end.` : 'they never stopped scrolling. not once.';
-  return { user: `posted ${day}, ${two(d.getHours())}:${two(d.getMinutes())}`, caption: `${start} ${fav ? `they still can't resist ${SAY[fav] || fav}.` : ''}`.trim() };
+  return { user: `posted ${day}, ${two(d.getHours())}:${two(d.getMinutes())}`, caption: `${start}${fav ? ` they still can't resist ${SAY[fav]}.` : ''}` };
+}
+const buttons = (R, list, go) => { const row = el('div', { className: 'btnrow' }); for (const [t, k, cls] of list) row.append(el('button', { textContent: t, className: cls || '', onclick: () => { sound.tap(); haptics.tick(0.4); go(k); } })); R.append(row); };
+
+// go('next' | 'missed' | 'again' | 'title')
+export function showTutorialEnd(feed, go) {
+  const E = $('#end'), beats = feed.level.beats, got = feed.beats.map(b => b.result === 'revealed'), n = got.filter(Boolean).length, missed = beats.length - n, m = Math.floor(feed.stats.time / 60), s = Math.round(feed.stats.time % 60);
+  E.innerHTML = ''; E.className = 'native short'; const W = el('div', { className: 'words' });
+  beats.forEach((b, i) => { b.word.split('\n').forEach(w => { const x = el('span', { textContent: w + (i === beats.length - 1 && w.includes("'") ? '.' : '') }); if (!got[i]) x.className = 'gone'; W.append(x); }); });
+  const S = el('p', { className: 'sum' }); S.innerHTML = `${missed ? (n ? `You uncovered <b>${n} of ${beats.length}</b>. The feed kept the rest.` : 'The feed kept <b>everything</b>.') : 'You uncovered <b>all of it</b>.'} It took you ${m ? m + ' min ' : ''}${s} sec.<br>But that last post was dated <b>next week</b>.`;
+  E.append(W, S); const L = [['Next week', 'next', 'hot']]; if (missed) L.push([missed > 1 ? `Go back for the ${missed} you missed` : 'Go back for the one you missed', 'missed']); L.push(['Play this again', 'again', 'quiet']); buttons(E, L, go); E.classList.add('on');
 }
 
-export function showEnd(el, feed, again) {
-  const beats = feed.level.beats, got = feed.beats.map(b => b.result === 'revealed'), n = got.filter(Boolean).length, missed = beats.length - n;
-  const tags = feed.algo.top(3).map(e => SAY[e[0]] || e[0]);
-  const m = Math.floor(feed.stats.time / 60), s = Math.round(feed.stats.time % 60);
-  el.innerHTML = `<div class="words"></div><div class="sum"></div><div class="btnrow"></div>`;
-  const W = el.querySelector('.words');
-  beats.forEach((b, i) => { if (i === beats.length - 1) W.append(document.createElement('br')); b.word.split('\n').forEach(w => { const x = document.createElement('span'); x.textContent = w + (i === beats.length - 1 && w.includes("'") ? '.' : ''); if (!got[i]) x.className = 'gone'; W.append(x, ' '); }); });
-  const S = el.querySelector('.sum');
-  S.innerHTML = `${missed ? (n ? `You uncovered <b>${n}</b>. The feed kept <b>${missed}</b>.` : 'The feed kept <b>everything</b>.') : 'You uncovered <b>all of it</b>.'}<br>${m ? m + ' min ' : ''}${s} sec, ${feed.stats.posts} swipe${feed.stats.posts === 1 ? '' : 's'}.${tags.length ? `<br>It thinks you like <b class="t"></b>.` : ''}`;
-  if (tags.length) S.querySelector('.t').textContent = tags.join(', ');
-  const R = el.querySelector('.btnrow');
-  const add = (t, k, q) => { const b = document.createElement('button'); b.textContent = t; if (q) b.className = 'quiet'; b.onclick = () => again(k); R.append(b); };
-  if (missed && n) add(missed > 1 ? `Go back for the ${missed} you missed` : 'Go back for the one you missed', 'missed');
-  add('Play again', 'all', missed && n);
-  el.classList.add('native', 'on');
+// One of the three endings: a picture, a few lines, tap to go on.
+export class Ending {
+  constructor(def, done) {
+    const R = this.root = $('#cut'); R.innerHTML = ''; R.classList.add('on'); this.def = def; this.done = done; this.t = 0; this.n = -1; this.scene = new Scene(R, { scene: def.scene }); this.scene.v = { k: 0 }; this.h = el('h1', { textContent: def.title }); this.p = el('p'); R.append(this.h, this.p); this.at = 1.6;
+    R.onclick = () => { if (this.t > this.at - (this.n < 0 ? 0 : 1.2) || this.n < 0) this.next(); };
+  }
+  next() { this.n++; const L = this.def.lines; if (this.n >= L.length) { if (!this.gone) { this.gone = true; sound.tap(); this.done(); } return; } this.p.classList.remove('on'); sound.page(this.n); haptics.tick(0.3); setTimeout(() => { this.p.textContent = L[this.n]; this.p.append(el('i', { textContent: this.n < L.length - 1 ? 'tap' : 'the end' })); this.p.classList.add('on'); }, this.n ? 260 : 0); if (this.n === 1) this.h.classList.add('on'); this.at = this.t + 2.2; }
+  frame(dt) { this.t += dt; this.scene.v.k = Math.min(1, this.t / 9); this.scene.v.grip = null; this.scene.frame(dt); if (this.n < 0 && this.t > this.at) this.next(); }
+  end() { this.scene.end(); this.root.classList.remove('on'); this.root.innerHTML = ''; }
 }
+
+// The eight key posts. The ones that got away stay blank, with a hint.
+export function showRecap(level, posts, found, kind, go) {
+  const E = $('#end'), keys = level.beats.filter(b => b.key), miss = keys.filter(b => !found[b.id]); E.innerHTML = ''; E.className = 'native';
+  E.append(el('h2', { textContent: miss.length ? `${8 - miss.length} of 8 key posts` : 'You found everything' })); const p = el('p'); p.innerHTML = miss.length ? (kind === 'true' ? '' : `That was one ending. There are <b>three</b>, and one of them needs all eight.`) : 'All eight, both stories, and everybody made it outside. Go and join them.'; E.append(p);
+  for (const t in level.threads) { E.append(el('h3', { textContent: level.threads[t].name })); const row = el('div', { className: 'snaps' }); for (const b of keys.filter(b => b.thread === t)) { const ph = el('div', { className: 'ph' }), s = el('div', { className: 'snap' + (found[b.id] ? '' : ' miss') }, ph); if (found[b.id]) ph.append(snapshot(posts[b.forms[0]].art, 88, 108, { r: 1, grip: [200, 480] })); row.append(s); } E.append(row); }
+  if (miss.length) { const ul = el('ul', { className: 'clues' }); for (const b of miss) { const a = level.acts.findIndex(a => a.slots.includes('!' + b.id)); ul.append(el('li', {}, el('b', { textContent: 'ACT ' + (a + 1) }), b.clue)); } E.append(ul); }
+  const L = []; if (miss.length) L.push([miss.length > 1 ? `Go back for those ${miss.length}` : 'Go back for that one', 'missed', 'hot']); L.push(['Title screen', 'title', 'quiet']); buttons(E, L, go); E.scrollTop = 0; E.classList.add('on');
+}
+export const hideEnd = () => { const E = $('#end'); E.className = 'native'; E.innerHTML = ''; };

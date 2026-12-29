@@ -115,6 +115,10 @@ export class Feed {
     else this.gapLeft = this.beatGap(true);
   }
 
+  plan(e) { const b = this.level.beats[e.beat]; return [b.panic, { tries: e.practice ? 0 : this.beats[e.beat].tries, first: e.beat === 0 && this.beats[0].tries === 0, ease: b.ease || 1 }]; }
+  // The cute one peeking up is a real post: lose, and that's where you land.
+  bait(i) { const n = this.entries[i + 1], ids = this.level.baits; if (n && n.kind === 'normal') this.entries[i + 1] = Object.assign({}, n, { id: ids[Math.floor(this.rng.next() * ids.length)], why: null, bait: true }); }
+
   skipResolved() { while (this.beat < this.beats.length && this.beats[this.beat].result === 'revealed') this.beat++; }
 
   // Replay, but only for the secrets the feed managed to keep.
@@ -131,7 +135,7 @@ export class Feed {
   serialize(index) {
     const from = Math.max(0, index - 8);
     return {
-      level: this.level.id, v: 1, index: index - from,
+      level: this.level.id, v: 2, index: index - from,
       entries: this.entries.slice(from, index + 1),
       beats: this.beats, beat: this.beat, gapLeft: this.gapAt(index),
       rng: this.rng.s, scores: this.algo.scores, count: this.count - (this.entries.length - 1 - index),

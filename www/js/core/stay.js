@@ -1,5 +1,5 @@
 // What happens while you look at one post:
-//   calm → settle → tension → warn → panic → glitch → revealed
+//   calm → settle → tension → warn → panic → turn → revealed
 // Normal posts never leave "calm". Drives the Struggle and the distractions,
 // and shouts events; the UI listens. Never touches the screen itself.
 import { cfg } from '../config.js';
@@ -14,7 +14,7 @@ export class Stay {
   clear() {
     this.quiet();
     this.state = 'calm'; this.t = 0; this.tension = 0;
-    this.entry = null; this.plan = null; this.fight = null; this.done = 0; this.phase = -1; this.word = 0;
+    this.entry = null; this.plan = null; this.fight = null; this.done = 0; this.phase = -1; this.r = 0;
   }
   // A post has come to rest.
   arrive(entry, plan, opts) {
@@ -27,7 +27,7 @@ export class Stay {
   // 0..1, how close this panic is to breaking
   get progress() { return this.state === 'panic' ? Math.min(1, this.done / this.length) : 0; }
   get gripping() { return this.state === 'panic'; }
-  get locked() { return this.state === 'warn' || this.state === 'panic' || this.state === 'glitch'; }
+  get locked() { return this.state === 'warn' || this.state === 'panic' || this.state === 'turn'; }
 
   // finger: {down, y} y in screens. moving: the player is dragging the feed.
   update(dt, finger, moving) {
@@ -52,12 +52,12 @@ export class Stay {
         else if (this.t >= s.warnTime) this.startPanic(finger);
         break;
       case 'panic': this.updatePanic(dt, finger); break;
-      case 'glitch':
-        if (this.t >= cfg.reveal.glitchTime) { this.to('revealed'); this.on.revealed(); }
+      case 'turn':
+        this.r = Math.min(1, this.t / (this.opts.time || cfg.reveal.time)); this.tension = Math.max(0, 1 - this.r * 1.6);
+        if (this.r >= 1) { this.to('revealed'); this.on.revealed(); }
         break;
       case 'revealed':
-        this.word = Math.min(1, this.t / cfg.reveal.wordTime);
-        this.tension = Math.max(0, this.tension - dt * 1.4);
+        this.r = 1; this.tension = Math.max(0, this.tension - dt * 1.4);
         break;
     }
   }
@@ -82,8 +82,7 @@ export class Stay {
   }
   updatePanic(dt, finger) {
     const p = this.plan[this.phase], f = this.fight;
-    const mod = { pull: p.pull === undefined ? 1 : p.pull, help: 1 };
-    if (this.dis) for (const d of this.dis) d.update(dt, { held: f.held, y: f.y, t: this.phaseT, time: p.time }, mod);
+    const mod = this.fuss(dt, finger, p, this.phaseT);
     // The last tug is the biggest, and winning lands right on top of it.
     const left = p.time - this.phaseT;
     if (this.phase === this.plan.length - 1 && !f.last && left <= cfg.hold.lastTug) f.lastTug(left);
@@ -91,20 +90,27 @@ export class Stay {
     if (f.held) { this.phaseT += dt; this.done += dt; }
     if (f.update(dt, finger.y, mod)) return this.lose(f.held ? 'slipped' : 'let go', f.v);
     if (this.phaseT >= p.time && !this.nextPhase()) {
-      this.tension = 1; this.to('glitch'); this.on.survived();
+      this.tension = 1; this.to('turn'); this.on.survived();
     }
+  }
+  // Let the distractions meddle with the pull.
+  fuss(dt, finger, p, t) {
+    const f = this.fight, mod = { pull: p.pull === undefined ? 1 : p.pull, help: 1, dir: 1 }, x = finger.x || 0;
+    this.wig = f.held && this.lastX !== null && this.lastX !== undefined ? Math.abs(x - this.lastX) : 0; this.lastX = f.held ? x : null;
+    if (this.dis) for (const d of this.dis) d.update(dt, { held: f.held, y: f.y, t, time: p.time, grabs: f.grabs, wig: this.wig }, mod);
+    f.turn(mod.dir); return mod;
   }
   press(y) { if (this.state === 'panic') this.fight.grab(y); }
   // speed: screens/s upward, travel: screens upward for that finger.
   lift(speed, travel) {
     if (this.state !== 'panic') return;
     this.fight.release();
-    if (speed > cfg.scroll.flickVelocity && travel > 0.03) this.lose('swiped', speed);
+    const d = this.fight.dir; if (speed * d > cfg.scroll.flickVelocity && travel * d > 0.03) this.lose('swiped', speed * d);
   }
   poke(what) { return !!this.dis && this.dis.some(d => d.poke && d.poke(what)); }
   quiet() { if (this.dis) { this.dis = null; this.on.distraction([]); } }
   lose(how, v) {
-    this.quiet();
+    this.way = this.fight.dir; this.quiet();
     this.state = 'lost'; this.t = 0;
     this.on.lost(how, v);
   }

@@ -55,11 +55,23 @@ const SPEC = {
     cutePull:       [1.34, 0.5, 3, 0.01, 'Pull while the cute post is peeking'],
     cuteSlip:       [5.5,  1, 12, 0.1, 'How much slippier the post gets with the cute one below'],
     cutePeek:       [0.17, 0.05, 0.4, 0.01, 'How far the cute post pokes up'],
+    handsTime:      [2.4,  0.6, 6, 0.1, 'Seconds for the helping hands to get a proper grip'],
+    handsPull:      [1.5,  0.5, 3, 0.05, 'Pull once the hands have you'],
+    handsSlip:      [4.5,  1, 12, 0.1,  'How slippery it gets once the hands have you'],
+    rewindPull:     [1.28, 0.5, 3, 0.01, 'Pull while the feed drags you BACK (downwards)'],
+    rewindSlip:     [4,    1, 12, 0.1,  'How slippery it gets while going back'],
+    sleepyTime:     [3.4,  1, 8, 0.1,   'Seconds for the eyelids to close'],
+    sleepyWake:     [2.6,  0.5, 8, 0.1, 'How well a wiggle wakes you up'],
+    sleepyPull:     [1.5,  0.5, 3, 0.05, 'Pull once the eyes are shut'],
   },
   reveal: {
-    glitchTime:     [1.35, 0.4, 4, 0.05, 'Length of the glitch'],
+    time:           [3.6,  1, 9, 0.1,   'Length of a reveal (some posts set their own)'],
     slam:           [16,   0, 60, 1,    'Pixels the post rattles when it breaks free'],
-    wordTime:       [1.2,  0.2, 4, 0.05, 'Time for the hidden word to be written'],
+  },
+  finale: {
+    letGo:          [1.1,  0.3, 3, 0.1, 'Seconds without a finger before the last post starts to beg'],
+    hang:           [0.34, 0.1, 0.39, 0.01, 'How far the last post slides when you let go (it never leaves)'],
+    grow:           [0.055, 0, 0.3, 0.005, 'How much stronger its grip gets per second you hold on'],
   },
   watch: {
     fastSwipe:      [1.3,  0.3, 4, 0.1, 'Leaving sooner than this counts as “not interested”'],
@@ -80,13 +92,14 @@ const SPEC = {
   },
   sound: {
     master:         [0.8,  0, 1, 0.02,  'Everything'],
-    music:          [0.7,  0, 1, 0.02,  'Little tunes on each post'],
+    music:          [0.7,  0, 1, 0.02,  'The music'],
     tension:        [0.75, 0, 1, 0.02,  'Tension drone and heartbeat'],
-    effects:        [0.8,  0, 1, 0.02,  'Swipes, strain, glitches'],
+    effects:        [0.8,  0, 1, 0.02,  'Swipes, strain, reveals'],
   },
   look: {
     renderScale:    [2,    0.75, 3, 0.25, 'Sharpness of the drawings (lower = faster)'],
-    sceneFps:       [30,   10, 60, 5,   'How often drawings animate'],
+    sceneFps:       [15,   6, 60, 1,   'How often drawings animate'],
+    slideLook:      [1,    0, 2, 0.1,   'How deep the front of a post sits when you scroll'],
     vignette:       [0.85, 0, 1, 0.05,  'How dark the edges get with tension'],
   },
 };
