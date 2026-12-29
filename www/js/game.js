@@ -101,7 +101,7 @@ export class Game {
   // Resting, reading, scrolling, tapping and liking are never a guess. Only a
   // still finger on the picture, held until the ring has closed around it.
   startHold(f) {
-    const e = this.entry, ok = e.mode && e.mode !== 'easy' && (e.kind === 'normal' || e.live) && this.stay.still && !this.haul && this.scroller.mode === 'idle' && !f.handover && !(f.target && f.target.closest && f.target.closest('[data-tap], .foot'));
+    const e = this.entry, ok = e.mode && e.mode !== 'easy' && (e.kind === 'normal' || e.live) && this.stay.still && !this.haul && this.scroller.mode === 'idle' && !f.handover && !(f.target && f.target.closest && f.target.closest('[data-tap], .label, .date, .why'));
     this.hold = ok ? { t: 0, x: f.x, y: f.y, f, done: false } : null;
   }
   updateHold(dt) {
@@ -141,7 +141,7 @@ export class Game {
       const at = this.feed.restartAct(sc.index); this.haul = null; for (const c of this.cards) { c.entry = null; c.index = -1; c.move(this.H * 2); } this.feed.ensure(at); this.calmDown(); sc.jump(at); sc.locked = false; this.arrived = null; this.layout(); const c = this.cardFor(at); c.stage.finish(); this.shown(c); this.onLand(at); this.toast('the act starts again'); return;
     }
     if (H.t < 0 || H.t < (H.n || 0) * 0.36 || sc.mode !== 'idle') return; const i = sc.index; this.feed.ensure(i + 1); const nx = this.feed.entries[i + 1];
-    if (H.left <= 0 || this.entry.kind === 'card' || nx.kind === 'finale' || nx.kind === 'ending') { this.haul = null; sc.locked = false; this.feed.refill(); if (this.feed.hauled) this.feed.hauled(this.entry); this.arrive(); this.store(); if (!H.demo) this.toast(`${this.feed.strikes} new strikes`); return; }
+    if (H.left <= 0 || this.entry.kind === 'card' || nx.kind === 'finale' || nx.kind === 'ending') { this.haul = null; sc.locked = false; if (this.feed.hauls !== undefined) this.feed.hauls++; this.feed.refill(); if (this.feed.hauled) this.feed.hauled(this.entry); this.arrive(); this.store(); if (!H.demo) this.toast(this.feed.strikes > 1 ? `${this.feed.strikes} strikes this time` : 'one strike this time'); return; }
     H.left--; H.n = (H.n || 0) + 1; H.t = Math.max(H.t, 0); sound.lose(1); haptics.send([40], [.8]); sc.go(i + 1, 1);
   }
   onLull(s) { this.unview(); this.say(s, 1.6); sound.land(); }
@@ -165,7 +165,7 @@ export class Game {
     const e = this.entry, c = this.cardFor(this.scroller.index);
     if (e.kind === 'finale') { this.stay = this.finale; this.finale.arrive(e, this.level.finale, { rng: this.rng, loop: e.loop, begs: this.begs || 0 }); return; }
     this.stay = this.watch; let plan = null, opts = null; if (e.live) { [plan, opts] = this.feed.plan(e); opts.rng = this.rng; } this.stay.arrive(e, plan, opts);
-    this.hold = null; this.feed.met(e); if (e.kind === 'card' && this.feed.strikes !== undefined) this.feed.refill(); this.showStrikes(); if (this.haul) return;
+    this.hold = null; this.feed.met(e); if (e.kind === 'card' && this.feed.fresh && !this.haul) this.feed.fresh(); this.showStrikes(); if (this.haul) return;
     if (e.kind === 'card') { sound.act(e.act); haptics.send([30, 90, 50], [.5, 0, .8]); if (this.feed.story) save.reach(this.level.id, e.act); if (this.feed.story && (e.act || this.feed.only)) this.toast('progress saved'); this.begs = 0; }
     if (e.kind === 'ending' && !this.teaser) { this.teaser = { t: 0, n: 0, text: teaserText(this.feed) }; c.user.textContent = this.teaser.text.user; c.cap.textContent = ''; }
   }
@@ -175,7 +175,7 @@ export class Game {
   toast(s, ms = 1700) { text(this.toastEl, s); this.toastEl.classList.add('on'); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toastEl.classList.remove('on'), ms); }
   // A line from the tutorial, under the logo. It stays until it's done.
   hint(s) {
-    const F = this.feed, low = !!(s && F.low && F.low(this.entry, this.stay)), T = this.tipEl; if (this.hintS === s && this.hintLow === low) return; this.hintS = s; if (s) text(T, s); T.classList.toggle('on', !!s); if (!s) return;
+    const F = this.feed, low = !!(s && F.tipLow && F.tipLow(this.entry, this.stay)), T = this.tipEl; if (this.hintS === s && this.hintLow === low) return; this.hintS = s; if (s) text(T, s); T.classList.toggle('on', !!s); if (!s) return;
     this.hintLow = low; T.classList.toggle('low', low); const c = low && this.cardFor(this.scroller.index).el, foot = c && (c.querySelector('.tags') || c.querySelector('.label')); T.style.bottom = foot ? Math.round(this.H - foot.getBoundingClientRect().top + 8) + 'px' : '';
   }
   redraw(e) { for (const c of this.cards) if (c.entry === e) c.dirty = true; }

@@ -51,10 +51,12 @@ export class Card {
   // Comments arrive one by one, two at most, then leave the picture alone.
   chat(dt, on) {
     if (!this.comments || this.entry.kind === 'card') return 0; const T = this.talk; if (!on) { if (!this.hush) { this.hush = 1; T.classList.add('hush'); } return 0; } if (this.hush) { this.hush = 0; T.classList.remove('hush'); }
+    // While there's something to find, they come one at a time and stay out of the way for longer.
+    const seek = this.entry.mode && this.entry.mode !== 'easy';
     this.sayAt -= dt; if (this.sayAt > 0) return 0;
-    if (this.said >= this.comments.length) { for (const c of [...T.children]) { c.classList.add('go'); setTimeout(() => c.remove(), 500); } this.said = 0; this.sayAt = this.comments.length ? 5 : 99; return 0; }  // (then round again: the feed never stops talking)
+    if (this.said >= this.comments.length) { for (const c of [...T.children]) { c.classList.add('go'); setTimeout(() => c.remove(), 500); } this.said = 0; this.sayAt = this.comments.length ? (seek ? 8 : 5) : 99; return 0; }  // (then round again: the feed never stops talking)
     const [u, t] = this.comments[this.said++], e = document.createElement('div'); e.className = 'say'; const b = document.createElement('b'); b.textContent = u; e.append(b, ' ' + t); if (/^y/.test(u)) e.classList.add('you'); T.append(e);
-    const live = [...T.children].filter(c => !c.classList.contains('go')); if (live.length > 1) { live[0].classList.add('go'); setTimeout(() => live[0].remove(), 500); }
+    const live = [...T.children].filter(c => !c.classList.contains('go')); if (live.length > 1) { if (seek) live[0].style.display = 'none'; live[0].classList.add('go'); setTimeout(() => live[0].remove(), 500); }
     this.sayAt = 1.9 + t.length * 0.05; return 1;
   }
   dim(v) { v = v < 0.004 ? 0 : v; if (Math.abs(v - this.darkO) > 0.003 || v === 0 && this.darkO) { this.darkO = v; this.dark.style.opacity = v.toFixed(3); } }

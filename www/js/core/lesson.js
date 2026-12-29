@@ -89,7 +89,7 @@ export class Lesson {
   // Nobody sees the strikes until the lesson about them.
   coy(e) { const k = this.steps.findIndex(s => s.strike); return k >= 0 && !this.demo && (this.at.step < k || this.at.step === k && e.does !== 'strike'); }
   // Tips move down out of the way when what you're after is near the top.
-  low(e, stay) { const b = e.kind === 'secret' && this.def(e); return !!b && !!b.low && stay.state !== 'panic'; }
+  tipLow(e, stay) { const b = e.kind === 'secret' && this.def(e); return !!b && !!b.low && stay.state !== 'panic'; }
   hauled(e) { this.demo = null; this.refill(); this.note = { e, t: 0 }; }
 
   // What to say right now. Short, and gone as soon as it's done.

@@ -288,22 +288,16 @@
    "medium": [
     {
      "art": {
-      "odd": "bareground"
+      "odd": "lighthouse"
      },
      "spots": [
       [
-       206,
-       560,
-       180,
-       320
-      ],
-      [
-       120,
-       650,
-       70
+       52,
+       452,
+       46
       ]
      ],
-     "why": "everything in the sun has a shadow. she doesn’t."
+     "why": "that isn’t a lighthouse’s reflection."
     },
     {
      "art": {
@@ -341,17 +335,22 @@
     },
     {
      "art": {
-      "odd": "lighthouse"
+      "odd": "bareground"
      },
      "spots": [
       [
-       52,
-       452,
-       46
+       206,
+       690,
+       64
+      ],
+      [
+       120,
+       650,
+       60
       ]
      ],
-     "why": "that isn’t a lighthouse’s reflection.",
-     "caption": "best day ever!! again!! hi lighthouse!!"
+     "why": "everything in the sun has a shadow. she doesn’t.",
+     "caption": "best day ever!! again!!"
     }
    ],
    "death": [
@@ -485,10 +484,10 @@
      },
      "spots": [
       [
-       229,
-       250,
-       44,
-       150
+       193,
+       222,
+       40,
+       120
       ]
      ],
      "why": "that chimney’s outside. so why is it in front of the window?",
@@ -635,16 +634,16 @@
    "death": [
     {
      "art": {
-      "odd": "behind"
+      "odd": "tile"
      },
      "spots": [
       [
-       122,
-       208,
-       60
+       240,
+       678,
+       36
       ]
      ],
-     "why": "the cloud went behind the moon.",
+     "why": "there’s a tile missing. something’s looking out.",
      "comments": [
       [
        "more.",
@@ -987,15 +986,15 @@
      },
      "spots": [
       [
-       290,
+       294,
        390,
-       130,
-       190
+       116,
+       170
       ],
       [
        185,
        480,
-       60
+       52
       ]
      ],
      "why": "her arm’s up. the mirror’s isn’t.",
@@ -1580,7 +1579,7 @@
      "spots": [
       [
        205,
-       520,
+       362,
        50
       ]
      ],
@@ -1816,9 +1815,9 @@
      "spots": [
       [
        300,
-       360,
-       130,
-       400
+       400,
+       96,
+       310
       ]
      ],
      "why": "when the headlights go by, somebody’s standing there.",

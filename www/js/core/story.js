@@ -16,7 +16,7 @@ export class Story {
     this.beatOf = {}; level.beats.forEach((b, i) => this.beatOf[b.id] = i);
     this.entries = []; this.count = 0; this.algo = new Algorithm(); this.found = Object.assign({}, opts.found); this.only = opts.only || null;
     this.beats = level.beats.map(() => ({ tries: 0, turn: 0, result: null })); this.lost = 0; this.won = false;
-    this.mode = opts.mode || 'easy'; this.strikes = this.rules.strikes; this.low = 9; this.falls = 0; this.worn = {};
+    this.mode = opts.mode || 'easy'; this.strikes = this.rules.strikes; this.low = 9; this.falls = 0; this.hauls = 0; this.worn = {};
     this.stats = { reveals: 0, slips: 0, posts: 0, likes: 0, time: 0 };
     this.at = { act: this.nextAct((opts.act || 0) - 1), slot: -1, wait: [], day: 0, last: null, lastBeat: -1, extra: 0, loop: 0 };
     if (saved) this.restore(saved);
@@ -34,7 +34,10 @@ export class Story {
     this.strikes = n && was ? Math.max(1, n - used) : n; this.redecideAfter(here);
   }
   strike() { this.strikes = Math.max(0, this.strikes - 1); return this.strikes; }
-  refill() { this.strikes = this.rules.strikes; }
+  // A new act starts with every strike. Running out gives you fewer each time,
+  // so pressing everything in sight only works for so long.
+  refill() { const n = this.rules.strikes; this.strikes = Math.min(n, Math.max(Math.ceil(n / 3), n - this.hauls * cfg.search.fewer)); }
+  fresh() { this.hauls = 0; this.refill(); }
   // Which modes were really played: the easiest one a secret was met on counts.
   met(e) { if (e.kind === 'secret' && !e.practice) this.low = Math.min(this.low, rank(e.mode)); }
   get played() { return MODES[this.low > 3 ? rank(this.mode) : this.low].id; }
@@ -135,7 +138,7 @@ export class Story {
   restartAct(here) {
     const a = this.entries[here].act || 0, day = this.level.acts[a].days[0]; let i = here; while (i > 0 && !(this.entries[i].kind === 'card' && this.entries[i].act === a)) i--;
     for (const s of this.level.acts[a].slots.flatMap(s => typeof s === 'string' ? [s] : Object.values(s))) if (s[0] === '!') { const k = this.beatOf[s.slice(1)], st = this.beats[k]; if (this.only && !this.only.includes(s.slice(1))) continue; st.result = null; st.tries = 0; st.turn = (st.turn || 0) + 1; }
-    this.count -= this.entries.length - i; this.entries.length = i; this.at = { act: a, slot: -1, wait: [], day, last: null, lastBeat: -1, extra: this.at.extra, loop: 0 }; this.falls++; this.refill(); return i;
+    this.count -= this.entries.length - i; this.entries.length = i; this.at = { act: a, slot: -1, wait: [], day, last: null, lastBeat: -1, extra: this.at.extra, loop: 0 }; this.falls++; this.fresh(); return i;
   }
   // Which of the three endings has the player earned?
   ending() {
@@ -144,10 +147,10 @@ export class Story {
   }
   serialize(index) {
     const from = Math.max(0, index - 12);
-    return { level: this.level.id, v: 2, index: index - from, entries: copy(this.entries.slice(from)), beats: this.beats, at: this.at, scores: this.algo.scores, stats: this.stats, only: this.only, found: this.found, count: this.count, mode: this.mode, strikes: this.strikes, low: this.low, falls: this.falls };
+    return { level: this.level.id, v: 2, index: index - from, entries: copy(this.entries.slice(from)), beats: this.beats, at: this.at, scores: this.algo.scores, stats: this.stats, only: this.only, found: this.found, count: this.count, mode: this.mode, strikes: this.strikes, low: this.low, falls: this.falls, hauls: this.hauls };
   }
   restore(s) {
     this.entries = copy(s.entries); this.beats = copy(s.beats); this.at = copy(s.at); this.algo = new Algorithm(s.scores); this.stats = Object.assign({}, this.stats, s.stats); this.only = s.only || null; Object.assign(this.found, s.found); this.count = s.count;
-    if (s.mode) { this.mode = s.mode; this.strikes = s.strikes; this.low = s.low; this.falls = s.falls || 0; }
+    if (s.mode) { this.mode = s.mode; this.strikes = s.strikes; this.low = s.low; this.falls = s.falls || 0; this.hauls = s.hauls || 0; }
   }
 }
