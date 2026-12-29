@@ -45,6 +45,8 @@ body { font-family: Fredoka, system-ui, sans-serif; color: var(--ink); -webkit-u
 #ring span { position: absolute; left: -100px; width: 200px; top: 68px; text-align: center; color: #fff; font-weight: 600; font-size: 28px; text-shadow: 0 2px 0 rgba(20,16,43,.55); }
 #ring.slip i { border-color: var(--hot); }
 #ring.ask i { animation: ask 1s ease-in-out infinite; }
+#ring.now i { border-color: var(--hot); background: rgba(255,93,115,.3); animation-duration: .34s; }
+#ring.now span { color: #ffd0d6; }
 @keyframes ask { 0%, 100% { transform: scale(1.12); } 50% { transform: scale(.86); } }
 #ghost i { position: absolute; left: -27px; top: -27px; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.82); box-shadow: 0 0 0 9px rgba(255,255,255,.26); }
 

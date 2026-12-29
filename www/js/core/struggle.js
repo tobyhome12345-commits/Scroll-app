@@ -64,10 +64,16 @@ export class Struggle {
     } else {
       this.freeTime += dt;
       const a = (this.touched ? 1 : this.ease * h.untouched * lean) * (1 - this.help) * h.freeFall * Math.max(this.pull, 0.6 * h.pullStrength);
-      for (let i = 0; i < steps; i++) { this.v += (a - 0.8 * this.v) * d; this.y += this.v * d; }
+      for (let i = 0; i < steps; i++) {
+        // The last stretch turns to treacle: just enough for a clutch save.
+        const edge = Math.max(0, Math.min(1, (this.y / h.loseAt - 0.45) / 0.45)), drag = 0.8 + 9 * h.mercy * edge;
+        this.v += (a - drag * this.v) * d; this.y += this.v * d;
+      }
     }
     return this.y >= h.loseAt;
   }
+  // 0..1, how close to losing it you are
+  get danger() { return Math.max(0, Math.min(1, (this.y / cfg.hold.loseAt - 0.45) / 0.45)); }
   // What the screen shows: pushing below home is rubbery.
   get shown() { return this.y < 0 ? this.y * cfg.hold.pushRubber : this.y; }
 }

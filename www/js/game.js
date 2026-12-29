@@ -91,7 +91,7 @@ export class Game {
     const s = this.stay;
     if (s.gripping) {
       if (this.pokeAt(f)) f.poke = true;
-      s.press(f.y / this.H); const deep = Math.min(1, s.fight.caught / 0.25); sound.grab(deep); haptics.thud(0.4 + 0.5 * deep, 20 + 30 * deep); this.catchT = this.time;
+      s.press(f.y / this.H); const deep = Math.min(1, s.fight.caught / 0.25); sound.grab(deep); if (s.fight.wasDanger > 0.35) { this.say('hey!', 1.1); sound.save(); haptics.send([30, 40, 60], [1, 0, .8]); } haptics.thud(0.4 + 0.5 * deep, 20 + 30 * deep); this.catchT = this.time;
       return;
     }
     this.scroller.down(f);
@@ -202,7 +202,7 @@ export class Game {
     const sc = this.scroller, st = this.stay, f = this.touch.lead;
     if (!this.ended) {
       const fy = f ? f.y / this.H : 0; sc.update(Math.min(0.1, real)); st.update(dt, { down: !!f, y: fy }, sc.moving);
-      if (st.gripping) sc.pos = sc.index + st.fight.shown;
+      if (st.gripping) { sc.pos = sc.index + st.fight.shown; st.fight.wasDanger = st.fight.held ? 0 : st.fight.danger; }
       this.idle = f || st.state !== 'calm' && st.state !== 'revealed' ? 0 : this.idle + dt; this.feed.stats.time += dt;
       this.feel(dt, now / 1000); this.updateTeaser(dt);
     }
@@ -294,7 +294,7 @@ export class Game {
       this.ringI.style.transform = f ? `translateY(${(-p * 15).toFixed(1)}px) scale(${((1 - p * 0.1) * snap).toFixed(3)},${((1 + p * 0.2) * snap).toFixed(3)})` : '';
       this.ringB.style.transform = `translateY(${(-p * 6).toFixed(1)}px) scale(${(0.7 + 0.42 * (1 - Math.min(1, F.y / cfg.hold.loseAt))).toFixed(3)})`;
       const needPush = f && F.y > 0.13; this.ringA.style.opacity = needPush ? '1' : '0'; if (needPush) this.ringA.style.transform = `translateY(${(Math.abs(Math.sin(this.time * 6)) * 14).toFixed(1)}px)`;
-      const word = f ? '' : 'hold'; if (this.ringT.textContent !== word) this.ringT.textContent = word;
+      const word = f ? '' : 'hold'; R.classList.toggle('now', !f && F.danger > 0.2); if (this.ringT.textContent !== word) this.ringT.textContent = word;
       this.ringOn = true;
     } else if (this.ringOn) { this.ringOn = false; R.style.opacity = '0'; }
     // Ghost finger: shows a swipe, only when someone seems stuck early on.

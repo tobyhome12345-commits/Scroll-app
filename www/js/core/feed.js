@@ -69,7 +69,7 @@ export class Feed {
       const p = this.algo.pick(pool, id => this.seen[id] === undefined ? undefined : n - this.seen[id], this.rng);
       entry = { id: p.id, kind: 'normal', cost };
     }
-    if (n >= intro.length && entry.kind !== 'ending') entry.why = this.algo.reason(this.posts[entry.id]);
+    if (n >= intro.length && entry.kind !== 'ending') { entry.why = this.algo.reason(this.posts[entry.id]); if (entry.why) entry.whyN = this.entries.filter(e => e.why).length; }
     entry.prevSeen = this.seen[entry.id];
     this.seen[entry.id] = n;
     return entry;

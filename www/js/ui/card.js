@@ -23,7 +23,7 @@ export class Card {
     this.el.className = 'card' + (entry.liked ? ' liked' : '') + (entry.revealed ? ' true' : '') + (entry.kind === 'ending' ? ' ending' : '');
     this.write(entry.revealed ? 1 : 0); this.count();
     this.slot.textContent = '';
-    if (entry.why && !entry.revealed) { this.why.innerHTML = 'because you like <b></b>'; this.why.lastChild.textContent = entry.why; this.why.style.display = 'block'; } else this.why.style.display = 'none';
+    if (entry.why && !entry.revealed) { const w = WHY[(entry.whyN || 0) % WHY.length]; this.why.innerHTML = w[0] + '<b></b>' + w[1]; this.why.querySelector('b').textContent = entry.why; this.why.style.display = 'block'; } else this.why.style.display = 'none';
   }
   count() { this.n.textContent = nice(this.post.likes + (this.entry.liked ? 1 : 0)); }
   // k: 0 = what the feed says, 1 = the truth, between = scrambled
@@ -39,6 +39,8 @@ export class Card {
     paint(this.canvas, this.post, v); this.dirty = false;
   }
 }
+// It starts out helpful. It doesn't stay that way.
+const WHY = [['because you like ', ''], ['more ', ' for you'], ['you stopped for ', ''], ['you can’t resist ', ''], ['', ' again. we know'], ['we saw you looking at ', '']];
 const JUNK = '#%&?/=+*<>_-!';
 function mix(a, b, k, seed) {
   if (k <= 0) return a; if (k >= 1) return b;
