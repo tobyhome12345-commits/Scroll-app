@@ -16,7 +16,7 @@ function rail(P, t, up) { const C = P.C; P.limb('-10,176 410,170', [8, 8], 'gold
 // The lost phone, on the desk, buzzing itself sideways.
 function ringing(P, t) {
   const C = P.C, b = t % 1.8 < 0.7 ? S(t * 80) * 2.6 : 0, x = 200 + b + S(t * 0.4) * 4; P.at(x, 520, 1, 0.05, () => { phoneBack(P, 0, 0, 0.7, 1.44, { lemon: false, hush: 1 }); }); if (b) for (const s of [-1, 1]) for (const i of [0, 1, 2]) P.stroke([x + s * (124 + i * 15), 498 - i * 8, x + s * (132 + i * 17), 520, x + s * (124 + i * 15), 542 + i * 8], 5, 'gold', { flat: true });
-  P.at(330, 548, 1, 0.06, () => { P.shape(poly(-48, -40, 46, -44, 50, 34, -46, 38), 'cream', { ink: 3, shade: 4 }); P.letters('FOUND ON\nTHE PIER', 0, -6, 23, 'red', { weight: 900 }); });
+  P.at(330, 548, 1, 0.06, () => { P.shape(poly(-48, -40, 46, -44, 50, 34, -46, 38), 'cream', { ink: 3, shade: 4 }); P.letters('LEFT ON\nMY BUS', 0, -6, 23, 'red', { weight: 900 }); });
 }
 
 export default {

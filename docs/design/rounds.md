@@ -6,6 +6,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | Round | Played | Story | Variety | Pacing | Fair | Touch | Art | Sound | Keep playing |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Easy, wins everything · Medium, loses a third | 7 | 9 | 7 | 5 | 7 | 8 | 6 | 7 |
+| 2 | Hard, likes the shadow · Death Wish, likes nothing | 7 | 8 | 7 | 8 | 8 | 8 | 7 | 8 |
 
 ## Round 1
 
@@ -24,3 +25,27 @@ Big words ran off the sides of two reveals (8). Nobody has checked the sound yet
 5. The first chase ran off without you. It waits for your thumb now.
 
 Also: the feed's pop-up moves out of the way of tips and locks, "big clue 3 of 8" sits next to the date where it can't cover anything, and the lemon no longer floats.
+
+## Round 2
+
+**Story tester 1** (fresh, only saw the screens): **5 out of 5 right**, clarity 7/10.
+"WHAT happens is clear. HOW and WHY it happens is about 4."
+
+**Why those scores.** Nobody could say how the phone got back a week, or how Juno
+got caught (story 7). The wall of Junos turned up twice (variety down to 8).
+Losing works on every mode, and the clue comes back (fair 8). Every sound was
+measured for the first time: twelve were too quiet to hear and one reveal was
+silent for two seconds (sound was worse than it looked, now fixed, 7).
+
+**The 5 weakest, all fixed**
+1. Nobody ever said the rule. Now they do, in words and in a picture: keep scrolling and **the feed pulls you in**. The beach post shows it happening.
+2. The beach post was broken. Winding it did nothing, because the walking part was never switched on. A test checks that now.
+3. Juno got trapped off-screen. Now: she knocked, you were too busy scrolling to hear, so she looked for you in the feed.
+4. "Whose phone is it?" was answered in the tutorial ("L _ _ _ _"). The name is torn off now, and the Act 1 clues go in order: left on a bus, still ringing, your photo, the shadow puts it on the bench, the sticker.
+5. The wall of nine Junos came round again with nothing to do. Now one frame is empty, and the feed is very keen that you don't count.
+
+**Also from the tester:** the real Juno now writes in proper sentences and the fake
+one never does. "Like" always means the heart. The usernames stopped changing
+letters (it looked like a clue and wasn't). 4:10 is when you're meeting Juno. The
+phone in the endings has its lemon on. Juno climbs out of the phone instead of
+turning up at the door.

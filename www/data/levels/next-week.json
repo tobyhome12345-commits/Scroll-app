@@ -70,7 +70,7 @@
    },
    "slots": [
     "tug",
-    "!bench",
+    "!found",
     {
      "shadow": "line",
      "juno": "gerald"
@@ -78,12 +78,8 @@
     {
      "mix": [
       [
-       "!found",
-       "queue"
-      ],
-      [
        "!calls",
-       "dusk"
+       "queue"
       ],
       [
        "!photo",
@@ -91,6 +87,7 @@
       ]
      ]
     },
+    "!bench",
     "!mirror"
    ],
    "told": [
@@ -160,9 +157,9 @@
    "mood": "needy",
    "kicker": "ACT 3",
    "recap": [
-    "The shadow is me, from next week.",
-    "I didn’t stop scrolling, so the feed kept me.",
-    "Juno keeps posting. She sounds… odd."
+    "The shadow is me, next week. The feed pulled me in.",
+    "It sent my phone back a week, to warn me.",
+    "Two more days are gone! And Juno sounds… odd."
    ],
    "art": {
     "scene": "act-quilt",
@@ -213,8 +210,8 @@
    "kicker": "ACT 4",
    "recap": [
     "The Juno in the feed is a fake.",
-    "The real one came looking for me. Now she’s trapped too.",
-    "Next {day} is TOMORROW."
+    "The feed pulled the real one in too.",
+    "{day} is TOMORROW. I’m turning into the shadow!"
    ],
    "art": {
     "scene": "act-quilt",
@@ -226,7 +223,7 @@
     {
      "mix": [
       [
-       "gulls",
+       "onegone",
        "!sticker"
       ],
       [
@@ -261,7 +258,7 @@
   "board": {
    "type": "behind",
    "post": "board",
-   "fact": "Somebody lost this phone. The feed is hiding their name.",
+   "fact": "Somebody lost this phone. The feed tore their name off!",
    "simple": 1,
    "time": 3.2,
    "tip": "Something’s been covered up. Drag the sticker off.",
@@ -323,7 +320,7 @@
   "bench": {
    "type": "rewind",
    "post": "bench",
-   "fact": "The shadow left this phone on the bench. It wanted me to find it.",
+   "fact": "The shadow took the phone, and left it on the bench for ME.",
    "loop": 6.5,
    "when": [
     0.56
@@ -383,7 +380,7 @@
       ],
       [
        "pell.bakes",
-       "It was on the bench when I opened. I do not know whose."
+       "Not mine. Mine is full of flour."
       ],
       [
        "mrs_okafor",
@@ -592,7 +589,7 @@
   "photo": {
    "type": "hold",
    "post": "photo",
-   "fact": "Whoever owns this phone stood exactly where I was standing.",
+   "fact": "“L” is me! I took this photo. So what’s it doing on here?",
    "key": 1,
    "thread": "shadow",
    "time": 4.2,
@@ -621,13 +618,13 @@
    "fact": "It’s MY phone. That’s the lemon sticker Juno gave me!",
    "must": 1,
    "time": 5,
-   "tip": "There’s something on the back of this phone! Peel the stickers off, fast!",
+   "tip": "I never looked on the BACK! The feed’s stuck things all over it. Peel them off, fast!",
    "tip2": "A LEMON! Press it and don’t let go!"
   },
   "street": {
    "type": "chase",
    "post": "street",
-   "fact": "The shadow isn’t chasing me. It wants me to follow it.",
+   "fact": "The shadow isn’t scary. It wants to show me something.",
    "through": [
     "c-lamp",
     "c-line",
@@ -635,7 +632,7 @@
    ],
    "time": 4,
    "word": "FOLLOW\nME",
-   "tip": "It’s tied a string to your thumb. Follow it! Scroll down with it.",
+   "tip": "The shadow’s tied a string to your thumb. Follow it! Scroll down with it.",
    "tip2": "Not too slow, not too fast."
   },
   "moons": {
@@ -687,7 +684,7 @@
   "hidden": {
    "type": "steer",
    "post": "hidden",
-   "fact": "The feed hides posts with the shadow in. They’re not friends!",
+   "fact": "The feed hides posts with the shadow in. It doesn’t want us to talk!",
    "time": 4,
    "want": "shadow",
    "label": "HIDDEN POST",
@@ -718,7 +715,7 @@
      "x-boat"
     ]
    },
-   "tip": "The feed’s hiding a post about shadows. Like the ones with a shadow in. Skip the rest!",
+   "tip": "The feed’s hiding a post about shadows. Tap the heart if there’s a shadow in it. Skip the rest!",
    "tip2": "It shows you more of whatever you like."
   },
   "freeze": {
@@ -870,7 +867,7 @@
   "shake": {
    "type": "shake",
    "post": "shake",
-   "fact": "The shadow is ME, from next week. I didn’t stop scrolling, so the feed kept me.",
+   "fact": "The shadow is ME, next week. I kept scrolling, and the feed pulled me in.",
    "must": 1,
    "time": 5.6,
    "tip": "It’s holding out its hand. You know this one. Tap it!",
@@ -884,7 +881,7 @@
   "kitchens": {
    "type": "compare",
    "post": "kitchens",
-   "fact": "Juno’s posts are one old photo, used again and again.",
+   "fact": "Juno’s posts are all one old photo, cut out and used again.",
    "key": 1,
    "thread": "juno",
    "time": 4.4,
@@ -1124,7 +1121,7 @@
   "chat": {
    "type": "message",
    "post": "chat",
-   "fact": "This Juno doesn’t know she calls me Lemon. She isn’t Juno!",
+   "fact": "This Juno doesn’t know she calls me Lemon. It’s the feed, pretending!",
    "key": 1,
    "thread": "juno",
    "time": 4.2,
@@ -1179,7 +1176,7 @@
   "singer": {
    "type": "hold",
    "post": "singer",
-   "fact": "There’s nobody there. This Juno is made of cardboard.",
+   "fact": "There’s nobody there. It’s a photo of Juno stuck on cardboard.",
    "time": 5,
    "tip": "Look at her. Look at the mirror. Hold what doesn’t match.",
    "hint1": "What’s her reflection doing?",
@@ -1227,21 +1224,21 @@
    ],
    "time": 4.6,
    "word": "SHE’S IN\nHERE",
-   "tip": "It’s going back UP the feed! Pull the posts down. Don’t let the feed catch you!",
+   "tip": "The shadow’s going back UP the feed! Pull the posts down. Don’t let the feed catch you!",
    "tip2": "Faster than the fluffy one. Not faster than the shadow."
   },
   "prints": {
    "type": "rewind",
    "post": "prints",
-   "fact": "The harder the shadow held on, the tighter the feed held it.",
+   "fact": "The feed reached out and pulled the shadow in. That’s how it gets you.",
    "loop": 6,
    "when": [
     0.5
    ],
    "bar": 646,
    "time": 4,
-   "tip": "Somebody walked down this beach. Wind it back and see what happened.",
-   "hint1": "Watch where the footprints stop."
+   "tip": "Somebody walked down this beach and never walked back. Wind it and see why.",
+   "hint1": "Stop it when the feed grabs them."
   },
   "drawer": {
    "type": "behind",
@@ -1320,7 +1317,7 @@
   "door": {
    "type": "steer",
    "post": "door",
-   "fact": "The real Juno came to my house to look for me.",
+   "fact": "The real Juno knocked on my door. I was too busy scrolling to hear!",
    "twist": "stop",
    "time": 4.4,
    "want": "juno",
@@ -1357,13 +1354,13 @@
      "x-boat"
     ]
    },
-   "tip": "Fake Junos everywhere! Skip every one of them, fast. Like anything else.",
+   "tip": "Fake Junos everywhere! Skip every one, fast. Tap the heart on anything else.",
    "tip2": "Don’t stop for Juno. That’s how it keeps you."
   },
   "gulls": {
    "type": "gulls",
    "post": "gulls",
-   "fact": "The real Juno came looking for me, and the feed trapped her too.",
+   "fact": "The real Juno looked for me in the feed, and it pulled her in too.",
    "must": 1,
    "time": 5.6,
    "tip": "One of these is the REAL Juno! What’s she scared of? Drag the gull over them.",
@@ -1373,7 +1370,7 @@
   "nobody": {
    "type": "comment",
    "post": "nobody",
-   "fact": "People DO get out! The feed just hides it.",
+   "fact": "Nana Bo, Mr Pell and Dez got stuck in here too. They got OUT!",
    "twist": "real",
    "time": 3.8,
    "top": 17,
@@ -1392,7 +1389,7 @@
       ],
       "hard": [
        "nana.bo",
-       "I put it down on Friday. Lovely out. love Nana Bo"
+       "I put mine down, dear. Lovely out. love Nana Bo"
       ],
       "death": [
        "nana.bo",
@@ -1525,7 +1522,7 @@
   "twins": {
    "type": "message",
    "post": "twins",
-   "fact": "The more I touch the screen, the tighter it holds me.",
+   "fact": "Every time I touch the screen, it holds us tighter. So STOP touching!",
    "twist": "twins",
    "time": 4.6,
    "tip": "Two Junos! One’s real. Listen to how they talk.",
@@ -2027,10 +2024,7 @@
      "grab": "both"
     },
     "end-a",
-    {
-     "scene": "end-b",
-     "free": 1
-    },
+    "end-b",
     {
      "scene": "pier",
      "v": {
@@ -2043,9 +2037,9 @@
    ],
    "lines": [
     "I let go, and counted to ten. Two hands came out of the phone. I grabbed BOTH.",
-    "The shadow stepped out, stretched, and turned back into me.",
-    "And there was Juno. The REAL one. “Took you long enough, Lemon.”",
-    "Next {day} came. We were on the pier, like we said. High. Low. Too slow!",
+    "The shadow climbed out, stretched, and turned back into me. Just one of me again.",
+    "Then out climbed Juno. The REAL one. “Took you long enough, Lemon.”",
+    "At ten past four we were on the pier, like we said. High. Low. Too slow!",
     "Everybody came. “Bye!” said Juno. “…Bye again!” And nobody posted any of it."
    ],
    "who": {
@@ -2059,7 +2053,7 @@
    "title": "IT GIVES UP",
    "lines": [
     "Early in the morning, something taps on my window. It’s about the size of a bun.",
-    "“ok,” says the feed. “i did everything. i did the shadows. i LIED in the COMMENTS.”",
+    "“ok,” says the feed. “i did everything. i did PUPPIES. i LIED in the COMMENTS.”",
     "“nobody ever just looks at things. what do i do now?”",
     "Soup thinks about it for a long time. Then he budges up and makes some room."
    ]

@@ -332,7 +332,7 @@ export class Game {
     if (job) { job.stage.work(); if (job.stage.ready) { job.stage.paint(job.t, this.look(job)); job.dirty = false; } this.shown(job); if (!(Math.abs(job.y) < this.H - 0.5) && st.state !== 'turn') return; }
     for (const c of this.cards) {
       if (!c.entry || !c.stage.ready) continue; const vis = Math.abs(c.y) < this.H - 0.5, cur = c.index === sc.index, T = cur && c.entry.live ? st.tension : 0;
-      if (vis) { c.t += dt * (1 - 0.7 * T); c.next -= dt; if (cur && !sc.moving) { if (c.chat(dt, !this.play && !this.hintS && (st.still || st.state === 'tension'))) { sound.comment(); } c.slip(dt); } }
+      if (vis) { c.t += dt * (1 - 0.7 * T); c.next -= dt; if (cur && !sc.moving) { if (c.chat(dt, !this.play && !this.hintS && (st.still || st.state === 'tension'))) { sound.comment(); }  } }
       const need = c.dirty ? (vis ? 1e6 : -Infinity) : vis && c.next <= 0 ? -c.next : -Infinity; if (need > late) { late = need; best = c; }
     }
     // While the feed is moving, moving it smoothly comes first.

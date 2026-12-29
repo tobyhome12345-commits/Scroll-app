@@ -22,6 +22,7 @@ function card(P, i, t, v, C) {
   P.at(x + sh, y, 1 + over * 0.04, (rnd(i + 3) - 0.5) * 0.05, () => {
     P.dark(poly(-50, -64, 64, -66, 66, 78, -48, 80), 0.32); P.shape(poly(-56, -70, 56, -71, 57, 70, -56, 71), 'white', { ink: 3.6, shade: 4 }); const d = poly(-47, -61, 47, -62, 48, 60, -47, 61); P.shape(d, fell ? C.t('ink', 0.18) : bg, { ink: 2.8 });
     P.clip(d, () => {
+      if (v.gone === i) { P.fill(C.t('ink', 0.16)); P.stroke([-18, -30, 14, -8, -16, 18], 3, C.t('ink', 0.4), { flat: true }); P.at(2, 26, 1, -0.12, () => { P.shape(poly(-40, -18, 40, -20, 41, 19, -39, 20), 'cream', { ink: 2.6 }); P.letters('BACK SOON!', 1, 7, 17, 'red', { weight: 900 }); }); return; }
       if (fell) { cutout(P, 4, 66, 0.62, { stick: false, turn: -1, a: 1.2, back: 'FAKE' }); return; }
       const lean = real ? clamp01((sc - 0.25) * 1.6) : 0, gx = v.gull ? clamp01(Math.abs(v.gull[0] - x) / 90) * Math.sign(v.gull[0] - x) : 0;
       if (real && sc < 0.12) cutout(P, 0, 62, 0.74, { stick: false });
@@ -70,7 +71,7 @@ export default {
     live(P, t, v, o) {
       const C = P.C, st = v.p || 'find'; if (st === 'bye') { const z = ease(v.s / 0.5), n = Math.floor(v.s / 1.3), L = v.left; P.wash('ink', 0.5 * z); [-1, 1].forEach((sd, i) => { const real = (sd < 0) === L, X = 200 + sd * 98, j = 0; P.at(X, lerp(900, 470, z), 1, 0, () => { P.shape(poly(-88, -160, 88, -162, 89, 164, -88, 166), 'white', { ink: 4.4, shade: 6 }); const d = poly(-77, -149, 77, -151, 78, 152, -77, 153); P.shape(d, sd < 0 ? C.t('teal', 0.25) : 'gold', { ink: 3 }); P.clip(d, () => { real ? juno(P, 0, 40, 1.05, { t, mood: n < 3 && v.s % 1.3 < 0.6 ? 'grin' : 'smile', tilt: 0.04 }) : cutout(P, 0, 40, 1.05, { stick: false, mood: n < 3 && v.s % 1.3 < 0.6 ? 'grin' : 'smile' }); }); });
           const say = real ? ['Bye!', '…Bye again!'] : [['bye!!', 'don’t go!!'], ['bye!!', 'wait!! stay!!'], ['Bye!', 'see you!!'], ['Bye!', 'Bye.']][v.lv || 0], tx = say[Math.min(1, n)]; if (n < 2 || v.lv < 1) { const q = n < 2 ? clamp01((v.s % 1.3) / 0.16) : 1, m = n > 1 ? 1 : n; bubble(P, X + sd * 2, 258, 178, 74, say[m], sd * -14, { s: back(q), z: say[m].length > 9 ? 29 : 40 }); } }); return; }
-      for (let i = 0; i < 9; i++) card(P, i, t, v, C);
+      for (let i = 0; i < 9; i++) card(P, i, t, o.gone === undefined ? v : Object.assign({ gone: o.gone }, v), C);
       if (st === 'got') { const [x, y] = AT[v.real]; const q = clamp01(v.s / 0.3); P.at(x, y - 100, back(q), -0.06, () => P.letters('AAAH!', 0, 0, 54, 'cream', { edge: 11, weight: 900 })); }
       if (v.gull) { const [gx, gy] = v.gull; P.stroke([gx + 6, -20, gx + 4 + (v.gx || 0) * -1.5, gy * 0.4, gx, gy - 60], 3, 'cream', { flat: true }); P.at(gx, gy + 34, [(v.gx || 0) < -0.3 ? -1 : 1, 1], (v.gx || 0) * 0.02, () => seagull(P, 0, 0, 0.74, t, { fly: 1, look: 1 })); }
     },
@@ -105,7 +106,7 @@ export default {
   portrait: {
     bg(P, o) {
       const C = P.C; if (o.out) { P.fill(C.t('sage', 0.4)); P.oval(320, 250, 44, 44, 'gold', { ink: 0 }); P.flat(poly(-10, 470, 410, 466, 410, 900, -10, 900), C.t('teal', 0.1)); P.shape(poly(-10, 560, 410, 556, 410, 900, -10, 900), C.t('brown', 0.32), { ink: 4 }); } else { P.fill(C.t('navy', -0.3)); for (let i = 0; i < 8; i++) P.stroke([-10, 180 + i * 74, 410, 170 + i * 74], 3, C.t('navy', -0.1), { flat: true }); }
-      if (o.who === 'you') you(P, 200, 560, 1.75, 1, { shut: 0, look: [0, 0] }); if (o.who === 'shadow') { if (o.out) { you(P, 262, 560, 1.6, 1, { noArm: 1 }); P.g.save(); P.g.globalAlpha *= 0.9; P.g.restore(); you(P, 128, 590, 1.5, 1, { dark: 1, noArm: 1 }); } else you(P, 200, 580, 1.75, 1, { dark: 1, noArm: 1 }); } if (o.who === 'juno') juno(P, 200, 560, 2, { t: 1, mood: o.out ? 'grin' : 'sad', eyes: o.out ? undefined : 1, tilt: 0.05 });
+      if (o.who === 'you') you(P, 200, 560, 1.75, 1, { shut: 0, look: [0, 0], noArm: 1 }); if (o.who === 'shadow') { if (o.out) { you(P, 262, 560, 1.6, 1, { noArm: 1 }); P.g.save(); P.g.globalAlpha *= 0.9; P.g.restore(); you(P, 128, 590, 1.5, 1, { dark: 1, noArm: 1 }); } else you(P, 200, 580, 1.75, 1, { dark: 1, noArm: 1 }); } if (o.who === 'juno') juno(P, 200, 560, 2, { t: 1, mood: o.out ? 'grin' : 'sad', eyes: o.out ? undefined : 1, tilt: 0.05 });
       if (!o.out) { for (const s of [-1, 1]) for (const y of [470, 590]) P.at(200 + s * 150, y, [s, 1], 0, () => { P.limb([120, 40, 40, 10, -40, 0], [70, 62, 54], C.t('gold', -0.1), { ink: 5, shade: 8 }); for (let i = 0; i < 3; i++) P.oval(-52, -20 + i * 20, 20, 12, C.t('gold', 0), { ink: 3.4 }); }); }
     },
     live() {}, fg() {},

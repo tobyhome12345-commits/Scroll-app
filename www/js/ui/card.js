@@ -51,11 +51,6 @@ export class Card {
   count() { this.n.textContent = nice(this.post.likes + (this.entry.liked ? 1 : 0)); }
   // k: 0 = what the feed says, 1 = the truth, between = scrambled
   write(k, seed = 0) { const a = this.text, b = this.truth || a; if (this.calm) k = k < 0.5 ? 0 : 1; this.user.textContent = mix(a.user, b.user, k, seed); this.cap.textContent = mix(a.caption, b.caption, k, seed + 9); }
-  // Usernames slip now and then, more often the wronger things get.
-  slip(dt) {
-    if (!this.wrong || this.entry.revealed || this.entry.kind !== 'normal' && this.entry.kind !== 'secret') return; this.slipT = (this.slipT || 2) - dt; if (this.slipT > 0) return;
-    if (this.slipped) { this.user.textContent = this.text.user; this.slipped = false; this.slipT = 1.2 + 4.5 * (1 - this.wrong) * (0.4 + Math.random()); } else { const u = this.text.user, i = Math.floor(Math.random() * u.length), odd = 'ƨɘɒʇɔʌɹʎ'; this.user.textContent = this.calm ? u : u.slice(0, i) + (Math.random() < 0.5 ? odd[Math.floor(Math.random() * odd.length)] : 'you'[i % 3]) + u.slice(i + 1); this.slipped = true; this.slipT = 0.16 + 0.3 * this.wrong; }
-  }
   // Comments arrive one by one, two at most, then leave the picture alone.
   chat(dt, on) {
     if (!this.comments || this.entry.kind === 'card') return 0; const T = this.talk; if (!on) { if (!this.hush) { this.hush = 1; T.classList.add('hush'); } return 0; } if (this.hush) { this.hush = 0; T.classList.remove('hush'); }
@@ -74,7 +69,7 @@ export class Card {
   paint(v) { v.calm = this.calm; if (this.entry.revealed && v.r === undefined) v.r = 1; this.stage.paint(this.t, v); this.dirty = false; }
 }
 // It starts out helpful. It doesn't stay that way.
-const WHY = [['because you stayed for ', ''], ['more ', ' for you!'], ['you can’t resist ', '']];
+const WHY = [['fine. more ', ' then'], ['more ', '. happy now?'], ['you can’t resist ', '']];
 const JUNK = '#%&?/=+*<>_-!';
 function mix(a, b, k, seed) {
   if (k <= 0) return a; if (k >= 1) return b;
