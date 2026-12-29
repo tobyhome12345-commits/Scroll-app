@@ -1,6 +1,6 @@
 // The harbour, the lighthouse and the beach.
 import { lerp, rnd, seg, ease, out, W, H, TAU, clamp01, poly } from '../ink.js';
-import { pigeon, shadow, hand, marguerite, soup, dez, nana } from '../cast.js';
+import { pigeon, shadow, hand, marguerite, soup, dez, nana, seagull } from '../cast.js';
 import { cloud, roofs, rain, sign, phone, steam } from '../props.js';
 import { hid, blip, faded, there } from '../odd.js';
 // A bare foot. left = big toe on the right.
@@ -13,14 +13,9 @@ function boat(P, x, y, s, c, t = 0, name) { const C = P.C; P.at(x, y + S(t * 1.2
 function lighthouse(P, x, y, s, lit) { const C = P.C; P.at(x, y, s, 0, () => { P.shape('-30,0! -19,-150! 19,-150! 30,0!', 'cream', { shade: 9 }); for (const [a, b] of [[-10, -42], [-74, -106]]) { const w = q => 30 + q * 0.073; P.flat(poly(-w(a), a, w(a), a, w(b), b, -w(b), b), 'red'); P.flat(poly(w(a) - 12, a, w(a), a, w(b), b, w(b) - 9, b), C.t('red', -0.25)); } P.pen(P.line('-30,0! -19,-150! 19,-150! 30,0!', true), 3.4); P.shape('-26,-150! 26,-150! 26,-159! -26,-159!', 'ink', { ink: 1 }); P.shape('-14,-159! 14,-159! 14,-184! -14,-184!', lit ? C.t('gold', 0.4) : C.t('sage', 0.3), { ink: 2.6 }); P.shape('-20,-184! 0,-206! 20,-184!', 'red', { shade: 3 }); P.shape('-7,0! -7,-20 0,-25 7,-20 7,0!', 'navy', { ink: 2.2 }); P.oval(0, -58, 4.6, 5.4, 'navy', { ink: 2 }); }); }
 
 // A gull. Has facts. Is standing on somebody's phone.
-function gull(P, x, y, s, t) {
-  const C = P.C, b = S(t * 1.5) * 1.2, turn = (t % 7) > 5.2 ? -1 : 1; P.at(x, y, s, 0, () => {
+function gull(P, x, y, s, t) { const C = P.C; P.at(x, y, s, 0, () => {
     P.at(4, -3, 0.62, Math.PI / 2 - 0.02, () => { P.shape('-16,-52 -12,-60 12,-60 16,-52 16,52 12,60 -12,60 -16,52', 'ink', { ink: 3 }); }); P.stroke('-26,-9 34,-10', 2.4, C.t('gold', 0.3), { flat: true }); P.stroke('20,-14 26,-8 22,-5', 1.8, 'cream');
-    for (const k of [-10, 14]) { P.limb([k, -44, k + 1, -14], [5.4, 5], 'gold', { ink: 2 }); P.shape([k - 10, -10, k, -16, k + 13, -10, k + 4, -12], 'gold', { ink: 2 }); }
-    P.shape([-44, -54, -34, -84 - b, -8, -98 - b, 22, -96 - b, 44, -72, 40, -46, 8, -34, -22, -38], 'white', { shade: 8, dark: 0.22, ink: 2.8 }); P.shape([-86, -44, -60, -66, -30, -86 - b, 4, -84 - b, 20, -64, -6, -48, -40, -44], C.t('stone', 0.42), { shade: 6, ink: 2.8 }); P.shape('-86,-44 -60,-58 -44,-52 -56,-43', 'ink', { ink: 2 }); P.stroke('-30,-62 -8,-58 8,-64', 1.8, C.t('stone', 0));
-    P.at(28, -98 - b, [turn, 1], S(t * 0.9) * 0.04, () => { P.shape('-20,16 -23,-12 -19,-38 0,-48 20,-38 24,-14 22,16 0,24', 'white', { shade: 5, dark: 0.22, ink: 2.8 }); P.flat('-18,18 -20,4 20,4 20,18 0,22', 'white'); P.shape('14,-26 34,-26 47,-15 45,-5! 38,-12 14,-12', 'gold', { ink: 2.6, shade: 2 }); P.shape('30,-13 37,-11 34,-7', 'red', { ink: 0 }); P.stroke('16,-19 40,-17', 1.6); P.limb('30,-15 40,8', [5, 5], C.t('gold', 0.35), { ink: 1.8 }); P.oval(4, -28, 6.6, 6.6, C.t('gold', 0.5), { ink: 2 }); P.dot(5.5, -27, 3, 'ink'); P.stroke('-7,-38 13,-32', 3.6); });
-  });
-}
+    }); seagull(P, x, y, s, t); }
 
 // The same gull, off duty. Head tucked in, one leg up.
 function gullNap(P, x, y, s, t) {
@@ -29,6 +24,16 @@ function gullNap(P, x, y, s, t) {
     P.shape([-46, -46, -36, -78 - b, -8, -92 - b, 24, -90 - b, 46, -68, 40, -42, 8, -30, -24, -34], 'white', { shade: 9, dark: 0.3, ink: 3 }); P.shape('16,-66 14,-88 26,-102 44,-102 56,-88 54,-68 38,-58', 'white', { shade: 5, dark: 0.25, ink: 3 }); P.stroke('32,-84 39,-80 46,-84', 2.6);
     P.shape([-88, -36, -60, -60, -28, -80 - b, 10, -82 - b, 34, -70, 30, -50, -6, -40, -42, -36], C.t('stone', 0.42), { shade: 6, ink: 3 }); P.shape('-88,-36 -62,-52 -46,-46 -58,-36', 'ink', { ink: 2 }); P.stroke('-28,-56 -6,-52 12,-58', 1.8, C.t('stone', 0)); P.shape('26,-66 38,-70 42,-64 32,-58', 'gold', { ink: 2.2 });
   }); const u = (t * 0.28) % 1; P.letters('z', x + 46 + u * 20, y - 96 - u * 56, 20 + u * 16, 'cream', { alpha: S(u * Math.PI), edge: 5 });
+}
+
+// What happened on the beach. u: 0 nobody, 0.5 the feed catches up, 0.75 gone.
+function walked(P, t, v, y) {
+  const C = P.C, u = v.u === undefined ? (t / 6) % 1 : v.u, n = 8, at = i => [206 + (i % 2 ? 24 : -22) * (1.15 - i * 0.075) - i * 3, 720 - i * 32], s = i => 1.15 - i * 0.075, walk = seg(u, 0.05, 0.42) * n, gone = seg(u, 0.78, 0.97);
+  for (let i = 0; i < n; i++) if (i < walk) { const [x, Y] = at(i), a = 1 - clamp01(gone * 3 - i * 0.1); foot(P, x, Y, s(i), i % 2 ? 0.12 : -0.08, !(i % 2), { a }); }
+  const grab = seg(u, 0.42, 0.475), drag = seg(u, 0.56, 0.72), X = 196 - 2, Y = lerp(735, 482, ease(seg(u, 0.05, 0.44))) - drag * 130, z = lerp(1.1, 0.78, seg(u, 0.05, 0.44)); if (u > 0.05 && u < 0.73) { const bob = u < 0.42 ? Math.abs(S(walk * Math.PI)) * 6 : 0; P.clip([-10, -10, 410, -10, 410, lerp(900, y + 10, clamp01(drag * 4)), -10, lerp(900, y + 10, clamp01(drag * 4))].reduce((a, q, i, L) => (i % 2 ? a : (a.push([q, L[i + 1], true]), a)), []), () => shadow(P, X, Y - bob, z, { t, wake: grab, solid: 0.9, multiply: false, color: '#1b1a2c', up: grab * (0.6 + 0.4 * S(t * 9)), lean: S(walk * Math.PI) * 0.05 })); }
+  // Two big fluffy arms, out of the sea.
+  if (grab > 0 && u < 0.76) for (const sd of [-1, 1]) { const g = ease(grab), hx = X + sd * lerp(170, 26, g), hy = lerp(y + 6, Y - 120 * z, g); P.limb([X + sd * 150, y + 8 + drag * 40, X + sd * 128, hy - 40, hx, hy], [40, 38, 34], C.t('gold', -0.06), { ink: 3.6, shade: 6 }); P.at(hx, hy, [sd, 1], 0, () => { P.oval(0, 0, 24, 21, C.t('gold', 0), { ink: 3.4, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-15, j * 10, 4.4, C.t('red', 0.25)); }); }
+  if (drag > 0.6 && u < 0.86) for (let i = 0; i < 3; i++) { const q = ((u - 0.68) * 9 + i * 0.3) % 1; if (q > 0) P.pen(P.line([X - 60 * q, y + 16, X, y + 16 - 14 * q, X + 60 * q, y + 16, X, y + 16 + 14 * q], true), 3, 'cream'); }
 }
 
 export default {
@@ -71,11 +76,11 @@ export default {
     bg(P, o) {
       const C = P.C; P.fill(C.t('sage', 0.5)); P.brush(null, C.t('cream', 0.2), { n: 16, len: 220, w: 22, alpha: 0.6, seed: 9, box: [0, 60, 400, 180] }); cloud(P, 290, 168, 1.1); cloud(P, 112, 210, 0.7); sea(P, 250, 380, C.t('teal', 0.05)); lighthouse(P, 58, 256, 0.6, false); P.flat('10,258 58,246 120,258', C.t('teal', -0.35)); P.flat('-10,350! 410,350! 410,900! -10,900!', C.t('gold', 0.42)); P.brush('-10,360! 410,360! 410,900! -10,900!', C.t('gold', 0.18), { n: 40, len: 120, w: 5, alpha: 0.5, box: [0, 390, 400, 440], bend: 10 }); for (let i = 0; i < 40; i++) P.dot(rnd(i) * 400, 420 + rnd(i * 2) * 330, 1.4, C.t('brown', 0.3));
       P.shape('276,500! 268,470! 288,480! 296,452! 310,478! 328,462! 326,500!', C.t('gold', 0.2), { shade: 6 }); P.limb('298,454 298,430', [3, 3], 'brown', { ink: 1.8 }); if (o.odd === 'flag') P.shape('297,430! 278,436! 297,443!', 'red', { ink: 2 }); else P.shape('299,430! 318,436! 299,443!', 'red', { ink: 2 }); if (o.fair) { P.stroke([58, 132, 58, 108], 2.4, 'brown'); P.shape('59,109! 80,114! 59,121!', 'red', { ink: 2 }); if (o.odd === 'castle') shadow(P, 296, 500, 0.255, { still: true, solid: 0.42, lean: 2.45, color: C.t('brown', -0.2) }); else P.flat('276,500 326,498 360,520 384,528 366,536 330,530', C.t('brown', -0.1), 0.36, 'multiply'); }
-      if (o.fair) { for (let i = 0; i < 8; i++) { const s = 1.12 - i * 0.075, left = i % 2 === 0; foot(P, 200 + (left ? -20 : 20) * s - i * 3, 700 - i * 38, s, left ? -0.1 : 0.1, o.odd === 'left' || left); } return; }
+      if (o.loop) return; if (o.fair) { for (let i = 0; i < 8; i++) { const s = 1.12 - i * 0.075, left = i % 2 === 0; foot(P, 200 + (left ? -20 : 20) * s - i * 3, 700 - i * 38, s, left ? -0.1 : 0.1, o.odd === 'left' || left); } return; }
       for (let i = 0; i < 7; i++) { const y = 706 - i * 39, s = 1.15 - i * 0.09, x = 206 + (i % 2 ? 24 : -22) * s - i * 4; P.at(x, y, s, i % 2 ? 0.12 : -0.08, () => { P.shape('-9,20 -12,2 -9,-16 0,-20 9,-15 10,2 7,20 0,25', C.t('brown', 0.32), { ink: 2.2, line: C.t('brown', 0) }); }); }
     },
     live(P, t, v, o) {
-      const C = P.C, wk = v.wake || 0, y = 392 + S(t * 0.8) * 14 + wk * 40, p = [-20, 330]; for (let x = -20; x <= 430; x += 25) p.push(x, y + S(x * 0.035 + t * 0.7) * 9); p.push(430, 330); P.shape(p, C.t('teal', 0.12), { ink: 0 }); const e = []; for (let x = -20; x <= 430; x += 25) e.push(x, y + S(x * 0.035 + t * 0.7) * 9); P.limb(e, [9, 13, 9, 12], 'white', { ink: 2.2 }); glints(P, t, 262, y - 10, 210, 200, C.t('cream', 0.2), 9); const see = hid(o, wk);
+      const C = P.C, wk = v.wake || 0, y = 392 + S(t * 0.8) * 14 + wk * 40, p = [-20, 330]; for (let x = -20; x <= 430; x += 25) p.push(x, y + S(x * 0.035 + t * 0.7) * 9); p.push(430, 330); P.shape(p, C.t('teal', 0.12), { ink: 0 }); const e = []; for (let x = -20; x <= 430; x += 25) e.push(x, y + S(x * 0.035 + t * 0.7) * 9); P.limb(e, [9, 13, 9, 12], 'white', { ink: 2.2 }); glints(P, t, 262, y - 10, 210, 200, C.t('cream', 0.2), 9); if (o.loop) return walked(P, t, v, y); const see = hid(o, wk);
       if (o.odd === 'onwater') for (let i = 0; i < 3; i++) foot(P, 178 + (i % 2 ? 22 : 0) - i * 4, 366 - i * 27, 0.6 - i * 0.07, 0, !(i % 2), { color: C.t('teal', -0.2), line: C.t('teal', -0.42) });
       if (o.odd === 'newprint') { const u = (t * 0.2 + 0.1) % 1, a = u < 0.5 ? Math.min(1, u * 9) : Math.max(0, 1 - (u - 0.5) * 6); if (a) { foot(P, 96, 500, 0.8, -0.35, true, { a }); foot(P, 104, 462, 0.74, -0.35, false, { a: u > 0.12 ? a : 0 }); } }
       if (o.odd === 'gull') { const a = t * 0.75, X = 104 + Math.cos(a) * 30, Y = 506 + S(a) * 18, f = 4 * S(t * 4); P.at(X, Y, 1.3, 0.25 + S(a) * 0.3, () => P.flat([[-38, 5 + f, true], [-20, -9, false], [-4, -2, false], [0, -12, false], [4, -2, false], [20, -9, false], [38, 5 + f, true], [18, 1, false], [5, 7, false], [6, 18, true], [-6, 18, true], [-5, 7, false], [-18, 1, false]], C.t('brown', -0.2), 0.5, 'multiply')); }
@@ -85,7 +90,7 @@ export default {
     fg(P, o) { const C = P.C; P.shape('306,900! 296,790 320,744 372,732 420,744 420,900!', C.t('stone', 0.05), { shade: 12, ink: 4 }); P.shape('-20,900! -20,800 30,784 74,806 90,900!', C.t('stone', -0.1), { shade: 10, ink: 4 }); P.shape('318,752 330,738 344,750 338,760 324,760', 'gold', { ink: 2.2 }); },
     // The wave slides all the way up, and drags back, and there are words.
     reveal(P, t, k, v, o, St) {
-      const C = P.C; St.pic(P, 'bg'); const lines = [['IT ONLY', 548], ['LETS GO', 620], ['IF YOU DO', 692]], n = lines.length; const tide = i => { const a = seg(k, i * 0.3, i * 0.3 + 0.14), b = seg(k, i * 0.3 + 0.16, i * 0.3 + 0.3); return lerp(lerp(410, 560 + i * 78, ease(a)), i === n - 1 ? 436 : 430, ease(b)); };
+      const C = P.C; St.pic(P, 'bg'); const lines = (v.word || 'I HELD ON.\nIT HELD ON\nTIGHTER.').split('\n').map((s, i) => [s, 548 + i * 72]), n = lines.length; const tide = i => { const a = seg(k, i * 0.3, i * 0.3 + 0.14), b = seg(k, i * 0.3 + 0.16, i * 0.3 + 0.3); return lerp(lerp(410, 560 + i * 78, ease(a)), i === n - 1 ? 436 : 430, ease(b)); };
       const i = Math.min(n - 1, Math.floor(k / 0.3)), y = k >= 0.9 ? 436 + S(t) * 6 : tide(i), wet = Math.max(...[0, 1, 2].filter(j => k >= j * 0.3).map(j => lerp(410, 560 + j * 78, ease(seg(k, j * 0.3, j * 0.3 + 0.14)))));
       P.clip([-10, 380, 410, 380, 410, wet, 300, wet + 8, 200, wet - 5, 100, wet + 7, -10, wet], () => { P.flat('-10,380! 410,380! 410,900! -10,900!', C.t('gold', 0.18)); P.brush('-10,380! 410,380! 410,900! -10,900!', C.t('gold', 0.02), { n: 26, len: 130, w: 4, alpha: 0.5, box: [0, 400, 400, 350] }); });
       lines.forEach(([s, ly], j) => { const b = seg(k, j * 0.3 + 0.15, j * 0.3 + 0.27); if (b > 0) P.clip([-10, lerp(ly + 10, ly - 80, b), 410, lerp(ly + 10, ly - 80, b), 410, ly + 20, -10, ly + 20], () => { P.letters(s, 201.5, ly + 2.5, 66, C.t('cream', 0), { alpha: 0.7 }); P.letters(s, 200, ly, 66, C.t('brown', -0.15)); }); });

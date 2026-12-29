@@ -116,7 +116,7 @@ enc('nobody', 'comment', 'nobody', 'People DO get out! The feed just hides it.',
 enc('sticker', 'behind', 'sticker', 'Juno nearly got out. She let go for NINE seconds. It takes ten.', twist='cups', key=1, thread='juno', time=5, clue='Act 4. Juno left a note. Keep your eyes on it.',
     y=470, size=[104, 128], words=['HERE!', 'NO, HERE!', 'ME! ME!', 'PICK ME!'], note=['*9 SECS…', 'so close!', 'x J'],
     tip='Juno left you a note! Watch where it goes…', pick='Which sticker is it under? Pull it off.', hint1='Pull one off and see.')
-P2 = lambda scene, who, **a: dict(scene=scene, hold=who, **a)
+P2 = lambda scene, who, **a: dict(scene=scene, quirk=who, **a)
 enc('pairs', 'compare', 'pairs', 'Everyone who got out did the same thing. They put the phone down.', twist='quick', time=4.2,
     tip='Quick! What did they all put down? Flick sideways, and hold it.', tip2='Hold the thing that’s only in one of them.', hint1='What are they holding?',
     sets=[[dict(a=P2('bakery', 'pell'), b=dict(scene='bakery'), capA='Before.', capB='After.', spots=[[200, 596, 74]], why='Mr Pell put his phone down', odd=[]),

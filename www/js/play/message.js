@@ -40,5 +40,5 @@ export class Twins extends Play {
   holds(x, y) { return !this.done && !this.fin && this.phase === 'read' && y > 150 && y < 640; }
   judge(x) { if ((x < 200) === this.left) { this.got = true; this.fin = 0.7; this.pick = this.left ? -1 : 1; return { ok: true }; } this.bad = true; return { say: 'that one’s cardboard!' }; }
   tip() { return this.done || this.got ? '' : this.phase === 'read' && this.last ? this.enc.tip2 : this.enc.tip; }
-  look(v) { v.left = this.left; v.pick = this.pick || 0; v.told = this.bad && this.easy ? 1 : 0; v.talk = this.phase === 'read' ? 1 : 0; }
+  look(v) { v.lv = this.level; v.left = this.left; v.pick = this.pick || 0; v.told = this.bad && this.easy ? 1 : 0; v.talk = this.phase === 'read' ? 1 : 0; }
 }

@@ -5,7 +5,12 @@ import { TAU, poly, rnd } from './ink.js';
 import { sign } from './props.js';
 const S = Math.sin;
 
+// Somebody who hasn't put it down yet.
+const holding = (x, y, skin, up, a = 0.1) => ({ fg(P) { const C = P.C; P.light(poly(x - 26, y - 46, x + 26, y - 46, up[0] + 62, up[1], up[0] - 62, up[1]), 0.3, C.t('gold', 0.75)); P.at(x, y, 1.1, a, () => { P.shape('-31,-54 -24,-61 24,-61 31,-54 31,54 24,61 -24,61 -31,54', C2(C, 'navy'), { ink: 4, shade: 6, lit: 3 }); P.oval(-16, -44, 6, 6, 'ink', { ink: 2 }); P.letters('more.', 0, 10, 23, 'gold', { weight: 900 }); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) P.limb([s * 40, 12 + i * 15, s * 20, 10 + i * 15], [15, 13], C[skin], { ink: 2.8 }); }); } });
+const C2 = (C, n) => C.t(n, 0.08);
+
 export const quirks = {
+  pell: holding(200, 596, 'skinP', [204, 400]), nana: holding(112, 560, 'skinN', [122, 400], -0.08), dez: holding(306, 590, 'skinD', [224, 420], 0.2),
   // A shop's OPEN sign, from the inside.
   nepo: { bg(P) { P.stroke('74,170 98,150 124,170', 2); P.shape(poly(62, 170, 136, 167, 137, 202, 63, 205), 'red', { ink: 3, shade: 4 }); P.letters('OPEN', 100, 195, 25, 'cream', { mirror: true }); } },
   // The night window of a bus is a mirror.

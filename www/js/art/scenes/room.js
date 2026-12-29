@@ -1,5 +1,5 @@
 // Your room, your door, the feed's own face, and how it all ends.
-import { lerp, rnd, seg, ease, out, clamp01, poly, W, H, TAU } from '../ink.js';
+import { lerp, rnd, seg, ease, out, back as pop, clamp01, poly, W, H, TAU } from '../ink.js';
 import { juno, soup, shadow, hand, mo, dez, nana, pell, marguerite, pigeon } from '../cast.js';
 import { cloud, roofs, rain, sign, phone, steam, lamp, windowBox, mug, gerald, clock } from '../props.js';
 import { hid, blip, faded } from '../odd.js';
@@ -26,6 +26,18 @@ export function bed(P, o = {}) { // foot of the bed, duvet, and the phone
 
 const TEAR = [[366, 246], [338, 280], [352, 312], [318, 340], [338, 376], [304, 414], [334, 452], [312, 492], [342, 528], [332, 566], [372, 600], [380, 640]];
 
+// It's sitting on the note. It isn't always looking.
+function guard(P, t, v) {
+  const C = P.C, p = v.p || 0, tn = v.turn || 0, w = Math.cos(tn * Math.PI), j = v.jolt ? S(t * 50) * 6 * v.jolt : 0; P.light('200,210 330,420 330,640 200,700 70,640 70,420', 0.12, C.t('gold', 0.5));
+  P.at(200 + (v.grab ? S(t * 30) * 0.8 : 0), 556 + p * 150, 1, -0.02, () => { P.dark(poly(-78, -170, 92, -174, 96, 48, -76, 52), 0.4); P.shape(poly(-86, -178, 86, -181, 88, 40, -85, 43), 'white', { ink: 4, shade: 6 }); P.letters('WHEN IT BEGS:', 0, -140, 27, 'ink', { weight: 900 }); P.letters('HANDS OFF!', 0, -100, 39, 'red', { weight: 900 }); P.letters('then count', 0, -66, 28, 'ink'); P.letters('to TEN', 0, -24, 46, 'red', { weight: 900 }); P.stroke('-46,16 0,20 48,14', 4, 'ink'); });
+  P.at(200 + j, 582, [Math.max(0.12, Math.abs(w)), 1 - 0.04 * (v.warn || 0) * Math.abs(S(t * 14))], (v.warn || 0) * S(t * 9) * 0.03, () => mo(P, 0, 0, 1.86, { t, back: w > 0, want: v.stare ? 0.7 : 0.1, armL: 0.2, armR: 0.2, look: v.jolt ? [0, 9] : [S(t * 1.6) * 8, 4], hands: true })); if (v.warn) for (const [x, y] of [[74, 330], [326, 322]]) P.letters('!', x, y, 74, 'red', { edge: 10, weight: 900 });
+  if (p < 0.04 && !v.stare) { const q = Math.pow(Math.max(0, S(t * 1.8)), 6) * 4; P.stroke([176, 606 + q, 200, 616 + q, 224, 606 + q], 4, C.t('cream', -0.3)); }
+}
+// A garden, seen through a hole in the feed's nice clean wall.
+function garden(P, t, o = {}) {
+  const C = P.C; P.fill(C.t('sage', 0.35)); P.oval(330, 210, 40, 40, 'gold', { ink: 0 }); cloud(P, 120, 190, 0.8); P.flat('-10,470 100,440 240,452 410,430 410,900 -10,900', C.t('teal', 0.25)); P.stroke('-10,470 100,440 240,452 410,430', 3.4); for (let i = 0; i < 9; i++) { const x = 20 + i * 46; P.shape(poly(x - 13, 404, x, 390, x + 13, 404, x + 13, 480, x - 13, 480), 'cream', { ink: 3, shade: 4 }); } P.stroke('-10,430 410,426', 5, 'cream', { flat: true });
+}
+
 export default {
   room: {
     bg(P, o) { yourRoom(P, o); },
@@ -40,7 +52,7 @@ export default {
   'your-room': {
     bg(P, o) { yourRoom(P, { time: 'late', left: 1, hoodie: false, odd: o.odd, fair: o.fair }); },
     live(P, t, v, o) {
-      const C = P.C, wk = v.wake || 0; P.clip(poly(34, 160, 166, 160, 166, 346, 34, 346), () => rain(P, t, { n: 24, box: [30, 156, 140, 190], len: 18, speed: 1.6, a: 0.7 }));
+      if (o.creep) return guard(P, t, v); const C = P.C, wk = v.wake || 0; P.clip(poly(34, 160, 166, 160, 166, 346, 34, 346), () => rain(P, t, { n: 24, box: [30, 156, 140, 190], len: 18, speed: 1.6, a: 0.7 }));
       const f = 0.8 + 0.2 * S(t * 2.4); P.flat('60,660 90,400 200,300 310,400 340,660', C.t('gold', 0.4), 0.15 * f); // glow of the phone on the wall
       const see = hid(o, wk); if (o.odd === 'window') P.clip(poly(96, 302, 114, 302, 114, 318, 96, 318), () => { P.flat(poly(94, 300, 116, 300, 116, 320, 94, 320), 'gold'); shadow(P, 105, 332, 0.078, { t, solid: 1, multiply: false, wave: 0.75 + 0.25 * S(t * 2) }); });
       if (o.odd === 'headlights') { const u = ((t * 0.125 + 0.12) % 1) * 4.6; if (u < 1) { const x = lerp(-120, 520, u), q = poly(x - 62, -10, x + 54, -10, x + 84, 556, x - 50, 558); P.flat(q, C.t('gold', 0.5), 0.2); P.clip(q, () => shadow(P, 300, 560, 1.02, { t, solid: 0.85, still: true, multiply: false, color: C.t('navy', -0.55) })); } }
@@ -51,7 +63,7 @@ export default {
     reveal(P, t, k, v, o, St) {
       const C = P.C, col = '#121019', z = ease(seg(k, 0.06, 0.34)), off = ease(seg(k, 0.74, 0.88)); St.pic(P, 'bg'); P.wash('ink', 0.45 * z); if (z < 0.5) you(P, 196, 640, t); shadow(P, lerp(300, 200, z), lerp(560, 1196, z), lerp(1.06, 2.5, z), { t, wake: 1, solid: 0.96, multiply: false, color: col }); P.g.save(); P.g.globalAlpha *= 1 - z; St.pic(P, 'fg'); P.g.restore();
       const G = v.grip || [200, 480], p = seg(k, 0.36, 0.42); if (p > 0) { const palm = (x, y, sd, press, w) => { const s = lerp(1.78, 1.2, press), c = C.t('navy', -0.28), O = { ink: 3, line: C.t('sage', -0.25), shade: 0 }; P.at(x, y, [sd * s, s], 0.04 * sd, () => { P.limb([-52, 440, -16, 150, 0, 44], [64, 42, 36], c, O); P.shape('-28,46 -32,8 -20,-12 14,-14 30,6 26,44 0,58', c, O); for (const [a, b, X, Y] of [[-19, 4, -36, -62], [-6, 0, -11, -86], [9, 0, 15, -84], [22, 6, 41, -62]]) P.limb([a, b, (a + X) / 2, (b + Y) / 2 + 2, X, Y], [15, 12, 13], c, O); P.limb([-22, 34, -50, 10, -60, -10], [16, 12, 12], c, O); P.oval(-1, 22, 25, 27, c, { ink: 0 }); if (press > 0.4) { P.g.save(); P.g.globalAlpha *= (press - 0.4) * 1.1; P.oval(0, 24, 22, 24, 'sage', { ink: 0 }); for (const [a, b] of [[-36, -60], [-11, -84], [15, -82], [41, -60], [-59, -8]]) P.oval(a, b, 6, 7, 'sage', { ink: 0 }); P.g.restore(); } }); const q = seg(k, 0.88, 0.97); if (q > 0) P.letters(w, x - sd * 1, y + 52, w === 'OFF' ? 46 : 36, 'cream', { write: q, tilt: 0.04 * sd }); }; const pr = p * (1 - off); palm(lerp(G[0], 302, off), lerp(G[1], 566, off), 1, pr, P.flip < 0 ? 'HANDS' : 'OFF'); if (off > 0) palm(98, 566 + (1 - off) * 330, -1, 0, P.flip < 0 ? 'OFF' : 'HANDS'); if (off > 0.05 && off < 1) P.pen(P.line([G[0] - 40, G[1], G[0], G[1] - 50, G[0] + 40, G[1], G[0], G[1] + 50], true), 3 * (1 - off), C.sage); }
-      P.letters('IT\'S ME.', 200, 164, 58, 'cream', { write: seg(k, 0.44, 0.54), edge: 7 }); P.letters('IT\'S YOU.', 200, 226, 58, 'gold', { write: seg(k, 0.58, 0.7), edge: 7 });
+      P.letters(v.word || 'COUNT\nTO TEN.', 200, 176, 104, 'cream', { write: seg(k, 0.44, 0.7), edge: 15, weight: 900, lead: 0.88 });
     },
   },
   'soup-window': {
@@ -77,11 +89,18 @@ export default {
   'mo-selfie': {
     bg(P, o) { const C = P.C, c = o.color || 'pink'; P.fill(C.t(c, 0.18)); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; if (i % 2) P.flat([[200, 420, true], [200 + Math.cos(a) * 700, 420 + S(a) * 700, true], [200 + Math.cos(a + 0.314) * 700, 420 + S(a + 0.314) * 700, true]], C.t(c, 0.38)); } const flag = () => { P.shape(poly(0, 0, 320, -8, 322, 78, -2, 86), 'cream', { shade: 5, ink: 4 }); P.letters(o.banner || 'HI FRIEND!!!', 160, 56, 54, 'red', { weight: 900 }); }; P.stroke([40, 118, -10, 40], 3); if (o.tear) { P.stroke('410,34 392,60 398,88 384,104 390,122', 3); P.at(40, 118, 1, 0.2, flag); } else { P.stroke([360, 110, 410, 40], 3); P.at(40, 118, 1, 0, flag); } for (let i = 0; i < 26; i++) { const x = rnd(i) * 400, y = 220 + rnd(i * 2) * 420; P.at(x, y, 1, i, () => P.flat(poly(-6, -3, 6, -3, 6, 3, -6, 3), ['red', 'gold', 'teal', 'cream'][i % 4])); } P.flat(poly(-10, 640, 410, 632, 410, 900, -10, 900), C.t(c, -0.12)); P.stroke('-10,640 410,632', 4); P.dark('70,700 200,672 330,700 200,728', 0.3); if (o.tear) { P.dark(poly(...TEAR.map(([x, y]) => [x - 9, y + 11]).flat(), 420, 640, 420, 260), 0.25); P.shape([...TEAR.map(([x, y], n) => [x - 7 - rnd(n) * 5, y, true]), [420, 640, true], [420, 204, true]], 'white', { ink: 3.4 }); P.shape([...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 204, true]], 'ink', { ink: 0 }); P.shape([[334, 560, true], [300, 548, true], [286, 580, true], [306, 604, true], [330, 596, true]], 'white', { ink: 3, shade: 4 }); } },
     live(P, t, v, o) {
+      if (o.tear === 1) { const C = P.C; P.clip([...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 204, true]], () => { garden(P, t); P.at(384, 560, 1, 0, () => nana(P, 0, 0, 0.62, { t, mood: 'smile', armsFront: () => { P.limb([-52, 40, -84, 10, -76, -40 + S(t * 6) * 8], [30, 26, 22], 'teal', { ink: 3, shade: 5 }); hand(P, -76, -54 + S(t * 6) * 8, -1.6, C.skinN, 'open', 1.1); } })); }); }
       if (!o.tear) return mo(P, 200, 706, o.big || 1.95, { t, mood: o.mood || 'happy', want: o.want || 0, armL: 0.75, armR: 1, hands: true, look: [S(t * 0.9) * 3, 0], tilt: S(t * 1.7) * 0.04 });
-      const C = P.C, u = t % 5, glance = u > 3.2 && u < 4.3; P.clip([...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 204, true]], () => shadow(P, 372, 716, 0.92, { t, wake: 1, solid: 0.95, multiply: false, color: C.t('navy', -0.05), up: 0, wave: glance ? 0 : 1 }));
+      const C = P.C, u = t % 5, glance = u > 3.2 && u < 4.3; if (o.tear !== 1) P.clip([...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 204, true]], () => shadow(P, 372, 716, 0.92, { t, wake: 1, solid: 0.95, multiply: false, color: C.t('navy', -0.05), up: 0, wave: glance ? 0 : 1 }));
       mo(P, 158, 700, 1.62, { t, mood: glance ? 'sad' : 'happy', want: 0.25, bald: 0.3, armL: 0.75, armR: glance ? 0.1 : 1, hands: true, look: glance ? [6, -2] : [S(t * 0.9) * 2, 0], tilt: S(t * 1.7) * 0.03 });
     },
     fg(P, o) {},
+    // (the torn one) The rest of the wall comes down too.
+    reveal(P, t, k, v, o, St) {
+      const C = P.C, op = ease(seg(k, 0.06, 0.46)), g = P.g; garden(P, t); const who = [[78, 640, () => pell(P, 0, 0, 0.72, { t, mood: 'proud' })], [322, 630, () => dez(P, 0, 0, 0.72, { t, mood: 'grin' })], [200, 690, () => nana(P, 0, 0, 0.98, { t, mood: 'smile' })]]; who.forEach(([x, y, f], i) => P.at(x, y + (1 - pop(seg(k, 0.3 + i * 0.07, 0.46 + i * 0.07))) * 300 - Math.abs(S(t * 3 + i)) * 7, 1, 0, f));
+      if (op < 1) { const X = lerp(0, -470, op); g.save(); g.translate(X, 0); g.rotate(-op * 0.12); P.clip([[-20, -20, true], [440, -20, true], [420, 204, true], ...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 920, true], [-20, 920, true]], () => St.pic(P, 'bg')); mo(P, 158, 700, 1.62, { t, mood: 'sad', bald: 0.3, armL: 1, armR: 1, hands: true, look: [8, 0] }); g.restore(); }
+      const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'THEY\nGOT OUT!', 200, 172, 108, 'cream', { write: w, edge: 15, weight: 900, lead: 0.88 });
+    },
   },
   // The last post. It has you in its arms.
   'mo-last': {

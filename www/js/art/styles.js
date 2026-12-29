@@ -2,11 +2,40 @@
 // way. (Level 1's reveals are drawn by the posts themselves.)
 // art.at = [x, y, size] where the shadow was standing. v.word = the word.
 import { lerp, rnd, seg, ease, out, back, clamp01, poly, W, H, TAU, sketch } from './ink.js';
-import { shadow } from './cast.js';
+import { shadow, mo, pell, nana, dez, soup } from './cast.js';
+import { cloud } from './props.js';
+import { phoneBack } from './scenes/found.js';
 const S = Math.sin, DARK = '#15131f';
 const word = (P, v, k, y, size, o = {}) => { const L = (v.word || '').split('\n'); P.letters(v.word || '', 200, y - (L.length - 1) * size * 0.42, size, o.color || 'cream', Object.assign({ write: k, edge: 9, lead: 0.92, weight: 900 }, o)); };
 
+const leaf = (P, x, y, s, a, [d, n, m], head, col, foot) => P.at(x, y, s, a, () => { const C = P.C; P.dark(poly(-78, -96, 92, -100, 96, 118, -74, 122), 0.34); for (const k of [2, 1]) P.shape(poly(-84 + k * 3, -100 + k * 5, 84 + k * 3, -102 + k * 5, 84 + k * 3, 108 + k * 5, -84 + k * 3, 110 + k * 5), C.t('cream', -0.08 * k), { ink: 3 }); P.shape(poly(-84, -104, 84, -106, 85, 106, -84, 108), 'white', { ink: 4.4 }); P.shape(poly(-84, -104, 84, -106, 84, -54, -84, -52), col, { ink: 3.6 }); P.letters(d, 0, -68, 40, 'cream', { neat: true }); P.letters(n, 0, 58, 122, 'ink', { weight: 900, neat: true }); P.letters(m, 0, 92, 32, C.t(col, -0.05), { neat: true }); for (const i of [-1, 1]) P.limb([i * 44, -122, i * 44, -92], [8, 8], 'stone', { ink: 2.6 }); P.letters(head, 0, -136, 38, 'cream', { edge: 9, weight: 900 }); if (foot) P.letters(foot, 0, 146, 32, 'gold', { edge: 8, weight: 900 }); });
+
 export const styles = {
+  // Two calendars. They don't agree. (v.today, v.then: 'WED 6 JAN', and so on)
+  dates: {
+    draw(P, t, k, v, o, St) {
+      const C = P.C, T = (v.today || 'WED 6 JAN').split(' '), N = (v.then || 'WED 13 JAN').split(' '), z = ease(seg(k, 0, 0.16)); St.whole(P, t, {}); P.wash('ink', 0.62 * z); leaf(P, lerp(-140, 106, back(seg(k, 0.04, 0.2))), 380, 1, -0.05, T, 'TODAY', 'teal'); if (k < 0.3) return; const n = 7, q = seg(k, 0.32, 0.66), i = Math.min(n, Math.floor(q * (n + 1))), f = (q * (n + 1)) % 1;
+      const day = j => { const D = new Date(2000, 0, 1); return [N[0], String(((+T[1] + j - 1) % 31) + 1), T[2]]; }; leaf(P, lerp(560, 294, back(seg(k, 0.26, 0.38))), 392, 1, 0.05, i >= n ? N : [['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][(['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].indexOf(T[0]) + i) % 7], day(i)[1], N[2]], 'THIS POST', 'red', k > 0.66 ? '7 DAYS AWAY!' : '');
+      if (i < n && q > 0) P.at(294 + f * 90, 392 + f * f * 420, 1, f * 2, () => P.shape(poly(-84, -104, 84, -106, 85, 106, -84, 108), 'white', { ink: 4 })); const w = seg(k, 0.68, 0.92); if (w > 0) P.letters(v.word || 'IT HASN’T\nHAPPENED YET', 200, 146, 68, 'cream', { write: w, edge: 12, weight: 900, lead: 0.9 });
+    },
+  },
+  // Caught, with a boxful of other people's names.
+  busted: {
+    draw(P, t, k, v, o, St) {
+      const C = P.C, z = ease(seg(k, 0.04, 0.3)), tear = seg(k, 0.04, 0.3); P.fill(C.t('navy', 0.04)); P.light('200,-20! 400,700! 0,700!', 0.14, C.t('gold', 0.6)); P.flat(poly(-10, 660, 410, 656, 410, 900, -10, 900), C.t('brown', -0.2)); P.at(200, 640, 1, 0, () => mo(P, 0, 0, 1.7, { t, mood: k > 0.5 ? 'sad' : 'happy', look: k > 0.5 ? [S(t * 2) * 8, 5] : [0, 6], armL: k > 0.44 ? 1 : 0.1, armR: k > 0.44 ? 1 : 0.1, hands: true, eyes: 1 }));
+      P.shape(poly(30, 636, 370, 630, 384, 700, 16, 706), 'wood', { ink: 4.6, shade: [0, 8] }); P.shape(poly(16, 700, 384, 696, 384, 900, 16, 900), C.t('wood', -0.18), { ink: 4 }); const masks = [['pell', 78, 610, -0.2], ['nana', 322, 606, 0.16], ['dez', 200, 664, 0.04]]; masks.forEach(([w, x, y, a], i) => P.at(x, y, 0.5, a + S(t * 2 + i) * 0.03, () => { P.limb([0, 40, 0, 150], [16, 16], C.t('gold', 0.3), { ink: 4 }); (w === 'pell' ? pell : w === 'nana' ? nana : dez)(P, 0, w === 'pell' ? 110 : 70, 0.9, { t: 1, eyes: 1, body: false }); }));
+      for (let i = 0; i < 5; i++) { const q = back(seg(k, 0.3 + i * 0.05, 0.42 + i * 0.05)); if (q > 0) P.at([70, 206, 334, 84, 322][i], [300, 262, 310, 408, 420][i], 0.62 * q, [-0.1, 0.05, 0.12, -0.07, 0.08][i], () => { P.shape('-88,-30 -78,-40 78,-42 88,-30 88,28 78,38 -40,38 -58,60 -62,38 -78,38 -88,28', 'cream', { ink: 5, shade: 5 }); P.letters(['great post!!', 'keep going!!', 'so good!!', 'next one!!', 'don’t stop!!'][i], 0, 12, 34, 'ink', { weight: 900 }); }); }
+      if (tear < 1) P.at(0, -900 * z * z, 1, 0, () => St.whole(P, t, {})); const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'THE FEED\nWROTE THEM!', 200, 150, 76, 'cream', { write: w, edge: 13, weight: 900, lead: 0.9 });
+    },
+  },
+  // Three phones, face down. Three people, outside.
+  putdown: {
+    draw(P, t, k, v, o, St) {
+      const C = P.C; if (k < 0.12) { St.whole(P, t, {}); P.wash('white', seg(k, 0.02, 0.12)); return; } P.fill(C.t('sage', 0.4)); P.oval(330, 290, 46, 46, 'gold', { ink: 0 }); cloud(P, 90, 300, 0.8); P.flat('-10,500 120,470 280,486 410,460 410,900 -10,900', C.t('teal', 0.25)); P.stroke('-10,500 120,470 280,486 410,460', 3.6);
+      [[72, 590, 0.62, pell, { mood: 'proud' }], [200, 596, 0.72, nana, { mood: 'smile' }], [330, 590, 0.66, dez, { mood: 'grin' }]].forEach(([x, y, s, f, p], i) => P.at(x, y - Math.abs(S(t * 3 + i)) * 9 + (1 - back(seg(k, 0.14 + i * 0.08, 0.28 + i * 0.08))) * 320, 1, 0, () => f(P, 0, 0, s, Object.assign({ t: t + i }, p)))); P.shape(poly(-10, 660, 410, 654, 410, 690, -10, 696), 'wood', { ink: 4, shade: [0, 6] }); P.flat(poly(-10, 696, 410, 690, 410, 900, -10, 900), C.t('wood', -0.18));
+      for (let i = 0; i < 3; i++) { const q = seg(k, 0.36 + i * 0.08, 0.44 + i * 0.08); if (q > 0) P.at(72 + i * 128, lerp(300, 664, q * q), [1, 0.5], (i - 1) * 0.16, () => phoneBack(P, 0, 0, 0.56, 1.5, { lemon: false })); } const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'PUT IT\nDOWN.', 200, 160, 108, 'cream', { write: w, edge: 15, weight: 900, lead: 0.88 });
+    },
+  },
   // It peels itself off the wall and walks up to you.
   stepout: {
     draw(P, t, k, v, o, St) {

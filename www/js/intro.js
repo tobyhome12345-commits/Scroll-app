@@ -11,13 +11,13 @@ const el = (tag, cls = '', text = '') => { const e = document.createElement(tag)
 // Each step: what Juno says (one bubble at a time), then what you do about it.
 //   do: tap [x, y, r] | drag {from, to} | clap (two taps in time) | none
 const STEPS = [
-  { id: 'chip', say: ['Oi, Lemon! Last chip. It’s yours.'], tip: 'Tap the chip', tap: [252, 470, 60], after: ['You always pull that face.'] },
-  { id: 'gull', say: ['Don’t move. There’s a GULL.', 'Is it looking at me? GET IT AWAY!'], tip: 'Tap the gull to shoo it', tap: [92, 330, 84], times: 2, after: ['I’m not scared. I just HATE them.'] },
+  { id: 'chip', say: ['Oi, Lemon! Last chip. It’s yours.'], tip: 'Tap the chip', tap: [262, 484, 66], after: ['You always pull that face.'] },
+  { id: 'gull', say: ['Don’t move. There’s a GULL.', 'Is it looking at me? GET IT AWAY!'], tip: 'Tap the gull to shoo it', tap: [62, 306, 84], times: 2, after: ['I’m not scared. I just HATE them.'] },
   { id: 'string', say: ['Ha! Your hoodie string’s gone all long.', 'Leave it. It suits you.'], after: [] },
-  { id: 'sticker', say: ['Here. A lemon for a Lemon.'], tip: 'Drag the sticker on to your phone', drag: { from: [262, 480], to: [132, 640] }, after: ['Now nobody can nick it.'] },
-  { id: 'shake', say: ['Handshake! HIGH…'], tip: 'Tap her hand', clap: [['high', [250, 330]], ['low', [250, 560]]], after: ['Too slow! I ALWAYS get you.'] },
+  { id: 'sticker', say: ['Here. A lemon for a Lemon.'], tip: 'Drag the sticker on to your phone', drag: { from: [264, 490], to: [140, 662] }, after: ['Now nobody can nick it.'] },
+  { id: 'shake', say: ['Handshake! HIGH…'], tip: 'Tap her hand', clap: [['high', [326, 342]], ['low', [292, 588]]], after: ['Too slow! I ALWAYS get you.'] },
   { id: 'bye', say: ['Got to go! Same time next {day}?', 'Bye!', '…Bye again!'], after: [] },
-  { id: 'phone', say: [], me: ['Bzzz. Bzzz.', 'Somebody’s left their phone on the bench.'], tip: 'Pick it up', tap: [214, 610, 96], after: [] },
+  { id: 'phone', say: [], me: ['Bzzz. Bzzz.', 'Somebody’s left their phone on the bench.'], tip: 'Pick it up', tap: [214, 600, 110], after: [] },
 ];
 
 export class Intro {

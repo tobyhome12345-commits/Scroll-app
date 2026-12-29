@@ -1,0 +1,96 @@
+// Where the feed keeps things, how it looks for you, and a handshake it wasn't
+// supposed to see.
+import { lerp, rnd, seg, ease, out, back, clamp01, poly, TAU } from '../ink.js';
+import { hand, shadow, mo, eye } from '../cast.js';
+import { sign, phone } from '../props.js';
+import { phoneBack } from './found.js';
+const S = Math.sin, DARK = '#15131f';
+
+const wall = (P, c, d) => { const C = P.C; P.fill(c); for (let i = 0; i < 9; i++) P.flat(poly(i * 50 - 10, 0, i * 50 + 14, 0, i * 50 + 14, 700, i * 50 - 10, 700), d, 0.6); };
+// A snapshot with somebody in it who the feed would rather wasn't.
+const snap = (P, i, t, s = 1) => { const C = P.C, bg = [C.t('sage', 0.2), C.t('pink', 0.2), 'gold', C.t('teal', 0.3), C.t('red', 0.3), C.t('gold', 0.4)][i % 6]; P.at(0, 0, s, 0, () => { P.dark(poly(-58, -66, 68, -68, 70, 84, -56, 86), 0.3); P.shape(poly(-62, -72, 62, -73, 63, 76, -61, 77), 'white', { ink: 3.4, shade: 4 }); const d = poly(-52, -62, 52, -63, 52, 46, -52, 47); P.shape(d, bg, { ink: 2.6 }); P.clip(d, () => { P.flat(poly(-60, 22, 60, 20, 60, 60, -60, 60), C.t('brown', 0.3)); shadow(P, (i % 3 - 1) * 14, 58, 0.31, { t: t + i, wake: 1, wave: i % 2 ? 1 : 0, solid: 0.92, multiply: false, color: DARK }); }); P.letters(['LOOK UP', 'STOP', 'IT’S ME', 'PSST', 'HI', 'WAIT'][i % 6], 0, 68, 19, 'ink'); }); };
+
+export default {
+  // Under the stairs of the feed. v.lift: somebody rattling the doors.
+  'mo-cupboard': {
+    bg(P, o) {
+      const C = P.C; wall(P, C.t('gold', 0.12), C.t('gold', -0.04)); P.flat(poly(-10, 690, 410, 686, 410, 900, -10, 900), C.t('red', -0.1)); P.shape(poly(-10, 676, 410, 672, 410, 694, -10, 698), 'cream', { ink: 3.6, shade: [0, 6] }); P.dark(poly(56, 220, 372, 214, 380, 700, 60, 706), 0.36);
+      P.shape(poly(40, 190, 360, 184, 362, 684, 38, 690), 'teal', { ink: 5, shade: 9 }); P.shape(poly(28, 170, 372, 164, 372, 196, 28, 202), C.t('teal', 0.12), { ink: 4.4, shade: [0, 6] }); P.flat(poly(60, 214, 340, 210, 342, 666, 58, 670), 'ink');
+    },
+    live(P, t, v, o) { doors(P, t, 0, Math.pow(Math.max(0, S(t * 2.1)), 8)); const C = P.C; P.at(334, 150, 0.52, 0, () => mo(P, 0, 6, 1, { t, look: [-5, 5], armL: 0.2, armR: 0.2 })); },
+    fg() {},
+    reveal(P, t, k, v, o, St) {
+      const C = P.C, op = back(seg(k, 0.16, 0.34)), jig = k < 0.16 ? S(t * 55) * 5 : 0; St.pic(P, 'bg'); P.light('60,214! 340,210! 420,700! -20,700!', 0.1 * op, 'white');
+      if (op > 0) { P.clip(poly(58, 208, 342, 208, 344, 672, 56, 672), () => { shadow(P, 200, 760, 1.42, { t, wake: seg(k, 0.4, 0.5), solid: 1, multiply: false, color: C.t('navy', -0.2), up: 0 }); }); }
+      P.at(jig, 0, 1, 0, () => doors(P, t, op, 0)); const n = 9; for (let i = 0; i < n; i++) { const q = seg(k, 0.2 + i * 0.03, 0.44 + i * 0.03); if (q <= 0) continue; const x0 = 200, x1 = [74, 328, 200, 60, 346, 140, 268, 96, 312][i], y1 = [650, 660, 716, 762, 772, 800, 806, 730, 726][i], y = lerp(420, y1, q * q) - S(q * Math.PI) * 170; P.at(lerp(x0, x1, q), y, 1, (1 - q) * 5 + (rnd(i) - 0.5) * 0.7, () => snap(P, i, t, 0.8)); }
+      const w = seg(k, 0.62, 0.9); if (w > 0) P.letters(v.word || 'IT HIDES\nME.', 200, 172, 96, 'cream', { write: w, edge: 14, weight: 900, lead: 0.88 });
+    },
+  },
+  // It's looking for you. It can't see very well.
+  'mo-eye': {
+    bg(P, o) { const C = P.C; P.fill(C.t('gold', -0.04)); for (let i = 0; i < 60; i++) { const x = rnd(i) * 420 - 10, y = rnd(i * 2.3) * 900, a = Math.atan2(y - 380, x - 200), l = 40 + rnd(i * 5) * 60; P.stroke([x, y, x + Math.cos(a + 0.1) * l * 0.5, y + S(a + 0.1) * l * 0.5, x + Math.cos(a) * l, y + S(a) * l], 5, C.t('gold', -0.28)); } P.flat('-40,560 200,520 440,560 440,940 -40,940', C.t('cream', -0.02)); P.brush('-40,560 200,520 440,560 440,940 -40,940', C.t('gold', 0.3), { n: 20, len: 60, w: 7, alpha: 0.6, a: 1.4, box: [0, 560, 400, 300] }); },
+    live(P, t, v, o) {
+      const C = P.C, near = v.near === undefined ? 0.5 : v.near, z = 0.72 + near * 0.55, L = v.eye || [S(t) * 12, 0], c = v.caught, lost = v.lost && !c, lid = c ? 0 : 0.18 + (lost ? 0.16 * (v.k || 0) : 0) + (t % 3.6 < 0.13 ? 1 : 0);
+      P.at(200, 380, z, 0, () => { for (const sd of [-1, 1]) one(P, sd * 118, 0, t, { L, lid, c, squint: lost }); P.shape('-30,120 30,120 0,156', 'red', { ink: 5, shade: 4 });
+        if (c) { P.shape('-120,196 0,176 120,196 90,300 0,326 -90,300', 'ink', { ink: 5 }); for (let i = 0; i < 7; i++) P.shape(poly(-104 + i * 30, 190, -76 + i * 30, 190, -90 + i * 30, 224), 'white', { ink: 2.4 }); P.flat('-50,300 0,270 50,300 0,320', 'red'); } else { const w = lost ? 1 - (v.k || 0) : 1; P.stroke([-54, 214, 0, 214 + 26 * (w - 0.45), 54, 214], 9); } });
+      // Patting about on the glass
+      if (lost) for (const sd of [-1, 1]) { const u = t * 1.7 + (sd > 0 ? 1.6 : 0), dn = Math.max(0, S(u * 2.2)), x = 200 + sd * (118 + S(u * 0.7) * 40), y = 640 + S(u * 0.9 + sd) * 46 - (1 - dn) * 34; paw(P, x, y, sd, 1 + dn * 0.12); }
+    },
+    fg() {},
+    // Gives up and sits down.
+    reveal(P, t, k, v, o, St) {
+      const C = P.C, z = ease(seg(k, 0.06, 0.4)); wall(P, C.t('navy', 0.06), C.t('navy', 0)); P.flat(poly(-10, 620, 410, 616, 410, 900, -10, 900), C.t('navy', -0.25)); P.light('200,90 330,330 360,640 200,700 40,640 70,330', 0.14, C.t('gold', 0.5));
+      P.at(200, lerp(860, 636, z), 1, 0, () => { mo(P, 0, 0, lerp(3.4, 1.55, z), { t, mood: k > 0.4 ? 'sad' : 'happy', look: [S(t * 1.6) * 7, 2], armL: 0, armR: 0, hands: true, eyes: k > 0.5 && S(t * 1.1) > 0.7 ? 0 : 1 }); });
+      const p = ease(seg(k, 0.44, 0.6)); if (p > 0) for (const [x, on] of [[106, 1], [294, 0]]) P.at(x, 738 + (1 - p) * 200, 1, on ? -0.05 : 0.05, () => { phone(P, 0, 0, 1.25, { screen: on ? C.t('red', 0.2) : C.t('navy', 0.25), draw: () => mo(P, 0, 34, 0.24, { t, want: on ? 0.8 : 0, mood: on ? 'happy' : 'sad', armL: on, armR: on }) }); if (on) { hand(P, 34, 40, -2.3, C.skinP, 'point', 1.5); } });
+      const w = seg(k, 0.62, 0.9); if (w > 0) P.letters(v.word || 'NO TOUCH?\nIT’S LOST.', 200, 184, 78, 'cream', { write: w, edge: 13, weight: 900, lead: 0.9 });
+    },
+  },
+  // Dark, except when it isn't.
+  'shake-dark': {
+    bg(P, o) { const C = P.C; P.fill(C.t('navy', -0.34)); P.brush(null, C.t('navy', -0.16), { n: 22, len: 240, w: 34, alpha: 0.5, a: 1.4, seed: 4 }); P.flat(poly(-10, 700, 410, 694, 410, 900, -10, 900), C.t('navy', -0.52)); for (let i = 0; i < 6; i++) P.stroke([-10, 720 + i * 32, 410, 714 + i * 32], 2, C.t('navy', -0.2), { flat: true }); P.shape(poly(250, 60, 392, 54, 396, 240, 252, 250), C.t('navy', -0.5), { ink: 4, line: C.t('navy', 0.1) }); P.letters('NOTHING\nIN HERE', 324, 142, 30, C.t('gold', -0.35), { weight: 900 }); },
+    live(P, t, v, o) {
+      const C = P.C, k = v.k || 0, st = v.step, L = v.torch || 0, hit = v.p === 'clap', no = v.p === 'no', ln = { ink: 3, line: C.t('sage', -0.1) }, br = S(t * 1.6) * 3, X = 168, shy = v.p === 'light' || v.p === 'lit' || v.p === 'dark';
+      // Its hood strings, one long, one short. You'll see those again.
+      P.at(X, 560 + br + (shy ? 34 : 0), 1, 0, () => { P.g.save(); P.g.globalAlpha *= shy ? 0.62 : 1; P.shape([-118, 420, -110, 160, -84, 70, 84, 70, 112, 170, 124, 420], C.t('navy', -0.6), ln); you(P, 0, 0, 1.45, t, { dark: 1, noArm: 1 }); P.limb([112, 30, 150, 170, 142, 300], [66, 52, 42], C.t('navy', -0.6), ln); P.g.restore(); });
+      const at = { high: [214, 300], low: [214, 580], slow: [214, 330], palm: [200, 430] }[st]; if (at && k > 0) { const x = lerp(70, at[0], k), y = lerp(620, at[1], k), pull = v.p === 'back' ? 1 : 0; P.limb([54, 560, 60, (560 + y) / 2 + 40, x - 14, y + (y < 500 ? 40 : 6)], [70, 56, 44], C.t('navy', -0.5), ln); const flat = st === 'low'; P.at(x, y, 1, 0, () => hand(P, 0, 0, flat ? -0.15 : -1.45 + (st === 'slow' ? 0.2 : 0), C.t('sage', -0.42), 'open', 2.4, { extra: true })); if (hit) burst(P, at, v.s / 0.36, C); }
+      if (st === 'palm' && k > 0) { const q = v.palm || 0; for (let i = 0; i < 16; i++) if (i / 16 < q) { const a = i / 16 * TAU - TAU / 4, r = 118 + 6 * S(t * 8 + i); P.stroke([200 + Math.cos(a) * r, 420 + S(a) * r, 200 + Math.cos(a) * (r + 26), 420 + S(a) * (r + 26)], 8, 'gold', { flat: true }); } }
+      if (v.me && !L) { const [x, y] = v.me; P.limb([420, 1000, 380, (y + 1000) / 2, x + 34, y + 60], [90, 72, 56], C.t('navy', 0.16), { ink: 4, shade: 9 }); hand(P, x + 20, y + 34, -1.85, C.skinP, 'open', 2); }
+      // Somebody's coming with a torch.
+      if (L > 0.02) { const sw = v.p === 'dark' ? 0 : S(v.s * 2.6) * 60; P.flat(poly(392, 120, 392, 170, lerp(392, -60, L), 760 + sw, lerp(392, -60, L), 200 + sw), C.t('gold', 0.6), 0.2 + 0.4 * L); if (L > 0.5) { P.wash('gold', 0.12 * L); } P.at(388 - L * 12, 210, 1, 0, () => { mo(P, 0, 0, 0.92, { t, look: [-9, 3], want: v.p === 'lit' ? 0.9 : 0.1, armL: v.p === 'lit' ? 1 : 0.3, armR: 0 }); P.at(-52, -52, 1, 0.3, () => { P.shape(poly(-34, -14, 24, -9, 24, 9, -34, 14), 'red', { ink: 3 }); P.shape(poly(-46, -20, -32, -15, -32, 15, -46, 20), 'cream', { ink: 3 }); }); }); }
+      if (no) P.letters('?', 214, 330, 90, 'cream', { edge: 10 });
+    },
+    fg() {},
+    // The light goes on. It's wearing your hoodie. It's you.
+    reveal(P, t, k, v, o, St) {
+      const C = P.C, on = seg(k, 0.12, 0.2), day = ease(seg(k, 0.4, 0.7)); if (on < 1 && k < 0.12) { St.pic(P, 'bg'); shadow(P, 158, 860, 1.6, { t, wake: 1, solid: 1, multiply: false, color: C.t('navy', -0.62), still: true }); return; }
+      P.fill(C.t('pink', 0.2)); P.flat(poly(-10, -10, 200, -10, 200, 900, -10, 900), C.t('navy', -0.3)); you(P, 100, 620, 1, t, { dark: 1, up: seg(k, 0.26, 0.34) }); you(P, 300, 620, 1, t, { up: seg(k, 0.26, 0.34) }); P.shape(poly(194, -20, 206, -20, 204, 900, 196, 900), 'cream', { ink: 3.4 });
+      P.letters('NEXT WEEK', 100, 380, 33, 'cream', { write: seg(k, 0.38, 0.48), edge: 8 }); P.letters('TODAY', 300, 380, 33, 'cream', { write: seg(k, 0.44, 0.52), edge: 8 });
+      if (k < 0.3) P.light('0,0! 400,0! 400,900! 0,900!', 0.9 * (1 - seg(k, 0.12, 0.3)), 'white'); const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'IT’S ME.', 200, 180, 118, 'cream', { write: w, edge: 16, weight: 900 });
+    },
+  },
+};
+function doors(P, t, open, rattle) {
+  const C = P.C; for (const sd of [-1, 1]) { const w = lerp(140, -34, open), x0 = 200 + sd * 141, x1 = x0 - sd * w, j = sd * rattle * S(t * 50) * 3, y = open * 16 * (w < 0 ? -1 : 1); P.shape(poly(x0, 210, x1 + j, 209 - y, x1 + j, 670 + y, x0, 668), C.t('teal', open > 0.6 ? -0.2 : 0.2), { ink: 4.2, shade: [sd * 5, 6] }); if (w > 60) { for (const q of [0, 1]) P.shape(poly(x0 - sd * 20, 236 + q * 220, x1 + sd * 22 + j, 235 + q * 220, x1 + sd * 22 + j, 424 + q * 216, x0 - sd * 20, 425 + q * 216), C.t('teal', 0.3), { ink: 2.8, shade: [0, 5] }); } }
+  if (open > 0.05) return; const j = rattle * S(t * 50) * 4;
+  // chain, padlock, and somebody's fingertips
+  for (let i = 0; i < 8; i++) P.at(90 + i * 31 + j, 430 + S(i * 1.4) * 9, 1, i % 2 ? 0.4 : -0.3, () => P.oval(0, 0, 15, 8, null, { ink: 5, line: C.t('stone', 0.1) })); P.at(200 + j, 474, 1.25, S(t * 2) * 0.05 + rattle * 0.1, () => { P.stroke('-18,-10 -18,-34 0,-46 18,-34 18,-10', 9, 'ink'); P.stroke('-18,-10 -18,-34 0,-46 18,-34 18,-10', 4, C.t('stone', 0.3)); P.shape('-32,-12 0,-16 32,-12 34,30 0,38 -34,30', 'gold', { ink: 3.6, shade: 5 }); P.dot(-10, 6, 3.4, 'ink'); P.dot(10, 6, 3.4, 'ink'); P.stroke('-8,17 0,21 8,17', 2.6); });
+  P.at(200, 304, 1, -0.05, () => { P.dark(poly(-104, -40, 114, -44, 116, 48, -102, 52), 0.3); P.shape(poly(-112, -46, 110, -50, 112, 42, -110, 46), 'white', { ink: 3.6 }); P.letters('NOT AVAILABLE!!', 0, -6, 33, 'red', { weight: 900 }); P.letters('nothing in here! promise!', 0, 24, 21, 'ink'); });
+  if (rattle > 0.3) for (let i = 0; i < 4; i++) P.limb([200 + j, 556 + i * 15, 200 + (i % 2 ? 15 : -13), 558 + i * 15], [10, 7], '#1b1a2c', { ink: 1.8, line: C.t('sage', -0.2) });
+}
+function one(P, x, y, t, o) {
+  const C = P.C, R = 96; P.oval(x, y, R, R * 1.08, 'white', { ink: 7, shade: 9, dark: 0.16 }); const r = o.c ? 74 : o.squint ? 36 : 54, X = x + o.L[0] * 2.6, Y = y + o.L[1] * 2.6; P.oval(X, Y, r + 8, r + 8, C.t(o.c ? 'red' : 'teal', o.c ? 0 : -0.1), { ink: 4 }); P.dot(X, Y, r * 0.78, 'ink'); P.dot(X - r * 0.34, Y - r * 0.4, r * 0.22, 'white'); P.dot(X + r * 0.3, Y + r * 0.32, r * 0.11, 'white');
+  const l = Math.min(1, o.lid); if (l > 0.02) { const Y0 = y - R * 1.2, Y1 = y - R * 1.1 + R * 2.2 * l; P.clip([[x - R - 6, y, false], [x, y - R * 1.12, false], [x + R + 6, y, false], [x, y + R * 1.12, false]], () => { P.shape([x - R - 20, Y0 - 20, x + R + 20, Y0 - 20, x + R + 20, Y1 - 8, x, Y1 + 10, x - R - 20, Y1 - 8], C.t('gold', -0.1), { ink: 6 }); }); }
+  if (o.squint) P.stroke([x - 78, y - 118, x, y - 146, x + 78, y - 126 + (x > 0 ? -18 : 12)], 11);
+}
+function paw(P, x, y, sd, s) { const C = P.C; P.limb([x + sd * 130, y + 260, x + sd * 50, y + 130, x, y + 20], [96, 88, 78], C.t('gold', -0.08), { ink: 5, shade: 9 }); P.at(x, y, [sd * s, s], 0, () => { P.oval(0, 0, 58, 54, C.t('gold', -0.04), { ink: 5, shade: 7 }); P.shape('-24,18 -18,-4 0,-12 18,-4 24,18 0,30', C.t('red', 0.25), { ink: 2.6 }); for (const [i, j] of [[-34, -18], [-12, -36], [14, -36], [36, -16]]) P.oval(i, j, 11, 13, C.t('red', 0.25), { ink: 2.4 }); }); }
+function burst(P, [x, y], k, C) { if (k > 1) return; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, r = 60 + k * 60; P.stroke([x + Math.cos(a) * r, y + S(a) * r, x + Math.cos(a) * (r + 34 * (1 - k)), y + S(a) * (r + 34 * (1 - k))], 8, 'gold', { flat: true }); } }
+// You: hood up, one string longer than the other, lemon on the phone.
+export function you(P, x, y, s, t, o = {}) {
+  const C = P.C, br = S(t * 1.5) * 1.5, D = o.dark, coat = D ? C.t('navy', -0.6) : 'navy', L = D ? { ink: 3, line: C.t('sage', -0.2) } : { ink: 3.8, shade: 9, dark: 0.4 }, up = o.up || 0; P.at(x, y, s, 0, () => {
+    P.shape([-94, 200, -88, 60, -74, 0, -44, -40 + br, 0, -52 + br, 44, -40 + br, 74, 0, 88, 60, 94, 200], coat, L); P.shape([-62, -70 + br, -70, -130 + br, -50, -186 + br, 0, -206 + br, 50, -186 + br, 70, -130 + br, 62, -70 + br, 34, -34 + br, 0, -28 + br, -34, -34 + br], coat, L);
+    P.shape([-40, -82 + br, -46, -128 + br, -32, -164 + br, 0, -176 + br, 32, -164 + br, 46, -128 + br, 40, -82 + br, 0, -58 + br], D ? '#0f0d17' : C.skinP, { ink: 2.8, shade: D ? 0 : 6 }); const Y = -118 + br;
+    if (D) for (const k of [-16, 16]) P.dot(k, Y, 7, 'cream', 10); else { P.shape([-42, Y - 10, -34, Y - 42, 0, Y - 56, 34, Y - 42, 42, Y - 10, 22, Y - 26, 0, Y - 22, -20, Y - 28], C.t('brown', -0.3), { ink: 2.4 }); for (const k of [-16, 16]) eye(P, k, Y, 6.6, { open: o.shut ? 0 : 1, look: o.look || [D ? 1 : -1.6, 0] }); P.stroke([-9, Y + 26, 0, Y + 29 + (o.sad ? -5 : 2), 10, Y + 25], 3); P.stroke([-2, Y + 6, 3, Y + 13, -3, Y + 15], 2); }
+    P.stroke([-20, -40 + br, -23, -10, -21, 22], 6, 'cream', { flat: true }); P.dot(-21, 25, 5, 'red'); P.stroke([20, -40 + br, 25, 20, 22, 92], 6, 'cream', { flat: true }); P.dot(22, 95, 5, 'red');
+    if (o.noArm) return; const hx = -52, hy = lerp(70, 26, up); P.limb([-72, 22, -92, 90, hx, hy + 40], [44, 40, 34], coat, L); phoneBack(P, hx + 10, hy, 0.42, -0.1, { noShade: true }); for (let i = 0; i < 4; i++) P.limb([hx - 26, hy - 18 + i * 13, hx - 6, hy - 17 + i * 13], [12, 10], D ? '#2a2940' : C.skinP, { ink: 2.4 });
+  });
+}

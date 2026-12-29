@@ -220,6 +220,7 @@ export function mo(P, x, y, s, p = {}) {
     if (!p.noArms) { arm(-1, p.armL === undefined ? (mood === 'sad' ? 0 : 0.35) : p.armL); arm(1, p.armR === undefined ? (mood === 'sad' ? 0 : 1) : p.armR); }
     for (const sd of [-1, 1]) P.shape([sd * 14 - 18, -3, sd * 26 - 14, -14, sd * 28 + 14, -14, sd * 32 + 12, 0, sd * 26, 4], 'red', { shade: 3, ink: 3 });
     P.shape(pts, 'gold', { shade: 12, dark: 0.28, lit: 5, ink: 3.6 });
+    if (p.back) { P.shape([-16, cy + 58, -26, cy + 40, -8, cy + 34, 0, cy + 22, 12, cy + 34, 28, cy + 38, 18, cy + 56, 22, cy + 68, 2, cy + 64, -18, cy + 70], C.t('gold', 0.2), { ink: 3, shade: 4 }); for (const [a, b] of [[-34, -24], [-8, -44], [24, -30], [40, 2], [-46, 6], [-12, -8], [14, 2]]) P.stroke([a, cy + b, a + 3, cy + b + 11, a, cy + b + 16], 2.6, C.t('gold', -0.26)); return; }
     P.oval(4, cy + 26, 42, 34, 'cream', { ink: 0 }); for (const a of [[-20, 40], [-4, 48], [14, 44], [28, 34]]) P.stroke([a[0], cy + a[1], a[0] + 3, cy + a[1] + 7], 2, C.t('gold', -0.2));
     P.flat([-58, cy + 2, -42, cy - 4, -34, cy + 8, -46, cy + 16], 'red', 0.4); P.flat([42, cy - 4, 58, cy + 2, 48, cy + 16, 34, cy + 8], 'red', 0.4);
     const L = p.look || [0, 0], R = 19 + 3 * k, bl = p.eyes === undefined ? blink(t, 2) : p.eyes; for (const sd of [-1, 1]) { const X = sd * 25 + 2, Y = cy - 10; if (bl < 0.3 || mood === 'cry' && S(t * 2) > 0.2) { P.stroke([X - 14, Y + 2, X, Y - 8, X + 14, Y + 2], 4.4); continue; } P.oval(X, Y, R, R * 1.12, 'white', { ink: 3.2 }); P.dot(X + L[0], Y + 1 + L[1], R * (0.62 + 0.2 * k), 'ink', R * (0.72 + 0.2 * k)); P.dot(X - R * 0.24 + L[0], Y - R * 0.34 + L[1], R * 0.24, 'white'); P.dot(X + R * 0.22 + L[0], Y + R * 0.3 + L[1], R * 0.13, 'white'); if (mood === 'sad' || mood === 'cry') { P.stroke([X - sd * -14, Y - R * 1.5, X, Y - R * 1.5 - 3, X - sd * 13, Y - R * 1.05], 3.6); } }
@@ -234,4 +235,31 @@ export function mo(P, x, y, s, p = {}) {
 export function pigeon(P, x, y, s, p = {}) {
   const t = p.t || 0, C = P.C, n = p.still ? 0 : Math.max(0, S(t * 3.3 + x)) * 5, c = p.color || C.t('stone', 0.12);
   P.at(x, y, [s * (p.flip ? -1 : 1), s], p.a || 0, () => { P.stroke('-4,-6 -6,2 -12,3', 3, 'red', { flat: true }); P.stroke('8,-6 8,2 2,3', 3, 'red', { flat: true }); P.shape('-22,-10 -26,-30 -12,-44 12,-42 32,-24 52,-8 24,-4 0,-4', c, { shade: 6 }); P.stroke('0,-30 20,-26 38,-12', 2.4); P.stroke('4,-22 18,-18 28,-11', 1.8); P.at(-2 - n, n * 0.6, 1, 0, () => { P.shape('-20,-34 -26,-54 -16,-68 0,-68 8,-54 6,-34', C.t('stone', -0.14), { shade: 5 }); P.flat('-22,-40 4,-42 4,-36 -20,-34', 'teal', 0.8); P.shape('-24,-57 -38,-51 -23,-47', 'gold', { ink: 2.4 }); P.dot(-12, -57, 4, 'gold'); P.dot(-12, -57, 2.1, 'ink'); if (p.hat) { P.shape('-20,-68 -19,-82 5,-83 6,-68', p.hat === true ? 'red' : p.hat, { shade: 3, ink: 2.6 }); P.stroke('-27,-67 -8,-65 14,-68', 4); } }); });
+}
+
+// ── A gull. Has facts. ───────────────────────────────────
+// o: fly (0..1: wings out), look (-1 or 1: which way), cross (frown), hop
+export function seagull(P, x, y, s, t, o = {}) {
+  const C = P.C, b = S(t * 1.5) * 1.2, turn = o.look || ((t % 7) > 5.2 ? -1 : 1), fl = o.fly || 0; P.at(x, y, s, 0, () => {
+    if (fl) { const f = S(t * 17); P.shape([-10, -84, -30, -110 - f * 44, -78, -128 - f * 78, -118, -112 - f * 92, -70, -96 - f * 40, 24, -62], C.t('stone', 0.3), { shade: 6, ink: 2.8 }); for (const k of [-24, -10]) P.limb([k, -46, k - 16, -34], [5.4, 5], 'gold', { ink: 2 }); }
+    else
+    for (const k of [-10, 14]) { P.limb([k, -44, k + 1, -14], [5.4, 5], 'gold', { ink: 2 }); P.shape([k - 10, -10, k, -16, k + 13, -10, k + 4, -12], 'gold', { ink: 2 }); }
+    P.shape([-44, -54, -34, -84 - b, -8, -98 - b, 22, -96 - b, 44, -72, 40, -46, 8, -34, -22, -38], 'white', { shade: 8, dark: 0.22, ink: 2.8 }); 
+    if (fl) { const f = S(t * 17 + 0.3); P.shape([-22, -78, -20, -120 - f * 50, 22, -150 - f * 84, 74, -146 - f * 96, 40, -112 - f * 50, 30, -66, 0, -58], C.t('stone', 0.42), { shade: 6, ink: 2.8 }); P.shape([44, -148 - f * 90, 74, -146 - f * 96, 50, -124 - f * 66], 'ink', { ink: 2 }); } else { P.shape([-86, -44, -60, -66, -30, -86 - b, 4, -84 - b, 20, -64, -6, -48, -40, -44], C.t('stone', 0.42), { shade: 6, ink: 2.8 }); P.shape('-86,-44 -60,-58 -44,-52 -56,-43', 'ink', { ink: 2 }); P.stroke('-30,-62 -8,-58 8,-64', 1.8, C.t('stone', 0)); }
+    P.at(28, -98 - b, [turn, 1], S(t * 0.9) * 0.04, () => { P.shape('-20,16 -23,-12 -19,-38 0,-48 20,-38 24,-14 22,16 0,24', 'white', { shade: 5, dark: 0.22, ink: 2.8 }); P.flat('-18,18 -20,4 20,4 20,18 0,22', 'white'); P.shape('14,-26 34,-26 47,-15 45,-5! 38,-12 14,-12', 'gold', { ink: 2.6, shade: 2 }); P.shape('30,-13 37,-11 34,-7', 'red', { ink: 0 }); P.stroke('16,-19 40,-17', 1.6); P.limb('30,-15 40,8', [5, 5], C.t('gold', 0.35), { ink: 1.8 }); P.oval(4, -28, 6.6, 6.6, C.t('gold', 0.5), { ink: 2 }); P.dot(5.5, -27, 3, 'ink'); P.stroke('-7,-38 13,-32', 3.6); });
+  });
+}
+
+// ── The shadow, running. Origin: its feet. ───────────────
+// o: phase (steps), go (0 = standing), face (-1 / 1), wave, climb (up a string)
+export function runner(P, x, y, s, o = {}) {
+  const C = P.C, t = o.t || 0, ph = o.phase || 0, go = o.go || 0, ink = '#1b1a2c', L = { ink: 2.6, line: C.t('sage', -0.25) }, bob = go * Math.abs(S(ph)) * 13, w = o.wave || 0;
+  P.at(x, y, [s * (o.face < 0 ? -1 : 1), s], go * 0.14, () => {
+    P.flat('-40,2 0,-6 44,2 0,9', 'ink', 0.3); const hip = [0, -92 - bob], sh = [8 * go, -170 - bob];
+    const leg = q => { const a = S(q), u = Math.max(0, Math.cos(q)) * go; const f = go ? [hip[0] + a * 46, -6 - u * 34] : [q > 2 ? -15 : 16, -4], k = [(hip[0] + f[0]) / 2 + 16 * go + (go ? 0 : f[0] * 0.2), (hip[1] + f[1]) / 2 + 4]; P.limb([...hip, ...k, ...f], [27, 21, 15], ink, L); P.shape([f[0] - 10, f[1] + 4, f[0] - 8, f[1] - 8, f[0] + 10, f[1] - 8, f[0] + 22, f[1] + 1, f[0] + 18, f[1] + 7], ink, L); };
+    const arm = (q, up) => { const a = S(q) * go, e = [sh[0] - a * 30 + (up ? 34 : go ? 0 : q > 2 ? -22 : 24), sh[1] + (up ? -4 : 36)], h = up ? [sh[0] + 50 + S(t * 9) * 12, sh[1] - 62] : [e[0] + (go ? 26 : 0) - a * 14, e[1] + (go ? 4 - a * 16 : 36)]; P.limb([sh[0], sh[1] + 6, ...e, ...h], [24, 18, 13], ink, L); if (up) for (const b of [-0.6, -0.15, 0.3]) P.limb([h[0], h[1], h[0] + S(b) * 22, h[1] - Math.cos(b) * 22], [8, 4], ink, { ink: 1.6, line: L.line }); };
+    leg(ph + Math.PI); arm(ph); P.shape([hip[0] - 26, hip[1] + 8, hip[0] - 28, hip[1] - 36, sh[0] - 32, sh[1] + 4, sh[0] - 6, sh[1] - 18, sh[0] + 28, sh[1] - 4, hip[0] + 30, hip[1] - 34, hip[0] + 26, hip[1] + 8], ink, L);
+    leg(ph); const hx = sh[0] + 8, hy = sh[1] - 52; P.shape([hx - 34, hy + 34, hx - 38, hy - 4, hx - 22, hy - 34, hx + 4, hy - 42, hx + 28, hy - 32, hx + 36, hy - 4, hx + 30, hy + 32, hx, hy + 42], ink, L); for (const k of [-3, 19]) P.dot(hx + k, hy - 2, 4.8, 'cream', blink(t, 11) < 0.5 ? 1 : 7.6); P.stroke([hx - 6, hy + 40, hx - 12 - go * 12, hy + 66, hx - 12 - go * 18, hy + 78], 3, 'cream', { flat: true }); P.stroke([hx + 10, hy + 40, hx + 8 - go * 14, hy + 76, hx + 6 - go * 22, hy + 108], 3, 'cream', { flat: true });
+    arm(ph + Math.PI, w > 0.05);
+  });
 }
