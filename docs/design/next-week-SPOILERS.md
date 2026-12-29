@@ -1,0 +1,220 @@
+# ⚠️ SPOILERS: the whole plan for "Next Week"
+
+**Stop here if you haven't finished the game.** This page gives away the story,
+every puzzle and all three endings.
+
+---
+
+## 1. What was wrong with version 0.4.1
+
+Played from the first tap to the recap page on Medium, looking at it like
+somebody who has never seen it.
+
+### Where it confuses
+
+| Where | What a new player sees | Why it doesn't work |
+|---|---|---|
+| Title → first post | A feed. No reason to be there. | "You find a phone" is never shown or said. |
+| Whole tutorial | "5 min ago", "19 min ago" | Next week, the main idea, isn't mentioned until the last screen. |
+| Tutorial words | IT WANTS YOU TO SCROLL SO DON'T | Who's "it"? A mood, not a fact. |
+| Act 1 card | "This is your phone." | Gives away the best question in the game before anyone has asked it. |
+| Juno's first post | "juno?? you're BACK? call me" | We've never met Juno. Nobody says she's your friend until Act 2. |
+| Bus stop reveal | "YOU STOPPED. nobody ever does" | Creepy, teaches nothing. |
+| Flour reveal | "STILL SCROLLING? I WAS TOO" | Who is "I"? |
+| Beach reveal | "IT ONLY LETS GO IF YOU DO" | "It" again. |
+| Photo wall | "SHE STOPPED POSTING THREE YEARS AGO AND NOBODY ASKED" | Three years? The posts are from next week. Two clocks at once. |
+| y__, yo_, you | A username that slowly spells "you" | Lovely if you spot it. Nobody spots it. |
+| Dates | A small tag, different every few posts | Seven different dates to keep track of. Today's date is never shown. |
+| Everywhere | 15 accounts, all with opinions | Rosalind, Mrs Okafor and Bigkev88 get as many lines as Juno. |
+| Missing a post | Nothing | If you lose a fight you lose that bit of story, and nothing tells you. |
+| Endings | "So who is making those?" | They ask new questions when they should answer old ones. |
+| Anywhere | No way to check what you know | Come back a day later and you're lost. |
+
+### Where it repeats
+
+* **17 encounters, one idea.** Find the odd thing, hold it, hang on for 10 to 25
+  seconds, read big letters. Every single time.
+* Every fight is made of the same six tricks in a shuffled order, and they all
+  end with the same big tug.
+* In between there are about 26 posts where there's nothing to do at all.
+* The only moment that plays differently is the very last one, and nothing
+  before it practises the thing it asks for (doing nothing).
+* A second playthrough is the same posts in the same order.
+
+---
+
+## 2. The rules this version follows
+
+* **Four characters matter:** you, the shadow, Juno, the feed. Everybody else is
+  the street you live on: they're there for jokes and quiet.
+* **One date:** every post is from *next Tuesday*. Only TODAY moves. It creeps
+  towards the posts because the feed eats your days. When they meet, time's up.
+* **One question per act**, on the card at the start, at the top of the Notes,
+  and answered before the act ends, always, whatever you lost on the way.
+* **Every reveal teaches one fact.** The picture shows it, and then the label
+  under it turns into a page of your own notes and says it in one short sentence.
+* **Never the same kind of encounter twice in a row**, on any path. Inside an act
+  every kind is different, so any order is safe. If one comes back and would land
+  next to its own kind, something short of a different kind goes in between.
+* **Holding on through a pull is at most a third** of all encounters.
+
+### Things the intro plants, and where they pay off
+
+| In the intro, Juno… | It proves, later |
+|---|---|
+| puts a **lemon sticker** on your phone | whose phone this is (Act 1) |
+| yanks your hoodie string so **one's longer** | who the shadow is (Act 2) |
+| teaches you the **handshake**: high, low, too slow | who the shadow is (Act 2) |
+| calls you **Lemon** | that the Juno in the feed is a fake (Act 3) |
+| hides from a **gull** | which Juno is the real one (Act 3) |
+| always says **bye twice** | which Juno is the real one (Acts 3 and 4) |
+
+### The feed's mood
+
+Friendly (tutorial, Act 1) → needy (Acts 2 and 3) → desperate (Act 4). It talks
+to you in person from a little window, and it remembers: beat the same trick
+twice and it says so, drops it, and tries something else.
+
+---
+
+## 3. Every post, in order
+
+**Key** posts decide the ending: four for the shadow (S), four for Juno (J).
+*Quiet* posts have nothing to find. Lines marked ⇄ are chosen by what you like
+and linger on. The middle of each act is shuffled when you play again.
+
+### Intro: the pier (about 50 seconds)
+
+| # | What happens | You | Plants | Mood |
+|---|---|---|---|---|
+| 1 | Juno has saved you the last chip | tap it | she's kind, and calls you Lemon | sunny |
+| 2 | A gull lands. She hides behind your sleeve | tap it away | scared of gulls | funny |
+| 3 | She yanks your string and hands you a sticker | drag it on to your phone | long string, lemon sticker | warm |
+| 4 | High five, low five… too slow! | tap in time | the handshake | funny |
+| 5 | "Bye! …Bye again!" | watch her go | bye twice; you'll meet next Tuesday | warm |
+| 6 | A phone is buzzing on the bench | pick it up | somebody's lost it; one app, already open | odd |
+
+### Tutorial: THE PHONE
+
+| Post | Kind | Purpose | Fact it teaches | Mood |
+|---|---|---|---|---|
+| Mo says hi | quiet | meet the feed; swipe | it's called "more." and it's *so* friendly | silly |
+| Soup asleep | quiet | like, look around | | cosy |
+| **Mr Pell's bread** | hold (safe) | press and hold; the date | These posts are from next Tuesday. | odd |
+| Juno and a gull | quiet | Juno's on here too! (…hugging a gull) | | sunny |
+| **Lost property** | look behind (safe) | drag things aside | Somebody lost this phone. The feed hid their name. | curious |
+| Dez and the fan | quiet | breather | | silly |
+| **Nana's wall** | hold + first pull | the tug of war; two tricks | There's a shadow in the posts. It wants me to stop. | tense |
+
+### Act 1: WHOSE PHONE IS THIS? → *Mine.* (today: Tuesday. posts: 7 days away)
+
+| Post | Kind | Purpose | Fact it teaches | Mood |
+|---|---|---|---|---|
+| Dez v. cat | quiet | "trick is, you let go" | (the way out, as a joke) | silly |
+| **The bench** | rewind (safe) | scrub, stop on the wrong moment | The shadow left the phone there, for me to find. | strange |
+| Juno or the washing line ⇄ | quiet | thread flavour | | |
+| **Found a phone** | fake comment (safe) | how the feed talks | The feed writes fake comments. It doesn't want me to ask. | funny |
+| Pell's queue | quiet | | | silly |
+| **17 missed calls** (J1) | look behind | several covers, some with Mo behind | Juno's been ringing this phone. She's looking for its owner. | worried |
+| Harbour | quiet | | | calm |
+| **The photo** (S1) | hold, short and vicious | three fast yanks, then snap | Whoever owns this phone stood right where I stood. | tense |
+| **SET PIECE: the bathroom mirror** | peel race | the feed slaps stickers on the back of the phone in the mirror as fast as you can peel them | **It's MY phone. That's my lemon sticker.** | frantic |
+
+### Act 2: WHAT IS THE SHADOW? → *Me, and it's helping.* (Thursday. 5 days)
+
+| Post | Kind | Purpose | Fact it teaches | Mood |
+|---|---|---|---|---|
+| Pell burnt it | quiet | "looked at my phone for a second. it was Thursday" | the feed eats days | funny, then not |
+| **Down the street** | chase (safe) | follow the string from post to post | It isn't chasing me. It wants me to follow. | breathless |
+| Nana's chess | quiet | "some things you win by sitting still" | | cosy |
+| **Two moons** (S2) | hold, a slow heavy tide, downwards | ends with the feed giving up | The shadow makes posts wrong on purpose, so I'll stop and look. | eerie |
+| **What the feed is hiding** | steer (safe) | like shadows on purpose | The feed hides the shadow's posts. They're not on the same side. | cheeky |
+| **Are you there?** | freeze (safe) | finger off, keep still | The feed only knows I'm here when I touch it. | held breath |
+| **Flour** ⇄ **Pancakes** | look behind ⇄ fake comment | thread depth | The shadow only meant to scroll for a minute. ⇄ The feed answers for Juno. She never does. | sad |
+| **Machine 4** (S3) | rewind, twist: the tape fights back | | The shadow's wearing my hoodie. One long string. | strange |
+| **SET PIECE: the handshake** | copy the shadow's hands in the dark, freeze when the feed's torch comes round | high, low, too slow | **The shadow is me, from next week. I didn't stop, so the feed kept me.** | moving |
+
+### Act 3: WHAT'S WRONG WITH JUNO? → *She's a fake. The real one's trapped.* (Saturday. 3 days)
+
+| Post | Kind | Purpose | Fact it teaches | Mood |
+|---|---|---|---|---|
+| Umbrella | quiet | | | gentle |
+| **Same minute** (J2) | compare (safe) | flick between two of her posts | Juno's posts are all one photo, used again and again. | off |
+| **Say hi to Juno** (J3) | message (safe) | ask what only Juno knows | This Juno doesn't know I'm Lemon. She isn't Juno. | funny, cold |
+| Gerald | quiet | | | silly |
+| **Bathroom singer** | hold, sideways, stop and start | the feed pulls left and right | There's nobody there. She's cardboard. | creepy |
+| **Back up the street** | chase, twist: upwards, and Mo's chasing too | | The shadow knows where the real Juno is. | breathless |
+| **Footprints** ⇄ **The drawer** | rewind ⇄ look behind | thread depth | Holding on tight is what keeps you in. ⇄ The feed's got a drawer of Junos. It's on number 412. | sad |
+| **Stop feeding it** | steer, twist: *stop* it showing you Juno | | The real Juno came to my door to find me. | clever |
+| **SET PIECE: the gull test** | fly the gull along a wall of Junos | cardboard doesn't flinch | **The real Juno came looking for me, and the feed trapped her too.** | hilarious, then not |
+
+### Act 4: HOW DO I GET OUT? → *Stop touching the screen.* (Monday. Tomorrow. Then today.)
+
+| Post | Kind | Purpose | Fact it teaches | Mood |
+|---|---|---|---|---|
+| Pell's shut | quiet | "gone outside" | | calm |
+| **Nobody ever leaves** | fake comment, twist: find the only REAL one | | People do get out. The feed just never says so. | desperate |
+| **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | Juno nearly got out. She let go for nine seconds. It takes ten. | tense |
+| Gulls say goodbye | quiet | | | sweet |
+| **Spot the difference** | compare, twist: three quick pairs | | Everyone who got out did one thing: they put it down. | brisk |
+| **Two Junos** | message, twist: one of them's real | | Touching it is how it holds on to me. | urgent |
+| **My room** (S4) | freeze, twist: pull the note out only while it isn't looking | | When it begs: hands off. Count to ten. | held breath |
+| Power cut | quiet | everyone's outside | | lovely |
+| **SET PIECE: today** | everything at once, then nothing at all | | **I let go.** | enormous, then silent |
+
+### How often each kind turns up
+
+| Kind | Where | First time | Twist |
+|---|---|---|---|
+| hold | tutorial ×2, acts 1, 2, 3 | on the date, no pull | short / slow tide / sideways |
+| look behind | tutorial, acts 1, (2 or 3), 4 | one sticker | decoys / the cup trick |
+| rewind | acts 1, 2, (3) | the bench | the tape fights back |
+| fake comment | acts 1, (2), 4 | one fake | only one real |
+| chase | acts 2, 3 | down | up, with Mo behind you |
+| steer | acts 2, 3 | ask for something | ask it to stop |
+| freeze | acts 2, 4 | just keep still | creep while it isn't looking |
+| compare | acts 3, 4 | one pair | three quick ones |
+| message | acts 3, 4 | catch the lie | two at once |
+| set pieces | end of every act | | |
+
+28 encounters. 5 are holds: **under a fifth**.
+
+### If you lose one
+
+You never lose the story. Wrong guesses cost strikes; out of strikes, the feed
+drags you through some of its own rubbish and that post comes back later, never
+straight after one of its own kind. Lose a key post three times and it's gone
+for this playthrough: the Notes keep a gap with a hint, and the ending changes.
+Set pieces can't be missed: they get a little kinder each time until you win.
+
+---
+
+## 4. The three endings
+
+As you let go, two hands reach out of the phone.
+
+| | You | The shadow | Juno | When |
+|---|---|---|---|---|
+| **ONE HAND** | out | **out**: it steps back into you | still inside, posting | more of the shadow's key posts |
+| **THE OTHER HAND** | out | still inside, a week ahead | **out**: at your door, very loud | more of Juno's key posts |
+| **EVERYBODY OUT** | out | **out** | **out** | all eight |
+
+Every ending finishes with three little portraits that say it in plain words.
+All eight on Death Wish also gets you what happens to the feed.
+
+---
+
+## 5. Checked before building
+
+* Same kind twice in a row? No: every act uses each kind once, the set pieces
+  are their own kind, and the last encounter of an act is never followed by one
+  of its own kind in the next.
+* Any fact only shown once? Each is in a picture, in the Notes, and again on the
+  next act's card or in a later encounter that needs it.
+* Is anything you need for Act 3 missing if you follow the shadow? No. The two
+  things Juno's test needs (Lemon, gulls) are in the intro and in the Notes.
+* Does letting go get practised? Yes: the freeze in Act 2, its twist in Act 4,
+  and the handshake.
+* Gap found and fixed: nothing said why today's date moves. Mr Pell now does.
+* Gap found and fixed: the handshake alone could mean the shadow is *Juno*. The
+  hoodie comes first, and the shadow says it out loud.
