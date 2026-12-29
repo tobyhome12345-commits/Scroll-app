@@ -9,7 +9,8 @@ import { haptics } from '../haptics.js';
 const S = Math.sin, G = 'gold';
 const div = (cls, to, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; to.appendChild(e); return e; };
 // Break a sign's words into lines that fit.
-const lines = (s, n) => { const out = ['']; for (const w of s.split(' ')) { const l = out[out.length - 1]; if (l && (l + ' ' + w).length > n) out.push(w); else out[out.length - 1] = l ? l + ' ' + w : w; } return out; };
+const lines = (s, n) => { let b = wrap(s, n); for (let m = n - 1; m > 3; m--) { const t = wrap(s, m); if (t.length > b.length) break; b = t; } return b; }; // as even as they'll go
+const wrap = (s, n) => { const out = ['']; for (const w of s.split(' ')) { const l = out[out.length - 1]; if (l && (l + ' ' + w).length > n) out.push(w); else out[out.length - 1] = l ? l + ' ' + w : w; } return out; };
 const mitten = (P, x, y, s, a, shut) => { const c = P.C.t(G, -0.06); P.at(x, y, s, a, () => { if (shut) { P.shape('-22,-20 6,-26 24,-14 26,10 8,24 -20,20', c, { shade: 6 }); for (const q of [-9, 3, 14]) P.stroke([4, q - 2, 23, q], 2.6); } else { for (const [X, Y] of [[-14, -40], [4, -44], [21, -34]]) P.limb([X * 0.6, -10, X, Y], [18, 15], c, { shade: 3 }); P.limb([-16, 4, -34, -10], [15, 13], c, { shade: 3 }); P.shape('-22,-14 6,-20 24,-10 24,12 8,24 -20,20', c, { shade: 6 }); } }); };
 
 // Mo in a hamster wheel, "loading". 99%, forever.
@@ -42,7 +43,7 @@ class Notice {
       const C = P.C, tilt = S(this.t * 1.7) * 0.03 + S(this.t * 34) * 0.03 * a; P.at(170, -40, 1 + a * 0.05, tilt, () => {
         P.stroke([-104, -20, -112, 190], 4); P.stroke([104, -20, 112, 188], 4); mo(P, 0, 224, 1.12, { t: t * 1.5, want: 0.15 + a * 0.8, noArms: true, look: [S(t * 0.8) * 5, 5], eyes: 1 });
         P.shape(poly(-146, 186, 148, 182, 150, 356, -148, 362), 'cream', { shade: [6, 9], ink: 5 }); P.shape(poly(-134, 197, 136, 194, 138, 344, -136, 349), 'red', { ink: 2.6 });
-        const L = lines(say, 11), z = L.length > 2 ? 40 : L.length > 1 ? 50 : 60; P.letters(L.join('\n'), 0, 272 - (L.length - 1) * z * 0.44 + z * 0.34, Math.min(z, 480 / Math.max(...L.map(l => l.length))), 'cream', { lead: 0.96, weight: 900 });
+        const L = lines(say, 12), z = L.length > 2 ? 40 : L.length > 1 ? 50 : 60; P.letters(L.join('\n'), 0, 272 - (L.length - 1) * z * 0.44 + z * 0.34, Math.min(z, 480 / Math.max(...L.map(l => l.length))), 'cream', { lead: 0.96, weight: 900 });
         for (const s of [-1, 1]) mitten(P, s * 84, 184, [s * 0.92, 0.92], 0.1, true);
         P.at(0, 424 - h * 30, [1.06 - h * 0.1, 0.92 + h * 0.16], 0, () => { P.shape(poly(0, -40, 40, 4, 17, 4, 17, 34, -17, 34, -17, 4, -40, 4), G, { shade: 6, ink: 4.4 }); });
       });
@@ -70,7 +71,8 @@ class Hands {
   frame(dt, y, H, f) {
     const d = this.d, T = d.text || ['', '', '']; this.t += dt; if (f) { const u = f.w / 400; this.x += (f.x / u - this.x) * Math.min(1, dt * 14); this.y += ((f.y - y * H) / u - this.y) * Math.min(1, dt * 14); }
     if (d.shakes !== this.sh) { this.sh = d.shakes; sound.shake(); haptics.send([14, 24, 14, 24, 20], [.6, 0, .5, 0, .4]); } const shut = d.grip > 0.24; if (shut && !this.was) { sound.clap(); haptics.thud(0.55, 30); } this.was = shut;
-    const w = d.flop > 0.1 ? T[2] : d.grip > 0.6 ? T[1] : T[0]; if (w !== this.said) { this.said = w; this.say.textContent = w; this.say.style.display = w ? 'block' : 'none'; }
+    const w = d.flop > 0.1 ? T[2] : d.grip > 0.6 ? T[1] : T[0]; if (w !== this.said) { this.said = w; this.say.textContent = w; this.say.style.display = w && !this.quiet ? 'block' : 'none'; }
+    this.say.style.marginTop = (Math.max(0, y) * H).toFixed(0) + 'px'; // stays put on the screen, not on the post
     const inn = ease(Math.min(1, this.t / 0.7)); this.s.draw(dt, (P, t) => {
       const C = P.C; for (const s of [-1, 1]) { const fl = d.flop, hov = (1 - d.grip) * 42 + 16, X = lerp(this.x + s * hov + S(t * 5 + s) * 8 * (1 - d.grip), 200 + s * 210 + S(t * 26) * 16, fl), Y = lerp(this.y - 4 + S(t * 6 + s * 2) * 9 * (1 - d.grip), this.y - 160 + S(t * 22 + s) * 40, fl) * inn - 60 * (1 - inn); P.limb([200 + s * 150, -50, 200 + s * (190 - 30 * d.grip) + S(t * 3 + s) * 10, Y * 0.42, lerp(X + s * 46, X, 0.3), Y - 60, X + s * 8, Y - 12], [54, 46, 38, 32], C.t(G, -0.06), { shade: 8, ink: 4 }); mitten(P, X, Y, [s, 1], shut ? 0 : 0.35 + S(t * 9 + s) * 0.2, shut); }
     });

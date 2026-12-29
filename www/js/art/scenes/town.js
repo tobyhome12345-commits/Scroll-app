@@ -51,6 +51,21 @@ function lanternStreet(P, o = {}) {
 }
 const post = (P, x, y, s, on = 1) => P.at(x, y, s, 0, () => { const C = P.C; P.limb('0,0 0,-330', [10, 7], 'ink', { ink: 2, line: C.t('navy', 0.2) }); P.shape('-18,0 -12,-22 12,-22 18,0', 'ink', { ink: 1 }); P.shape(poly(-14, -374, 14, -374, 10, -332, -10, -332), on ? C.t('gold', 0.45) : C.t('navy', -0.3), { ink: 3 }); P.shape(poly(-20, -374, 0, -394, 20, -374), 'ink', { ink: 1 }); });
 
+// Rosalind, mostly from behind: pink coat, big red curls, teal beret.
+function rosalind(P, x, y, s, t, to, br = 0) {
+  const C = P.C, hair = P.C.t('red', -0.38), hx = (to[0] - x) / s, hy = (to[1] - y) / s;
+  P.at(x, y, s, 0, () => {
+    for (const k of [-1, 1]) { P.limb([k * 22, -96, k * 23, -16], [27, 22], C.t('navy', 0.1), { ink: 3.2, shade: 4 }); P.shape([k * 24 - 20, 0, k * 24 - 18, -20, k * 24 + 12, -20, k * 24 + 17, 0], 'brown', { ink: 3 }); }
+    P.shape([-66, -92, -60, -170, -52, -250, -30, -276, 0, -282, 30, -276, 54, -250, 62, -170, 70 + br, -92, 0, -84], 'pink', { shade: 14, ink: 4 }); P.stroke([0, -270, 2, -180, 1, -92], 2.4, C.t('pink', -0.4)); P.shape(poly(-30, -176, 32, -177, 32, -160, -30, -159), C.t('pink', -0.12), { ink: 2.4 }); for (const k of [-22, 24]) P.dot(k, -168, 4, 'brown');
+    P.limb([50, -246, 74, -196, 60, -146], [40, 36, 30], 'pink', { shade: 7, ink: 3.6 }); P.shape([50, -140, 52, -156, 72, -154, 72, -132, 58, -126], C.t('pink', 0.45), { ink: 2.4 });
+    P.limb([-44, -248, (hx - 44) / 2 - 6, (hy - 248) / 2 + 26, hx + 18, hy + 4], [40, 35, 27], 'pink', { shade: 7, ink: 3.6 }); hand(P, hx + 4, hy, Math.PI, C.t('pink', 0.45), 'fist', 1.05);
+    P.limb([-34, -272, 0, -262, 36, -272], [20, 24, 20], 'gold', { shade: 5, ink: 3.2 }); P.shape([20, -268, 40, -266, 48 + br, -214, 26 + br, -210], 'gold', { shade: 4, ink: 3 });
+    const curl = [[-46, -300, 20], [-54, -332, 21], [-44, -362, 20], [46, -300, 20], [55, -332, 21], [46, -362, 20], [-22, -288, 20], [22, -288, 20], [0, -284, 19]]; // the curls
+    P.shape('-52,-300 -58,-340 -40,-376 0,-388 40,-376 58,-340 52,-300 0,-284', hair, { ink: 4 }); curl.forEach(([a, b, r], i) => P.oval(a + S(t * 1.6 + i) * 1.2, b, r, r, hair, { ink: 3.2, shade: 5 })); P.oval(0, -330, 44, 44, hair, { ink: 0 }); for (const [a, b] of [[-22, -330], [16, -322], [-4, -306], [30, -346]]) P.stroke([a - 9, b, a - 3, b - 9, a + 7, b - 5, a + 5, b + 5, a - 2, b + 4], 2.4, C.t('red', -0.62)); P.shape([-60, -318, -50, -330, -44, -318, -50, -308], C.skinN, { ink: 2 });
+    P.shape('-60,-362 -52,-392 -8,-408 44,-400 64,-372 52,-358 0,-364 -40,-352', 'teal', { shade: 7, ink: 4 }); P.limb('4,-404 6,-416', [6, 5], 'teal', { ink: 2.4 });
+  });
+}
+
 export default {
   laundrette: {
     bg(P, o) { laundrette(P, o); washer(P, 76, 300, 0.86, { out: true, glass: C2(P) }); washer(P, 324, 300, 0.86, {}); washer(P, 76, 500, 0.9, {}); P.shape(poly(-10, 392, 410, 388, 410, 404, -10, 408), 'wood', { ink: 3 }); },
@@ -125,6 +140,22 @@ export default {
     fg(P, o) {},
   },
   // Everyone's phone went flat. First time anyone's seen the stars.
+  // Rosalind has given up on the feed. She's using paper.
+  'letter-box': {
+    bg(P, o) { const C = P.C; P.g.save(); P.g.translate(0, -84); lanternStreet(P, { day: true }); post(P, 40, 640, 0.9, 0); P.g.restore(); P.shape(poly(-10, 612, 410, 606, 410, 900, -10, 900), C.t('stone', 0.3), { ink: 3.6 }); for (let i = 0; i < 7; i++) P.stroke([-10 + i * 74, 612, -60 + i * 90, 900], 2, C.t('stone', -0.1), { flat: true }); for (let i = 1; i < 5; i++) P.stroke([-10, 612 + i * i * 14, 410, 607 + i * i * 14], 2, C.t('stone', -0.1), { flat: true }); P.dark('70,664 196,640 214,668 90,690', 0.24); P.dark('214,704 380,690 400,716 230,730', 0.24); },
+    live(P, t, v, o) {
+      const C = P.C, push = 0.5 + 0.5 * S(t * 1.1), breeze = S(t * 1.6) * 4; // the pillar box
+      P.at(118, 664, 1, 0, () => {
+        P.shape(poly(-56, -18, 56, -20, 58, 8, -58, 10), 'ink', { ink: 2 }); P.shape(poly(-50, -224, 50, -226, 51, -18, -51, -16), 'red', { shade: 14, ink: 4.4 }); P.shape('-62,-224! -58,-242 0,-262 58,-242 62,-224! 0,-218', 'red', { shade: 7, ink: 4 }); P.shape(poly(-58, -224, 58, -226, 58, -212, -58, -210), C.t('red', -0.25), { ink: 3 });
+        P.shape(poly(-30, -190, 32, -191, 32, -176, -30, -175), 'ink', { ink: 2 }); P.shape(poly(-32, -152, 32, -153, 32, -86, -32, -85), 'cream', { ink: 2.6 }); P.letters('LETTERS\nONLY.\nNO LIKES.', 0, -131, 16, 'ink'); P.stroke('-36,-60 0,-58 36,-61', 2.4, C.t('red', -0.4)); });
+      soup(P, 122, 422, 0.66, { t, pose: 'loaf', look: [4, 1], lid: 0.2 });
+      // The letter goes in, comes out a bit, goes in. It's a big thing to post.
+      const lx = 132 + push * 18; P.at(lx, 480, 1, -0.06, () => { P.shape(poly(-14, -21, 50, -23, 51, 19, -13, 21), 'white', { ink: 3, shade: 3 }); P.stroke('-14,-20 18,4 50,-22', 2); P.shape(poly(34, 4, 45, 3, 45, 13, 34, 14), 'gold', { ink: 1.6 }); P.letters('JUNO', 8, 15, 14, 'red', { neat: true }); });
+      rosalind(P, 300, 706, 1, t, [lx + 48, 484], breeze);
+      for (let i = 0; i < 7; i++) { const u = (t * (0.09 + rnd(i) * 0.05) + rnd(i * 3)) % 1, x = 440 - u * 500, y = 300 + rnd(i * 7) * 380 + S(t * 1.4 + i) * 20; P.at(x, y, 1, t * 1.6 + i, () => P.shape('-8,0 -3,-6 6,-4 10,0 5,5 -4,5', i % 2 ? 'gold' : 'red', { ink: 1.8 })); }
+    },
+    fg(P, o) {},
+  },
   'town-blackout': {
     bg(P, o) { const C = P.C; lanternStreet(P, { off: true }); P.brush(null, C.t('teal', 0.1), { n: 7, len: 300, w: 60, alpha: 0.16, seed: 2, a: -0.5, box: [40, 60, 320, 260] }); stars(P, 60, 40, 320, 40); for (const [x, y] of [[92, 134], [140, 118], [184, 140], [226, 122], [206, 178]]) P.dot(x, y, 3.2, 'cream'); post(P, 66, 640, 0.9, 0); post(P, 340, 640, 0.9, 0); },
     live(P, t, v, o) { const C = P.C, tw = i => 0.6 + 0.4 * S(t * 2 + i * 2.3); for (let i = 0; i < 12; i++) P.dot(rnd(i + 3) * 400, 50 + rnd(i * 3 + 3) * 250, 2.6 * tw(i), 'white'); const u = (t * 0.22) % 1; if (u < 0.12) P.stroke([330 - u * 1500, 120 + u * 700, 372 - u * 1500, 100 + u * 700], 3, 'cream'); const w = 628; back(P, 58, w, 1.16, 'pell', t); back(P, 132, w, 0.96, 'nana', t); back(P, 282, w, 1.16, 'dez', t); back(P, 350, w, 1.06, 'marg', t); },

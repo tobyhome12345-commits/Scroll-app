@@ -134,6 +134,7 @@ export class Game {
   onDistraction(list) {
     this.unview(); const c = this.cardFor(this.scroller.index);
     for (const d of list) { if (d.name === 'cute' && !this.stay.def) this.feed.bait(this.scroller.index); this.note('distraction:' + d.name, this.entry.id); sound.enter(d.name); this.views.push(makeView(d, c, this.peek, this.over)); }
+    if (list.some(d => d.name === 'notice' || d.name === 'rewind')) for (const v of this.views) v.quiet = true; // one sign at a time
   }
   unview() { for (const v of this.views) v.end(); this.views = []; }
   onSurvived() {
@@ -257,7 +258,7 @@ export class Game {
       const has = n => (st.dis || []).find(q => q.name === n), hands = has('hands'), sleepy = has('sleepy'), push = f && F.y > 0.13; const drift = Math.abs(Math.sin(this.time * 6)) * 14;
       this.ringA.style.opacity = push ? '1' : '0'; if (push) this.ringA.style.transform = d > 0 ? `translateY(${drift.toFixed(1)}px)` : `translateY(${(-186 - drift).toFixed(1)}px) rotate(180deg)`;
       const wig = f && !push && sleepy && sleepy.lids > 0.42; this.ringS.style.opacity = wig ? '1' : '0'; if (wig) this.ringS.style.transform = `translateX(${(Math.sin(this.time * 9) * 13).toFixed(1)}px)`;
-      const word = st.def ? (f ? '' : (this.entry.loop + (this.begs || 0) ? '' : 'hold on :)')) : f ? (hands && hands.grip > 0.72 && hands.shakes < 2 && !push ? 'lift off, grab again' : wig && sleepy.lids > 0.6 && sleepy.wigs < 1.5 ? 'wiggle!' : '') : 'hold'; this.ringT.style.top = wig ? '112px' : ''; R.classList.toggle('now', !f && F.danger > 0.2); text(this.ringT, word); this.ringOn = true;
+      const word = st.def ? (f ? '' : (this.entry.loop + (this.begs || 0) ? '' : 'hold on :)')) : f ? (hands && hands.grip > 0.72 && hands.shakes < 2 && !push ? 'lift off, grab again' : wig && sleepy.lids > 0.6 && sleepy.wigs < 1.5 ? 'wiggle!' : '') : 'hold'; this.ringT.style.top = wig ? '-116px' : ''; R.classList.toggle('now', !f && F.danger > 0.2); text(this.ringT, word); this.ringOn = true;
     } else if (this.ringOn) { this.ringOn = false; R.style.opacity = '0'; }
     // Ghost finger: shows a swipe, only when someone seems stuck.
     const n = this.feed.stats.posts, early = this.entry.kind === 'card' ? 6 : this.feed.story ? 22 : n < 1 ? 1.8 : n < 3 ? 6 : st.state === 'revealed' ? 5 : 16, show = this.entry.kind !== 'ending' && this.entry.kind !== 'finale' && !f && this.idle > early && (st.state === 'calm' || st.state === 'revealed');

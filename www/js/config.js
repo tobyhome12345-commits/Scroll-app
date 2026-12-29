@@ -18,7 +18,7 @@ const SPEC = {
   },
   stay: {
     settleTime:     [0.45, 0, 2, 0.05,  'Quiet beat after landing before tension starts'],
-    tensionTime:    [2.6,  0.3, 8, 0.1, 'Seconds for tension to fill'],
+    tensionTime:    [3.0,  0.3, 8, 0.1, 'Seconds for tension to fill'],
     tensionEase:    [1.6,  1, 4, 0.1,   'Higher = tension creeps in slower, then rushes'],
     firstPostBonus: [0.9,  0, 4, 0.1,   'Extra tension seconds on the very first shadow'],
     warnTime:       [0.55, 0, 2, 0.05,  'Held breath between full tension and the first tug'],

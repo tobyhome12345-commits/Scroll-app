@@ -9,17 +9,17 @@
       "wrong": 0, "art": { "scene": "act-quilt", "n": 1 }, "days": [7, 7, 7, 7, 7, 7, 6, 6, 6, 6],
       "slots": ["bakery", "tug", "rain", "!stop", "knot", { "shadow": "!wash", "juno": "!pier" }, "dusk", "!kitchen", { "shadow": "line", "juno": "gerald" }, "nightbus"] },
     { "title": "SAY IT AGAIN", "line": "Five days from now. Your friend Juno keeps posting the same kitchen. The weather in it can't decide.", "short": "5 days from now",
-      "wrong": 0.16, "art": { "scene": "act-quilt", "n": 2 }, "days": [5, 5, 5, 5, 5, 4, 4, 4, 4, 4],
-      "slots": ["toaster", "!moons", "window", { "shadow": "!flour", "juno": "!pancakes" }, "umbrella", "!mirror", "jigsaw", { "shadow": "lost", "juno": "booth" }, "queue", "beam"] },
+      "wrong": 0.16, "art": { "scene": "act-quilt", "n": 2 }, "days": [5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4],
+      "slots": ["toaster", "chess", "!moons", "window", { "shadow": "!flour", "juno": "!pancakes" }, "umbrella", "!mirror", "jigsaw", { "shadow": "lost", "juno": "booth" }, "queue", "beam"] },
     { "title": "LOOK UP", "line": "Three days from now. Fewer people about. Whoever is making the mistakes is getting closer.", "short": "3 days from now",
-      "wrong": 0.34, "art": { "scene": "act-quilt", "n": 3 }, "days": [3, 3, 3, 3, 3, 2, 2, 2, 2, 2],
-      "slots": ["trap", "!flats", "burnt", { "shadow": "!prints", "juno": "!party" }, "park", "!wall", "asleep", { "shadow": "myroom", "juno": "drawer" }, "council", "empty"] },
+      "wrong": 0.34, "art": { "scene": "act-quilt", "n": 3 }, "days": [3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2],
+      "slots": ["trap", "!flats", "burnt", { "shadow": "!prints", "juno": "!party" }, "park", "!wall", "letter", "asleep", { "shadow": "myroom", "juno": "drawer" }, "council", "empty"] },
     { "title": "TODAY", "line": "Tomorrow. Then today. Everyone is putting their phones down. Almost everyone.", "short": "tomorrow",
-      "wrong": 0.5, "art": { "scene": "act-quilt", "n": 4 }, "days": [1, 1, 1, 1, 0, 0, 0],
-      "slots": ["shut", "!note", "door", "!bed", "stars", "garden", "friend"] }
+      "wrong": 0.5, "art": { "scene": "act-quilt", "n": 4 }, "days": [1, 1, 1, 1, 1, 0, 0, 0],
+      "slots": ["shut", "!note", "door", "gulls", "!bed", "stars", "garden", "friend"] }
   ],
   "beats": [
-    { "id": "stop", "thread": "shadow", "key": true, "forms": ["stop", "stop-2"], "time": 4.2, "clue": "Someone waits where nobody ever waits.",
+    { "id": "stop", "snap": 0, "thread": "shadow", "key": true, "forms": ["stop", "stop-2"], "time": 4.2, "clue": "Someone waits where nobody ever waits.",
       "panics": [
         [ { "time": 2.2, "pull": 0.85 }, { "time": 11, "distraction": "hands", "text": ["let me help!", "i've got you", "hey! hold my hands!"] } ],
         [ { "time": 1.6, "pull": 0.85 }, { "time": 10, "distraction": "notice", "text": ["BUS STOP CLOSED", "swipe up", "NOBODY'S THERE", "THIS WAY! UP!"] } ] ] },
@@ -31,12 +31,12 @@
       "panics": [
         [ { "time": 1.8, "pull": 0.9 }, { "time": 11, "distraction": "loading", "text": ["fetching more sun", "lovely and warm", "all done! let go"] } ],
         [ { "time": 1.8, "pull": 0.9 }, { "time": 10, "distraction": "cute" } ] ] },
-    { "id": "kitchen", "thread": "juno", "key": true, "forms": ["kitchen", "kitchen-2"], "time": 4.6, "clue": "A sunny day in a kitchen where it was just raining.",
+    { "id": "kitchen", "snap": 30, "thread": "juno", "key": true, "forms": ["kitchen", "kitchen-2"], "time": 4.6, "clue": "A sunny day in a kitchen where it was just raining.",
       "panics": [
         [ { "time": 1.6, "pull": 0.95 }, { "time": 5.5, "distraction": "notice", "text": ["PERFECTLY NORMAL KITCHEN", "swipe up", "STOP COMPARING", "YES! SCROLL!"] }, { "time": 6.5, "distraction": ["cute", "notice"], "texts": [null, ["SO COSY!", "swipe up", "SO COSY!!", "YES! SCROLL!"]] } ],
         [ { "time": 1.6, "pull": 0.95 }, { "time": 11, "distraction": "hands", "text": ["let me help!", "wrong way!", "hey! hold my hands!"] } ] ] },
 
-    { "id": "moons", "thread": "shadow", "key": true, "forms": ["moons", "moons-2"], "time": 4.2, "clue": "A clear night with too much moon in it.",
+    { "id": "moons", "snap": 8, "thread": "shadow", "key": true, "forms": ["moons", "moons-2"], "time": 4.2, "clue": "A clear night with too much moon in it.",
       "panics": [
         [ { "time": 1.8, "pull": 0.9 }, { "time": 12, "distraction": "rewind", "text": ["did you miss this one?", "go back! go back!", "it was SO good"] } ],
         [ { "time": 1.8, "pull": 0.9 }, { "time": 5, "distraction": "loading", "text": ["counting moons", "one. definitely one", "all done! let go"] }, { "time": 6.5, "distraction": ["loading", "cute"], "texts": [["one moon", "just the one", "look at me instead!"]] } ] ] },
@@ -48,33 +48,33 @@
       "panics": [
         [ { "time": 1.6, "pull": 0.95 }, { "time": 6.5, "distraction": "hands", "text": ["more pancakes!", "more! more!", "hey! give them back!"] }, { "time": 6.5, "distraction": ["hands", "loading"], "texts": [["let me!", "let me!", "hey!"], ["making another juno", "nearly the same", "there! let go"]] } ],
         [ { "time": 1.6, "pull": 0.95 }, { "time": 12, "distraction": "notice", "text": ["YUMMY! NORMAL!", "swipe up", "STOP COUNTING THEM", "YES! SCROLL!"] } ] ] },
-    { "id": "mirror", "thread": "juno", "key": true, "forms": ["mirror", "mirror-2"], "time": 5, "clue": "She's singing. Her reflection is watching you.",
+    { "id": "mirror", "snap": 20, "thread": "juno", "key": true, "forms": ["mirror", "mirror-2"], "time": 5, "clue": "She's singing. Her reflection is watching you.",
       "panics": [
         [ { "time": 1.8, "pull": 0.95 }, { "time": 13, "distraction": "sleepy", "text": ["you look tired", "close your eyes", "i'll do the scrolling"] } ],
         [ { "time": 1.8, "pull": 0.95 }, { "time": 12, "distraction": "rewind", "text": ["the last one was nicer", "go back! go back!", "it was SO good"] } ] ] },
 
-    { "id": "flats", "thread": "shadow", "key": true, "forms": ["flats", "flats-2"], "time": 4.8, "clue": "Thirty windows. One of them is yours.",
+    { "id": "flats", "snap": 8, "thread": "shadow", "key": true, "forms": ["flats", "flats-2"], "time": 4.8, "clue": "Thirty windows. One of them is yours.",
       "panics": [
-        [ { "time": 1.6, "pull": 1 }, { "time": 6.5, "distraction": "loading", "text": ["counting windows", "all empty", "nobody home! let go"] }, { "time": 8, "distraction": ["sleepy", "loading"], "texts": [["it's so late", "everyone's asleep", "you should be asleep"], ["shhh", "shhh", "shhh"]] } ],
+        [ { "time": 1.6, "pull": 1 }, { "time": 6.5, "distraction": "loading", "text": ["counting windows", "all empty", "nobody home! let go"] }, { "time": 8, "distraction": ["sleepy", "loading"], "texts": [["it's so late", "everyone's asleep", "you should be asleep"], ["shhh", "shhh", "shhh"]] }, { "time": 5.5, "distraction": ["cute", "loading"], "texts": [null, ["look down here instead", "puppies loading", "PUPPIES"]] } ],
         [ { "time": 1.6, "pull": 1 }, { "time": 6, "distraction": "hands", "text": ["not this one!", "come ON", "hey!"] }, { "time": 6.5, "pull": 0.92, "distraction": ["cute", "loading"], "texts": [null, ["counting puppies", "so many puppies", "PUPPIES"]] } ] ] },
     { "id": "prints", "thread": "shadow", "forms": ["prints", "prints-2"], "time": 4,
       "panics": [
-        [ { "time": 1.6, "pull": 1 }, { "time": 7, "distraction": "rewind", "text": ["go back! wrong beach!", "back! back!", "please go back"] }, { "time": 7, "distraction": ["notice", "hands"], "texts": [["JUST SAND", "swipe up", "SAND! SWIPE!", "YES! SCROLL!"], ["let me help!", "this way!", "hey!"]] } ],
+        [ { "time": 1.6, "pull": 1 }, { "time": 7, "distraction": "rewind", "text": ["go back! wrong beach!", "back! back!", "please go back"] }, { "time": 7, "distraction": ["notice", "hands"], "texts": [["JUST SAND", "swipe up", "SAND! SWIPE!", "YES! SCROLL!"], ["let me help!", "this way!", "hey!"]] }, { "time": 5.5, "distraction": ["rewind", "loading"], "texts": [["any other beach!", "ANY other beach", "please"], ["sweeping up the sand", "no footprints now", "all gone! let go"]] } ],
         [ { "time": 1.6, "pull": 1 }, { "time": 13, "distraction": "sleepy", "text": ["listen to the sea", "so sleepy", "i'll do the scrolling"] } ] ] },
     { "id": "party", "thread": "juno", "forms": ["party", "party-2"], "time": 4.6,
       "panics": [
-        [ { "time": 1.6, "pull": 1 }, { "time": 7, "distraction": "rewind", "text": ["you missed the games!", "back! back!", "please go back"] }, { "time": 7, "distraction": ["notice", "hands"], "texts": [["REAL PARTY! REAL GUESTS!", "swipe up", "STOP COUNTING CANDLES", "YES! SCROLL!"], ["dance with me!", "this way!", "hey!"]] } ],
+        [ { "time": 1.6, "pull": 1 }, { "time": 7, "distraction": "rewind", "text": ["you missed the games!", "back! back!", "please go back"] }, { "time": 7, "distraction": ["notice", "hands"], "texts": [["REAL PARTY! REAL GUESTS!", "swipe up", "STOP COUNTING CANDLES", "YES! SCROLL!"], ["dance with me!", "this way!", "hey!"]] }, { "time": 5.5, "distraction": ["rewind", "loading"], "texts": [["one more game!", "ONE more game", "please"], ["inflating more friends", "nearly 3D", "all real! let go"]] } ],
         [ { "time": 1.6, "pull": 1 }, { "time": 13, "distraction": "sleepy", "text": ["what a long party", "so sleepy", "i'll do the scrolling"] } ] ] },
-    { "id": "wall", "thread": "juno", "key": true, "forms": ["wall", "wall-2"], "time": 4.6, "clue": "Nine photos on a wall. Look at how old they are.",
+    { "id": "wall", "snap": 22, "thread": "juno", "key": true, "forms": ["wall", "wall-2"], "time": 4.6, "clue": "Nine photos on a wall. Look at how old they are.",
       "panics": [
-        [ { "time": 1.4, "pull": 1 }, { "time": 6.5, "distraction": ["cute", "sleepy"], "texts": [null, ["remember this one?", "aww", "rest your eyes"]] }, { "time": 7.5, "distraction": ["cute", "rewind"], "texts": [null, ["one more look back!", "back! back!", "the good old days"]] } ],
+        [ { "time": 1.4, "pull": 1 }, { "time": 6.5, "distraction": ["cute", "sleepy"], "texts": [null, ["remember this one?", "aww", "rest your eyes"]] }, { "time": 7.5, "distraction": ["cute", "rewind"], "texts": [null, ["one more look back!", "back! back!", "the good old days"]] }, { "time": 5.5, "distraction": ["sleepy", "rewind"], "texts": [["don't read the backs", "shhh", "shhh"], ["not THAT side", "turn it back", "please"]] } ],
         [ { "time": 1.4, "pull": 1 }, { "time": 6.5, "distraction": "loading", "text": ["developing", "nearly new", "all new! let go"] }, { "time": 7, "distraction": ["loading", "notice"], "texts": [["new ones coming", "any second", "let go"], ["THESE ARE NEW", "swipe up", "BRAND NEW", "YES! SCROLL!"]] } ] ] },
 
-    { "id": "note", "thread": "juno", "key": true, "forms": ["note", "note-2"], "time": 6.5, "clue": "There's an old post underneath a new one.",
+    { "id": "note", "snap": 62, "thread": "juno", "key": true, "forms": ["note", "note-2"], "time": 6.5, "clue": "There's an old post underneath a new one.",
       "panics": [
         [ { "time": 1.4, "pull": 1 }, { "time": 5.5, "distraction": "hands", "text": ["DON'T PEEL THAT", "leave it!", "hey!"] }, { "time": 6, "distraction": ["notice", "loading"], "texts": [["NOTHING UNDER HERE", "swipe up", "NOTHING! AT! ALL!", "YES! SCROLL!"], ["sticking it back", "stuck", "let go"]] }, { "time": 7, "distraction": "rewind", "text": ["go back! go back!", "anywhere but here", "please"] } ],
         [ { "time": 1.4, "pull": 1 }, { "time": 8, "distraction": "sleepy", "text": ["it's only a sticker", "so sleepy", "i'll do the scrolling"] }, { "time": 7, "distraction": ["cute", "notice"], "texts": [null, ["LOOK AT ME INSTEAD", "swipe up", "ME! ME! ME!", "YES! SCROLL!"]] } ] ] },
-    { "id": "bed", "thread": "shadow", "key": true, "forms": ["bed", "bed-2"], "time": 6.5, "clue": "You know that blanket.",
+    { "id": "bed", "snap": 30, "thread": "shadow", "key": true, "forms": ["bed", "bed-2"], "time": 6.5, "clue": "You know that blanket.",
       "panics": [
         [ { "time": 15, "pull": 1.02 } ],
         [ { "time": 6, "pull": 1 }, { "time": 7, "distraction": "notice", "text": ["NOBODY HERE", "sweet dreams! swipe", "NOBODY! HERE!", "THAT'S RIGHT!"] } ] ] }
@@ -96,7 +96,7 @@
   },
   "endings": {
     "shadow": { "scene": "end-a", "title": "YOU, NEXT WEEK", "lines": ["You let go. It took ten seconds, and nothing bad happened.", "The hoodie on the chair stood up, stretched, and was you again.", "Next week is yours now. Nobody has posted it yet.", "On the bed the phone lights up, once. juno.and.co has a new post. So who is making those?"] },
-    "juno": { "scene": "end-b", "title": "JUNO, OUTSIDE", "lines": ["You let go. It took ten seconds, and nothing bad happened.", "Then you went and knocked on Juno's door, for the first time in three years.", "\"Took you long enough,\" says Juno. She's taller. Gerald is enormous.", "She looks at the floor beside you. \"That shadow's waving at me,\" she says. \"Whose is it?\""] },
+    "juno": { "scene": "end-b", "title": "JUNO, OUTSIDE", "lines": ["You let go. It took ten seconds, and nothing bad happened.", "Then you went and knocked on Juno's door, for the first time in three years.", "\"Took you long enough,\" says Juno. She's taller. Gerald is enormous.", "She looks at the wall beside you. \"That shadow's waving at me,\" she says. \"Whose is it?\""] },
     "true": { "scene": "end-true", "title": "NO NEW POSTS", "lines": ["You let go. It took ten seconds, and nothing bad happened.", "Juno was on the pier, exactly where she said she'd be. Everyone was.", "You have two shadows now. One of them is a week older, and very glad to be here.", "Nobody took a picture."] }
   }
 }

@@ -1,5 +1,5 @@
 // Nana Bo's living room, and (later) her garden.
-import { lerp, rnd, seg, ease, W, H, TAU } from '../ink.js';
+import { lerp, rnd, seg, ease, poly, W, H, TAU } from '../ink.js';
 import { nana, soup, hand, shadow } from '../cast.js';
 import { steam, lamp, windowBox, roofs, sign, cloud, mug, phone, clock } from '../props.js';
 const S = Math.sin;
@@ -43,6 +43,22 @@ export default {
     },
   },
   // One piece missing. It's person-shaped.
+  // Hint: he wins by not moving.
+  'nana-chess': {
+    bg(P, o) { room(P, Object.assign({ time: 'day', lampX: -200 }, o)); const C = P.C; P.g.save(); P.g.translate(-74, -58); chair(P); P.g.restore(); sign(P, 334, 300, 104, 88, 'SOUP 14\nBO 0', 30, { bg: 'ink', color: 'cream', tilt: 0.03 }); P.limb('300,650 296,560', [12, 10], 'brown', { ink: 3 }); },
+    live(P, t, v, o) {
+      const C = P.C, u = t % 6, at = u < 2.4 ? [3, 5] : u < 4.6 ? [6, 0] : [3, 5]; nana(P, 122, 440, 1.02, { t, mood: 'flat', look: at, tilt: 0.05, armsFront: () => { P.limb([-72, 60, -98, 112, -40, 134], [44, 38, 30], 'teal', { shade: 7 }); P.limb([72, 62, 92, 104, 46, 40], [44, 36, 28], 'teal', { shade: 7 }); hand(P, 40, 26, -2.2, C.skinN, 'fist', 1); } });
+      P.shape('250,640 246,520 262,440 306,424 350,440 368,520 366,640', 'red', { shade: 10, ink: 4 }); soup(P, 306, 588, 0.98, { t, look: u > 2.4 && u < 4.6 ? [-4, 0] : [-3, 4], lid: 0.45 });
+    },
+    fg(P, o) {
+      const C = P.C; P.shape(poly(-14, 566, 414, 560, 424, 920, -24, 920), 'wood', { ink: 4.4, shade: [0, 9] }); P.brush(poly(-14, 570, 414, 564, 424, 920, -24, 920), C.t('wood', -0.16), { n: 18, len: 160, w: 4, alpha: 0.5, seed: 4, box: [0, 580, 400, 300] });
+      const q = (u, w) => { const y = lerp(582, 676, w), a = lerp(104, 70, w), b = lerp(296, 334, w); return [lerp(a, b, u), y - u * 2]; }; P.dark(poly(78, 592, 306, 588, 350, 690, 66, 694), 0.28); P.shape(poly(...q(0, 0), ...q(1, 0), ...q(1, 1), ...q(0, 1)), 'cream', { ink: 4 }); for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if ((r + c) % 2) P.flat(poly(...q(c / 6, r / 6), ...q((c + 1) / 6, r / 6), ...q((c + 1) / 6, (r + 1) / 6), ...q(c / 6, (r + 1) / 6)), C.t('teal', -0.1)); P.pen(P.line(poly(...q(0, 0), ...q(1, 0), ...q(1, 1), ...q(0, 1)), true), 4);
+      const man = (x, y, s, c, k) => P.at(x, y, s, 0, () => { P.dark('-14,2 18,-2 24,6 -8,8', 0.3); P.shape('-15,4 -13,-7 -6,-12 -5,-30 5,-30 6,-12 13,-7 15,4', c, { shade: 4, ink: 3 }); P.oval(0, -36, 10, 10, c, { ink: 3, shade: 3 }); if (k) { P.shape('-9,-42 -14,-60! -5,-52 0,-64! 5,-52 14,-60! 9,-42', c, { ink: 2.8 }); } });
+      const g = (u, w, c, k) => { const [x, y] = q(u, w); man(x, y, lerp(0.74, 1.02, w), c, k); }; g(0.42, 0.24, 'gold'); g(0.75, 0.42, 'red'); g(0.25, 0.58, 'gold', 1); g(0.58, 0.58, 'red', 1); g(0.42, 0.92, 'red');
+      for (let i = 0; i < 5; i++) man(352 + (i % 2) * 24, 604 + i * 21, 0.76, 'gold', i === 3); // everything he's taken
+      clock(P, 38, 622, 25, { h: 1, m: 55 });
+    },
+  },
   'nana-jigsaw': {
     bg(P, o) { room(P, Object.assign({ time: 'day' }, o)); P.g.save(); P.g.translate(0, -70); chair(P); P.g.restore(); },
     live(P, t, v, o) { const C = P.C, h = S(t * 1.1) * 5; P.g.save(); P.g.translate(0, -78); nana(P, 196, 452, 1.06, { t, mood: 'o', look: [S(t * 0.8) * 3, 5], tilt: 0.1, armsFront: () => { P.limb([74, 60, 108, 112, 82, 150], [44, 38, 30], 'teal', { shade: 7 }); P.limb([-72, 60, -108, 96, -96, 56], [44, 38, 30], 'teal', { shade: 7 }); } }); P.at(92 + h, 488, 1, -0.3, () => { P.limb('0,34 0,64', [9, 11], 'brown', { ink: 2.6 }); P.oval(0, 0, 33, 33, C.t('sage', 0.55), { ink: 0, alpha: 0.35 }); P.pen(P.line([33, 0, 23, 23, 0, 33, -23, 23, -33, 0, -23, -23, 0, -33, 23, -23], true), 9, C.ink); P.pen(P.line([33, 0, 23, 23, 0, 33, -23, 23, -33, 0, -23, -23, 0, -33, 23, -23], true), 4.4, C.gold); P.stroke('-18,-10 -8,-20', 4, 'white'); }); hand(P, 97 + h, 534, -1.9, C.skinN, 'fist', 1); P.g.restore(); },

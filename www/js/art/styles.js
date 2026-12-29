@@ -22,7 +22,7 @@ export const styles = {
     draw(P, t, k, v, o, St) {
       const C = P.C, e = seg(k, 0.04, 0.62), n = 16, top = [], pts = [[-20, 960, true]]; for (let i = 0; i <= n; i++) { const x = i * (400 / n), d = rnd(i * 2.3) * 0.34, u = clamp01((e * 1.36 - d)); top.push([x, lerp(-60, 960, u * u * (3 - 2 * u))]); } pts.push([-20, top[0][1], true]); top.forEach(([x, y], i) => { pts.push([x - 9, y - 6, false], [x, y + (i % 2 ? 44 : -30) * S(e * Math.PI), false], [x + 9, y - 6, false]); }); pts.push([420, top[n][1], true], [420, 960, true]);
       St.pic(P, 'under'); if (e < 1) { P.clip(pts, () => St.whole(P, t, { hide: 1 })); P.pen(P.line(pts, true), 4); for (let i = 0; i < 9; i++) { const x = 20 + i * 45, y = top[Math.min(n, Math.round(x / 25))][1] - 30 - rnd(i) * 90, c = ['red', 'gold', 'teal', 'pink'][i % 4]; if (y > 0) P.limb([x, y, x + 1, y + 20 + rnd(i * 3) * 30], [5, 12], c, { ink: 2.6 }); } }
-      const [x, y, s] = o.at || [200, 600, 0.9], q = seg(k, 0.4, 0.66); shadow(P, x, y, s * (1 + 0.06 * q), { t, wake: 1, solid: 0.97, multiply: false, color: DARK, wave: seg(k, 0.66, 0.74) }); if (k > 0.66) P.flat(poly(20, 150, 380, 146, 384, 270, 18, 276), 'ink', Math.min(1, seg(k, 0.66, 0.7)) * 0.92); word(P, v, seg(k, 0.7, 0.92), 246, 108, { edge: 0 });
+      const [x, y, s] = o.at || [200, 600, 0.9], q = seg(k, 0.4, 0.66); shadow(P, x, y, s * (1 + 0.06 * q), { t, wake: 1, solid: 0.97, multiply: false, color: DARK, wave: seg(k, 0.66, 0.74) }); word(P, v, seg(k, 0.7, 0.92), 246, 124, { edge: 16, line: 'cream', color: 'ink' });
     },
   },
   // Two hands take hold of the picture and tear it in half.

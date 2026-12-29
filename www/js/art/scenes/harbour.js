@@ -9,6 +9,16 @@ function glints(P, t, y0, y1, x, w, c, n = 14) { for (let i = 0; i < n; i++) { c
 function boat(P, x, y, s, c, t = 0, name) { const C = P.C; P.at(x, y + S(t * 1.2 + x) * 2, s, S(t * 1.1 + x) * 0.03, () => { P.limb('0,-20 0,-110', [6, 4], 'brown', { ink: 2.4 }); P.shape('6,-108! 54,-34! 6,-30!', 'cream', { shade: 5 }); P.shape('-6,-94! -38,-36! -6,-32!', C.t('cream', -0.05), { shade: 4 }); P.shape('-64,-22! 66,-24! 48,8 -44,10', c, { shade: 7 }); P.stroke('-60,-12 58,-14', 3, 'cream', { flat: true }); if (name) P.letters(name, 0, 4, 12, 'cream', { neat: true }); }); }
 function lighthouse(P, x, y, s, lit) { const C = P.C; P.at(x, y, s, 0, () => { P.shape('-30,0! -19,-150! 19,-150! 30,0!', 'cream', { shade: 9 }); for (const [a, b] of [[-10, -42], [-74, -106]]) { const w = q => 30 + q * 0.073; P.flat(poly(-w(a), a, w(a), a, w(b), b, -w(b), b), 'red'); P.flat(poly(w(a) - 12, a, w(a), a, w(b), b, w(b) - 9, b), C.t('red', -0.25)); } P.pen(P.line('-30,0! -19,-150! 19,-150! 30,0!', true), 3.4); P.shape('-26,-150! 26,-150! 26,-159! -26,-159!', 'ink', { ink: 1 }); P.shape('-14,-159! 14,-159! 14,-184! -14,-184!', lit ? C.t('gold', 0.4) : C.t('sage', 0.3), { ink: 2.6 }); P.shape('-20,-184! 0,-206! 20,-184!', 'red', { shade: 3 }); P.shape('-7,0! -7,-20 0,-25 7,-20 7,0!', 'navy', { ink: 2.2 }); P.oval(0, -58, 4.6, 5.4, 'navy', { ink: 2 }); }); }
 
+// A gull. Has facts. Is standing on somebody's phone.
+function gull(P, x, y, s, t) {
+  const C = P.C, b = S(t * 1.5) * 1.2, turn = (t % 7) > 5.2 ? -1 : 1; P.at(x, y, s, 0, () => {
+    P.at(4, -3, 0.62, Math.PI / 2 - 0.02, () => { P.shape('-16,-52 -12,-60 12,-60 16,-52 16,52 12,60 -12,60 -16,52', 'ink', { ink: 3 }); }); P.stroke('-26,-9 34,-10', 2.4, C.t('gold', 0.3), { flat: true }); P.stroke('20,-14 26,-8 22,-5', 1.8, 'cream');
+    for (const k of [-10, 14]) { P.limb([k, -44, k + 1, -14], [5.4, 5], 'gold', { ink: 2 }); P.shape([k - 10, -10, k, -16, k + 13, -10, k + 4, -12], 'gold', { ink: 2 }); }
+    P.shape([-44, -54, -34, -84 - b, -8, -98 - b, 22, -96 - b, 44, -72, 40, -46, 8, -34, -22, -38], 'white', { shade: 8, dark: 0.22, ink: 2.8 }); P.shape([-86, -44, -60, -66, -30, -86 - b, 4, -84 - b, 20, -64, -6, -48, -40, -44], C.t('stone', 0.42), { shade: 6, ink: 2.8 }); P.shape('-86,-44 -60,-58 -44,-52 -56,-43', 'ink', { ink: 2 }); P.stroke('-30,-62 -8,-58 8,-64', 1.8, C.t('stone', 0));
+    P.at(28, -98 - b, [turn, 1], S(t * 0.9) * 0.04, () => { P.shape('-20,16 -23,-12 -19,-38 0,-48 20,-38 24,-14 22,16 0,24', 'white', { shade: 5, dark: 0.22, ink: 2.8 }); P.flat('-18,18 -20,4 20,4 20,18 0,22', 'white'); P.shape('14,-26 34,-26 47,-15 45,-5! 38,-12 14,-12', 'gold', { ink: 2.6, shade: 2 }); P.shape('30,-13 37,-11 34,-7', 'red', { ink: 0 }); P.stroke('16,-19 40,-17', 1.6); P.limb('30,-15 40,8', [5, 5], C.t('gold', 0.35), { ink: 1.8 }); P.oval(4, -28, 6.6, 6.6, C.t('gold', 0.5), { ink: 2 }); P.dot(5.5, -27, 3, 'ink'); P.stroke('-7,-38 13,-32', 3.6); });
+  });
+}
+
 export default {
   'harbour-dusk': {
     bg(P, o) {
@@ -24,6 +34,19 @@ export default {
     fg(P, o) {
       const C = P.C; for (const x of [30, 200, 366]) P.shape(`${x - 13},900! ${x - 11},616 ${x + 12},616 ${x + 14},900!`, 'brown', { shade: 6, ink: 3.6 }); P.shape('-10,644! 410,636! 410,690! -10,698!', 'wood', { shade: [0, 8], ink: 4 }); for (let i = 1; i < 9; i++) P.stroke([i * 46, 640, i * 46 - 3, 694], 2); P.shape('-10,694! 410,686! 410,712! -10,720!', C.t('brown', -0.25), { ink: 3.4 }); P.flat('-10,718! 410,710! 410,900! -10,900!', 'navy', 0.62);
       P.at(312, 640, 1, 0, () => { P.shape('-26,-4 -32,-22 -18,-32 18,-32 32,-22 26,-4', 'navy', { shade: 4, dark: 0.45 }); P.shape('-27,-2 -27,-11 0,-15 27,-11 27,-2 0,-6', 'gold', { ink: 2.2 }); P.shape('-34,2 -24,-5 0,-8 24,-5 6,4', 'ink', { ink: 2 }); P.oval(0, -23, 4.6, 4.2, 'red', { ink: 1.8 }); }); if (!o.who) { pigeon(P, 78, 642, 0.86, { still: true, hat: true, flip: true }); P.at(140, 640, 1, 0, () => { P.shape('-20,0! -24,-26! 24,-28! 20,0!', 'cream', { shade: 4 }); P.letters('CHIPS', 0, -8, 13, 'red'); for (const k of [-13, -4, 5, 13]) P.limb([k, -26, k + 2, -40], [6, 6], 'gold', { ink: 2 }); }); }
+    },
+  },
+  // The last ever gull fact.
+  'gull-goodbye': {
+    bg(P, o) { const C = P.C; P.fill(C.t('gold', 0.55)); P.flat('-10,-60! 410,-60! 410,150 300,176 150,146 -10,180', C.t('pink', 0.1)); P.brush(null, C.t('cream', 0), { n: 16, len: 230, w: 13, alpha: 0.5, seed: 21, box: [0, 80, 400, 250], bend: 12 }); P.oval(86, 330, 46, 46, C.t('gold', 0.05), { ink: 0 }); sea(P, 392, 900, C.t('teal', 0.05), { light: C.t('gold', 0.5) }); P.flat('252,398 300,372 410,360 410,410! 250,404!', C.t('teal', -0.35)); lighthouse(P, 344, 372, 0.92, false); roofs(P, 392, { seed: 5, s: 0.42, x0: -20, x1: 70, color: 'pink', win: 'cream', lit: 0.4 }); },
+    live(P, t, v, o) {
+      const C = P.C; glints(P, t, 396, 640, 90, 60, C.t('gold', 0.6)); boat(P, 316, 476, 0.72, 'gold', t);
+      for (let i = 0; i < 4; i++) { const u = (t * 0.06 + i * 0.27) % 1, x = lerp(60 + i * 20, 430, u), y = 300 - u * 190 + S(t * 1.3 + i * 2) * 8, z = lerp(1.05, 0.4, u), f = S(t * 7 + i * 2) * 15; P.at(x, y, z, -0.15, () => { P.shape([-2, -4, -16, -20 - f, -40, -24 - f * 1.5, -14, 2], C.t('stone', 0.45), { ink: 2.8 }); P.shape('-20,4 -4,-7 18,-7 28,0 12,8 -8,9', 'white', { ink: 2.8, shade: 3 }); P.shape([2, -3, 2, -22 - f, -14, -34 - f * 1.5, 14, -2], C.t('stone', 0.3), { ink: 2.8 }); P.flat('28,-3 39,1 28,4', 'gold'); }); }
+      gull(P, 168, 640, 1.62, t);
+    },
+    fg(P, o) {
+      const C = P.C; for (const x of [40, 356]) P.shape(poly(x - 15, 900, x - 13, 600, x + 14, 598, x + 16, 900), 'brown', { shade: 6, ink: 3.6 }); P.shape(poly(-10, 640, 410, 632, 410, 694, -10, 702), 'wood', { shade: [0, 8], ink: 4 }); for (let i = 1; i < 9; i++) P.stroke([i * 46, 638, i * 46 - 3, 698], 2); P.flat(poly(-10, 702, 410, 694, 410, 900, -10, 900), 'navy', 0.55);
+      P.at(322, 634, 1.2, 0.04, () => { P.shape('-20,0! -24,-26! 24,-28! 20,0!', 'cream', { shade: 4 }); P.letters('CHIPS', 0, -8, 13, 'red'); P.limb('12,-26 15,-36', [6, 6], 'gold', { ink: 2 }); });
     },
   },
   lighthouse: {
