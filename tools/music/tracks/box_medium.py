@@ -43,5 +43,6 @@ def build():
     kinds(P, 'kit', dict(low=('kick', 1), mid=('drum', .8), crack=('snap', .8), tick=('tick', .7), tock=('tock', .8), shake=('shake', .75), sweep=('zip', .9)), bar=6, six=True, bars=8, vel=.62)
     R = dict(shad='hum', june=['whis', 'cel'], feed='lead', arp='harp', pad='glass', bass='bass', tick=('kit', 'ratchet'), kit='kit', last='top', up=dict(shad=-12, feed=0, last=0)); reveals(P, R, 65, 3, arp='0 1 2 3 4 3'); R['up'] = dict(feed=12, last=12); R['pad'] = 'reed'
     beg(P, R, ' | '.join(t1.split(' | ')[:8]), ' | '.join(a.split(' | ')[:8]), 8, 3, arp='0 - 1 - 2 -', beat={'kick': 'x...........', 'brush': '....x...x...'}, bass='1.....', last="3'h. | 3'h. | 2'h. | 2'h. | 1'h. | 6h. | 5h. | 5h.")
+    P.story(thin=('beat', 'arp'), frantic=('lead',)); P.haunt('lead', 'cel', 1.5, up=0, vel=.55)
     return P
 if __name__ == '__main__': d = build().write(); print(d['name'], round(d['len'] * 60 / d['bpm'], 1), 's', sum(len(p['e']) // 4 for p in d['parts']), 'notes')

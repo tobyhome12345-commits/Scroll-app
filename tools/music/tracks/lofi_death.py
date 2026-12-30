@@ -1,11 +1,11 @@
 """3:47 A.M. Lo-fi, Death Wish. E minor, 168: very fast drums, very slow everything else, like lying perfectly still with your heart going.
-A (16) the feed's tune at half speed over the break · B (16) the shadow, long notes, the drums thin out · C (8) nothing but the electric piano and a tapping foot, Juno on the phone · D (16) up a step every four bars · E (16) the tune at both speeds at once"""
+0 (4) lying there, listening · A (16) the feed's tune at half speed over the break · B (16) the shadow, long notes, the drums thin out · C (8) nothing but the electric piano and a tapping foot, Juno on the phone · D (16) up a step every four bars · E (16) the tune at both speeds at once"""
 from compose import *; from kinds import kinds; from scenes import *; import tunes
 def build():
     P = Piece('lofi-death', '3:47 A.M.', Key(64, 'minor'), 168, wet=.36, wow=[8, .7], loose=.8); G = Key(67); e = dict(key=G)
     P.ch('ep', 'ep', .40, pan=-.15, rev=.4, soft=1500).ch('lead', 'felt', .44, pan=.06, rev=.45, soft=1900).ch('vib', 'vibes', .32, pan=.2, rev=.5, soft=2200).ch('gtr', 'gtr', .32, pan=.35, rev=.25, soft=1700).ch('bass', 'bass', .54, rev=.05, soft=800).ch('horn', 'horn', .22, pan=-.18, rev=.6, att=.07).ch('flute', 'flute', .19, pan=.2, rev=.5, att=.04)
     P.ch('str', 'strings', .11, pan=-.25, rev=.6, att=.3).ch('warm', 'warm', .16, rev=.4, att=.4).ch('kit', 'drums', .50, rev=.10, soft=2800).ch('dust', 'drums', .15, pan=.1).ch('clock', 'drums', .30, pan=.38, rev=.5)
-    A = P.section('A', 16); B = P.section('B', 16, key=G); C = P.section('C', 8, key=G); D = P.section('D', 16); E = P.section('E', 16); P.hook = P.B(A)
+    I = P.section('0', 4); A = P.section('A', 16); B = P.section('B', 16, key=G); C = P.section('C', 8, key=G); D = P.section('D', 16); E = P.section('E', 16); P.hook = P.B(A)
     a = 'Em9 | Em9 | Cmaj7 | Cmaj7 | Am9 | Am9 | B7b9 | B7b9 | Em9 | Em9 | Cmaj7 | Cmaj7 | F#m7b5 | F#m7b5 | Fmaj7 | B7b9'; pa, pe = P.prog(a, A), P.prog('Em9 | Em9 | D6 | D6 | Cmaj7 | Cmaj7 | Am7 | B7b9 | Em9 | Em9 | D6 | D6 | Cmaj7 | Cmaj7 | F#m7b5 | B7b9', E)
     pb = P.prog('Em7 | Em7 | Bm7/D | Bm7/D | Am6/C | Am6/C | Cmaj7 | Cmaj7 | Am7 | Am7 | Em/G | Em/G | F#m7b5 | F#m7b5 | B7b9 | B7b9', B); pbw = P.prog('Cmaj7 | Cmaj7 | G/B | G/B | Am7 | Am7 | Gmaj7 | Gmaj7 | Cmaj7 | Cmaj7 | D/C | D/C | Bm7 | Em7 | Am7 | D7', B)
     pc = P.prog('G | Em7 | C | D | G | Em7 | Am7 | B7b9', C); pd = P.prog('Em7 | Em7 | Em7 | B7 | Fm7 | Fm7 | Fm7 | C7 | F#m7 | F#m7 | F#m7 | C#7 | Gm7 | Eb7 | C7 | B7b9', D)
@@ -13,6 +13,8 @@ def build():
     s1 = tunes.slow("3e 5e 6q. 5e 3q | 2e 3e 5q. 3e 2q | 1e 2e 3q. 5e 6q | 5e^ -e 5e^ -e 5q -q | 3e 5e 6q. 5e 3q | 2e 3e 5q. 3e 2q | 4e 6e 1'q. 6e 4q | b5e^ -e b5e^ -e 2q -q"); s2 = tunes.slow("3e 5e 6e 6e? 6e 5e 3q | 2e 3e 5e 5e? 5e 3e 2q | 1e 2e 3e 3e? 3e 5e 6q | 5e^ 5e^? 5e^ 5e^? 5q -q | 3e 5e 6e b7e 6e 5e 3q | 2e 3e 5e b6e 5e 3e 2q | 4e 6e 1'e 1'e? 1'e 6e 4q | b5e^ b5e^? b5e^ b5e^? 2q -q").replace('b5', '2')
     s1 = s1.replace('b5', '2'); P.mel('lead', s1, A, up=0, vel=.76, g=(0, 4), meter=8, human=1.4, late=.012, **e); P.mel('lead', s2, A, vel=.76, g=(5, 9), meter=8, human=1.4, late=.01, **e); P.mel('vib', s1, A, up=12, vel=.5, g=(3, 9), meter=8, late=.02, **e)
     P.mel('gtr', "-w | -h 7e 1'e 3'e 5'e | -w | -h 5'e 3'e 1'e 7e | -w | -h 6e 1'e 3'e 5'e | -w | -h 4'e #2'e 7e #5e | -w | -h 7e 1'e 3'e 5'e | -w | -h 5'e 3'e 1'e 7e | -w | -h 4'e 2'e 7e 5e | -w | -h 4'e #2'e 7e #5e".replace('#2', 'b3'), A, vel=.52, g=(2, 9), **e)
+    # ── wide awake ──
+    i = P.prog('Em9 | Em9 | Cmaj7 | B7b9', I); P.comp('ep', i, 'x=======', lo=50, hi=71, n=4, vel=.50, strum=.04); P.mel('vib', "-w | -h 5'e? 3'e? 6e? -e | -w | -q #5'e? 4'e? 2'e? 7e? -q", I, vel=.5, **e); P.beat('clock', {'tick': 'x.......', 'tock': '....x...'}, I, 4, vel=.62); P.beat('kit', {'brush': 'x.......x.......|x.......x.......|x...x...x...x...|x...x...........', 'kick': '................|................|x...............|x.........x.x...', 'snare': '................|................|................|......x..x.xx.xx'}, I, 4, vel=.40)
     # ── the shadow ──
     P.mel('horn', tunes.slow("6w | 5h 3h | 4w | 3h 2h | 6w | 5h 1'h | 2'h. 1'q | 7w"), B, vel=.72, f='!warm', meter=8, arch=0, human=1.6, **e); P.mel('horn', tunes.slow("6w | 5h 3h | 4w | 3h 2h | 6w | 5h 1'h | 2'h 1'h | 1'h 2'h"), B, vel=.76, f='warm', meter=8, arch=0, human=1.6, **e)
     P.mel('vib', "-h. 5'e? #5'e? | 6'h? -h | -w | -w | -h. 5'e? #4'e? | 3'h? -h | -w | -w | -h. 5'e? #5'e? | 6'h? -h | -w | -w | -h. 4'e? 3'e? | 2'h? -h | -w | -h -q #5'q?", B, vel=.52, f='!warm', **e); P.arp('gtr', pbw, '0 1 2 3 4 3 2 1', lo=52, hi=70, vel=.48, hold=2, f='warm')
@@ -48,5 +50,6 @@ def build():
     # (at this speed a bar goes by in a breath, so the story moments take two bars for every one)
     scenes.SH[8] = tuple(tunes.slow(x) for x in old[0]); scenes.JU[8] = tunes.slow(old[1]); scenes.FE[8] = tunes.slow(old[2]); scenes.CH[8] = old[3]; reveals(P, R, 67, 8, arp='0 1 2 3 4 3 2 1', padr=(54, 75, 3))
     beg(P, R, "3e 5e 6q. 5e 3q | 3e 5e 6q. 5e 3q | 2e 3e 5q. 3e 2q | 2e 3e 5q. 3e 2q | 1e 2e 3q. 5e 6q | 1e 2e 3q. 5e 6q | 7e^ -e 7e^ -e 7q -q | -w", 'Em9 | Em9 | Bm7 | Bm7 | Am9 | Am9 | B7b9 | B7b9', 8, key=G, arp='0 1 2 3 2 1 2 3', beat={'kick': 'x.......x.......|..x.....x.x.....', 'snare': '....x..o....x...', 'hat': 'x.o.x.o.x.o.x.o.'}, bass='1..1..8.', last="6'w | -w | 5'w | -w | 3'w | -w | 2'w | -w", vel=.66)
+    P.story(frantic=('lead',)); P.haunt('lead', 'vib', 1.5, up=12, vel=.65); P.haunt('horn', 'flute', 2, up=12, vel=.7, g=(6, 9))
     return P
 if __name__ == '__main__': d = build().write(); print(d['name'], round(d['len'] * 60 / d['bpm'], 1), 's', sum(len(p['e']) // 4 for p in d['parts']), 'notes')

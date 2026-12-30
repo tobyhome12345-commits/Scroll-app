@@ -40,5 +40,6 @@ def build():
     kinds(P, 'kit', dict(low=('kick', 1), mid=('tom', .8), crack=('snare', .85), tick=('tick', .7), tock=('tock', .8), shake=('hat', .75), sweep=('spin', .8)), bars=8, vel=.62)
     R = dict(shad='horn', june=['flute', 'vib'], feed='lead', arp='gtr', pad='warm', bass='bass', tick=('kit', 'tock'), kit='kit', last='vib', up=dict(shad=-12, last=12)); reveals(P, R, 63, 4, padr=(54, 75, 3)); R['up']['last'] = 0
     beg(P, R, lazy, a, 8, arp='0 2 1 3 2 1 3 2', beat={'kick': 'x.........x.....', 'rim': '....x.......x...', 'hat': 'x.o.x.o.x.o.x.o.'}, bass='1......1..5.....', bgrid=.25, last="3'w | 2'w | 1'w | 5w | 3'w | 2'w | 1'w | 7w", vel=.66)
+    P.story(frantic=('lead', 'vib')); P.haunt('lead', 'vib', 1.5, up=0, vel=.6)
     return P
 if __name__ == '__main__': d = build().write(); print(d['name'], round(d['len'] * 60 / d['bpm'], 1), 's', sum(len(p['e']) // 4 for p in d['parts']), 'notes')

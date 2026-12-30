@@ -34,7 +34,8 @@ BELOW = "6,w | 5,h 3,h | 4,w | 3,h 2,h | 6,w | 5,h 1h | 2w | 1w"
 def title(O, name):
     """Intro (4) · the feed's tune, slow and pretty (8) · the shadow comes and stands behind it (8) · the tune again with Juno waving from a long way off (8) · somewhere to breathe (4).
     On the pier, before any of it happened, the same piece is all Juno."""
-    P = desk(O, 'title', name); I = P.section('I', 4); A = P.section('A', 8); B = P.section('B', 8); C = P.section('C', 8); D = P.section('D', 4); no, yes = '!pier', 'pier'
+    P = desk(O, 'title', name); I = P.section('I', 4); A = P.section('A', 8); B = P.section('B', 8); C = P.section('C', 8); D = P.section('D', 4); no, yes = '!pier', 'pier'; own = O.get('front')
+    if own: own(P, I, A, B, C, D, no); no = 'never'
     under(P, 'Fmaj7 | Fmaj7 | Am7 | G7sus4', I, 'thin', f=no); sing(P, 'shad', "6w | 5h 3h | -w | -w", I, vel=.42, f=no); sing(P, 'high', "-w | -w | -h 5'q 3'q | 5'h -h", I, vel=.5, f=no); drums(P, I, 4, 'clock', f=no)
     under(P, tunes.UNDER, A, 'soft', f=no); sing(P, 'lead', tunes.feed, A, vel=.70, f=no, arch=.25)
     under(P, 'Am | C/G | Dm/F | E7sus4 E7 | Am | C/G | Dm7 | Am/E', B, 'soft', f=no); sing(P, 'shad', tunes.shadow, B, vel=.62, f=no); sing(P, 'lead', "-h -e 1'e? 7e? 6e? | -h 5q? 3q? | -h -e 6e? 5e? 4e? | -h #5h? | -h -e 1'e? 7e? 6e? | -h 5q? 1'q? | -h -e 4'e? 2'e? 1'e? | 3'q? 1'q? 6h?", B, vel=.58, f=no); drums(P, B, 8, 'clock', f=no)
@@ -44,6 +45,7 @@ def title(O, name):
     j = 'C | Am7 | F | G | C/E | Am7 | Dm7 G7 | C'; under(P, 'C | F/C | C | G7sus4', I, 'soft', f=yes); sing(P, 'june', "-w | -w | -w | -h 5q 5q", I, vel=.5, f=yes)
     for b, v in ((A, .62), (C, .66)): under(P, j, b, 'soft', f=yes); sing(P, 'june', tunes.juno, b, vel=v, f=yes)
     under(P, 'Fmaj7 | C/E | Dm7 | C | Fmaj7 | C/E | Dm7 | G7sus4', B, 'soft', f=yes); sing(P, 'soft', "1'h 6h | 5w | 4h 6h | 5w | 1'h 6h | 5h 1'h | 2'h 1'h | 7w", B, vel=.5, f=yes); sing(P, 'high', "-h 5'q 5q | -w | -h 4'q 4q | -w | -h 5'q 5q | -w | -w | -w", B, vel=.45, f=yes); under(P, 'F | C/E | Dm7 | G7sus4', D, 'thin', f=yes)
+    if own: P.parts = [q for q in P.parts if q.get('f') != 'never']
     P.hook = P.B(A); return P
 
 def act(O, name):
@@ -59,11 +61,13 @@ def act(O, name):
 HOME = 'Fmaj7 | C/E | Dm7 | G7sus4 | Fmaj7 | C | Dm7 | G7sus4 C'
 def true(O, name):
     """Everybody's out. The feed's tune, alone, and this time it gets home (8). Then the shadow's under it (8). Then Juno's on top, and all three turn out to have been one piece of music all along (16). Then the sun's up (8)."""
-    P = desk(O, 'true', name); S = P.section('alone', 8); T = P.section('two', 8); A = P.section('three', 16); Z = P.section('after', 8); J2 = tunes.juno
+    P = desk(O, 'true', name); S = P.section('alone', 8); T = P.section('two', 8); A = P.section('three', 16); own = O.get('finale'); Z = P.section('after', 8, key=Key(P.key.tonic + 2) if own else None); J2 = tunes.juno
     sing(P, 'lead', tunes.home, S, vel=.66, arch=.35, human=1.8); under(P, HOME, S, 'thin', vel=.85)
     sing(P, 'lead', tunes.home, T, vel=.70, arch=.3); sing(P, 'shad', tunes.shadow, T, up=-12, vel=.66); under(P, HOME, T, 'soft')
-    for i in (0, 8): sing(P, 'lead', tunes.home, A + i, vel=.72, arch=.25); sing(P, 'shad', tunes.shadow, A + i, up=-12, vel=.70); sing(P, 'june', J2, A + i, vel=.62); under(P, HOME, A + i, 'full')
-    sing(P, 'soft', "1'w | 5w | 6h 1'h | 2'w | 1'h 6h | 5w | 6w | 5h 3h", A + 8, vel=.45); drums(P, T + 4, 4, 'soft'); drums(P, A, 15, 'full'); sing(P, 'high', "5'h 6'h | 5'w | 4'h 3'h | 2'w | 3'h 6'h | 5'w | 4'h 2'h | 2'q 7q 1'h", A + 8, vel=.5)
+    for i in (0,) if own else (0, 8): sing(P, 'lead', tunes.home, A + i, vel=.72, arch=.25); sing(P, 'shad', tunes.shadow, A + i, up=-12, vel=.70); sing(P, 'june', J2, A + i, vel=.62); under(P, HOME, A + i, 'full')
+    drums(P, T + 4, 4, 'soft')
+    if own: drums(P, A, 8, 'full'); P.t += 2; own(P, A + 8, Z, dict(key=Key(P.key.tonic + 2))); P.t -= 2; P.hook = P.B(A + 4); return P          # up a step, and every style finishes in its own way
+    sing(P, 'soft', "1'w | 5w | 6h 1'h | 2'w | 1'h 6h | 5w | 6w | 5h 3h", A + 8, vel=.45); drums(P, A, 15, 'full'); sing(P, 'high', "5'h 6'h | 5'w | 4'h 3'h | 2'w | 3'h 6'h | 5'w | 4'h 2'h | 2'q 7q 1'h", A + 8, vel=.5)
     under(P, 'Fmaj7 | C/E | Dm7 | C | Fmaj7 | C/E | Dm7 G7sus4 | C', Z, 'thin'); sing(P, 'lead', "3e 5e 6q. 5e 3q | -w | -w | -h 2q 1q | -w | -w | 2q -q 2q -q | 1w_", Z, vel=.55, human=2); sing(P, 'june', "-w | 5'q 5q -h | -w | -w | -w | 5'q 5q -h | -w | -w", Z, vel=.42); sing(P, 'shad', "-w | -w | 6h 5h | 3w | -w | -w | 2'h 7h | 1'w", Z, vel=.46)
     P.hook = P.B(A); return P
 def shadow(O, name):

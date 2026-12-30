@@ -63,7 +63,7 @@ def _(R): y = modal(1240 * R.uniform(.98, 1.02), [(1, 1, .04), (1.7, .5, .025)],
 def _(R):            # the crackle of a record nobody's cleaned
     y = lp(noise(1.1, R), 5200) * .006
     for _ in range(int(R.integers(9, 17))): put(y, click(R, R.uniform(.0008, .004), (900, 5200)), R.uniform(0, 1.05), R.uniform(.08, 1) ** 2)
-    return fade(y, .1, .1)
+    return fade(np.tanh(y * 4) / 4, .1, .1)            # …but no pop's allowed to make anybody jump
 @drum('spin', 2)
 def _(R): t = T(.42); f = 210 + 620 * np.sin(np.pi * np.clip(t / .42, 0, 1)) ** 1.6; y = sum(np.sin(2 * np.pi * np.cumsum(f * r) / SR) * a for r, a in ((1, 1), (2, .5), (3.02, .3))) * (.6 + .4 * np.interp(t, np.linspace(0, .42, 60), R.normal(0, 1, 60))) + bp(noise(.42, R), 900, 4000) * .5; return tape(fade(y * np.sin(np.pi * t / .42) ** .7, .01, .05), 4200, 1.4)     # a thumb on the record
 @drum('boom', 2)

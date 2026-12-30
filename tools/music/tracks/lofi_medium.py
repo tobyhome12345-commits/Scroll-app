@@ -41,5 +41,6 @@ def build():
     kinds(P, 'kit', dict(low=('kick', 1), mid=('tom', .8), crack=('snare', .85), tick=('tick', .7), tock=('tock', .8), shake=('hat', .75), sweep=('spin', .8)), bars=8, vel=.62)
     R = dict(shad='horn', june=['flute', 'vib'], feed='lead', arp='felt', pad='warm', bass='bass', tick=('kit', 'tock'), kit='kit', last='vib', up=dict(shad=-12)); reveals(P, R, 63, 4, padr=(54, 75, 3))
     beg(P, R, "3e 5e 6q. 5e 3q | -w | 2e 3e 5q. 3e 2q | -w | 4e 6e 1'q. 6e 4q | 2e 3e 4q. 3e 2q | 6e^ -e 6e^ -h -e | -w", 'Cm9 | Fm9 | Cm9 | C7b9 | Dm7b5 | G7b9 | Cm9 | G7sus4', 8, key=E, arp='0 - 1 - 2 - 1 -', beat={'brush': 'o...x...o...x...', 'hat': 'x...x...x...x...'}, bass='1.3.5.a.', last="3'w | -w | 2'w | -w | 1'w | 7w | 6w | -w", vel=.68)
+    P.story(frantic=('lead',)); P.haunt('lead', 'vib', 4 / 3, up=12, vel=.6); P.haunt('horn', 'str', 1, up=12, vel=.8, g=(6, 9))
     return P
 if __name__ == '__main__': d = build().write(); print(d['name'], round(d['len'] * 60 / d['bpm'], 1), 's', sum(len(p['e']) // 4 for p in d['parts']), 'notes')

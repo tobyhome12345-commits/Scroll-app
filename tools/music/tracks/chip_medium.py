@@ -1,11 +1,11 @@
 """WRONG WAY ROUND THE MAZE. Chiptune, Medium. A minor, 126, a shuffle. The feed's tune is a round: the second voice comes in half a bar late and never catches up.
-1 (8) the round, on tiptoe · 2 (8) up a fourth, the walls have moved · 3 (12) the shadow at the end of a corridor · 4 (8) Juno, and an echo of Juno that isn't quite · 5 (12) three voices, nobody knows who's following who"""
+0 (4) footsteps · 1 (8) the round, on tiptoe · 2 (8) up a fourth, the walls have moved · 3 (12) the shadow at the end of a corridor · 4 (8) Juno, and an echo of Juno that isn't quite · 5 (12) three voices, nobody knows who's following who"""
 from compose import *; from kinds import kinds; from scenes import *
 def build():
     P = Piece('chip-medium', 'Wrong Way Round the Maze', Key(57, 'minor'), 126, swing=.1667, wet=.26, echo=[1, .32, .4], loose=.3); C = Key(72); F = Key(77)
     P.ch('lead', 'lead', .23, pan=-.40, rev=.25, echo=.15, att=.004, soft=3000).ch('two', 'thin', .17, pan=.51, rev=.3, echo=.2, att=.004, soft=2800).ch('bell', 'bell', .24, pan=.16, rev=.4, echo=.25).ch('run', 'tiny', .19, pan=.56, rev=.2, echo=.2, soft=2600).ch('pluck', 'blip', .19, pan=-.51, rev=.2, soft=2200).ch('bass', 'bass', .34, soft=1100)
     P.ch('flute', 'flute', .24, pan=-.08, rev=.55, echo=.2, att=.05).ch('sweet', 'sweet', .19, pan=-.19, rev=.25, echo=.1, att=.004).ch('pad', 'pad', .13, rev=.45, att=.15).ch('kit', 'drums', .40, rev=.08, soft=3200).ch('clock', 'drums', .16, pan=.61, rev=.4, echo=.3)
-    A = P.section('1', 8); A2 = P.section('2', 8); B = P.section('3', 12); J = P.section('4', 8); Z = P.section('5', 12); P.hook = P.B(A)
+    I = P.section('0', 4); A = P.section('1', 8); A2 = P.section('2', 8); B = P.section('3', 12); J = P.section('4', 8); Z = P.section('5', 12); P.hook = P.B(A)
     ca = P.prog('Am | Am | Fmaj7 | C/E | Am | G | Fmaj7 | E7sus4 E7', A); c2 = P.prog('Dm | Dm | Bbmaj7 | F/A | Dm | C | Bbmaj7 | A7sus4 A7'.replace('A7sus4 A7', 'E7'), A2); bc = P.prog('Am | Am | Em/G | Em/G | F | F | E7 | E7 | Dm | Dm/C | Bm7b5 | E7', B); bw = P.prog('Fmaj7 | Fmaj7 | C/E | C/E | Dm7 | Dm7 | C | C | Fmaj7 | G | Em7 | Am7 G', B); cj = P.prog('C | Am | F | G | C | Am | F | E7', J); cz = P.prog('Am | Am | Fmaj7 | C/E | Am | G | Fmaj7 | E7 | Dm | Am/C | Bm7b5 | E7', Z)
     # ── a round: the notes had to be chosen so it works half a bar behind itself ──
     r = "3e 5e 6q. 5e 3q | 3e 5e 6q. 5e 3q | 1e 3e 6q. 3e 1q | 5,e 1e 3q. 1e 5,q | 3e 5e 6q. 5e 3q | 2e 5e 7q. 5e 2q | 1e 3e 6q. 3e 1q | 7,e^ 7,e^ 2e^ 2e^ 7,q -q"
@@ -14,6 +14,8 @@ def build():
         P.mel(ch, text, bar, vel=v, key=key, g=g, human=.6, arch=.1); e = [[a + off, m - down, d, w] for a, m, d, w in line(text, key, bar=4, vel=v * .78, at=P.B(bar))[0] if a + off < P.B(bar) + n * 4 - .01]; P.part(ch2, e, g=g, human=.6)
     for g, t in (((0, 4), r), ((5, 9), r5)): rnd(A, t, C, g=g); rnd(A2, t, F, g=g)
     P.mel('bell', "-w | -h 3'q3? 2'e3? 1'q? | -w | -h 5'q3? 3'e3? 1'q? | -w | -h 4'q3? 2'e3? 7q? | -w | -q #5'q3? 4'e3? 2'q? -q", A, vel=.5, key=Key(60), g=(2, 9)); P.mel('bell', "-w | -h 6'q3? 5'e3? 4'q? | -w | -h 1''q3? 6'e3? 4'q? | -w | -h 5'q3? 3'e3? 1'q? | -w | -q #5'q3? 4'e3? 2'q? -q", A2, vel=.5, key=Key(60), g=(2, 9))
+    # ── hello? ──
+    i = P.prog('Am | Am | Fmaj7 | E7', I); P.bass('bass', i, '1...5...', vel=.62, hold=.55); P.beat('clock', {'tick': 'x.....x.....', 'tock': '...x.....x..'}, I, 4, vel=.6, grid=1 / 3); P.mel('two', "-w | -h -q3 6'e3? 5'q? | -w | -h -q3 #5'e3? 7q?", I, vel=.5, key=Key(60)); P.mel('bell', "-w | -w | -h 3'q3? 1'e3? 6q? | -w", I, vel=.48, key=Key(60))
     # ── the corridor ──
     P.mel('flute', "6w | 6w | 5h 3h | 3w | 4w | 4h 6h | 3h 2h | #5w | 6h. 5q | 4h 6h | 2'w | 1'h 7h", B, vel=.74, f='!warm', key=Key(60), arch=.1); P.mel('flute', "6w | 6w | 5h 3h | 3w | 4w | 4h 6h | 3h 2h | 3h 5h | 6w | 5h 1'h | 2'w | 1'h 2'h", B, vel=.80, f='warm', key=Key(60), arch=.1); P.mel('two', "-w | -q3 1'e3? 7q3? 6e3? 5h? | -w | -q3 7e3? 6q3? 5e3? 3h? | -w | -q3 6e3? 5q3? 4e3? 1h? | -w | -h #5q? 7q? | -w | -w | -q3 6e3? 5q3? 4e3? 2h? | -h 7,q? #5q?", B, vel=.5, f='!warm', key=Key(60)); P.mel('bell', "5'q3? 3'e3? 1'q? -h | -w | 5'q3? 3'e3? 7q? -h | -w | 6'q3? 4'e3? 2'q? -h | -w | 5'q3? 3'e3? 1'q? -h | -w | 5'q3? 3'e3? 1'q? -h | 5'q3? 4'e3? 2'q? -h | 5'q3? 3'e3? 7q? -h | -w", B, vel=.52, f='warm', key=Key(60))
     # ── Juno and not-quite-Juno ──
@@ -33,5 +35,7 @@ def build():
     kinds(P, 'kit', dict(low=('kick', 1), mid=('tom', .8), crack=('snare', .85), tick=('tick', .7), tock=('tock', .8), shake=('hat', .75), sweep=('zip', .8)), bars=8, vel=.58)
     R = dict(shad='flute', june=['sweet', 'bell'], feed='lead', arp='pluck', pad='pad', bass='bass', tick=('kit', 'tock'), kit='kit', last='bell', up=dict(shad=0, feed=0)); reveals(P, R, 60, 4, arp='0 1 2 3 2 1 2 1', lo=57, hi=74, padr=(58, 77, 2)); R['up'] = dict(feed=0, last=0)
     beg(P, R, r, 'Am | Am | Fmaj7 | C/E | Am | G | Fmaj7 | E7sus4', 8, key=C, arp='0 - 2 1 - 2 0 -', lo=55, hi=72, hold=.9, beat={'kick': 'x.......x.......', 'hat': '....x.......x...'}, bass='1.3.5.a.', last="3w | 3w | 1w | 5,w | 3w | 2w | 1w | 7,w", padr=(58, 77, 2))
+    P.hush(P.where['5'], 1)
+    P.story(frantic=('bell',)); P.haunt('flute', 'bell', 1, up=12, vel=.7, g=(6, 9)); P.haunt('lead', 'sweet', 1, up=-12, vel=.6)
     return P
 if __name__ == '__main__': d = build().write(); print(d['name'], round(d['len'] * 60 / d['bpm'], 1), 's', sum(len(p['e']) // 4 for p in d['parts']), 'notes')

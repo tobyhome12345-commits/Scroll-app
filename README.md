@@ -1,6 +1,6 @@
 # Don't Scroll *(working title)*
 
-### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/main/download/dont-scroll.apk) (version 0.7.0)
+### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/main/download/dont-scroll.apk) (version 0.8.0)
 
 Open that link on an Android phone (7.0 or newer), tap the file, and allow installs from your browser if it asks. New versions install right over the old one.
 
@@ -33,9 +33,14 @@ Everybody gets the whole story and every kind of puzzle. You can move the slider
 
 Every difficulty has its own track in every style, all original, and the music reacts to what you do: it gets suspicious after *you* do, panics with the feed, and falls apart when you let go. Tap a style to hear a bit of it. **Shuffle** changes style every act. You never need to hear anything to solve a puzzle.
 
-<!-- styles -->- **Music Box**: little bells and paper
+<!-- styles -->
+
+- **Music Box**: little bells and paper
 - **Lo-fi**: warm, dusty and half asleep
+- **Synth**: humming wires in the dark
+
 <!-- /styles -->
+
 Fully offline. No ads, no accounts, no tracking, no internet permission.
 
 ## Play it

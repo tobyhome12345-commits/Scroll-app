@@ -8,6 +8,7 @@ import { loadPack, dropPack } from './packs.js';
 export const STYLES = [
   { id: 'box', name: 'Music Box', line: 'little bells and paper' },
   { id: 'lofi', name: 'Lo-fi', line: 'warm, dusty and half asleep' },
+  { id: 'synth', name: 'Synth', line: 'humming wires in the dark' },
 ];
 const MIX = { id: 'shuffle', name: 'Shuffle', line: 'a new style every act' };
 export const styleList = () => STYLES.length > 1 ? [...STYLES, MIX] : STYLES;

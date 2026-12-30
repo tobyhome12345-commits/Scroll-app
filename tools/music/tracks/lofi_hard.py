@@ -44,5 +44,6 @@ def build():
     kinds(P, 'kit', dict(low=('kick', 1), mid=('tom', .8), crack=('snare', .85), tick=('tick', .7), tock=('tock', .8), shake=('hat', .75), sweep=('spin', .8)), bars=8, vel=.62)
     R = dict(shad='horn', june=['flute', 'lead'], feed='lead', arp='gtr', pad='warm', bass='bass', tick=('kit', 'tock'), kit='kit', last='felt', up=dict(shad=-12, feed=0)); reveals(P, R, 69, 4, padr=(54, 75, 3)); R['up'] = dict(feed=12, last=0)
     beg(P, R, "3e 5e 6q. 5e 3q | 2e 3e 5q. 3e 2q | 1e 2e 3q. 5e 6q | 5e^ -e 5e^ -e 5q -q | 3e 5e 6q. 5e 3q | 2e 3e 5q. 3e 2q | 4e 6e 1'q. 6e 5q | 2e^ -e 2e^ -e 2q -q", 'F#m9 | D#m7b5 | Dmaj7 | C#7b9 | Bm9 | G7 | F#m7 | C#7b9', 8, key=A5, arp='0 - 1 2 - 1 3 -', beat={'kick': 'x.....x..x......', 'snare': '....x.......x...', 'hat': 'x.o.x.o.x.o.x.o.'}, bass='1.....1..a......', bgrid=.25, last="3'w | 2'w | 1'w | 7w | 3'w | 2'w | 1'w | 7w", vel=.66)
+    P.story(frantic=('lead',)); P.haunt('lead', 'felt', 1.5, up=-12, vel=.8); P.haunt('horn', 'flute', 2, up=12, vel=.7, g=(6, 9))
     return P
 if __name__ == '__main__': d = build().write(); print(d['name'], round(d['len'] * 60 / d['bpm'], 1), 's', sum(len(p['e']) // 4 for p in d['parts']), 'notes')
