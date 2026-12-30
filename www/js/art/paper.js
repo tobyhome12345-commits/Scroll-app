@@ -80,3 +80,16 @@ export function peer(P, x, y, r, o = {}) { const L = o.look || [0, 0], open = o.
 export function popup(P, x, y, k, fn, o = {}) { if (k <= 0.02) return; const q = clamp01(k); P.at(x, y, [1, Math.max(0.03, k)], (1 - q) * (o.lean || 0.06), () => { if (o.tab !== false) P.shape(poly(-(o.w || 26), -1, (o.w || 26), -1, (o.w || 26) - 6, 9, -(o.w || 26) + 6, 9), P.C.t('cream', -0.1), { ink: 2.2 }); fn(); }); }
 // Overshoots, then settles. In poses, not smoothly.
 export const spring = (u, n = 7) => { const k = Math.floor(clamp01(u) * n) / n; return u >= 1 ? 1 : k <= 0 ? 0 : 1 + 0.32 * Math.pow(1 - k, 2) * S(k * 9) - Math.pow(1 - k, 3); };
+
+// ── cut-outs ─────────────────────────────────────────────
+// Cut a figure out of a photo, a bit carelessly, so there's a white edge left
+// all round. torn: ripped out instead. (x, y, w, h: a box it fits in.)
+const spare = [];
+const blank = (i, w, h) => { const c = spare[i] || (spare[i] = document.createElement('canvas')); if (c.width < w || c.height < h) { c.width = Math.max(c.width, w); c.height = Math.max(c.height, h); } const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, c.width, c.height); return [c, g]; };
+export function cutout(P, x, y, w, h, fn, o = {}) {
+  const G = P.g, m = G.getTransform(), k = Math.hypot(m.a, m.b) || 1, rim = o.rim === undefined ? 5 : o.rim, pad = rim + 12, W = Math.ceil((w + pad * 2) * k), H = Math.ceil((h + pad * 2) * k), [a, ga] = blank(0, W, H), [b, gb] = blank(1, W, H), [c, gc] = blank(2, W, H), n = o.torn ? 14 : 9;
+  ga.setTransform(k, 0, 0, k, (pad - x) * k, (pad - y) * k); P.g = ga; try { fn(); } finally { P.g = G; }
+  const spread = (g, src, r, color) => { g.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < n; i++) { const t = i / n * TAU, q = r * k * (o.torn ? 0.45 + rnd(i * 3.3 + (o.seed || 1)) * 1.05 : 1); g.drawImage(src, Math.cos(t) * q, S(t) * q); } g.globalCompositeOperation = 'source-in'; g.fillStyle = P.C[color] || color; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; };
+  spread(gb, a, rim, o.color || 'white'); gc.setTransform(1, 0, 0, 1, 0, 0); for (let i = 0; i < 8; i++) { const t = i / 8 * TAU; gc.drawImage(b, Math.cos(t) * 1.5 * k, S(t) * 1.5 * k); } gc.globalCompositeOperation = 'source-in'; gc.fillStyle = '#17111c'; gc.fillRect(0, 0, W, H); gc.globalCompositeOperation = 'source-over';
+  G.save(); G.translate(x - pad, y - pad); const put = (s, dx, dy, al) => { const was = G.globalAlpha; G.globalAlpha = was * al; G.drawImage(s, 0, 0, W, H, dx, dy, W / k, H / k); G.globalAlpha = was; }; const L = o.lift === undefined ? 7 : o.lift; if (L) for (const u of [1.2, 0.7]) put(c, L * 0.5 * u, L * u, 0.17); put(c, 0.8, 2.6, 1); put(c, 0, 0, 1); put(b, 0, 0, 1); put(a, 0, 0, 1); G.restore();
+}

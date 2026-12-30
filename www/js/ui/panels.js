@@ -5,17 +5,20 @@ import { haptics } from '../haptics.js';
 import { save } from '../save.js';
 import { ModeSlider } from './slider.js';
 import { StylePicker } from './tunes.js';
-import { Ears, MusicSwitch, BuzzSwitch, CalmSwitch, TidySwitch, Peephole } from './toybox.js';
+import { Ears, MusicSwitch, BuzzSwitch, CalmSwitch, TidySwitch, Peephole, CardToy } from './toybox.js';
 import { el } from './toy.js';
 import { unfold, turn, putAway, rattle, backing } from './motion.js';
-import { card, sheetPts, tape, pencil } from '../art/paper.js';
+import { card, sheetPts, tape, pencil, stitches } from '../art/paper.js';
+import { CARDS, ORDER } from '../art/endcards.js';
 import { music } from '../music/index.js';
 import { ears } from '../ears.js';
 
 // The sheet everything's stuck to: neat card on a scrap of something brighter.
 // (Tidy menus: one clean card, and nothing else.)
 const sheetArt = (kind, neat) => (P, w, h) => {
-  const col = { set: 'teal', ask: 'red', chap: 'gold', tell: 'gold' }[kind] || 'teal'; if (neat) { card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 6, lift: 8, ink: 3.6, core: P.C.t(col, -0.1) }); return; }
+  const col = { set: 'teal', ask: 'red', chap: 'gold', tell: 'gold' }[kind] || 'teal'; if (neat && kind !== 'cards') { card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 6, lift: 8, ink: 3.6, core: P.C.t(col, -0.1) }); return; }
+  // The album: a dark page, with corners to hold the big one.
+  if (kind === 'cards') { card(P, sheetPts(0, 0, w, h, { seed: 9 }), P.C.t('navy', -0.35), { t: 7, lift: 10, ink: 3.6, core: 'red' }); if (!neat) { const g = P.g; g.save(); g.globalAlpha *= 0.5; stitches(P, [16, 16, 16, h - 16], { color: 'gold', gap: 17, len: 6 }); g.restore(); } return; }
   P.at(w / 2, h / 2, 1, 0.018, () => card(P, sheetPts(-w / 2 + 2, -h / 2 + 4, w - 4, h - 2, { seed: 4 }), P.C.t(col, -0.04), { t: 5, lift: 12, ink: 3.4 }));
   card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 5, lift: 5, ink: 3.6 }); pencil(P, [14, 62, w * 0.55, 60, w - 14, 62], 1.4, 0.3); pencil(P, [w - 22, 14, w - 23, h * 0.5, w - 22, h - 14], 1.2, 0.2); tape(P, 26, 6, 66, -0.42, { h: 20 }); tape(P, w - 28, 8, 62, 0.5, { h: 20, color: P.C.t('red', 0.35) });
 };
@@ -30,10 +33,10 @@ export class Settings {
   // Everything that moves for fun stops here.
   calm(on) { document.body.classList.toggle('calm', on); this.app.game.setCalm(on); for (const t of this.toys || []) { t.calm = on; t.drawn = false; } if (this.tunes) this.tunes.calm(on); }
   // Fewer things on every page, and nothing lying about. The stylesheet and the drawings both look at this.
-  tidy(on) { document.body.classList.toggle('tidy', on); }
+  tidy(on) { const B = document.body.classList; if (B.contains('tidy') === !!on) return; B.toggle('tidy', !!on); if (this.app.title) this.app.title.again(); }
   get neat() { return document.body.classList.contains('tidy'); }
   sheet(kind, ...kids) {
-    clearTimeout(this.going); this.root.textContent = ''; this.root.className = 'native on ' + kind; const foot = kids.pop(), s = el('div', { className: 'sheet0' }, el('div', { className: 'in' }, ...kids), foot), h = el('div', { className: 'hinge' }, s); this.root.append(h); backing(s, sheetArt(kind, this.neat)); this.app.game.breathe(); this.hinge = h; if (this.quietly) return turn(s.querySelector('.in')); unfold(h); sound.unfold();
+    clearTimeout(this.going); this.root.textContent = ''; this.root.className = 'native on ' + kind; const foot = kids.pop(), s = el('div', { className: 'sheet0' }, el('div', { className: 'in' }, ...kids), foot), h = el('div', { className: 'hinge' }, s); this.root.append(h); backing(s, sheetArt(kind, this.neat)); this.app.game.breathe(); this.hinge = h; if (this.quietly) return kind === 'cards' || turn(s.querySelector('.in')); unfold(h); sound.unfold();
   }
   toy(t) { t.calm = save.settings().calm; (this.toys = this.toys || []).push(t); t.start(); return t; }
   button(t, fn, cls = '') { return el('button', { textContent: t, className: cls, onclick: () => { sound.tap(); haptics.tick(0.4); fn(); } }); }
@@ -72,6 +75,11 @@ export class Settings {
   // Just the slider, and a way in. Shown before the tutorial and before a level.
   choose(title, go) { this.toys = []; this.sheet('ask', el('h2', { textContent: title }), this.slider(), this.picker(), this.foot(this.button('Back', () => this.close(), 'quiet'), this.button('Start', () => { this.close(); go(); }, 'hot'))); }
   tell(title, note) { this.sheet('tell', el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.foot(this.button('Nice', () => this.close(), 'hot'))); }
+  // The ending cards, out of their album. c: which one's on top.
+  gallery(got, c) {
+    this.toys = []; const has = !!got[c], I = CARDS[c], big = this.toy(new CardToy(c, has)), n = ORDER.filter(k => got[k]).length, row = el('div', { className: 'album' }, ...ORDER.map((k, i) => { const t = this.toy(new CardToy(k, !!got[k], true)); t.box.onclick = () => { if (k === c) return; sound.page(i); haptics.tick(0.35); this.quietly = true; this.gallery(got, k); this.quietly = false; }; t.box.setAttribute('aria-label', got[k] ? CARDS[k].name : 'Not found yet'); if (k === c) t.box.classList.add('on'); return t.box; }));
+    this.sheet('cards', big.box, el('h2', { textContent: has ? I.name : 'Not yet' }), el('p', { textContent: has ? I.by : 'There’s another way out.' }), row, this.foot(this.button(n + ' of 4 found. Back', () => this.close())));
+  }
   // Pick any part you've already reached.
   chapters(list) {
     const k = [el('h2', { textContent: 'Chapters' })]; for (const c of list) { const b = this.button('', () => { this.close(); c.go(); }, c.locked ? 'quiet chap' : 'chap'); b.append(el('span', { textContent: c.locked ? '???' : c.name }), el('i', { textContent: c.locked ? '' : c.note || '' })); b.disabled = !!c.locked; k.push(b); }

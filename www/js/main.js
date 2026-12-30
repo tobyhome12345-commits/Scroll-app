@@ -32,7 +32,7 @@ class App {
   get mode() { return save.settings().mode; }
   // The slider was moved. Applies from the next post; nothing is lost.
   setMode(mode) {
-    const s = save.settings(); if (s.mode === mode) return; s.mode = mode; save.setSettings(s); if (!this.playing) return; music.mode = mode;
+    const s = save.settings(); if (s.mode === mode) return; s.mode = mode; save.setSettings(s); this.title.again({ mode }); if (!this.playing) return; music.mode = mode;
     this.game.feed.setMode(mode, this.game.scroller.index); if (this.game.scroller.mode === 'idle') this.game.layout(); this.game.showStrikes();
   }
   settled() {}
@@ -41,9 +41,10 @@ class App {
   home(note) {
     const p = save.progress(), old = this.saved(), k = Object.keys(p.found).length, all = p.endings.true, been = Object.keys(p.endings).length || p.acts[ID] > 0, end = all ? 'true' : p.endings.juno && p.endings.shadow ? p.last : p.endings.juno ? 'juno' : p.endings.shadow ? 'shadow' : null, L = [];
     // Your room, as you left it. Whoever you got out is here. Whoever you didn't is knocking on the glass.
-    const art = { scene: 'room', time: all ? 'dawn' : end ? 'dusk' : k > 3 ? 'late' : 'night', title: 1, who: k && !end ? 1 : 0, mate: all || end === 'juno' ? 1 : 0, stuck: all ? 0 : end === 'juno' ? 'shadow' : end === 'shadow' ? 'juno' : 0 };
-    if (old) L.push(['Continue', () => this.title.dive(() => this.resume(old))]); L.push([old || been ? 'Start again' : 'Start', () => this.ask('How hard?', () => this.play()), old ? 'quiet' : '']);
-    if (been) L.push(['Chapters', () => this.chapters(), 'quiet']); this.title.show(art, L, [['Settings', () => this.settings.show(), 'quiet']]); sound.play(''); music.begin(this.mode, Date.now() & 0xffff, 0, {}); music.go('title');
+    const F = p.found, cards = Object.assign({}, p.endings, p.deathwish ? { death: true } : {}), art = { time: all ? 'dawn' : end ? 'dusk' : k > 3 ? 'late' : 'night', mode: this.mode, who: k && !end ? 1 : 0, mate: all || end === 'juno' ? 1 : 0, stuck: all ? 0 : end === 'juno' ? 'shadow' : end === 'shadow' ? 'juno' : 0, cards, been, found: Object.keys(F), hurt: end ? 4 : Math.min(4, p.acts[ID] || 0), healed: !!all, tiny: !!p.deathwish };
+    // One big button for whatever you most likely want. The rest are small.
+    const again = [old || been ? 'Start again' : 'Start', () => this.ask('How hard?', () => this.play())]; if (old) L.push(again); if (been) L.push(['Chapters', () => this.chapters()]); L.push(['Settings', () => this.settings.show()]);
+    this.title.cards = c => this.settings.gallery(cards, c); this.title.show(art, old ? ['Continue', () => this.title.dive(() => this.resume(old))] : again, L); sound.play(''); music.begin(this.mode, Date.now() & 0xffff, 0, {}); music.go('title');
     if (note) this.settings.tell('The story’s been rebuilt!', 'It’s got a proper beginning now, and lots of new things to do. So it starts from the first page. Your endings and settings are still here.');
   }
   // The slider, then in you go.
@@ -87,7 +88,7 @@ async function boot() {
   await Promise.all(['400 20px "Londrina Solid"', '900 20px "Londrina Solid"', '900 20px Londrina', '500 20px "Shantell Sans"', '700 20px "Shantell Sans"'].map(f => document.fonts.load(f))).catch(() => {}); skins();
   const app = new App(posts, levels), game = app.game; ears.app = app; app.home(news); ears.start();
   const hidden = () => { if (document.hidden) game.pause(); else if (game.paused) { game.resume(); ears.start(); } }; document.addEventListener('visibilitychange', hidden); window.addEventListener('pagehide', () => game.pause()); window.addEventListener('pageshow', hidden);
-  window.addEventListener('pointerdown', () => { if (!app.settings.open) ears.unhush(); sound.unlock(); }, true); window.onAndroidBack = () => app.back(); window.addEventListener('resize', () => { for (const x of [app.title.scene, app.cut && app.cut.scene, app.intro && app.intro.scene]) if (x) x.fit(); });
+  window.addEventListener('pointerdown', () => { if (!app.settings.open) ears.unhush(); sound.unlock(); }, true); window.onAndroidBack = () => app.back(); window.addEventListener('resize', () => { app.title.fit(); for (const x of [app.cut && app.cut.scene, app.intro && app.intro.scene]) if (x) x.fit(); });
   const loop = now => { requestAnimationFrame(loop); app.frame(now); }; requestAnimationFrame(loop); window.game = game; window.app = app; window.ready = true;
 }
 boot();

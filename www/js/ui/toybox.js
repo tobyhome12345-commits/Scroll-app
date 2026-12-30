@@ -6,6 +6,7 @@ import { mo, soup } from '../art/cast.js';
 import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { Toy, el } from './toy.js';
+import { endcard } from '../art/endcards.js';
 const S = Math.sin, BOX = '6,8! 120,5 334,9! 336,74 333,138! 170,141 7,137! 4,66';
 const note = (P, x, y, s, a, c, kind) => P.at(x, y, s, a, () => { if (kind) { P.limb([-9, 6, -9, -18], [3.4, 3.4], 'ink', { ink: 0 }); P.limb([9, 3, 9, -21], [3.4, 3.4], 'ink', { ink: 0 }); P.shape(poly(-11, -20, 11, -25, 11, -17, -11, -12), c, { ink: 2.2 }); P.oval(-13, 8, 6.4, 5, c, { ink: 2.4 }); P.oval(5, 5, 6.4, 5, c, { ink: 2.4 }); } else { P.limb([5, 4, 5, -22], [3.4, 3.4], 'ink', { ink: 0 }); P.shape('4,-23 15,-15 14,-4 11,-11 4,-13', c, { ink: 2.2 }); P.oval(0, 6, 7.4, 5.8, c, { ink: 2.4 }); } });
 const burst = (P, x, y, r, c, a = 0) => { const p = []; for (let i = 0; i < 9; i++) { const b = i / 9 * TAU + a; p.push([x + Math.cos(b) * r, y + S(b) * r, true], [x + Math.cos(b + TAU / 18) * r * 0.56, y + S(b + TAU / 18) * r * 0.56, true]); } P.shape(p, c, { ink: 2.6, shade: 2 }); };
@@ -179,4 +180,13 @@ export class Peephole extends Toy {
     if (k > 0.4 && w > 0) for (const x of [20, 128]) P.at(x, 47, 0.42, x < 75 ? 0.3 : -0.3, () => { const c = C.t('gold', -0.1); P.oval(0, 0, 24, 18, c, { ink: 3.4, shade: 3 }); for (const b of [-9, 0, 9]) P.stroke([b, 2, b, 14], 2.8); });
     P.shape([[88, 57, true], [104, 50, true], [108, 66, true], [97, 69, false]], C.t('cream', -0.1), { ink: 2.2, shade: 2 });
   }
+}
+
+// ── one ending, on a card ────────────────────────────────
+// The big one tips towards your finger, and shows you its back if you flick it.
+export class CardToy extends Toy {
+  constructor(kind, has, small) { super(...(small ? [70, 96] : [340, 300]), { over: small ? [8, 8, 8, 8] : [20, 0, 10, 0], cls: small ? 'mini' : 'bigcard', tag: small ? 'button' : 'div', fps: small ? 4 : 20 }); this.kind = kind; this.has = has; this.small = small; this.flip = small ? 0 : 1; this.tx = this.ty = this.x = this.y = 0; if (!small) this.drag({ down: p => { this.p0 = p[0]; this.lean(p); sound.unlock(); }, move: p => this.lean(p), up: () => { this.tx = this.ty = 0; } }); else this.box.type = 'button'; }
+  lean([x, y]) { this.tx = clamp01(x / 340) * 2 - 1; this.ty = clamp01(y / 300) * 2 - 1; }
+  move(dt) { if (this.small) return !this.drawn; const f = Math.min(1, dt * 9); this.x += (this.tx - this.x) * f; this.y += (this.ty - this.y) * f; this.flip = Math.max(0, this.flip - dt * 3.4); }
+  paint(P, t, q) { if (this.small) { endcard(P, this.kind, 35, 48, 0.62, 0, { found: this.has, dark: true, t }); return; } const f = P.still ? 0 : Math.floor(this.flip * 6) / 6, w = Math.cos(f * Math.PI); P.at(170 + this.x * 9, 152 + this.y * 5, [Math.max(0.06, Math.abs(w)), 1], this.x * 0.06 + (P.still ? 0 : S(q * 0.9) * 0.012), () => { if (w < 0) card(P, poly(-98, -138, 98, -138, 98, 138, -98, 138), 'red', { t: 4, lift: 9 }); else endcard(P, this.kind, 0, 0, 1.95, 0, { found: this.has, dark: true, t }); }); }
 }

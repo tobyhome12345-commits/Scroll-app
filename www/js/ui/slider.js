@@ -2,7 +2,8 @@
 // line, and the further you push him the less he looks like a friend.
 import { MODES, rank } from '../config.js';
 import { lerp, clamp01, ease, rnd, mix, TAU } from '../art/ink.js';
-import { mo, eye } from '../art/cast.js';
+import { eye } from '../art/cast.js';
+import { feedling, hooks } from '../art/creature.js';
 import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { Toy, el } from './toy.js';
@@ -45,10 +46,8 @@ export class ModeSlider extends Toy {
     for (let i = 0; i < 4; i++) { const x = at(i), on = Math.abs(i - k) < 0.5; if (i === 3) { P.shape([[x - 11, Y - 7], [x, Y - 13], [x + 11, Y - 7], [x + 8, Y + 5], [x + 5, Y + 11, true], [x - 5, Y + 11, true], [x - 8, Y + 5]], C.t('cream', -0.08), { ink: 3 }); P.dot(x - 4.4, Y - 2, 2.9, 'ink'); P.dot(x + 4.4, Y - 2, 2.9, 'ink'); P.stroke([x - 2, Y + 7, x - 2, Y + 11], 1.5); P.stroke([x + 2, Y + 7, x + 2, Y + 11], 1.5); } else P.oval(x, Y, 9 - i * 0.6, 9 - i * 0.6, ['gold', 'gold', 'red'][i], { ink: 3 }); if (on) P.stroke([x - 6, Y + 25, x, Y + 27, x + 6, Y + 25], 3, k > 1.2 ? 'cream' : 'ink'); }
     // Mo
     const x = at(k), sh = this.calm ? 0 : dead * S(t * 31) * 1.3; P.at(x + sh, Y - 7, 0.52 + 0.1 * dead, S(t * 2) * 0.05 * (1 - dead), () => {
-      mo(P, 0, 0, 1, { t: this.calm ? 1 : t * (1 - 0.6 * dead), want: bad, mood: 'happy', look: [0, dead * 3], eyes: dead > 0.4 ? 1 : undefined, armL: 0.35 + 0.4 * dead, armR: k < 0.5 ? 1 : 0.35, still: dead > 0.6 });
-      if (dead > 0.05) { g.save(); g.globalAlpha *= dead; for (const sd of [-1, 1]) { P.oval(sd * 25 + 2, -88, 22, 25, 'ink', { ink: 3 }); P.dot(sd * 25 + 2 + S(t * 0.9) * 3, -86, 4.6, 'red'); } g.restore(); } // eyes gone out
-      if (bad > 0.3) { const o = clamp01((bad - 0.3) * 1.5), w = lerp(26, 40, dead), h = lerp(5, 23, dead) * o; P.shape([-w, -56, 0, -52 + h * 0.2, w, -56, w * 0.72, -52 + h * 0.75, 0, -50 + h, -w * 0.72, -52 + h * 0.75], 'ink', { ink: 3 }); const n = 7; for (let i = 0; i < n; i++) { const X = lerp(-w * 0.78, w * 0.78, i / (n - 1)), l = h * 0.42 * (0.7 + 0.5 * rnd(i)); if (l > 2) P.flat([[X - w / n, -54, true], [X, -52 + l, true], [X + w / n, -54, true]], 'cream'); } }
+      feedling(P, 0, 0, 1, { t: this.calm ? 1 : t * (1 - 0.6 * dead), bad, dead, look: [this.calm ? 0 : dead * S(t * 0.9) * 2.7, dead * 3], armL: 0.35 + 0.4 * dead, armR: k < 0.5 ? 1 : 0.35 });
     });
-    if (dead > 0.5) { const l = (dead - 0.5) * 2, c = '#14111a', O = { ink: 2, line: C.t('sage', -0.3) }; for (const [X, sd] of [[42, 1], [W - 78, -1]]) P.at(X, 0, [sd, 1], 0, () => { const y = 26 * (1 - l); P.shape([-26, y + 8, -27, y - 8, -14, y - 20, 6, y - 22, 24, y - 13, 29, y + 6, 20, y + 14, -18, y + 14], c, O); for (let i = 0; i < 4; i++) { const x = (i - 1.5) * 14, w = this.calm ? 0 : S(t * 2 + i) * 1.5; P.limb([x * 0.9, y - 6, x, y + 6, x + 1, 10 + l * (15 + (i % 3) * 4) + w], [12, 12, 8], c, O); P.stroke([x - 3, y - 3, x + 1, y - 5, x + 5, y - 3], 1.6, C.t('sage', -0.3)); } P.limb([24, y + 2, 33, y + 8, 35, 12 + l * 9], [10, 9, 7], c, O); }); } // someone looking over the top
+    if (dead > 0.5) for (const [X, sd] of [[42, 1], [W - 78, -1]]) hooks(P, X, sd, (dead - 0.5) * 2, t); // someone looking over the top
   }
 }

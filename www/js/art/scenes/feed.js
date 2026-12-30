@@ -1,6 +1,7 @@
 // Where the feed keeps things, how it looks for you, and a handshake it wasn't
 // supposed to see.
-import { lerp, rnd, seg, ease, out, back, clamp01, poly, TAU } from '../ink.js';
+import { lerp, rnd, seg, ease, out, back, clamp01, poly, H, TAU } from '../ink.js';
+import { held, ripline, half, parting, tag } from '../rips.js';
 import { hand, shadow, mo, eye } from '../cast.js';
 import { sign, phone } from '../props.js';
 import { phoneBack } from './found.js';
@@ -60,13 +61,20 @@ export default {
       if (no) P.letters('?', 128, 330, 90, 'cream', { edge: 10 });
     },
     fg() {},
-    // The light goes on. It's wearing your hoodie. It's you.
-    reveal(P, t, k, v, o, St) {
-      const C = P.C, on = seg(k, 0.12, 0.2), day = ease(seg(k, 0.4, 0.7)); if (on < 1 && k < 0.12) { St.pic(P, 'bg'); shadow(P, 252, 860, 1.6, { t, wake: 1, solid: 1, color: C.t('navy', -0.62), still: true }); return; }
-      P.fill(C.t('pink', 0.2)); P.flat(poly(-10, -10, 200, -10, 200, 900, -10, 900), C.t('navy', -0.3)); const go = ease(seg(k, 0.46, 0.62)), had = go > 0; you(P, 100, 620, 1, t, { dark: 1, up: seg(k, 0.26, 0.34), empty: had }); you(P, 300, 620, 1, t, { up: seg(k, 0.26, 0.34) * (go < 1 ? 0.4 : 1), empty: go < 1, tips: 1 }); P.shape(poly(194, -20, 206, -20, 204, 900, 196, 900), 'cream', { ink: 3.4 });
-      if (had && go < 1) phoneBack(P, lerp(58, 258, go), 646 - S(go * Math.PI) * 120, 0.42 + 0.2 * S(go * Math.PI), -0.1 + S(go * Math.PI) * 0.5, { noShade: true });
-      P.letters('NEXT WEEK', 100, 380, 33, 'cream', { write: seg(k, 0.38, 0.48), edge: 8 }); P.letters('TODAY', 300, 380, 33, 'cream', { write: seg(k, 0.44, 0.52), edge: 8 });
-      if (k < 0.3) P.light('0,0! 400,0! 400,900! 0,900!', 0.9 * (1 - seg(k, 0.12, 0.3)), 'white'); const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'IT’S ME.', 200, 180, 118, 'cream', { by: 'shadow', write: w, edge: 16, weight: 900 });
+    // The page rips in two, straight down the middle of it. Guess who's underneath.
+    reveal(P, t, k0, v, o, St) {
+      const C = P.C, k = held(P, k0), X = 200, Y = 640, Z = 1.62, came = ease(seg(k, 0, 0.08)), L = ripline(X, { seed: 6, amp: 12 }), off = seg(k, 0.4, 0.62), tip = lerp(-30, H + 60, Math.pow(seg(k, 0.1, 0.4), 1.25)), me = o => you(P, X, Y, Z, 0, Object.assign({ noArm: 1 }, o));
+      const page = St.keep('dark', P => { St.pic(P, 'bg'); you(P, X, Y, Z, 0, { dark: 1, noArm: 1 }); });
+      if (k < 0.08) { St.pic(P, 'bg'); you(P, lerp(262, X, came), lerp(560, Y, came), lerp(1.45, Z, came), 0, { dark: 1, noArm: 1 }); return; }
+      // Underneath: today, in daylight.
+      P.fill(C.t('pink', 0.22)); P.brush(null, C.t('pink', 0.45), { n: 18, len: 200, w: 30, alpha: 0.5, a: 1.4, seed: 4, box: [180, 0, 220, 700] }); P.light('400,60! 400,330! 150,760! 60,560!', 0.4, C.t('gold', 0.7)); P.flat(poly(-10, 700, 410, 694, 410, 900, -10, 900), C.t('brown', 0.24)); P.stroke('-10,700 410,694', 4); for (let i = 1; i < 4; i++) P.stroke([-10, 700 + i * 46, 410, 694 + i * 46], 2.2, C.t('brown', 0.02)); me({ shut: !v.calm && t % 4 < 0.14 });
+      // Its half stays where it is. Yours comes away.
+      P.clip(poly(-20, tip, 420, tip, 420, 960, -20, 960), () => St.put(P, page)); half(P, St, page, L, -1, { lift: 9, upto: tip }); if (!v.calm && t % 4 < 0.14 && k > 0.6) P.shape([X - 16 * Z - 14, Y - 118 * Z - 17, X - 6, Y - 118 * Z - 17, X - 6, Y - 118 * Z + 17, X - 16 * Z - 14, Y - 118 * Z + 17], '#0f0d17', { ink: 0 });
+      if (off <= 0) parting(P, St, page, L, 1, tip, { much: 168 }); else if (off < 1) { const g = P.g, e = off * off; g.save(); g.translate(420, 900); g.rotate(0.2 + e * 1.25); g.translate(-420 + 120 + e * 60, -900 + e * 620); half(P, St, page, L, 1, { lift: 16, seed: 9 }); P.wash('ink', 0); g.restore(); }
+      // One phone. Two hands.
+      const h = seg(k, 0.52, 0.62); if (h > 0) { const y = 706 + (1 - back(h)) * 260, dk = { ink: 3, line: C.t('sage', -0.2) }; P.limb([60, 900, 84, 800, 150, y + 34], [92, 78, 60], C.t('navy', -0.6), dk); P.limb([340, 900, 316, 800, 250, y + 34], [92, 78, 60], 'navy', { ink: 3.8, shade: 9, dark: 0.4 }); phoneBack(P, X, y, 0.98, -0.03, { noShade: true }); for (let i = 0; i < 4; i++) { P.limb([128, y - 40 + i * 26, 158, y - 38 + i * 26], [24, 20], '#2a2940', { ink: 2.8, line: C.t('sage', -0.2) }); P.limb([272, y - 40 + i * 26, 242, y - 38 + i * 26], [24, 20], C.skinP, { ink: 3 }); } }
+      tag(P, 80, 268, -0.1, 'NEXT WEEK', seg(k, 0.6, 0.66), { size: 25 }); tag(P, 330, 272, 0.08, 'TODAY', seg(k, 0.66, 0.72), { size: 29, color: 'gold', side: 1 });
+      const w = seg(k, 0.68, 0.88); if (w > 0) P.letters(v.word || 'IT’S ME.', 200, 176, 118, 'cream', { by: 'shadow', write: w, edge: 16, weight: 900 });
     },
   },
 };
