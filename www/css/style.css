@@ -228,3 +228,15 @@ button.quiet { border-image-source: var(--box-stone); } button.hot { border-imag
 
 #cut .pic.in { animation: fadeIn .6s backwards; } @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 .card .foot { transition: opacity .25s; } .chased .card .foot { opacity: 0; }
+
+/* ── choosing the music ──────────────── */
+#panel h3.sub { font: 700 20px/1.15 'Shantell Sans'; margin: 9px 0 4px; } #panel h3.sub small { font-size: 14.5px; font-weight: 500; color: #6d5d54; margin-left: 9px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px 6px; } #panel .chip { width: auto; flex: 1 1 28%; margin: 0; padding: 0 1px; min-height: 48px; border: 10px solid transparent; border-image: var(--box-stone) 72 fill / 10px; font: 900 20px/1 Londrina; color: var(--ink); white-space: nowrap; background: none; position: relative; }
+#panel .chip.on { border-image-source: var(--box-teal); color: var(--cream); } #panel .chip:active { transform: translateY(2px); }
+.chip i { display: none; vertical-align: 1px; margin-left: 6px; height: 13px; align-items: flex-end; } .chip.play i { display: inline-flex; } .chip u { width: 4px; margin-right: 2px; height: 100%; background: var(--gold); transform-origin: 0 100%; animation: hop .52s infinite alternate ease-in-out; } .chip u:nth-child(2) { animation-duration: .37s; } .chip u:nth-child(3) { animation-duration: .44s; margin: 0; } @keyframes hop { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.tunes p { font-weight: 500 !important; font-size: 15.5px !important; line-height: 1.2 !important; color: #6d5d54; margin: 5px 0 0 !important; text-align: center; }
+#panel .pair .opt { font-size: 18.5px; } .vol .sw { zoom: .8; margin-left: 12px; }
+.vol { display: flex; align-items: center; font-weight: 700; font-size: 20px; min-height: 48px; } .vol span { width: 76px; flex: none; }
+.vol input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 48px; background: none; outline: none; touch-action: none; --v: 80%; }
+.vol input::-webkit-slider-runnable-track { height: 14px; border-radius: 9px 6px 8px 7px; border: 3.5px solid var(--ink); background: linear-gradient(90deg, var(--teal) var(--v), #d9c9aa var(--v)); }
+.vol input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -13.5px; background: var(--box-gold) center / 100% 100%; border: 0; transform: rotate(-5deg); }

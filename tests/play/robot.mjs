@@ -6,13 +6,15 @@ export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export const TYPES = ['hold', 'rewind', 'behind', 'comment', 'compare', 'chase', 'freeze', 'message', 'steer', 'mirror', 'shake', 'gulls'];
 
 // opts go straight to app.play: {act, only}. pier: true = start with the intro.
-export async function open({ w = 412, h = 915, dpr = 1, out = 'tests/out', tweaks, css, opts = {}, progress, settings, store, title, pier, seed } = {}) {
+export async function open({ w = 412, h = 915, dpr = 1, out = 'tests/out', tweaks, css, opts = {}, progress, settings, store, title, pier, seed, record } = {}) {
   settings = Object.assign({ mode: 'easy' }, settings); progress = Object.assign({ v: 3, acts: {}, found: {}, endings: {}, best: {}, beaten: {}, learned: {}, runs: 0, scores: {} }, progress);
   const srv = await serve(), browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: true, isMobile: true, bypassCSP: true });
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', e => { errors.push(e.message); errors.length < 3 && console.log('PAGE ERROR', e.stack); }); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning' && !/AudioContext|GPU|WebGL/i.test(m.text())) { errors.push(m.text()); console.log('CONSOLE', m.text()); } });
   await ctx.addInitScript(([p, o, t, s, seed]) => { if (seed !== undefined) { let a = seed * 9301 + 7; Math.random = () => { a = (a * 1103515245 + 12345) % 2147483648; return a / 2147483648; }; } if (sessionStorage.seeded) return; sessionStorage.seeded = 1; if (s) { for (const k in s) localStorage.setItem(k, s[k]); return; } if (t) localStorage.setItem('dontscroll.tweaks', JSON.stringify(t)); localStorage.setItem('dontscroll.progress', JSON.stringify(p)); localStorage.setItem('dontscroll.settings', JSON.stringify(o)); }, [progress, settings, tweaks, store, seed]);
+  // record: keep a copy of everything that reaches the speaker (window.rec, window.bits).
+  if (record) await ctx.addInitScript(() => { const was = AudioNode.prototype.connect; AudioNode.prototype.connect = function (to, ...a) { if (to instanceof AudioDestinationNode && !(to.context instanceof OfflineAudioContext) && !window.rec) { const s = to.context.createMediaStreamDestination(); was.call(this, s); const r = window.rec = new MediaRecorder(s.stream, { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 256000 }); window.bits = []; r.ondataavailable = e => bits.push(e.data); r.start(1000); } return was.call(this, to, ...a); }; });
   await page.goto(srv.url); await page.waitForFunction('window.ready === true', null, { timeout: 15000 }); if (css) await page.addStyleTag({ content: css });
   if (!title && !pier) { await page.evaluate(o => { app.title.hide(); if (o.act || o.only) app.play(o); else app.play(); }, opts); if (!opts.act && !opts.only) await page.evaluate(() => app.intro.end1()); await page.waitForFunction('window.game.arrived !== null && !game.ended'); await sleep(700); }
   if (pier) await page.evaluate(() => { app.title.hide(); app.play(); });

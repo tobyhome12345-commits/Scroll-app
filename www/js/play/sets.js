@@ -50,7 +50,7 @@ export class Shake extends Play {
   nextStep() { this.n++; this.hit = 0; if (this.step === 'light') { this.go('dark'); sound.creakOnce(); return; } this.go('come'); sound.whisk(0.4); }
   down(f) {
     this.f = f; if (this.done) return true; const p = this.at(f); if (this.p === 'light') { this.caught(f); return true; }
-    if (this.p === 'show' || this.p === 'come' && this.s > 0.12) { const w = SPOT[this.step]; if (this.step === 'palm') { this.on = near(...p, ...w, 120); return true; } if (this.step === 'slow') { this.miss('too slow!', f); return true; } if (near(...p, ...w, 96)) { this.hit = 1; this.go('clap'); sound.highfive(this.step === 'high'); haptics.thud(0.9, 40); this.wins = (this.wins || 0) + 1; } }
+    if (this.p === 'show' || this.p === 'come' && this.s > 0.12) { const w = SPOT[this.step]; if (this.step === 'palm') { this.on = near(...p, ...w, 120); return true; } if (this.step === 'slow') { this.miss('too slow!', f); return true; } if (near(...p, ...w, 96)) { this.hit = 1; this.go('clap'); sound.highfive(this.step === 'high'); this.band('shake'); haptics.thud(0.9, 40); this.wins = (this.wins || 0) + 1; } }
     return true;
   }
   up() { this.f = null; this.on = false; }
@@ -84,7 +84,7 @@ export class Gulls extends Play {
   deal() { let n; if (this.round === this.rounds - 1) n = 4; else do n = Math.floor(this.rng.next() * 9); while (n === this.real || n === 7 || n === 4); this.real = n; this.fallen = []; this.shuf = 1; }
   get locked() { return true; }
   get busy() { return true; }
-  down(f) { this.f = f; if (this.p === 'find') { this.to = this.at(f); this.to[1] -= 40; } return this.p !== 'bye'; }
+  down(f) { this.f = f; if (this.p === 'find') { this.band('gulls'); this.to = this.at(f); this.to[1] -= 40; } return this.p !== 'bye'; }
   move(f) { if (this.p === 'find') { this.to = this.at(f); this.to[1] -= 40; } }
   up() { this.f = null; }
   frame(dt) {

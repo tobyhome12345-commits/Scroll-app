@@ -1,0 +1,8 @@
+"""Synth: the title, the act breaks, the endings."""
+import common
+O = dict(style='synth', wet=.5, echo=[.75, .4, .5], loose=.35, bpm=dict(title=84, act=88, true=80, shadow=72, juno=104), key=dict(title=62, act=62, true=69, shadow=64, juno=65),
+  roles=dict(lead=('bell', .40, 0, dict(pan=-.05, rev=.55, echo=.25, soft=2600)), soft=('vox', .12, 0, dict(pan=.22, rev=.7, att=.3)), shad=('ghost', .28, 0, dict(pan=-.1, rev=.7, echo=.15, att=.12)), june=('sqr', .15, 0, dict(pan=.18, rev=.4, echo=.3, att=.015)), arp=('pluck', .30, 0, dict(pan=-.22, rev=.35, echo=.25, soft=2000)),
+    pad=('poly', .15, 0, dict(pan=.12, rev=.6, att=.45)), bass=('sub', .24, 0, dict(att=.05)), high=('pluck', .22, 0, dict(pan=.35, rev=.5, echo=.4, soft=2200)), kit=('drums', .42, 0, dict(rev=.12)), clock=('drums', .18, 0, dict(pan=.38, rev=.5, echo=.3))),
+  arp=(53, 72, 4), pad=(57, 79, 3), pat=dict(thin=dict(arp='0 - 1 - 2 - 3 -', hold=3, vel=.40, pad=.5, bass='1.......'), soft=dict(arp='0 1 2 3 1 2 3 1 2 3 4 3 2 1 2 1', grid=.25, hold=1.5, vel=.40, pad=.6, bass='1.......'), full=dict(arp='0 2 4 2 3 1 3 2 0 2 4 5 4 3 2 1', grid=.25, hold=1.2, vel=.46, pad=.75, bass='1...5...')),
+  beats=dict(clock=[('clock', {'tick': 'x.......', 'tock': '....x...'}, .5)], soft=[('kit', {'kick': 'x.......x.......', 'hat': '....o.......o...', 'shake': 'o.o.x.o.o.o.x.o.'}, .36)], full=[('kit', {'kick': 'x...x...x...x...', 'clap': '....x.......x...', 'hat': '..x...x...x...x.'}, .40)]))
+if __name__ == '__main__': common.build(O, dict(title='Power On', act='Please Wait', true='Power Off', shadow='Dial Tone', juno='Full Signal'))

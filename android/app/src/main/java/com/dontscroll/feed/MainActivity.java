@@ -32,6 +32,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle state) {
         registerPlugin(FeelPlugin.class);
+        registerPlugin(EarsPlugin.class);
         super.onCreate(state);
 
         // Draw edge to edge, including around the camera cutout.

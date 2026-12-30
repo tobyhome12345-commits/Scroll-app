@@ -12,6 +12,7 @@
 import { cfg, rank } from '../config.js';
 import { Rng } from '../core/rng.js';
 import { save } from '../save.js';
+import { music } from '../music/index.js';
 
 export const el = (tag, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 export const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
@@ -27,6 +28,8 @@ export class Play {
   get here() { return this.G.scroller.index === this.c.index && !this.G.scroller.moving; }
   // A second go is shorter than the first: you've done some of it already.
   less(n, least = 1) { return Math.max(least, n - this.tries); }
+  // You've got hold of it: now the band joins in. (Never before. That would give it away.)
+  band(kind) { if (this.mus) return; this.mus = kind; music.panic(kind); }
   begin() {}
   again() {}
   frame() {}

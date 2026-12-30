@@ -6,6 +6,8 @@ import { Story } from './core/story.js';
 import { inherit } from './core/posts.js';
 import { save } from './save.js';
 import { sound } from './audio.js';
+import { music } from './music/index.js';
+import { ears } from './ears.js';
 import { haptics } from './haptics.js';
 import { Intro } from './intro.js';
 import { skins } from './ui/skins.js';
@@ -18,7 +20,7 @@ const json = async u => (await fetch(u)).json(), $ = s => document.querySelector
 class App {
   constructor(posts, levels) {
     this.posts = posts; this.levels = levels; this.level = levels[ID];
-    this.game = new Game(posts, { menu: () => this.settings.show(), notes: () => this.showNotes(), debug: () => this.debug.open ? this.debug.close() : this.debug.show(), ended: kind => this.ended(kind) });
+    this.game = new Game(posts, { menu: () => { this.settings.show(); music.leaving(); }, over: () => this.game.feed.ending(save.progress()), notes: () => this.showNotes(), debug: () => this.debug.open ? this.debug.close() : this.debug.show(), ended: kind => this.ended(kind) });
     this.title = new Title($('#title')); this.notes = new Notes($('#notes')); this.settings = new Settings($('#panel'), this); this.debug = new Debug($('#debug'), this.game); this.cut = null; this.intro = null;
   }
   get playing() { return !this.game.ended; }
@@ -30,7 +32,7 @@ class App {
   get mode() { return save.settings().mode; }
   // The slider was moved. Applies from the next post; nothing is lost.
   setMode(mode) {
-    const s = save.settings(); if (s.mode === mode) return; s.mode = mode; save.setSettings(s); if (!this.playing) return;
+    const s = save.settings(); if (s.mode === mode) return; s.mode = mode; save.setSettings(s); if (!this.playing) return; music.mode = mode;
     this.game.feed.setMode(mode, this.game.scroller.index); if (this.game.scroller.mode === 'idle') this.game.layout(); this.game.showStrikes();
   }
   settled() {}
@@ -41,7 +43,7 @@ class App {
     // Your room, as you left it. Whoever you got out is here. Whoever you didn't is knocking on the glass.
     const art = { scene: 'room', time: all ? 'dawn' : end ? 'dusk' : k > 3 ? 'late' : 'night', title: 1, who: k && !end ? 1 : 0, mate: all || end === 'juno' ? 1 : 0, stuck: all ? 0 : end === 'juno' ? 'shadow' : end === 'shadow' ? 'juno' : 0 };
     if (old) L.push(['Continue', () => this.title.dive(() => this.resume(old))]); L.push([old || been ? 'Start again' : 'Start', () => this.ask('How hard?', () => this.play()), old ? 'quiet' : '']);
-    if (been) L.push(['Chapters', () => this.chapters(), 'quiet']); this.title.show(art, L, [['Settings', () => this.settings.show(), 'quiet']]); sound.play('title', 0);
+    if (been) L.push(['Chapters', () => this.chapters(), 'quiet']); this.title.show(art, L, [['Settings', () => this.settings.show(), 'quiet']]); sound.play(''); music.begin(this.mode, Date.now() & 0xffff, 0, {}); music.go('title');
     if (note) this.settings.tell('The story’s been rebuilt!', 'It’s got a proper beginning now, and lots of new things to do. So it starts from the first page. Your endings and settings are still here.');
   }
   // The slider, then in you go.
@@ -68,7 +70,7 @@ class App {
   // ── the end ──────────────────────────────────────────
   ended(kind) {
     const F = this.game.feed; const was = save.progress(); kind = F.ending(was); const gap = F.gap(kind, was), mode = F.played, keys = F.keys; save.setGame(null); const p = save.edit(p => { p.endings[kind] = true; p.last = kind; if (kind === 'true') p.beaten[mode] = true; p.scores = F.algo.scores; p.notes = [...new Set([...(p.notes || []), ...F.notes.slice(F.prior || 0)])]; }), death = kind === 'true' && mode === 'death' && keys.every(b => p.best[b.id] >= 3), E = this.level.endings; if (death) save.edit(p => { p.deathwish = true; });
-    const recap = d => this.fade(() => this.recap(F, kind, mode, d)); this.fade(() => { this.game.empty(); sound.play(kind === 'true' ? 'dawn' : 'quiet', 0); this.show(E[kind], mode, F.born, () => death ? this.fade(() => { sound.play('quiet', 0); this.show(E.death, mode, F.born, () => recap(true)); }) : recap(), gap); });
+    const recap = d => this.fade(() => this.recap(F, kind, mode, d)); this.fade(() => { this.game.empty(); sound.play(''); if (!music.want || music.want.place !== 'end') music.go('end', { kind }); this.show(E[kind], mode, F.born, () => death ? this.fade(() => { music.go('end', { kind: 'shadow', n: 'death' }); this.show(E.death, mode, F.born, () => recap(true)); }) : recap(), gap); });
   }
   show(def, mode, born, then, gap) { this.clear(); this.cut = new Ending(def, then, mode, born, gap); }
   recap(F, kind, mode, death) { this.clear(); const q = save.progress(), p = Object.assign({}, q, { found: kind !== 'true' && F.keys.every(b => q.found[b.id]) ? F.found : q.found }), miss = F.keys.filter(b => !p.found[b.id]).map(b => b.id); showRecap(F, this.posts, p, kind, { mode, death }, k => this.fade(() => { if (k === 'missed') this.play({ only: miss }); else { hideEnd(); this.home(); } })); }
@@ -83,9 +85,9 @@ const halve = s => { const o = {}; for (const k in s || {}) o[k] = s[k] / 2; ret
 async function boot() {
   loadTweaks(); const news = save.upgrade(); const [posts, names, hunts] = await Promise.all([json('data/posts.json').then(inherit), json('data/levels/index.json'), json('data/hunts.json')]), levels = {}; for (const n of names) levels[n] = await json(`data/levels/${n}.json`); Object.assign(levels[ID], hunts);
   await Promise.all(['400 20px "Londrina Solid"', '900 20px "Londrina Solid"', '900 20px Londrina', '500 20px "Shantell Sans"', '700 20px "Shantell Sans"'].map(f => document.fonts.load(f))).catch(() => {}); skins();
-  const app = new App(posts, levels), game = app.game; app.home(news);
-  const hidden = () => document.hidden ? game.pause() : game.resume(); document.addEventListener('visibilitychange', hidden); window.addEventListener('pagehide', () => game.pause()); window.addEventListener('pageshow', hidden);
-  window.addEventListener('pointerdown', () => sound.unlock(), true); window.onAndroidBack = () => app.back(); window.addEventListener('resize', () => { for (const x of [app.title.scene, app.cut && app.cut.scene, app.intro && app.intro.scene]) if (x) x.fit(); });
+  const app = new App(posts, levels), game = app.game; ears.app = app; app.home(news); ears.start();
+  const hidden = () => { if (document.hidden) game.pause(); else if (game.paused) { game.resume(); ears.start(); } }; document.addEventListener('visibilitychange', hidden); window.addEventListener('pagehide', () => game.pause()); window.addEventListener('pageshow', hidden);
+  window.addEventListener('pointerdown', () => { if (!app.settings.open) ears.unhush(); sound.unlock(); }, true); window.onAndroidBack = () => app.back(); window.addEventListener('resize', () => { for (const x of [app.title.scene, app.cut && app.cut.scene, app.intro && app.intro.scene]) if (x) x.fit(); });
   const loop = now => { requestAnimationFrame(loop); app.frame(now); }; requestAnimationFrame(loop); window.game = game; window.app = app; window.ready = true;
 }
 boot();
