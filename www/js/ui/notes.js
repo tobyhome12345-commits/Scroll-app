@@ -17,12 +17,13 @@ export class Notes {
     // Newest first, the answers to each act's question in red.
     const know = el('ul', 'know'), seen = F.notes.slice(); P.append(el('h3', '', 'What I know')); if (!seen.length) know.append(el('li', '', 'I found a phone on the pier. There’s an app open on it.'));
     let act = null; for (const id of seen.reverse()) { const b = L.encounters[id], k = F.actOf(id); if (k !== act && k !== undefined) { act = k; know.append(el('li', 'part', L.acts[k].question)); } know.append(el('li', b.must ? 'big' : '', S(F.fact(id)))); }
-    // (While you're wondering about Juno, what you know about her goes first.)
+    // (While you're still wondering about Juno, what you know about her goes first. Once you've got the answer, that does.)
+    const puzzled = a === 3 && !F.notes.includes(F.answers(3).slice(-1)[0]);
     const list = (h, l) => { const u = el('ul', 'know small'); for (const s of l) u.append(el('li', '', s)); P.append(el('h3', '', h), u); }, us = () => list('About me and Juno', [...L.about.me, ...L.about.juno]);
-    P.append(know); if (a === 3) { us(); P.append(P.querySelector('h3'), know); }
+    P.append(know); if (puzzled) { us(); P.append(P.querySelector('h3'), know); }
     // The ones that got away for good.
     const lost = F.keys.filter(b => F.state[b.id].result === 'missed' && !F.found[b.id]); if (lost.length) { const u = el('ul', 'know gap'); P.append(el('h3', '', 'What I missed')); for (const b of lost) u.append(el('li', '', b.clue)); P.append(u); }
-    list('About the feed', L.about.feed.filter(x => x[0] <= a).slice(-3).reverse().map(x => x[1])); if (a !== 3) us(); P.append(el('div', 'foot', el('button', 'shut', 'Back'))); R.classList.add('on'); P.scrollTop = 0; sound.page(1); haptics.tick(0.4);
+    list('About the feed', L.about.feed.filter(x => x[0] <= a).slice(-3).reverse().map(x => x[1])); if (!puzzled) us(); P.append(el('div', 'foot', el('button', 'shut', 'Back'))); R.classList.add('on'); P.scrollTop = 0; sound.page(1); haptics.tick(0.4);
   }
   close() { if (!this.open) return; this.root.classList.remove('on'); sound.page(0); if (this.onClose) this.onClose(); }
 }
