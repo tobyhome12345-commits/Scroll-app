@@ -63,7 +63,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 @keyframes crossed { 0% { transform: scale(1.7) rotate(-9deg); opacity: 0; } 18% { transform: scale(.95) rotate(2deg); opacity: 1; } 70% { transform: scale(1) rotate(1deg); opacity: 1; } 100% { transform: scale(1.02) rotate(1deg); opacity: 0; } }
 #tip { text-wrap: balance; position: absolute; left: 18px; right: 18px; top: calc(74px + var(--top)); pointer-events: none; border: 14px solid transparent; border-image: var(--box) 72 fill / 14px; font-weight: 700; font-size: 18px; line-height: 1.24; text-align: center; padding: 0 2px 1px; opacity: 0; transform: translateY(-16px); transition: opacity .1s, transform .3s, top .25s; } #tip.on { opacity: 1; transform: none; transition: opacity .3s, transform .3s, top .25s; } #tip.low { top: auto; }
 #strip:not(:empty) ~ #tip { top: calc(118px + var(--top)); } #mo.on ~ #tip:not(.low) { top: calc(156px + var(--top)); } #strip:not(:empty) ~ #mo { top: calc(112px + var(--top)); } #strip:not(:empty) ~ #mo.on ~ #tip:not(.low) { top: calc(192px + var(--top)); }
-#tip.on:not(.low) ~ #toast { top: calc(150px + var(--top)); } #mo.on ~ #toast { top: calc(158px + var(--top)); } #mo.on ~ #tip.on:not(.low) ~ #toast { top: calc(232px + var(--top)); }
+#tip.on:not(.low):not(.hush) ~ #toast { top: calc(150px + var(--top)); } #mo.on ~ #toast { top: calc(158px + var(--top)); } #mo.on ~ #tip.on:not(.low):not(.hush) ~ #toast { top: calc(232px + var(--top)); }
 
 /* ── today, notes, and the feed itself ── */
 #today { position: absolute; left: 9px; top: 0; width: 46px; height: 60px; pointer-events: none; opacity: 0; transition: opacity .3s; } #today.on { opacity: 1; }
@@ -131,7 +131,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 #hud { position: absolute; left: 0; right: 0; top: calc(6px + var(--top)); height: 50px; }
 #mark { position: absolute; left: 50%; width: 136px; margin-left: -64px; height: 50px; } #mark canvas { width: 136px; height: 40px; margin-top: 5px; display: block; }
 #menu { position: absolute; right: 2px; width: 48px; height: 50px; background: var(--dots) center / 40px auto no-repeat; }
-#toast { position: absolute; left: 50%; top: calc(78px + var(--top)); transform: translate(-50%, -20px); opacity: 0; pointer-events: none; border: 12px solid transparent; border-image: var(--box-gold) 72 fill / 12px; font: 400 21px/22px Londrina; padding: 0 5px; max-width: calc(100% - 24px); width: max-content; text-align: center; transition: opacity .12s, transform .3s; } #toast.low { top: auto !important; bottom: calc(172px + var(--bottom)); } #toast.on { opacity: 1; transform: translate(-50%, 0); transition: opacity .25s .1s, transform .3s .1s; }
+#toast { position: absolute; left: 50%; top: calc(78px + var(--top)); transform: translate(-50%, -20px); opacity: 0; pointer-events: none; border: 12px solid transparent; border-image: var(--box-gold) 72 fill / 12px; font: 400 21px/22px Londrina; padding: 0 5px; max-width: calc(100% - 24px); width: max-content; text-align: center; transition: opacity .12s, transform .3s; } #toast.low { top: auto !important; bottom: calc(172px + var(--bottom)); } #toast.mid { bottom: calc(238px + var(--bottom)); } #tip.on.hush { opacity: 0; } #toast.on { opacity: 1; transform: translate(-50%, 0); transition: opacity .25s .1s, transform .3s .1s; }
 #veil { background: var(--ink); opacity: 0; pointer-events: none; transition: opacity .45s; } #veil.on { opacity: 1; pointer-events: auto; }
 
 /* ── distractions (all inside the post) ─ */

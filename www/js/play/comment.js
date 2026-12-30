@@ -7,7 +7,9 @@ import { cfg } from '../config.js';
 import { Play, el } from './base.js';
 
 export class Comment extends Play {
-  get low() { return true; }   // (the comments are up there)
+  // The tip goes underneath the comments if there's room, and above them if there isn't. Messages take its place.
+  get low() { return this.G.H >= 790 || this.lines.length < 4; }
+  get swap() { return true; }
   constructor(...a) {
     super(...a); const E = this.enc, set = E.sets[(this.e.v || 0) % E.sets.length], name = ['easy', 'medium', 'hard', 'death'][this.level], n = [2, 3, 4, 4][this.level], pick = s => typeof s === 'function' ? s : Array.isArray(s) ? s : s[name] || s.hard || s.medium || s.easy;
     this.real = E.twist === 'real'; const one = pick(set.one), rest = (Array.isArray(set.rest) ? set.rest : pick(set.rest)).slice(); while (rest.length > n) rest.splice(Math.floor(this.rng.next() * rest.length), 1);
