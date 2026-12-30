@@ -601,3 +601,16 @@ it feels in a hand, so it stays an 8. Wanting to keep playing 8: testers say 7 o
 1. **"a SECRET CLUE! try again" ran off the edge of a tiny phone.** It says "a SECRET CLUE!".
 2. **So did "you can't resist shadows" and "more shadows. happy?"** on the narrowest ones. Shorter now, and measured on six sizes.
 3. **The pictures in the README were from two versions ago.** `tests/play/readme.mjs` takes new ones, with nothing given away.
+
+## What's still weak in 0.5.0
+
+Three scores never reached 9. This is where to start next time.
+
+1. **Pacing (8; testers say 6 or 7).** Get a lot wrong and the game's 13 to 23 posts longer. Act 3 is still the fullest act.
+2. **How it feels in a hand (8).** Speeds, holds and vibrations are measured, but nobody's played this on a real phone yet. The chases need it most.
+3. **The small print of the story (testers say 6 or 7 for clarity).** Everybody gets the five big answers. "So how did the phone get back a week?" still takes a second think.
+
+**Not tested:** a real phone. That means real vibration, real speakers, real speed,
+swiping in from the edge, and battery. The Android emulator here installs the game over
+0.4.1 fine, but its web engine crashes on any page, even a blank one, so the
+playing was all done in a desktop browser with real touch events.
