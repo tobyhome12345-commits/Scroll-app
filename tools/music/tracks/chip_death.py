@@ -3,8 +3,8 @@ A (8) a grand entrance, slightly too fast · F (16) a real fugue: the tune, then
 from compose import *; from kinds import kinds; from scenes import *
 def build():
     P = Piece('chip-death', 'Fugue for Four Thumbs', Key(67, 'harmonic'), 178, wet=.20, echo=[.75, .28, .35], loose=.18); F = Key(70); D5 = Key(77); lo = Key(58)
-    P.ch('lead', 'lead', .23, pan=-.12, rev=.18, echo=.12, att=.003, soft=3200).ch('two', 'thin', .18, pan=.30, rev=.2, echo=.15, att=.003, soft=2900).ch('blip', 'blip', .20, pan=-.34, rev=.15, soft=2400).ch('run', 'tiny', .19, pan=.36, rev=.2, echo=.15, soft=2600).ch('bell', 'bell', .24, pan=.14, rev=.35, echo=.2).ch('bass', 'bass', .43, soft=1300)
-    P.ch('flute', 'flute', .27, pan=-.04, rev=.6, echo=.15, att=.05).ch('sweet', 'sweet', .19, pan=.1, rev=.2, echo=.12, att=.003).ch('pad', 'pad', .14, rev=.5, att=.12).ch('kit', 'drums', .43, rev=.05, soft=3400).ch('clock', 'drums', .16, pan=.36, rev=.4, echo=.3)
+    P.ch('lead', 'lead', .23, pan=-.19, rev=.18, echo=.12, att=.003, soft=3200).ch('two', 'thin', .18, pan=.48, rev=.2, echo=.15, att=.003, soft=2900).ch('blip', 'blip', .20, pan=-.54, rev=.15, soft=2400).ch('run', 'tiny', .19, pan=.58, rev=.2, echo=.15, soft=2600).ch('bell', 'bell', .24, pan=.22, rev=.35, echo=.2).ch('bass', 'bass', .34, soft=1300)
+    P.ch('flute', 'flute', .27, pan=-.06, rev=.6, echo=.15, att=.05).ch('sweet', 'sweet', .19, pan=.16, rev=.2, echo=.12, att=.003).ch('pad', 'pad', .14, rev=.5, att=.12).ch('kit', 'drums', .43, rev=.05, soft=3400).ch('clock', 'drums', .16, pan=.58, rev=.4, echo=.3)
     A = P.section('A', 8); U = P.section('F', 16); B = P.section('B', 16); C = P.section('C', 8); T = P.section('S', 8); Z = P.section('Z', 12); P.hook = P.B(Z)
     ca = P.prog('Gm | Gm | Cm | Cm | Am7b5 | D7 | Gm Cm | D7', A); cu = P.prog('Gm | Gm | Cm7 | D7 | Dm | Dm | Gm7 | A7 | Gm | Gm | Cm7 | D7 | Gm | Eb | Am7b5 | D7', U)
     bc = P.prog('Gm | Gm | Dm/F | Dm/F | Eb | Eb | Bb/D | Cm | Gm/D | Gm/D | F | Eb | Cm7 | Am7b5 | D7sus4 | D7', B); bw = P.prog('Ebmaj7 | Ebmaj7 | Bb/D | Bb/D | Cm7 | Cm7 | Bb | F/A | Ebmaj7 | Ebmaj7 | F/Eb | Gm7 | Cm7 | F7 | Bb | D7', B)

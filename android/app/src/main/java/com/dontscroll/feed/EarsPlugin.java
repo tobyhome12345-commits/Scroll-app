@@ -120,9 +120,12 @@ public class EarsPlugin extends Plugin {
     @Override
     protected void handleOnResume() { listen(); }
 
-    // Leaving the app: give the speaker back to whoever wants it.
+    // Leaving the app: the page has already gone quiet. We stay in the queue, so
+    // that coming straight back works (the phone thinks our own last note is
+    // "somebody's music" for a moment). If another app starts playing, it takes
+    // over, and we hear about it.
     @Override
-    protected void handleOnPause() { giveBack(); deaf(); }
+    protected void handleOnPause() { deaf(); }
 
     @Override
     protected void handleOnDestroy() { giveBack(); deaf(); }
