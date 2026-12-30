@@ -23,7 +23,7 @@ export class Behind extends Play {
     b.held = true; b.gx = p[0] - b.at[0]; b.gy = p[1] - b.at[1]; this.b = b; this.from = p; this.last = [p]; this.order = this.order.filter(i => i !== b.i).concat(b.i); sound.stick(0); haptics.tick(0.35); return true;
   }
   move(f) { const b = this.b, p = this.at(f); if (!b) return; b.x = p[0] - this.from[0]; b.y = p[1] - this.from[1]; this.last.push([p[0], p[1], this.t]); if (this.last.length > 5) this.last.shift(); const d = this.pulled(b); if (d >= 1 && !b.free) { b.free = true; sound.stick(1); haptics.thud(0.6, 30); } else if (d > (b.tore || 0) + 0.2) { b.tore = d; haptics.tick(0.25); sound.stick(0.4); } }
-  pulled(b) { return Math.hypot(b.x, b.y) / (Math.min(b.size[0], b.size[1]) * cfg.play.peel + 26); }
+  pulled(b) { return Math.hypot(b.x, b.y) / Math.min(108, Math.min(b.size[0], b.size[1]) * cfg.play.peel + 26); }
   up(f) {
     const b = this.b; this.b = null; if (!b) return; b.held = false; b.tore = 0; if (!b.free) { b.vx = b.vy = 0; if (Math.hypot(b.x, b.y) > 6) sound.boing(); else b.hop = 1; return; }
     const a = this.last[0], z = this.last[this.last.length - 1], dt = Math.max(0.03, (z[2] || this.t) - (a[2] || this.t - 0.05)); b.vx = clamp((z[0] - a[0]) / dt, -900, 900); b.vy = clamp((z[1] - a[1]) / dt, -900, 500); this.take(b);

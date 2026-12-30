@@ -216,3 +216,4 @@ button.quiet { border-image-source: var(--box-stone); } button.hot { border-imag
 #cut.after .pic { opacity: .35; transition: opacity .5s; }
 
 #cut .pic.in { animation: fadeIn .6s backwards; } @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.card .foot { transition: opacity .25s; } .chased .card .foot { opacity: 0; }

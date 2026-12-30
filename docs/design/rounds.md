@@ -8,6 +8,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 1 | Easy, wins everything · Medium, loses a third | 7 | 9 | 7 | 5 | 7 | 8 | 6 | 7 |
 | 2 | Hard, likes the shadow · Death Wish, likes nothing | 7 | 8 | 7 | 8 | 8 | 8 | 7 | 8 |
 | 3 | Medium, misses nearly everything · Easy, misses a third | 8 | 9 | 7 | 7 | 7 | 9 | 7 | 8 |
+| 4 | Medium, wins everything · Easy, second game, small screen | 8 | 9 | 8 | 7 | 8 | 9 | 7 | 8 |
 
 ## Round 1
 
@@ -67,3 +68,26 @@ times (pacing 7), and swiping away from one post broke the game for a moment
 3. Losing made the game longer and longer. Small clues now come back once, not twice (178 posts down to 138). The eight big ones still get three goes.
 4. **Crash:** swiping away from the sticker shuffle stopped the next post from waking up. New robot test: mess up every encounter, then walk off halfway.
 5. Messages landed on top of tips, and shouts hid behind both. They queue now. The new test measures for overlaps too, and finds none.
+
+## Round 4
+
+**Why those scores.** A new tester got all five questions right, but said the
+time travel and the lost days were "told, not shown" (story 8). Losing no longer
+means twice as many posts (pacing 8). On a small old phone the flour post
+**couldn't be solved**: the caption sat on top of the things you have to drag
+(fair 7). One post froze a slow phone for 0.4 seconds (touch 8, now that it doesn't).
+
+**Story tester 2:** whose phone ✔ · the shadow ✔ · Juno ✔ · the feed ✔ · how to
+escape ✔. Clarity 7.5, "best character: the feed". What muddled them is below.
+
+**The 5 weakest, all fixed**
+1. Small and wide screens. Big words were cut off, tablets were zoomed right in, and the flour post was impossible. Squat screens now get a proper tall column in the middle, and pictures slide up so words never cover something you need.
+2. Juno's story came in the wrong order ("she's in here!", then she knocks on your door, then "it got me too!"). Now: she knocks → she's stuck inside → *why* she's in there.
+3. Act 3 proved she's fake five times over. Every one of those posts now teaches something different: it's cut out of **your** photo (you take it on the pier, at the start), it isn't her talking, it makes a new one whenever you stop for her, and it's got a cardboard **you** ready to go.
+4. Told, not shown. Now you see the shadow pass its phone back from NEXT WEEK to TODAY. The lost days blow across the page between acts, and your own hand goes dark: fingertips, then the lot.
+5. Scrolling hitched when a big picture arrived. Pictures are drawn a few thousandths of a second at a time now. Worst arrival, on a computer slowed down four times: 417 ms before, about 50 after.
+
+**Also:** a picture shoved sideways straightens itself up again. Act 4 stopped
+giving away "ten" three times over: Juno's note just says "Do one more than me!".
+"KNOCKING!!" and "NO, HERE!" fit on their paper. The clue in the mirror is about
+the cardboard now, not about somebody else.

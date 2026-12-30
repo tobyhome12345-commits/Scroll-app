@@ -12,7 +12,8 @@ const el = (tag, cls = '', text = '') => { const e = document.createElement(tag)
 // Each step: what Juno says (one bubble at a time), then what you do about it.
 //   do: tap [x, y, r] | drag {from, to} | clap (two taps in time) | none
 const STEPS = [
-  { id: 'chip', say: ['Oi, Lemon! Last chip. It’s yours.'], tip: 'Tap the chip', tap: [262, 484, 66], after: ['You always pull that face.'] },
+  { id: 'chip', say: ['Oi, Lemon! Last chip. It’s yours.'], tip: 'Tap the chip', tap: [262, 484, 66], after: [] },
+  { id: 'snap', say: ['Quick, take my picture!'], tip: 'Tap to take it', tap: [206, 420, 170], after: ['Ha! Best one EVER. I’m calling it “ME, by L.”'] },
   { id: 'gull', say: ['Don’t move. There’s a GULL.', 'Is it looking at me? GET IT AWAY!'], tip: 'Tap the gull to shoo it', tap: [62, 306, 84], times: 2, after: ['I’m not scared. I just HATE them.'] },
   { id: 'string', say: ['Ha! Your hoodie string’s gone all long.', 'Leave it. It suits you.'], after: [] },
   { id: 'sticker', say: ['Here. A lemon for a Lemon.'], tip: 'Drag the sticker on to your phone', drag: { from: [264, 490], to: [140, 662] }, after: ['Now nobody can nick it.'] },
@@ -37,7 +38,7 @@ export class Intro {
   finish() { this.ready = false; this.fin = true; this.v.done = 1; this.v.doneT = 0; this.tip(''); this.lines = (this.step.after || []).map(l => [l, 'juno']); this.wait = this.step.id === 'bye' ? 1.2 : this.step.id === 'string' ? 0.3 : 0.55; this.speaking = 0; }
   down(p) {
     const s = this.step; if (!s || this.over) return; if (!this.ready) { if (this.speaking > 0 && this.speaking < 90) this.speaking = Math.min(this.speaking, 0.12); return; } const near = (q, r) => Math.hypot(p[0] - q[0], p[1] - q[1]) < r;
-    if (s.tap && near(s.tap, s.tap[2] + 26)) { this.did++; this.v.hit = 1; haptics.tick(0.6); if (s.id === 'chip') sound.crunch(); else if (s.id === 'gull') sound.gull(); else sound.pick(); if (this.did >= (s.times || 1)) this.finish(); return; }
+    if (s.tap && near(s.tap, s.tap[2] + 26)) { this.did++; this.v.hit = 1; haptics.tick(0.6); if (s.id === 'chip') sound.crunch(); else if (s.id === 'snap') sound.snap(); else if (s.id === 'gull') sound.gull(); else sound.pick(); if (this.did >= (s.times || 1)) this.finish(); return; }
     if (s.drag && near(s.drag.from, 90)) { this.held = true; this.v.at = p; sound.stick(0); haptics.tick(0.4); return; }
     if (s.clap) { const [, q] = s.clap[this.did]; if (near(q, 100)) { this.did++; this.v.clap = this.did; this.v.hit = 1; sound.highfive(this.did === 1); haptics.thud(0.9, 40); if (this.did === 1) { this.tip(''); this.ready = false; this.lines = [['…LOW…', 'juno']]; this.talk(); } else this.finish(); } }
   }

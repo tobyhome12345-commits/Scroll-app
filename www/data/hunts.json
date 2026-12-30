@@ -428,16 +428,16 @@
    "medium": [
     {
      "art": {
-      "odd": "peek"
+      "odd": "stand"
      },
      "spots": [
       [
-       270,
-       280,
-       44
+       268,
+       452,
+       60
       ]
      ],
-     "why": "there’s nobody behind that door. only in the mirror."
+     "why": "who’s got a wooden stand up their back?"
     },
     {
      "art": {

@@ -150,6 +150,7 @@ class Sound {
   // Tape under your thumb. dir 0 = it stops.
   wind(dir) { this.fxAt(t => { if (!dir) { this.wood(t, 0.3, 300); this.note(500, t, 0.14, 'sine', 0.1, null, 190); return; } const f = dir > 0 ? 900 : 640; this.note(f + R() * 220, t, 0.028, 'square', 0.035, null, f * 0.8); this.hiss(t, 0.02, dir > 0 ? 3400 : 2200, 0.16, null, 4); }, 9); }
   // k: 0 thumb down, 0.4 coming away, 1 off it comes
+  snap() { this.fxAt(t => { this.hiss(t, 0.03, 2600, 0.5, null, 2, 1400); this.note(900, t, 0.04, 'square', 0.12, null, 500); this.hiss(t + 0.09, 0.05, 1500, 0.42, null, 1.6, 900); }); }
   stick(k) { this.fxAt(t => { if (k >= 1) { this.paper(t, 0.12, 0.34); this.hiss(t, 0.12, 900, 0.5, null, 1.4, 3600); this.note(300, t + 0.08, 0.1, 'triangle', 0.3, null, 720); } else if (k > 0) this.hiss(t, 0.05, 1700 + R() * 900, 0.24, null, 4); else { this.wood(t, 0.25, 330); this.hiss(t, 0.03, 2400, 0.2); } }); }
   boing() { this.fxAt(t => { for (let i = 0; i < 3; i++) this.note(300 - i * 40, t + i * 0.09, 0.09, 'triangle', 0.24 - i * 0.07, null, 520 - i * 90); }); }
   whisk(k = 1) { this.fxAt(t => this.hiss(t, 0.2, 700, 0.34 * k, null, 1.3, 2800, 0.5)); }

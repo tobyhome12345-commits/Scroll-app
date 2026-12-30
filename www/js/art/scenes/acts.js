@@ -29,6 +29,15 @@ function handset(P, x, y, s, a, o, dk) {
   });
 }
 
+// Your hand, and how much of it's still yours.
+function holding(P, n, t, dk) {
+  const C = P.C, tap = Math.pow(Math.max(0, S(t * 3.4)), 6) * 5, X = 306 - tap, Y = 402, D = C.t('navy', -0.55), ln = { ink: 3, line: C.t('navy', 0.25) }, sk = C.t('skinP', 0), draw = c => { hand(P, X, Y, Math.PI + 0.32, c, 'open', 1.9, { extra: true, spread: 0.9 }); };
+  P.dark([300, 420, 440, 420, 440, 500, 330, 470], 0.3); P.limb([450, 520, 400, 462, 340, 418], [78, 64, 48], n > 2 ? D : C.t('navy', 0.1), n > 2 ? ln : { shade: 9, ink: 4 });
+  if (n < 3) draw(sk); else draw(D); if (n === 2) { const e = X - 16; P.clip([200, 300, true, e + 6, 300, true, e, 350, false, e + 14, 372, false, e - 2, 396, false, e + 12, 420, false, e - 4, 446, false, e + 6, 500, true, 200, 500, true].reduce((r, q, i, a) => (i % 3 === 0 && r.push([a[i], a[i + 1], a[i + 2]]), r), []), () => draw(D)); }
+}
+// The days you didn't notice.
+function pages(P, t, gone) { const C = P.C; (gone || []).forEach((g, i) => { const [d, n, m] = g.split(' '), u = (t / 8 + 0.12 + i * 0.5) % 1, x = -50 + u * 520, y = 60 + i * 60 + u * 250 + S(t * 1.9 + i * 2) * 26; P.at(x, y, 0.94, S(t * 1.4 + i) * 0.5 + 0.2, () => { P.dark(poly(-28, -34, 40, -36, 42, 48, -26, 50), 0.3); P.shape(poly(-36, -44, 36, -46, 38, 40, -34, 42), 'cream', { ink: 3.4, shade: 4 }); P.shape(poly(-36, -44, 36, -46, 36, -24, -36, -22), C.t('teal', -0.05), { ink: 2.6 }); P.letters(d, 0, -28, 17, 'cream', { neat: true }); P.letters(n, 0, 16, 44, 'ink', { weight: 900, neat: true }); P.letters(m, 0, 35, 16, C.t('red', -0.05), { neat: true }); P.stroke([-26, 26, 28, -14], 5, 'red', { flat: true }); }); }); }
+
 export default {
   // n: 1 cosy, 2 everything twice, 3 somebody's standing over you, 4 hands off
   'act-quilt': {
@@ -42,10 +51,11 @@ export default {
     live(P, t, v, o) {
       const C = P.C, n = o.n, b = 0.5 + 0.5 * S(t * 1.3); P.light('200,20 330,120 350,330 300,500 200,560 90,510 40,320 80,110', 0.05 + 0.05 * b, C.t('gold', 0.6));
       if (n < 3) { steam(P, 60, 78, t, { n: 2, h: 64, gap: 18, w: 7 }); if (n === 2) steam(P, 78, 204, t, { n: 2, h: 64, gap: 18, w: 7 }); }
-      if (n === 1) P.at(338, 512, 0.62, -0.06, () => soup(P, 0, 0, 1, { t, pose: 'loaf', lid: 1 }));
+      if (n === 1) P.at(62, 512, 0.62, 0.06, () => soup(P, 0, 0, 1, { t, pose: 'loaf', lid: 1 }));
       // A little arrow, hopping on the spot. Go on. Go on.
       const h = Math.pow(Math.max(0, S(t * 3.4)), 2) * 8; if (n < 4) P.at(n === 2 ? 170 : 208, (n === 2 ? 494 : 506) - h, 0.62, -0.07, () => P.shape(poly(0, -26, 26, 4, 11, 4, 11, 24, -11, 24, -11, 4, -26, 4), 'red', { ink: 5, shade: 4 }));
       if (n === 3) { P.g.save(); P.g.globalAlpha *= 0.62; shadow(P, 196 + S(t * 0.5) * 5, 1096, 3.1, { t, wake: 0.5 + 0.2 * b, solid: 0.75, color: C.t('navy', -0.6) }); P.g.restore(); }
+      if (n < 4) holding(P, n, t); pages(P, t, o.gone);
       if (n === 4) { P.wash('navy', 0.1 + 0.05 * b); for (const s of [-1, 1]) { const d = 6 + 5 * S(t * 1.1 + s); P.limb([200 + s * 240, 640, 200 + s * 190, 520, 200 + s * (150 + d), 396], [66, 52, 40], C.t('navy', -0.5), { ink: 3, line: C.t('navy', 0.25) }); P.at(200 + s * (148 + d), 372, [1.9 * s, 1.9], 0, () => hand(P, 0, 0, -1.75, C.t('navy', -0.5), 'open', 1, { extra: true, line: C.t('navy', 0.25) })); } }
     },
     fg() {},

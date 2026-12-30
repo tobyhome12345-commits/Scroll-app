@@ -15,7 +15,7 @@ export class Chase extends Play {
   get here() { return true; }
   get locked() { return false; }
   begin() {
-    const G = this.G, sc = G.scroller; for (let i = this.first; i <= this.goal; i++) { G.feed.ensure(i); } this.sheet = new Sheet(G.over, 400, Math.ceil(this.H / this.W * 400), { fps: 40, k: Math.min(1.5, devicePixelRatio || 1) }); this.kids.push({ remove: () => this.sheetOut() }); sc.roll(this.first, this.goal, this.up ? -1 : 1); G.note('chase', this.enc.id); sound.tug(); haptics.send([30, 60, 60], [.6, 0, .9]);
+    const G = this.G, sc = G.scroller; for (let i = this.first; i <= this.goal; i++) { G.feed.ensure(i); } this.sheet = new Sheet(G.over, 400, Math.ceil(this.H / this.W * 400), { fps: 40, k: Math.min(1.5, devicePixelRatio || 1) }); this.kids.push({ remove: () => this.sheetOut() }); sc.roll(this.first, this.goal, this.up ? -1 : 1); if (this.up) document.body.classList.add('chased'); G.note('chase', this.enc.id); sound.tug(); haptics.send([30, 60, 60], [.6, 0, .9]);
   }
   // Where it is on the glass, 0 (top) … 1 (bottom), measured the way you're going.
   get y() { return this.s - this.G.scroller.pos; }
@@ -36,7 +36,7 @@ export class Chase extends Play {
   ready() { return !this.G.cards.some(c => c.entry && !c.stage.ready && c.index >= this.first); }
   // Home: the post it was running to.
   landed(i) { if (this.done || i !== this.goal) return; const e = this.G.feed.entries[i]; this.e = e; this.got = true; this.sheetOut(); this.done = true; setTimeout(() => { if (this.G.entry === e) this.G.won(e, [200, 480]); }, 260); }
-  sheetOut() { if (this.sheet) { this.sheet.end(); this.sheet = null; } }
+  sheetOut() { document.body.classList.remove('chased'); if (this.sheet) { this.sheet.end(); this.sheet = null; } }
   drop(how) { this.done = true; this.sheetOut(); sound.snapString(); haptics.send([30, 30, 90], [.6, 0, 1]); this.G.flunk(this.e, how); }
   down() { return false; }
   tip() { if (this.done || this.state === 'home') return ''; return this.state === 'wait' ? this.enc.tip : this.isNew && this.t - this.t0 < 3.5 ? this.enc.tip2 || '' : ''; }

@@ -54,6 +54,16 @@ const chips = (P, x, y, s = 1) => P.at(x, y, s, 0, () => { const C = P.C; for (c
 const mine = (P, t) => { const C = P.C; P.limb([-30, 960, 40, 830, 92, 724], [92, 82, 66], C.t('navy', 0.06), { shade: 11, ink: 4.4 }); P.limb([80, 752, 104, 706], [72, 66], C.t('navy', 0.18), { ink: 4, shade: 6, cut: 2 }); };
 
 // The photo from that afternoon. o.maker: [x, y, size, darkness] of whoever took it.
+// Your phone, held up in front of her. Then the picture, for a moment.
+function snap(P, t, k, done, D) {
+  const C = P.C, u = done ? 1 - ease(clamp01((D - 0.12) / 0.3)) : ease(clamp01(k / 0.4)), y = (1 - u) * 620, W = 340, x = 30, Y = 232 + y;
+  if (u > 0.01) { for (const q of [[x, Y + 4, x, Y + 218, x, Y + 432], [x + W, Y + 4, x + W, Y + 218, x + W, Y + 432], [x, Y, x + W / 2, Y, x + W, Y], [x, Y + 436, x + W / 2, Y + 436, x + W, Y + 436]]) P.limb(q, [30, 30, 30], 'ink', { ink: 2, shade: 0 }); P.shape([x + 15, Y + 22, x + 22, Y + 15, x + W - 22, Y + 15, x + W - 15, Y + 22, x + W - 15, Y + 414, x + W - 22, Y + 421, x + 22, Y + 421, x + 15, Y + 414], null, { ink: 4, line: C.t('teal', 0.1) });
+    for (const [a, b, i, j] of [[52, 36, 1, 1], [W - 52, 36, -1, 1], [52, 400, 1, -1], [W - 52, 400, -1, -1]]) P.stroke([x + a + i * 26, Y + b, true, x + a, Y + b, true, x + a, Y + b + j * 26, true].reduce((r, q, n, all) => (n % 3 === 0 && r.push([all[n], all[n + 1], true]), r), []), 5, 'cream', { flat: true });
+    P.oval(200, Y + 388, 24, 24, 'white', { ink: 4 }); P.oval(200, Y + 388, 17 - 3 * Math.abs(S(t * 3)), 17 - 3 * Math.abs(S(t * 3)), 'red', { ink: 0 });
+    for (let i = 0; i < 4; i++) for (const s of [-1, 1]) P.limb([200 + s * 212, Y + 250 + i * 34, 200 + s * 168, Y + 246 + i * 33], [30, 25], C.skinP, { ink: 3.4 }); }
+  if (!done) return; if (D < 0.22) P.light('0,-100! 400,-100! 400,1000! 0,1000!', 0.8 * (1 - D / 0.22), 'white');
+  const q = back(clamp01((D - 0.16) / 0.34)); if (q > 0) P.at(196, 690 - 140 * q, 0.5 + 0.36 * q, -0.06 + S(t * 2) * 0.012, () => { P.dark(poly(-112, -158, 134, -164, 138, 176, -108, 180), 0.35); P.shape(poly(-122, -168, 122, -171, 124, 164, -120, 167), 'white', { ink: 4.6, shade: 7 }); const d = poly(-106, -152, 106, -154, 107, 100, -105, 102); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => { P.flat(poly(-120, 30, 120, 28, 120, 120, -120, 120), C.t('teal', 0.1)); juno(P, 0, 42, 0.98, { t: 0.4, eyes: 1, mood: 'smile' }); }); P.letters('ME, by L.', 0, 146, 40, 'ink', { write: clamp01((D - 0.6) / 0.5), weight: 900 }); });
+}
 function snapped(P, t, v, o) {
   const C = P.C, wk = v.wake || 0, [mx, my, ms, ma] = o.maker || [200, 640, 1, 0.5], a = Math.min(0.75, ma + wk * 0.4); P.shape(poly(38, 352, 74, 350, 77, 540, 35, 542), C.t('brown', 0.1), { ink: 3.6, shade: 7 }); P.shape(poly(34, 344, 78, 342, 78, 358, 34, 360), C.t('brown', 0.3), { ink: 3.2 }); gull(P, 56, 350, 0.86, t);
   sat(P, 216, 396, 1.02, t, { mood: 'grin', tilt: 0.05, look: [0, 1.5], armsFront: br => { sleeve(P, -62, 58, -92, 104, -52, 120 + br); hand(P, -46, 120 + br, 0.2, C.skinJ, 'hold', 1.3); sleeve(P, 62, 58, 108, 44, 104, -20); hand(P, 104, -38, -1.4 + S(t * 6) * 0.22, C.skinJ, 'open', 1.5); } }); chips(P, 336, 566, 0.9);
@@ -85,13 +95,13 @@ export default {
       if (o.photo) return snapped(P, t, v, o); const C = P.C, st = v.step || 'chip', k = v.k || 0, D = v.done ? v.doneT || 0 : 0, gone = st === 'phone', last = gone ? 1 : st === 'bye' ? 0.6 : 0; if (last) { P.wash('red', 0.1 * last); P.light('0,0! 400,0! 400,520! 0,520!', 0.12 * last, C.t('red', 0.4)); }
       P.shape(poly(38, 352, 74, 350, 77, 560, 35, 562), C.t('brown', 0.1), { ink: 3.6, shade: 7 }); P.shape(poly(34, 344, 78, 342, 78, 358, 34, 360), C.t('brown', 0.3), { ink: 3.2 });
       // the gull
-      const shoo = st === 'gull' && v.done ? ease(D / 0.9) : 0, here = st === 'chip' || st === 'gull'; if (here) { const hop = st === 'gull' ? Math.abs(S((v.hit || 0) * 6)) * 26 : 0; P.at(56 - shoo * 130, 350 - hop - shoo * 250, 1, shoo * -0.4, () => { gull(P, 0, 0, 0.86, st === 'gull' ? 1 + S(t * 5) * 0.4 : t, { fly: shoo > 0 || hop > 8 ? t : 0 }); }); }
+      const shoo = st === 'gull' && v.done ? ease(D / 0.9) : 0, here = st === 'chip' || st === 'snap' || st === 'gull'; if (here) { const hop = st === 'gull' ? Math.abs(S((v.hit || 0) * 6)) * 26 : 0; P.at(56 - shoo * 130, 350 - hop - shoo * 250, 1, shoo * -0.4, () => { gull(P, 0, 0, 0.86, st === 'gull' ? 1 + S(t * 5) * 0.4 : t, { fly: shoo > 0 || hop > 8 ? t : 0 }); }); }
       if (!gone) {
-        const out0 = st === 'bye' && v.done ? ease(clamp01((D - 0.1) / 1.2)) : 0, X = 206 - out0 * 420, scared = st === 'gull' && !v.done, talk = v.say ? Math.abs(S(t * 11)) : 0, mood = scared ? 'o' : st === 'bye' ? 'smile' : talk > 0.5 ? 'grin' : 'smile', jit = scared ? S(t * 38) * 2 : 0, bye = st === 'bye';
+        const out0 = st === 'bye' && v.done ? ease(clamp01((D - 0.1) / 1.2)) : 0, X = 206 - out0 * 420, scared = st === 'gull' && !v.done, talk = v.say ? Math.abs(S(t * 11)) : 0, mood = scared ? 'o' : st === 'snap' ? 'grin' : st === 'bye' ? 'smile' : talk > 0.5 ? 'grin' : 'smile', jit = scared ? S(t * 38) * 2 : 0, bye = st === 'bye';
         const armsFront = br => {
           const Z = 1.22, rel = (x, y) => [(x - 206) / Z, (y - 468) / Z]; let R = rel(286, 560), L = rel(130, 580), kindR = 'hold', kindL = 'hold', aR = -0.6, aL = Math.PI + 0.6;
           if (st === 'chip' && !(v.done && D > 0.2)) { R = rel(268, 520); aR = -1.4; } if (scared) { R = rel(286, 400); L = rel(128, 402); aR = -2.2; aL = -0.9; kindR = kindL = 'open'; }
-          if (st === 'string') { R = rel(292, 540); aR = -2.4; } if (st === 'sticker' && !v.stuck) { R = rel(268, 520); aR = -1.2; }
+          if (st === 'snap' && !(v.done && D > 1.1)) { R = rel(326, 350 + S(t * 6) * 4); aR = -1.4 + S(t * 6) * 0.2; kindR = 'open'; } if (st === 'string') { R = rel(292, 540); aR = -2.4; } if (st === 'sticker' && !v.stuck) { R = rel(268, 520); aR = -1.2; }
           if (st === 'shake') { const low = v.clap >= 1; R = v.done ? rel(300, 420) : low ? rel(286, 584) : rel(322, 352); aR = v.done ? -1.2 : low ? 0.2 : -1.35; kindR = 'open'; }
           if (bye) { R = rel(322, 344 + S(t * 9) * 4); L = rel(92, 344 - S(t * 9) * 4); aR = -1.4 + S(t * 9) * 0.3; aL = -1.75 + S(t * 9 + 1) * 0.3; kindR = kindL = 'open'; }
           const up = p => p[1] < 20; sleeve(P, -62, 58, up(L) ? -104 : -92, up(L) ? 44 : 104, L[0], L[1] + (up(L) ? 18 : 0)); P.at(L[0], L[1], [bye || scared ? 1 : -1, 1], 0, () => hand(P, 0, 0, bye || scared ? aL : 0.3, C.skinJ, kindL, 1.3));
@@ -101,6 +111,7 @@ export default {
         sat(P, X + jit, 468 - Math.abs(S(out0 * 14)) * 12, 1.22, t, { mood, eyes: scared ? 1 : undefined, tilt: scared ? 0.1 : st === 'chip' && v.done ? S(t * 14) * 0.05 : 0.03, look: scared ? [-4, 0] : [0.8, 1.4], armsFront });
         if (!bye && st !== 'shake') chips(P, 346, 650, 1.05);
       }
+      if (st === 'snap') snap(P, t, k, v.done, D);
       // your things
       if (st === 'string') { const u = ease(k / 0.5); P.at(0, (1 - u) * 260, 1, 0, () => { P.shape('-20,900! -20,720 60,640 140,610 200,626 262,610 340,640 420,720 420,900!', C.t('navy', 0.06), { shade: 12, ink: 4.6 }); P.stroke('140,612 200,662 262,612', 4); P.dot(150, 640, 6, 'gold'); P.dot(250, 640, 6, 'gold'); P.stroke([150, 640, 146, 672, 149, 700], 6.4, 'cream', { flat: true }); P.dot(149, 702, 5, 'red'); P.stroke([250, 640, 282, 600, 292, 546], 6.4, 'cream', { flat: true }); P.stroke([292, 546, 330, 580 + S(t * 2) * 6, 336, 650, 328, 690], 6.4, 'cream', { flat: true }); P.dot(328, 692, 5.4, 'red'); }); }
       if (st === 'sticker' || st === 'shake' && !v.clap) { const u = st === 'sticker' ? ease(k / 0.4) : 1 - ease((k - 0.1) / 0.4); P.at(0, (1 - u) * 300, 1, 0, () => { mine(P, t); phoneBack(P, 132, 640, 0.86, -0.1, { lemon: !!v.stuck || st === 'shake' }); for (let i = 0; i < 4; i++) P.limb([88 - i * 2, 680 + i * 21, 62 + i, 676 + i * 21], [19, 17], C.skinP, { ink: 3 }); }); if (v.at) lemon(P, v.at[0], v.at[1], 0.86, S(t * 7) * 0.05); else if (st === 'sticker' && v.stuck && D < 0.5) { const q = 1 + 0.4 * (1 - D * 2); P.at(140, 662, q, -0.2, () => lemon(P, 0, 0, 0.74)); } }
@@ -156,8 +167,8 @@ export default {
     },
     fg() {},
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.04, 0.4)), g = P.g; g.save(); g.translate(200, 444); g.scale(1 + z * 0.55, 1 + z * 0.55); g.translate(-200 - z * 18, -lerp(444, 574, z)); St.pic(P, 'bg'); shadow(P, lerp(128, 96, z), 716, 1.12, { t, solid: 0.92, wake: 1, lean: 0.1 * (1 - z), multiply: false, wave: seg(k, 0.5, 0.6) }); P.at(236, 584, [1, 0.62], 0.1, () => phoneBack(P, 0, 0, 0.48, 1.4, { lemon: false, hush: 1 })); g.restore();
-      P.letters('FOR YOU', 214, 214, 104, 'cream', { write: seg(k, 0.6, 0.86), edge: 14, weight: 900 }); const q = seg(k, 0.84, 0.94); if (q > 0) P.stroke([286, 250, 330, 300, 312, lerp(300, 400, q)], 8, 'red', { flat: true });
+      const C = P.C, z = ease(seg(k, 0.04, 0.4)), g = P.g; g.save(); g.translate(200, 444); g.scale(1 + z * 0.3, 1 + z * 0.3); g.translate(-200 + z * 2, -lerp(444, 520, z)); St.pic(P, 'bg'); shadow(P, lerp(128, 116, z), 716, 1.12, { t, solid: 0.92, wake: 1, lean: 0.1 * (1 - z), multiply: false, wave: seg(k, 0.5, 0.6) }); P.at(236, 584, [1, 0.62], 0.1, () => phoneBack(P, 0, 0, 0.48, 1.4, { lemon: false, hush: 1 })); g.restore();
+      P.letters('FOR YOU', 214, 190, 104, 'cream', { write: seg(k, 0.6, 0.86), edge: 14, weight: 900 }); const q = seg(k, 0.84, 0.94); if (q > 0) { P.stroke([318, 214, 356, 280, 330, lerp(290, 456, q)], 8, 'red', { flat: true }); if (q === 1) P.stroke([308, 436, 329, 462, 356, 442], 8, 'red', { flat: true }); }
     },
   },
   // Somebody else's phone, close up. It won't stop.

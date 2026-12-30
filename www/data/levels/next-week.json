@@ -23,8 +23,8 @@
  },
  "acts": [
   {
-   "title": "WHAT IS THIS THING?",
-   "question": "What is this phone?",
+   "title": "WHAT IS THIS APP?",
+   "question": "What is this app?",
    "today": 0,
    "wrong": 0,
    "mood": "friendly",
@@ -60,9 +60,9 @@
    "mood": "friendly",
    "kicker": "ACT 1",
    "recap": [
-    "The posts are from next {day}.",
+    "This app shows posts from next {day}.",
     "There’s a shadow in them. It wants me to stop scrolling.",
-    "Somebody lost this phone."
+    "And somebody lost this phone."
    ],
    "art": {
     "scene": "act-quilt",
@@ -105,7 +105,7 @@
    "recap": [
     "It’s MY phone, from next week.",
     "The shadow left it on the bench for me.",
-    "And two whole days just went by!"
+    "I’ve been scrolling for two whole days!"
    ],
    "art": {
     "scene": "act-quilt",
@@ -159,7 +159,7 @@
    "recap": [
     "The shadow is me, next week. The feed pulled me in.",
     "It sent my phone back a week, to warn me.",
-    "Two more days are gone! And Juno sounds… odd."
+    "I still can’t stop. And Juno sounds… odd."
    ],
    "art": {
     "scene": "act-quilt",
@@ -179,20 +179,16 @@
        "!singer"
       ],
       [
-       "!upstreet"
-      ],
-      [
        "letter",
        {
         "shadow": "!prints",
         "juno": "!drawer"
        }
-      ],
-      [
-       "!door"
       ]
      ]
     },
+    "!door",
+    "!upstreet",
     "empty",
     "!gulls"
    ],
@@ -209,9 +205,9 @@
    "mood": "desperate",
    "kicker": "ACT 4",
    "recap": [
-    "The Juno in the feed is a fake.",
-    "The feed pulled the real one in too.",
-    "{day} is TOMORROW. I’m turning into the shadow!"
+    "The Juno in the posts is a fake.",
+    "The real one’s stuck in the feed.",
+    "And I’m turning into the shadow. {day} is TOMORROW!"
    ],
    "art": {
     "scene": "act-quilt",
@@ -347,7 +343,7 @@
   "bench": {
    "type": "rewind",
    "post": "bench",
-   "fact": "The shadow took the phone, and left it on the bench for ME.",
+   "fact": "The shadow left the phone on that bench for me to find.",
    "loop": 6.5,
    "when": [
     0.56
@@ -367,11 +363,11 @@
    "low": 714,
    "alts": [
     {
-     "caption": "Still nobody on the bench. Not a soul.",
+     "caption": "Same bench, a week ago today. Not a soul.",
      "flip": 1
     },
     {
-     "caption": "Best bench on the pier. Nobody ever sits on it."
+     "caption": "A week ago today: the best bench on the pier. Nobody on it."
     }
    ]
   },
@@ -477,7 +473,7 @@
   "calls": {
    "type": "behind",
    "post": "calls",
-   "fact": "Juno rang this phone 17 times. She’s looking for whoever owns it.",
+   "fact": "Juno rang this phone 17 times! So she KNOWS whose it is.",
    "key": 1,
    "thread": "juno",
    "time": 3.8,
@@ -644,7 +640,7 @@
   "photo": {
    "type": "hold",
    "post": "photo",
-   "fact": "“L” is me! I took this photo. So what’s it doing on here?",
+   "fact": "“L” is me! It’s the photo I took on the pier. How did the feed get it?",
    "key": 1,
    "thread": "shadow",
    "time": 4.2,
@@ -1024,7 +1020,7 @@
   "kitchens": {
    "type": "compare",
    "post": "kitchens",
-   "fact": "Juno’s posts are all one old photo, cut out and used again.",
+   "fact": "It’s MY photo of Juno! The feed cut her out, and keeps using it.",
    "key": 1,
    "thread": "juno",
    "time": 4.4,
@@ -1335,7 +1331,7 @@
   "singer": {
    "type": "hold",
    "post": "singer",
-   "fact": "There’s nobody there. It’s a photo of Juno stuck on cardboard.",
+   "fact": "She’s cardboard! Every time I stop for Juno, the feed makes another one.",
    "time": 5,
    "tip": "Look at her. Look at the mirror. Hold what doesn’t match.",
    "hint1": "What’s her reflection doing?",
@@ -1383,7 +1379,7 @@
   "upstreet": {
    "type": "chase",
    "post": "upstreet",
-   "fact": "The shadow knows where the real Juno is. It’s trying to show me.",
+   "fact": "The real Juno’s stuck INSIDE the feed! The shadow showed me.",
    "twist": "up",
    "through": [
     "c-roof",
@@ -1430,10 +1426,10 @@
   "drawer": {
    "type": "behind",
    "post": "drawer",
-   "fact": "The feed has a drawer full of fake Junos. This one is number 412.",
+   "fact": "The feed’s made a fake ME! Once I’m stuck, it’ll post as me too.",
    "time": 4,
    "tip": "What’s the feed keeping in here? Move things out of the way.",
-   "ask": "Hold what it was hiding.",
+   "ask": "A fake… who? Hold it!",
    "sets": [
     [
      {
@@ -1565,7 +1561,7 @@
   "gulls": {
    "type": "gulls",
    "post": "gulls",
-   "fact": "The real Juno looked for me in the feed, and it pulled her in too.",
+   "fact": "Juno came into the feed to look for me. That’s how it got her.",
    "must": 1,
    "time": 5.6,
    "tip": "One of these is the REAL Juno! What’s she scared of? Drag the gull over them.",
@@ -1583,7 +1579,7 @@
   "nobody": {
    "type": "comment",
    "post": "nobody",
-   "fact": "Nana Bo, Mr Pell and Dez got stuck in here too. They got OUT!",
+   "fact": "Nana Bo, Mr Pell and Dez couldn’t stop scrolling either. They got OUT!",
    "twist": "real",
    "time": 3.8,
    "top": 17,
@@ -1642,7 +1638,7 @@
   "sticker": {
    "type": "behind",
    "post": "sticker",
-   "fact": "Juno nearly got out. She let go for NINE seconds. It takes ten.",
+   "fact": "Juno nearly got out! She let go for NINE seconds. Not quite enough.",
    "twist": "cups",
    "key": 1,
    "thread": "juno",
@@ -1655,9 +1651,9 @@
    ],
    "words": [
     "HERE!",
-    "NO, HERE!",
+    "NOPE!",
     "ME! ME!",
-    "PICK ME!"
+    "PSST!"
    ],
    "note": [
     "*9 SECS…",
@@ -1761,7 +1757,7 @@
   "twins": {
    "type": "message",
    "post": "twins",
-   "fact": "Every time I touch the screen, it holds us tighter. So STOP touching!",
+   "fact": "When the feed feels me touch the screen, it holds us tighter!",
    "twist": "twins",
    "time": 4.6,
    "tip": "Two Junos! One’s real. Listen to how they talk.",
@@ -2329,7 +2325,7 @@
     "The shadow climbed out, stretched, and turned back into me. Just one of me again.",
     "Then out climbed Juno. The REAL one. “Took you long enough, Lemon.”",
     "At ten past four we were on the pier, like we said. High. Low. Too slow!",
-    "Everybody came. “Bye!” said Juno. “…Bye again!” And nobody posted any of it."
+    "Everybody came. “Bye!” said Juno. “…Bye again!” Nobody posted any of it. The phone’s gone flat."
    ],
    "who": {
     "you": 1,

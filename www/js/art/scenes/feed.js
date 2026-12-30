@@ -63,7 +63,8 @@ export default {
     // The light goes on. It's wearing your hoodie. It's you.
     reveal(P, t, k, v, o, St) {
       const C = P.C, on = seg(k, 0.12, 0.2), day = ease(seg(k, 0.4, 0.7)); if (on < 1 && k < 0.12) { St.pic(P, 'bg'); shadow(P, 158, 860, 1.6, { t, wake: 1, solid: 1, multiply: false, color: C.t('navy', -0.62), still: true }); return; }
-      P.fill(C.t('pink', 0.2)); P.flat(poly(-10, -10, 200, -10, 200, 900, -10, 900), C.t('navy', -0.3)); you(P, 100, 620, 1, t, { dark: 1, up: seg(k, 0.26, 0.34) }); you(P, 300, 620, 1, t, { up: seg(k, 0.26, 0.34) }); P.shape(poly(194, -20, 206, -20, 204, 900, 196, 900), 'cream', { ink: 3.4 });
+      P.fill(C.t('pink', 0.2)); P.flat(poly(-10, -10, 200, -10, 200, 900, -10, 900), C.t('navy', -0.3)); const go = ease(seg(k, 0.46, 0.62)), had = go > 0; you(P, 100, 620, 1, t, { dark: 1, up: seg(k, 0.26, 0.34), empty: had }); you(P, 300, 620, 1, t, { up: seg(k, 0.26, 0.34) * (go < 1 ? 0.4 : 1), empty: go < 1 }); P.shape(poly(194, -20, 206, -20, 204, 900, 196, 900), 'cream', { ink: 3.4 });
+      if (had && go < 1) phoneBack(P, lerp(58, 258, go), 646 - S(go * Math.PI) * 120, 0.42 + 0.2 * S(go * Math.PI), -0.1 + S(go * Math.PI) * 0.5, { noShade: true });
       P.letters('NEXT WEEK', 100, 380, 33, 'cream', { write: seg(k, 0.38, 0.48), edge: 8 }); P.letters('TODAY', 300, 380, 33, 'cream', { write: seg(k, 0.44, 0.52), edge: 8 });
       if (k < 0.3) P.light('0,0! 400,0! 400,900! 0,900!', 0.9 * (1 - seg(k, 0.12, 0.3)), 'white'); const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'IT’S ME.', 200, 180, 118, 'cream', { write: w, edge: 16, weight: 900 });
     },
@@ -91,6 +92,6 @@ export function you(P, x, y, s, t, o = {}) {
     P.shape([-40, -82 + br, -46, -128 + br, -32, -164 + br, 0, -176 + br, 32, -164 + br, 46, -128 + br, 40, -82 + br, 0, -58 + br], D ? '#0f0d17' : C.skinP, { ink: 2.8, shade: D ? 0 : 6 }); const Y = -118 + br;
     if (D) for (const k of [-16, 16]) P.dot(k, Y, 7, 'cream', 10); else { P.shape([-42, Y - 10, -34, Y - 42, 0, Y - 56, 34, Y - 42, 42, Y - 10, 22, Y - 26, 0, Y - 22, -20, Y - 28], C.t('brown', -0.3), { ink: 2.4 }); for (const k of [-16, 16]) eye(P, k, Y, 6.6, { open: o.shut ? 0 : 1, look: o.look || [D ? 1 : -1.6, 0] }); P.stroke([-9, Y + 26, 0, Y + 29 + (o.sad ? -5 : 2), 10, Y + 25], 3); P.stroke([-2, Y + 6, 3, Y + 13, -3, Y + 15], 2); }
     P.stroke([-20, -40 + br, -23, -10, -21, 22], 6, 'cream', { flat: true }); P.dot(-21, 25, 5, 'red'); P.stroke([20, -40 + br, 25, 20, 22, 92], 6, 'cream', { flat: true }); P.dot(22, 95, 5, 'red');
-    if (o.noArm) return; const hx = -52, hy = lerp(70, 26, up); P.limb([-72, 22, -92, 90, hx, hy + 40], [44, 40, 34], coat, L); phoneBack(P, hx + 10, hy, 0.42, -0.1, { noShade: true }); for (let i = 0; i < 4; i++) P.limb([hx - 26, hy - 18 + i * 13, hx - 6, hy - 17 + i * 13], [12, 10], D ? '#2a2940' : C.skinP, { ink: 2.4 });
+    if (o.noArm) return; const hx = -52, hy = lerp(70, 26, up); P.limb([-72, 22, -92, 90, hx, hy + 40], [44, 40, 34], coat, L); if (!o.empty) phoneBack(P, hx + 10, hy, 0.42, -0.1, { noShade: true }); for (let i = 0; i < 4; i++) P.limb([hx - 26, hy - 18 + i * 13, hx - 6, hy - 17 + i * 13], [12, 10], D ? '#2a2940' : C.skinP, { ink: 2.4 });
   });
 }

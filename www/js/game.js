@@ -203,7 +203,7 @@ export class Game {
   stack() {
     const on = this.toastEl.classList.contains('on'); if (!this.shoutT && !on) return; let y = 0;
     for (const el of [this.stripEl, this.mo.el, this.tipEl]) if (el && (el === this.stripEl ? el.childNodes.length : el.classList.contains('on') && !el.classList.contains('low'))) y = Math.max(y, el.offsetTop + el.offsetHeight);
-    if (this.shoutT) { const top = Math.max(this.H * 0.17, y + 12); this.begEl.style.top = top + 'px'; y = Math.max(y, top + this.begEl.offsetHeight); }
+    if (this.shoutT) { const top = Math.max(this.H * (this.stay && this.stay.state === 'beg' ? 0.095 : 0.17), y + 12); this.begEl.style.top = top + 'px'; y = Math.max(y, top + this.begEl.offsetHeight); }
     if (on) this.toastEl.style.top = y && !this.toastEl.classList.contains('low') ? y + 26 + 'px' : '';
   }
   toast(s, ms = 1700, low = 0) { text(this.toastEl, s); this.toastEl.classList.toggle('low', !!low); this.toastEl.classList.add('on'); this.stack(); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toastEl.classList.remove('on'), ms); }
@@ -327,7 +327,7 @@ export class Game {
   place(i) {
     const c = this.cards[((i % 4) + 4) % 4], e = this.feed.entries[i], gone = this.isGone(e); if (c.entry === e && c.index === i && (c.gone === gone || Math.abs(i - this.scroller.pos) < 0.98)) return c;   // (it never changes while you can see it)
     c.drop(); c.index = i; c.gone = gone; c.entry = e; this.equip(c); const p = this.post(e), F = this.feed, o = { wrong: this.wrongOf(e), calm: this.calm, born: F.born, day: F.day(e) }, b = this.enc(e);
-    if (e.kind === 'card') { o.act = this.level.acts[e.act]; o.recap = F.recap(e.act); o.art = Object.assign({ date: [stamp(7, F.born)[0], stamp(F.day(e), F.born)[1]] }, o.act.art); }
+    if (e.kind === 'card') { o.act = this.level.acts[e.act]; o.recap = F.recap(e.act); const D = F.day(e); o.art = Object.assign({ date: [stamp(7, F.born)[0], stamp(D, F.born)[1]], gone: D ? [2, 1].map(k => stamp(D - k, F.born)[0]) : [] }, o.act.art); }
     else o.art = Object.assign(b.style ? { style: b.style } : {}, c.play && c.play.art || p.art); if (c.play && c.play.caption) o.caption = c.play.caption;
     c.bind(e, p, o); this.shown(c); return c;
   }
