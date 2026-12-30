@@ -20,6 +20,10 @@ test('every act answers its question before it ends, however badly it goes', () 
 });
 test('holding on through a pull is at most a third of the encounters', () => { for (const p of PATHS.filter(p => p.skill === 1)) { const n = {}; walk(p, (F, e) => { if (e.kind === 'secret') n[e.type] = (n[e.type] || 0) + 1; }); const all = Object.values(n).reduce((a, b) => a + b); assert.ok(n.hold / all <= 1 / 3, JSON.stringify(n)); assert.ok(Object.keys(n).length >= 11, JSON.stringify(n)); } });
 test('every kind comes back at least once, with a twist', () => { for (const t of ['rewind', 'behind', 'comment', 'compare', 'chase', 'freeze', 'message', 'steer']) { const l = Object.values(E).filter(b => b.type === t && !b.id?.startsWith('b-')); assert.ok(l.length >= 2 && l.some(b => b.twist), t); } });
+test('clues from an earlier game count, until everybody has been saved once', () => {
+  const F = tell({ mode: 'medium', run: 1 }), all = Object.fromEntries(F.keys.map(k => [k.id, true])); live(F, { fall: false, win: id => id !== 'calls' || false });
+  assert.notEqual(F.ending(), 'true'); assert.notEqual(F.ending({ found: { photo: true }, endings: {} }), 'true'); assert.equal(F.ending({ found: all, endings: { shadow: true } }), 'true'); assert.notEqual(F.ending({ found: all, endings: { true: true } }), 'true');
+});
 test('all three endings, on every mode, whichever thread you follow', () => {
   for (const mode of MODES) for (const run of [0, 1, 3]) { const end = lose => { const F = tell({ mode, run }), n = {}; live(F, { fall: false, win: id => !lose.includes(id) || E[id].must && (n[id] = (n[id] || 0) + 1) > 1 }); return F.ending(); }; assert.equal(end([]), 'true'); assert.equal(end(J), 'shadow'); assert.equal(end(S), 'juno'); }
 });

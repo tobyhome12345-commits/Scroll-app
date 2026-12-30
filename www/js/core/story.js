@@ -212,7 +212,8 @@ export class Story {
 
   // ── the end ──────────────────────────────────────────
   counts() { const n = t => this.keys.filter(b => b.thread === t && this.found[b.id]).length; return { shadow: n('shadow'), juno: n('juno') }; }
-  ending() { const c = this.counts(); if (!this.missed.length) return 'true'; return c.shadow === c.juno ? this.lean() : c.shadow > c.juno ? 'shadow' : 'juno'; }
+  // Clues from earlier games count towards saving everybody. Once you've done that, only this game's do (or you'd never see the other two again).
+  ending(p) { const c = this.counts(), all = p && !p.endings.true && this.keys.every(b => this.found[b.id] || p.found[b.id]); if (!this.missed.length || all) return 'true'; return c.shadow === c.juno ? this.lean() : c.shadow > c.juno ? 'shadow' : 'juno'; }
 
   serialize(index) {
     let from = Math.max(0, index - 10); while (index > 0 && this.entries[index].kind === 'run') index--; if (index && this.entries[index + 1] && this.entries[index + 1].kind === 'run' && this.entries[index].kind !== 'run' && this.entries[index + 1].k === 0 && this.midRun) index++; from = Math.min(from, index);

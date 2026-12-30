@@ -58,7 +58,7 @@ class App {
   // From the top (with the pier first), or from a later chapter.
   play(opts = {}) {
     const p = save.progress(), top = !opts.act && !opts.only; if (top && p.acts[ID] > 0) save.edit(p => { p.runs++; });
-    const go = born => this.begin(new Story(this.level, this.posts, null, Object.assign({ found: top ? {} : p.found, mode: this.mode, run: save.progress().runs, scores: halve(p.scores), born }, opts)), 0);
+    const go = born => this.begin(new Story(this.level, this.posts, null, Object.assign({ found: top ? {} : opts.only ? Object.fromEntries(Object.entries(p.found).filter(([k]) => !opts.only.includes(k))) : p.found, mode: this.mode, run: save.progress().runs, scores: halve(p.scores), born }, opts)), 0);
     if (!top) return go(); this.clear(); this.intro = new Intro(() => { const b = this.intro.born; this.fade(() => { this.clear(); go(b); }); });
   }
   clear() { if (this.cut) { this.cut.end(); this.cut = null; } if (this.intro) { this.intro.end(); this.intro = null; } hideEnd(); }
@@ -67,11 +67,11 @@ class App {
 
   // ── the end ──────────────────────────────────────────
   ended(kind) {
-    const F = this.game.feed, mode = F.played, keys = F.keys; save.setGame(null); const p = save.edit(p => { p.endings[kind] = true; p.last = kind; if (kind === 'true') p.beaten[mode] = true; p.scores = F.algo.scores; p.notes = [...new Set([...(p.notes || []), ...F.notes.slice(F.prior || 0)])]; }), death = kind === 'true' && mode === 'death' && keys.every(b => p.best[b.id] >= 3), E = this.level.endings; if (death) save.edit(p => { p.deathwish = true; });
+    const F = this.game.feed; kind = F.ending(save.progress()); const mode = F.played, keys = F.keys; save.setGame(null); const p = save.edit(p => { p.endings[kind] = true; p.last = kind; if (kind === 'true') p.beaten[mode] = true; p.scores = F.algo.scores; p.notes = [...new Set([...(p.notes || []), ...F.notes.slice(F.prior || 0)])]; }), death = kind === 'true' && mode === 'death' && keys.every(b => p.best[b.id] >= 3), E = this.level.endings; if (death) save.edit(p => { p.deathwish = true; });
     const recap = d => this.fade(() => this.recap(F, kind, mode, d)); this.fade(() => { this.game.empty(); sound.play(kind === 'true' ? 'dawn' : 'quiet', 0); this.show(E[kind], mode, F.born, () => death ? this.fade(() => { sound.play('quiet', 0); this.show(E.death, mode, F.born, () => recap(true)); }) : recap()); });
   }
   show(def, mode, born, then) { this.clear(); this.cut = new Ending(def, then, mode, born); }
-  recap(F, kind, mode, death) { this.clear(); const p = save.progress(), miss = F.keys.filter(b => !p.found[b.id]).map(b => b.id); showRecap(F, this.posts, p, kind, { mode, death }, k => this.fade(() => { if (k === 'missed') this.play({ only: miss }); else { hideEnd(); this.home(); } })); }
+  recap(F, kind, mode, death) { this.clear(); const q = save.progress(), p = Object.assign({}, q, { found: kind !== 'true' && F.keys.every(b => q.found[b.id]) ? F.found : q.found }), miss = F.keys.filter(b => !p.found[b.id]).map(b => b.id); showRecap(F, this.posts, p, kind, { mode, death }, k => this.fade(() => { if (k === 'missed') this.play({ only: miss }); else { hideEnd(); this.home(); } })); }
 
   frame(now) { const dt = Math.min(0.05, Math.max(0, (now - (this.last || now)) / 1000)); this.last = now; if (!this.game.paused) { this.title.frame(dt); if (this.cut) this.cut.frame(dt); if (this.intro) this.intro.frame(dt); } if (!this.notes.open && !this.settings.open) this.game.frame(now); else this.game.idleFrame(dt); }
   // Android back: close whatever's open, then settings, then let go of the app.
