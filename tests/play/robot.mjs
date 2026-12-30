@@ -7,7 +7,7 @@ export const TYPES = ['hold', 'rewind', 'behind', 'comment', 'compare', 'chase',
 
 // opts go straight to app.play: {act, only}. pier: true = start with the intro.
 export async function open({ w = 412, h = 915, dpr = 1, out = 'tests/out', tweaks, css, opts = {}, progress, settings, store, title, pier, seed, record } = {}) {
-  settings = Object.assign({ mode: 'easy' }, settings); progress = Object.assign({ v: 3, acts: {}, found: {}, endings: {}, best: {}, beaten: {}, learned: {}, runs: 0, scores: {} }, progress);
+  settings = Object.assign({ mode: 'easy', ...(process.env.TUNE ? { style: process.env.TUNE } : {}) }, settings); progress = Object.assign({ v: 3, acts: {}, found: {}, endings: {}, best: {}, beaten: {}, learned: {}, runs: 0, scores: {} }, progress);
   const srv = await serve(), browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: true, isMobile: true, bypassCSP: true });
   const page = await ctx.newPage(), errors = [];

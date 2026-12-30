@@ -1,6 +1,6 @@
 # Don't Scroll *(working title)*
 
-### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/main/download/dont-scroll.apk) (version 0.6.0)
+### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/main/download/dont-scroll.apk) (version 0.7.0)
 
 Open that link on an Android phone (7.0 or newer), tap the file, and allow installs from your browser if it asks. New versions install right over the old one.
 
@@ -29,6 +29,13 @@ Hold on while the feed tries to pull you away. Wind a video back to the moment t
 
 Everybody gets the whole story and every kind of puzzle. You can move the slider whenever you like, even in the middle: it starts from the next post.
 
+### Pick how it sounds
+
+Every difficulty has its own track in every style, all original, and the music reacts to what you do: it gets suspicious after *you* do, panics with the feed, and falls apart when you let go. Tap a style to hear a bit of it. **Shuffle** changes style every act. You never need to hear anything to solve a puzzle.
+
+<!-- styles -->- **Music Box**: little bells and paper
+- **Lo-fi**: warm, dusty and half asleep
+<!-- /styles -->
 Fully offline. No ads, no accounts, no tracking, no internet permission.
 
 ## Play it
@@ -40,7 +47,7 @@ Fully offline. No ads, no accounts, no tracking, no internet permission.
 - What you **like** and where you **stop** changes whose story you see more of.
 - Scroll past something you don't fancy and it asks once more, then leaves you alone.
 - **Chapters** on the title screen: go back to any act you've reached, or just for the clues you missed. It saves as you go.
-- **•••** top right: sound, vibration, reduced flashing, back to the title screen.
+- **•••** top right: music, music style, sound effects, vibration, reduced flashing, back to the title screen.
 - **Secret debug panel**: tap the **more.** logo 5 times quickly. Change every feel value live, or jump to any post.
 
 ## Change it
@@ -53,7 +60,8 @@ Fully offline. No ads, no accounts, no tracking, no internet permission.
 | What's wrong in each picture, on each difficulty, and where (**spoilers!**) | [`www/data/hunts.json`](www/data/hunts.json) |
 | How each kind of puzzle works | [`www/js/play/`](www/js/play): one small file each |
 | Pictures | [`www/js/art/scenes/`](www/js/art/scenes) (places), [`cast.js`](www/js/art/cast.js) (characters), [`ink.js`](www/js/art/ink.js) (the brush and the palette) |
-| Sounds and music | [`www/js/audio.js`](www/js/audio.js) |
+| Sound effects | [`www/js/audio.js`](www/js/audio.js) |
+| Music | [`www/js/music/`](www/js/music/) plays it, [`tools/music/`](tools/music/) wrote it, and [`docs/music.md`](docs/music.md) lists every track (⚠️ spoilers) |
 | What comes next, and why | [`www/js/core/story.js`](www/js/core/story.js) and [`algorithm.js`](www/js/core/algorithm.js): pure logic, no screen code |
 | The whole plan, post by post (**spoilers!**) | [`docs/design/next-week-SPOILERS.md`](docs/design/next-week-SPOILERS.md), and how every round of testing went in [`rounds.md`](docs/design/rounds.md) |
 
