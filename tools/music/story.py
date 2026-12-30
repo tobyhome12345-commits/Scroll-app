@@ -60,5 +60,5 @@ def hush(s, bar, beats=1, keep=()):
     b = s.B(bar); a = b - beats; k = {s.idx[c] for c in keep}
     for q in s.parts:
         if q['l'] != 'calm' or q['c'] in k: continue
-        q['e'] = [[t, m, d if t + d <= a else round(max(.08, a - t), 3), v] for t, m, d, v in q['e'] if not a - .04 <= t < b - .06]
+        q['e'] = [[t, m, d if t + d <= a or t >= b - .06 else round(max(.08, a - t), 3), v] for t, m, d, v in q['e'] if not a - .04 <= t < b - .06]
     s.parts = [q for q in s.parts if q['e']]; return s

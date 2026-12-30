@@ -5,7 +5,7 @@ from compose import *; from kinds import kinds
 def build():
     P = Piece('box-easy', 'Paper Boats', Key(67), 88, swing=.14, wet=.42, loose=1.1); K = P.key
     P.ch('lead', 'mbox', .50, pan=-.08, rev=.5, soft=2400).ch('top', 'mbox', .16, pan=.15, rev=.7).ch('thumb', 'kalimba', .30, pan=.22, rev=.35, soft=1500).ch('cel', 'celesta', .34, pan=.1, rev=.5, soft=1800).ch('uke', 'uke', .24, pan=-.32, rev=.3, soft=1800)
-    P.ch('harp', 'harp', .26, pan=.34, rev=.45, soft=1500).ch('bass', 'bass', .40, rev=.12, soft=700).ch('hum', 'hum', .30, pan=-.12, rev=.6, att=.12).ch('reed', 'reed', .10, pan=.05, rev=.5, att=.25, lp=2200).ch('glass', 'glass', .11, pan=-.3, rev=.8, att=.5).ch('whis', 'whistle', .17, pan=.18, rev=.6, att=.05)
+    P.ch('harp', 'harp', .26, pan=.34, rev=.45, soft=1500).ch('bass', 'bass', .40, rev=.12, soft=700).ch('hum', 'hum', .30, pan=-.12, rev=.6, att=.12).ch('reed', 'reed', .10, pan=.05, rev=.5, att=.25, lp=2200).ch('glass', 'glass', .11, pan=-.3, rev=.8, att=.5).ch('whis', 'whistle', .230, pan=.18, rev=.6, att=.05)
     P.ch('kit', 'drums', .55, rev=.25, soft=2600).ch('clock', 'drums', .30, pan=.4, rev=.5).ch('bow', 'bowed', .12, pan=-.25, rev=.5, att=.2, lp=3000).ch('piz', 'pizz', .34, pan=.2, rev=.3).ch('toy', 'toy', .30, pan=-.15, rev=.4)
     A = P.section('A', 8); B = P.section('B', 8); A2 = P.section("A'", 8); C = P.section('C', 8); D = P.section('D', 4); P.hook = 0
     a = P.prog('G | D/F# | Em7 | Cadd9 | G | D/F# | Cmaj7 | D7sus4 D7', A); a2 = P.prog('Cmaj7 | G/B | Am7 | D7sus4 | Cmaj7 | G | A7 | D7sus4 D7', A2); c = P.prog('G | Em7 | Cadd9 | D | G/B | Em7 | Am7 D7 | G', C); d = P.prog('Ebmaj7 | F6 | Ebmaj7 | D7sus4 D7', D)

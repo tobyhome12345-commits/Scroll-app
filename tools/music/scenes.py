@@ -16,7 +16,9 @@ def reveals(P, R, tonic, m=4, arp='0 1 2 3 4 5 6 5', grid=.5, lo=50, hi=64, hold
         if 'pad' in R: P.pad(R['pad'], q, *padr, .62 * v, layer=r, k=k, f=f)
         P.bass(R['bass'], q, '1.......', base=base, vel=.62 * v, layer=r, k=k, f=f)
     for f, i in (('!warm', 0), ('warm', 1)):
-        P.mel(R['shad'], SH[m][i], vel=vel, f=f, k='shadow', arch=0, up=up.get('shad', 0), **kw); bed(pr('cold' if i == 0 else 'warm'), 'shadow', f, arp)
+        P.mel(R['shad'], SH[m][i], vel=vel, f=f, k='shadow', arch=0, up=up.get('shad', 0), **kw)
+        if 'glow' in R: P.mel(R['glow'], SH[m][i], vel=vel * 1.0, f=f, k='shadow', arch=0, up=up.get('shad', 0) + 12, late=.02, **kw)          # somebody an octave up, so a phone's little speaker can hear it too
+        bed(pr('cold' if i == 0 else 'warm'), 'shadow', f, arp)
     for f, t in (('!fake', JU[m].format('5', '4', "1'")), ('fake', JU[m].format(*FAKE))):
         for j, c in enumerate(R['june'] if isinstance(R['june'], (list, tuple)) else [R['june']]): P.mel(c, t, vel=vel * (1 if j == 0 else .7), f=f, k='juno', up=up.get('june', 0), **kw)
     bed(pr('juno'), 'juno', None, junoarp or arp); P.mel(R['feed'], FE[m], vel=vel, k='feed', up=up.get('feed', 0), human=1.6, **kw); bed(pr('feed'), 'feed', None, None)
