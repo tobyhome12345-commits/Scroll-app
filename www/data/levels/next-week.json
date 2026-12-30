@@ -413,7 +413,7 @@
    "type": "rewind",
    "post": "bench",
    "fact": "The shadow got out for ONE second, and left me this phone. It’s from next week!",
-   "show": "Look! The shadow’s winding this one FOR you. Watch the bench…",
+   "show": "The shadow’s holding the feed still for you! Watch the bench…",
    "loop": 6.5,
    "when": [
     0.56

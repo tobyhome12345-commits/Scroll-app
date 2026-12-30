@@ -22,7 +22,7 @@ enc('nana', 'hold', 'nana', 'There’s a shadow in the posts. It wants me to sto
     fight=dict(phases=[ph(3.2, 0.8), ph(6.5, 0.95, 'loading')], tricks=['loading'], says=dict(loading=['loading something better', 'nearly there', 'all done! let go'])))
 
 # ── ACT 1: WHOSE PHONE IS THIS? ─────────────────────────
-enc('bench', 'rewind', 'bench', 'The shadow got out for ONE second, and left me this phone. It’s from next week!', show='Look! The shadow’s winding this one FOR you. Watch the bench…', loop=6.5, when=[0.56], bar=700, time=4,
+enc('bench', 'rewind', 'bench', 'The shadow got out for ONE second, and left me this phone. It’s from next week!', show='The shadow’s holding the feed still for you! Watch the bench…', loop=6.5, when=[0.56], bar=700, time=4,
     tip='This one’s on a loop. Drag sideways to wind it. Stop when something’s wrong, and keep still.', hint1='Wind it slowly. Watch the bench.', hint2='Somebody puts something down. Stop right there and keep still.',
     odd=[dict(when=0.2, wide=0.07, say='just a gull')])
 enc('found', 'comment', 'found', 'The feed writes fake comments. It doesn’t want me asking about the phone.', style='busted', word='THE FEED\nWROTE IT!', time=3.4, top=17,

@@ -39,7 +39,7 @@ export class Message extends Talk {
 // It's really her this time, down a tin can and a bit of string. But the feed's
 // sat on the string, and it keeps swapping one of her words.
 export class Cans extends Talk {
-  constructor(...a) { super(...a); const E = this.enc, n = this.less([2, 3, 3, 4][this.level]), m = this.m = ['easy', 'medium', 'hard', 'death'][this.level], L = E.lines; this.lines = [...shuffle(this.rng, L.slice(0, -1)).slice(0, n - 1), L[L.length - 1]].map(l => ({ ...l, bad: l.bad[m] || l.bad.medium })); this.n = 0; this.go('wait'); }
+  constructor(...a) { super(...a); const E = this.enc, n = this.less([2, 3, 3, 4][this.level]), m = this.m = ['easy', 'medium', 'hard', 'death'][this.level], L = E.lines; this.lines = [...shuffle(this.rng, L.slice(0, -1)).slice(0, this.e.told ? 0 : n - 1), L[L.length - 1]].map(l => ({ ...l, bad: l.bad[m] || l.bad.medium })); this.n = 0; this.go('wait'); }
   begin() { super.begin(); this.box = this.add(el('div', 'chat cans')); this.line = el('div', 'msg them'); this.box.append(this.line); this.listen(); }
   // Something's coming down the string…
   listen() { this.line.textContent = ''; this.line.classList.remove('good'); this.line.classList.add('on', 'soon'); this.line.append(el('i'), el('i'), el('i')); }

@@ -54,7 +54,7 @@ export class Compare extends Play {
   // Before… after… and back, to see how it was done.
   show(dt) {
     if (this.fin || this.got) return; const s = this.sh = (this.sh || 0) + dt, turn = (to, k) => { if (this.shot !== k) { this.shot = k; this.side = to; this.to = to; this.flicks++; this.write(); sound.swipe(0.6, 1); } };
-    if (s > 5.2) this.laid(); else if (s > 3.6) turn(0, 'b'); else if (s > 1.5) turn(1, 'a');
+    if (s > 4.1) this.laid(); else if (s > 2.9) turn(0, 'b'); else if (s > 1.2) turn(1, 'a');
   }
   laid() { const p = this.pair; this.got = true; this.spot = [p.spots[0][0], p.spots[0][1] + 110]; this.fin = 0.9; this.G.toast(p.why, 1500); sound.land(); sound.slap(); haptics.thud(0.8, 40); }
   close() { this.x = this.to = 0; this.side = 0; this.place(); this.dots.style.display = 'none'; }

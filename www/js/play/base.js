@@ -37,13 +37,14 @@ export class Play {
   up() {}
   holds() { return false; }
   judge() { return null; }
-  get locked() { return false; }     // true = you can't scroll away
+  // true = you can't scroll away. (Something you've been past once, being shown to you: a few seconds, that's all.)
+  get locked() { return !!this.e.told && !this.e.practice && !this.done && this.here && this.t < 8; }
   get busy() { return false; }       // true = redraw the picture often
   // Where a finger is on the picture (400 wide), and back again.
   at(f) { return this.G.spotAt(f.x, f.y); }
   tick(dt) { this.t += dt; if (!this.done && this.here) this.stuck += dt; this.frame(dt);
     // Watch this! (But if you want a go yourself, it's yours.)
-    if (this.e.told && !this.done && this.here) { if (this.G.touch.lead) this.mine = 5; else if (this.mine > 0) this.mine -= dt; else this.show(dt); } }
+    if (this.e.told && !this.done && this.here) { this.own = this.G.mine ? (this.own || 0) + dt : 0; if (this.own > 0.3) this.mine = 5; else if (this.mine > 0) this.mine -= dt; else this.show(dt); } }
   // Say what to do the first time, on every difficulty. After that only easy gets nudged.
   tip() {
     const e = this.enc, P = cfg.play; if (this.done) return ''; if (this.e.told && !(this.mine > 0)) return e.show; if (e.hint2 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintTwo) return e.hint2; if (e.hint1 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintOne) return e.hint1;
