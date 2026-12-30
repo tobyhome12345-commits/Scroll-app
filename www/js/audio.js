@@ -16,7 +16,7 @@ const AIR = { sea: { sea: 1 }, rain: { rain: 1 }, night: { hum: 0.6 } };
 // Which little noise belongs to which picture.
 const PLACES = { doorbell: 'moo', 'clock-tower': 'stuck', 'soup-window': 'purr', 'nana-asleep': 'snore', 'nana-scarf': 'needles', 'nana-chess': 'clock', 'nana-jigsaw': 'cards', bakery: 'bread', 'bakery-burnt': 'bread', 'bakery-flour': 'flap', 'bakery-queue': 'coo', 'bakery-closed': 'leaves', 'pigeon-council': 'coo', 'garage-toaster': 'toaster', 'garage-fan': 'fan', 'garage-tug': 'rope', laundrette: 'wash', 'tin-cans': 'ring', 'juno-gull': 'gull', pier: 'gull', 'pier-bench': 'boat', 'lost-board': 'flap', lighthouse: 'boat', 'harbour-dusk': 'boat', 'beach-prints': 'boat', 'bus-lost': 'boat', 'rain-street': 'drip', 'bus-stop': 'drip', 'night-bus': 'bus', 'bus-empty': 'bus', 'juno-kitchen': 'spoon', 'juno-pancakes': 'munch', 'letter-box': 'letters', 'park-bench': 'leaves', 'roof-moons': 'crickets', 'flats-night': 'crickets', 'town-blackout': 'crickets', 'washing-line': 'flap', lantern: 'rope', 'juno-birthday': 'party', 'juno-booth': 'shutter', 'juno-wall': 'cards', 'juno-drawer': 'cards', 'mo-eye': 'breath', 'juno-mirror': 'hum', 'juno-door': 'letters', gerald: 'drip', 'soup-door': 'scratch', 'your-room': 'clock' };
 class Sound {
-  constructor() { this.on = true; this.ctx = null; this.tension = 0; this.pull = 0; this.air = {}; this.wrong = 0; this.vol = 0.8; this.duck = 1; this.up = 1; this.run = 0; this.still = 0; }
+  constructor() { this.on = true; this.ctx = null; this.tension = 0; this.pull = 0; this.air = {}; this.wrong = 0; this.vol = 0.8; this.duck = 1; this.up = this.even = 1; this.run = 0; this.still = 0; }
 
   // Browsers only allow sound after a touch.
   unlock() { if (!this.ctx) this.build(); if (this.ctx && this.ctx.state === 'suspended' && (this.on || music.live) && !this.asleep && !document.hidden) this.ctx.resume().catch(() => {}); }
@@ -77,7 +77,7 @@ class Sound {
 
   // ── one-shots ────────────────────────────────────────
   // (up: small sounds that a phone speaker would swallow get a push.)
-  fxAt(fn, up = 1) { if (!this.ready) return; inKey(music.key()); this.up = up; fn(this.ctx.currentTime + 0.002); this.up = 1; }
+  fxAt(fn, up = 1) { if (!this.ready) return; inKey(music.key()); this.up = up * this.even; fn(this.ctx.currentTime + 0.002); this.up = 1; }
   swipe(speed, dir) { this.fxAt(t => { const v = Math.min(1, 0.35 + speed * 0.16); this.hiss(t, 0.18, dir > 0 ? 700 : 1500, 0.7 * v, null, 1.2, dir > 0 ? 2300 : 600); }); }
   land() { this.fxAt(t => { this.note(430, t, 0.07, 'triangle', 0.5, null, 210); this.hiss(t, 0.02, 2600, 0.36); }, 2); }
   // The four stops of the difficulty slider: a knock that gets lower and less friendly.
@@ -275,3 +275,6 @@ const SCENES = {
   bed: (s, a) => { [0.02, 0.1, 0.18, 0.26].forEach(k => { s.thud(a(k), 0.5, 66); s.thud(a(k) + 0.14, 0.35, 58); }); s.hiss(a(0.05), 1.6, 300, 0.2, null, 1, 1200, 0.9); s.thud(a(0.37), 0.8, 130); s.note(1200, a(0.38), 0.3, 'sine', 0.06, null, 900); s.warm(a(0.44), 0.05, [50, 57, 62, 65, 69]); s.thud(a(0.64), 0.6, 140); s.hiss(a(0.74), 0.9, 1700, 0.14, null, 1, 300); s.down3(a(0.78), 0.34, 0.2); s.warm(a(0.86), 0.05, [50, 57, 62, 66, 74]); },
 };
 export const sound = new Sound();
+// Mixed against the music by measuring every one of them (tests/play/sfx.mjs): these were too loud or got lost behind the band.
+const EVEN = { prod: 0.5, found: 0.68, act: 0.8, mumble: 0.8, grab: 0.8, bip: 0.62, tap: 0.62, nope: 0.8, squeak: 0.85, tug: 0.85, land: 0.8, rewind: 1.7, shake: 1.8, snap: 1.8, creakOnce: 1.9, flap: 1.8, boing: 2, buzz: 1.9, gull: 1.5, chalk: 1.8, angry: 3, crunch: 1.3, rip: 1.3, hush1: 1.3 };
+for (const n in EVEN) { const f = Sound.prototype[n]; sound[n] = function (...a) { const was = this.even; this.even = EVEN[n]; try { return f.apply(this, a); } finally { this.even = was; } }; }

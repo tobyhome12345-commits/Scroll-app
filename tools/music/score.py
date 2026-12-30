@@ -104,17 +104,21 @@ def chords(s, bar=4):
             t += B / n
     return out, t
 
+SMART = [False]
 def near(pcs, prev, lo, hi, n):
     """Voice a chord as close as it'll go to the one before, inside lo..hi."""
     import itertools
     pcs = list(dict.fromkeys(pcs)); want = pcs[:n] if len(pcs) >= n else pcs + pcs[:n - len(pcs)]
     if len(pcs) > n: want = ([p for p in pcs if p not in (pcs[2],)] + [pcs[2]])[:n]    # the fifth is the one you can lose
-    spots = [[m for m in range(lo, hi + 1) if m % 12 == p] for p in want]; best = None
-    for v in itertools.product(*spots):
-        v = sorted(v)
-        if len(set(v)) < len(v) or any(b - a < 2 for a, b in zip(v, v[1:])) and len(v) > 3 and v[1] - v[0] < 2: continue
-        gap = sum(max(0, 3 - (b - a)) for a, b in zip(v, v[1:])) * 0.8 + max(0, v[-1] - v[0] - 16)
-        gap += sum({1: 40, 13: 34, 25: 8}.get(b - a, 0) for i, a in enumerate(v) for b in v[i + 1:])          # (a major seventh sings, a semitone just rubs)
-        cost = gap + (sum(abs(a - b) for a, b in zip(v, prev)) if prev and len(prev) == len(v) else abs(sum(v) / len(v) - (lo + hi) / 2) * 1.5)
-        if best is None or cost < best[0]: best = (cost, v)
+    best = None; sets = [(want, 0)]
+    if SMART[0] and len(pcs) > n:                                                          # drop whatever isn't pulling its weight: the bass has the root, nobody misses the fifth
+        dear = lambda i: [2.5, 14, 0, 9, 4, 3, 2][min(i, 6)]; sets = [([pcs[i] for i in c], sum(dear(i) for i in range(len(pcs)) if i not in c)) for c in itertools.combinations(range(len(pcs)), n)]
+    for want, extra in sets:
+      for v in itertools.product(*[[m for m in range(lo, hi + 1) if m % 12 == p] for p in want]):
+          v = sorted(v)
+          if len(set(v)) < len(v) or any(b - a < 2 for a, b in zip(v, v[1:])) and len(v) > 3 and v[1] - v[0] < 2: continue
+          gap = sum(max(0, 3 - (b - a)) for a, b in zip(v, v[1:])) * 0.8 + max(0, v[-1] - v[0] - 16)
+          gap += sum({1: 40, 13: 34, 25: 8}.get(b - a, 0) for i, a in enumerate(v) for b in v[i + 1:])          # (a major seventh sings, a semitone just rubs)
+          cost = extra + gap + (sum(abs(a - b) for a, b in zip(v, prev)) if prev and len(prev) == len(v) else abs(sum(v) / len(v) - (lo + hi) / 2) * 1.5)
+          if best is None or cost < best[0]: best = (cost, v)
     return list(best[1]) if best else sorted((lo + ((p - lo) % 12)) for p in want)

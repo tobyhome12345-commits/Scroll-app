@@ -34,3 +34,6 @@ desperate = "3e 5e 6e b7e 6e 5e #4e 3e | 2e 3e 5e b6e 5e 3e b3e 2e | 1e 2e 3e 1e
 home = feed.rsplit('|', 1)[0] + "| 2e^ -e 2e^ -e 1h_"        # the only time it ever gets to the end
 fake = juno.replace("5'q 5q", "5'q b5q").replace("4'q 4q", "4'q #4q")     # the high's right. The low isn't.
 UNDER = 'Fmaj7 | C/E | Dm7 | G7sus4 | Fmaj7 | C | Dm7 | G7'          # one set of chords (here in C) all three can share: that's what the endings are built on
+_S = dict(w='w~w', h='w', q='h', e='q', s='e', t='s'); _F = dict(w='h', h='q', q='e', e='s', s='t')
+def slow(text): return re.sub(r'[whqest]', lambda m: _S[m[0]], text)      # the same tune at half the speed (play it with meter=8)
+def fast(text): return re.sub(r'[whqes]', lambda m: _F[m[0]], text)      # …and at double (meter=2)

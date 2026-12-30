@@ -3,6 +3,7 @@
 import { fx, fy } from './frame.js';
 import { Scene } from './ui/scene.js';
 import { sound } from './audio.js';
+import { music } from './music/index.js';
 import { haptics } from './haptics.js';
 import { cfg } from './config.js';
 import { words } from './ui/card.js';

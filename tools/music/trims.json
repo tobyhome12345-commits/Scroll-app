@@ -1,18 +1,18 @@
 {
  "box-death": {
-  "trim": 2.065,
+  "trim": 1.883,
   "lev": {
-   "panic": 0.922,
-   "r-shadow": 1.143,
+   "panic": 0.933,
+   "r-shadow": 1.13,
    "r-juno": 1.751,
    "r-feed": 1.359,
    "beg": 0.944
   }
  },
  "box-easy": {
-  "trim": 3.388,
+  "trim": 3.09,
   "lev": {
-   "panic": 1.135,
+   "panic": 1.161,
    "r-shadow": 0.916,
    "r-juno": 1.572,
    "r-feed": 0.694,
@@ -20,43 +20,103 @@
   }
  },
  "box-medium": {
-  "trim": 2.239,
+  "trim": 2.512,
   "lev": {
-   "panic": 0.881,
-   "r-shadow": 0.923,
-   "r-juno": 1.161,
-   "r-feed": 0.944,
-   "beg": 0.891
+   "panic": 0.966,
+   "r-shadow": 0.881,
+   "r-juno": 1.135,
+   "r-feed": 0.923,
+   "beg": 0.861
   }
  },
  "box-hard": {
-  "trim": 2.018,
+  "trim": 2.29,
   "lev": {
-   "panic": 1.023,
-   "r-shadow": 1.0,
-   "r-juno": 1.334,
-   "r-feed": 1.072,
-   "beg": 0.923
+   "panic": 1.109,
+   "r-shadow": 0.966,
+   "r-juno": 1.319,
+   "r-feed": 1.048,
+   "beg": 0.892
   }
  },
  "box-title": {
-  "trim": 2.265,
+  "trim": 2.541,
   "lev": {}
  },
  "box-act": {
-  "trim": 2.317,
+  "trim": 2.6,
   "lev": {}
  },
  "box-true": {
-  "trim": 1.66,
+  "trim": 1.82,
   "lev": {}
  },
  "box-shadow": {
-  "trim": 2.344,
+  "trim": 2.57,
   "lev": {}
  },
  "box-juno": {
-  "trim": 2.371,
+  "trim": 2.66,
+  "lev": {}
+ },
+ "lofi-easy": {
+  "trim": 2.63,
+  "lev": {
+   "panic": 0.978,
+   "r-shadow": 1.412,
+   "r-juno": 1.202,
+   "r-feed": 1.072,
+   "beg": 1.083
+  }
+ },
+ "lofi-medium": {
+  "trim": 2.691,
+  "lev": {
+   "panic": 1.036,
+   "r-shadow": 0.912,
+   "r-juno": 0.912,
+   "r-feed": 1.429,
+   "beg": 1.0
+  }
+ },
+ "lofi-hard": {
+  "trim": 2.264,
+  "lev": {
+   "panic": 1.024,
+   "r-shadow": 1.641,
+   "r-juno": 1.259,
+   "r-feed": 1.273,
+   "beg": 1.122
+  }
+ },
+ "lofi-death": {
+  "trim": 1.973,
+  "lev": {
+   "panic": 1.035,
+   "r-shadow": 1.567,
+   "r-juno": 1.413,
+   "r-feed": 1.462,
+   "beg": 0.955
+  }
+ },
+ "lofi-title": {
+  "trim": 2.57,
+  "lev": {}
+ },
+ "lofi-act": {
+  "trim": 3.126,
+  "lev": {}
+ },
+ "lofi-true": {
+  "trim": 2.213,
+  "lev": {}
+ },
+ "lofi-shadow": {
+  "trim": 2.884,
+  "lev": {}
+ },
+ "lofi-juno": {
+  "trim": 2.692,
   "lev": {}
  }
 }

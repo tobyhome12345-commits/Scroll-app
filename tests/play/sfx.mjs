@@ -1,0 +1,10 @@
+// Plays every sound effect once with the music off, and writes down when. (tools/music/sfx.py says how loud each one sounds.)
+//   node tests/play/sfx.mjs <out.webm>
+import { open, sleep } from './robot.mjs'; import fs from 'node:fs'; const out = process.argv[2];
+const R = await open({ record: true, settings: { mode: 'easy', music: false } }), p = R.page;
+const L = await p.evaluate(async () => {
+  const s = (await import('./js/audio.js')).sound, { music } = await import('./js/music/index.js'); s.unlock(); s.play(''); music.on = false; music.sync(); const z = ms => new Promise(r => setTimeout(r, ms)), log = []; await z(1200);
+  const calls = { land: [], stop: [1], found: [], nope: [], tap: [], comment: [], like: [true], prod: ['cat', 1], heart: [1], hush1: [], yank: [1], grab: [1], slip: [], chalk: [], type: [], act: [2], page: [1], ding: [], bip: [1], angry: [], squeak: [], clap: [], shake: [], rewind: [], lullaby: [1], blink: [], wind: [1], snap: [], boing: [], whisk: [1], slap: [], gotcha: [], creakOnce: [], stare: [], crack: [1], snapString: [], tug: [], footstep: [1], pass: [], highfive: [true], gull: [], flap: [], eek: [1], flop: [], buzz: [], crunch: [], pick: [], scribble: [], rip: [], clue: [1, false], mumble: [1], voice: ['juno', 'hello there'], letGo: [] };
+  for (const [n, a] of Object.entries(calls)) { log.push([n, s.ctx.currentTime]); try { s[n](...a); } catch (e) { log.push([n + ' ERR ' + e.message, s.ctx.currentTime]); } await z(n === 'letGo' || n === 'lullaby' ? 1600 : 950); } log.push(['end', s.ctx.currentTime]); return log; });
+const b = await p.evaluate(async () => { const e = new Promise(r => rec.onstop = r); rec.stop(); await e; const a = new Uint8Array(await new Blob(bits).arrayBuffer()); let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s); });
+fs.writeFileSync(out, Buffer.from(b, 'base64')); fs.writeFileSync(out + '.json', JSON.stringify(L)); console.log(L.filter(x => /ERR/.test(x[0])), 'errors', R.errors); await R.browser.close(); process.exit(0);

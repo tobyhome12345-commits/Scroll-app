@@ -8,7 +8,7 @@ TRIM = os.path.join(HERE, 'trims.json')
 class Piece:
     def __init__(s, id, name, key, bpm, bar=4, swing=0, swung=.5, once=False, wet=.5, wow=None, echo=None, seed=None, loose=1.0, pulse=None):
         s.id, s.name, s.key, s.bpm, s.bar, s.swing, s.swung, s.once, s.wet, s.wow, s.echo, s.loose = id, name, key, bpm, bar, swing, swung, once, wet, wow, echo, loose
-        s.pulse = pulse; s.style = id.split('-')[0]; s.names = list(importlib.import_module('synth.' + s.style).DRUMS); s.chs, s.idx, s.parts, s.secs, s.bars, s.size, s.hook = [], {}, [], [], [], {}, 0; s.total = 0; s.R = np.random.default_rng([ord(c) for c in id] + [seed or 1]); s.where = {}; s.keys = []; s.marks = []
+        s.pulse = pulse; s.style = id.split('-')[0]; score.SMART[0] = s.style != 'box'; s.names = list(importlib.import_module('synth.' + s.style).DRUMS); s.chs, s.idx, s.parts, s.secs, s.bars, s.size, s.hook = [], {}, [], [], [], {}, 0; s.total = 0; s.R = np.random.default_rng([ord(c) for c in id] + [seed or 1]); s.where = {}; s.keys = []; s.marks = []
     # ── the shape of it ──
     def section(s, name, bars, bar=None, key=None):
         """bars: how many (or a list of bar lengths). Returns the first bar's number."""
