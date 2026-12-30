@@ -1,0 +1,8 @@
+"""Chiptune: the title, the act breaks, the endings."""
+import common
+O = dict(style='chip', wet=.28, echo=[.75, .34, .4], loose=.3, bpm=dict(title=100, act=104, true=88, shadow=76, juno=116), key=dict(title=65, act=65, true=60, shadow=62, juno=67),
+  roles=dict(lead=('lead', .22, 0, dict(pan=-.05, rev=.3, echo=.25, att=.006, soft=2800)), soft=('flute', .16, 0, dict(pan=.22, rev=.5, att=.08)), shad=('flute', .27, 0, dict(pan=-.1, rev=.5, echo=.15, att=.05)), june=('sweet', .19, 0, dict(pan=.18, rev=.25, echo=.2, att=.005)), arp=('blip', .22, 0, dict(pan=-.24, rev=.2, echo=.2, soft=2200)),
+    pad=('pad', .14, 0, dict(pan=.12, rev=.5, att=.25)), bass=('bass', .36, 0, dict(soft=1100)), high=('bell', .20, 0, dict(pan=.33, rev=.4, echo=.3, soft=2600)), kit=('drums', .38, 0, dict(rev=.06, soft=3200)), clock=('drums', .17, 0, dict(pan=.38, rev=.4, echo=.3))),
+  arp=(55, 74, 4), pad=(58, 78, 2), pat=dict(thin=dict(arp='0 - 1 - 2 - 1 -', hold=1.6, vel=.42, pad=.5, bass='1.......'), soft=dict(arp='0 1 2 3 2 1 2 1', hold=1.0, vel=.44, pad=.55, bass='1...5...'), full=dict(arp='0 1 2 3 1 2 3 2', grid=.25, hold=1.0, vel=.44, pad=.65, bass='1..15.8.')),
+  beats=dict(clock=[('clock', {'tick': 'x.......', 'tock': '....x...'}, .5)], soft=[('kit', {'kick': 'x.......x.......', 'hat': '..o...o...o...o.', 'shake': 'o.o.x.o.o.o.x.o.'}, .36)], full=[('kit', {'kick': 'x.....x.x.......', 'snare': '....x.......x...', 'hat': 'x.x.x.x.x.x.x.x.'}, .38)]))
+if __name__ == '__main__': common.build(O, dict(title='Press Anything', act='Next Stage', true='Batteries Out', shadow='Player Two', juno='Best of Three'))
