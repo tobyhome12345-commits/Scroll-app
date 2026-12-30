@@ -141,7 +141,8 @@ export class Story {
   // Bring back whatever's still waiting, without two of a kind in a row.
   settle(after) { const w = this.at.wait; if (after) return this.filler(); const k = w.findIndex(x => this.type(x.id) !== this.at.type); if (k >= 0) return this.meet(w.splice(k, 1)[0].id); return this.bridge(this.type(w[0].id)); }
   // Something short of a different kind, to go in between: whichever kind you haven't done for longest.
-  bridge(next) { const B = this.level.bridges, did = this.entries.map(e => e.enc && this.type(e.enc)), last = id => did.lastIndexOf(this.type(id)), k = B.filter(id => this.type(id) !== next && this.type(id) !== this.at.type).sort((a, b) => this.state[a].turn - this.state[b].turn || last(a) - last(b))[0], st = this.state[k]; st.turn++; st.result = null; return this.meet(k); }
+  // (Never one you haven't been shown how to do yet.)
+  bridge(next) { const B = this.level.bridges, did = this.entries.map(e => e.enc && this.type(e.enc)), last = id => did.lastIndexOf(this.type(id)), ok = B.filter(id => this.type(id) !== next && this.type(id) !== this.at.type), knows = ok.filter(id => { const n = this.level.encounters[id].needs; return !n || this.notes.includes(n) || this.run; }), k = (knows.length ? knows : ok).sort((a, b) => this.state[a].turn - this.state[b].turn || last(a) - last(b))[0], st = this.state[k]; st.turn++; st.result = null; return this.meet(k); }
 
   meet(id) {
     const at = this.at, b = this.level.encounters[id], st = this.state[id]; at.type = b.type;

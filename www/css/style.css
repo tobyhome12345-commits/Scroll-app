@@ -155,7 +155,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 #peek { position: absolute; left: 50%; top: 0; width: 100%; margin-left: -40%; pointer-events: none; display: none; will-change: transform; }
 #beg { text-wrap: balance; position: absolute; left: 20px; right: 20px; top: 17%; text-align: center; font: 900 60px/.95 Londrina; color: var(--gold); pointer-events: none; opacity: 0; text-shadow: 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 4px 0 var(--ink), 0 -4px 0 var(--ink), 3px 3px 0 var(--ink), -3px 3px 0 var(--ink), 3px -3px 0 var(--ink), -3px -3px 0 var(--ink), 0 8px 0 var(--ink); }
 #beg.aside { right: 122px; }   /* (the shadow's standing there) */
-#beg.you { color: var(--cream); }
+#beg.fur { color: var(--cream); } #beg.you { color: var(--cream); }
 
 /* ── paper buttons ───────────────────── */
 button { font: 400 26px/1 Londrina; border: 17px solid transparent; border-image: var(--box-gold) 72 fill / 17px; background: none; color: var(--ink); display: block; width: 100%; padding: 1px 6px 3px; }

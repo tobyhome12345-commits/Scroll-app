@@ -12,7 +12,7 @@ const S = Math.sin;
 
 export class Chase extends Play {
   constructor(...a) { super(...a); this.up = this.enc.twist === 'up'; this.first = this.c.index; this.goal = this.first + this.enc.through.length; this.at0 = this.first + (this.up ? 0.42 : 0.6);  // (going up, it starts lower, so the words don't sit on its head)
-    this.s = this.at0; this.state = 'wait'; this.lost = 0; this.over1 = 0; this.pause = 0; this.leg = 0; this.mo = this.first - 0.9; this.ph = 0; this.slackMax = this.R.slack * (1 + this.help * 2); }
+    this.s = this.at0; this.state = 'wait'; this.lost = 0; this.over1 = 0; this.pause = 0; this.leg = 0; this.mo = this.first - 1.08; this.ph = 0; this.slackMax = this.R.slack * (1 + this.help * 2); }
   get here() { return true; }
   get locked() { return false; }
   begin() {
@@ -23,7 +23,7 @@ export class Chase extends Play {
   get y() { return this.s - this.G.scroller.pos; }
   frame(dt) {
     if (this.done || !this.sheet) return; const G = this.G, sc = G.scroller, pos = sc.pos, y = this.y, R = this.R; this.show(dt);
-    if (this.state === 'wait') { const off = Math.abs(sc.pos - this.first) > 0.03; if (this.t > (off ? 0.5 : this.isNew || this.easy ? 5 : 2.2) && this.ready()) { this.state = 'run'; this.t0 = this.t; sound.steps(); sound.run = 1; } return; }
+    if (this.state === 'wait') { this.ph += dt * 8; const off = Math.abs(sc.pos - this.first) > 0.03; if (this.t > (off ? 0.5 : this.isNew || this.easy ? 5 : 2.2) && this.ready()) { this.state = 'run'; this.t0 = this.t; sound.steps(); sound.run = 1; } return; }
     if (this.state === 'home') return;
     // Runs in legs: off it goes, stops to look back, off again a bit faster.
     const legs = this.goal - this.first, k = (this.s - this.at0) / legs, v = cfg.play.runSpeed * R.run * (1 + 0.35 * k) * (1 + 0.3 * S(this.t * 1.7)) * (1 - this.help * 0.5); if (this.pause > 0) this.pause -= dt; else { let d = v * dt; if (this.easy && y > 0.8) d *= Math.max(0, 1 - (y - 0.8) * 8); if (y < 0.22) d *= 1 + (0.22 - y) * 6; this.s += d; this.ph += d * 26; if (Math.floor(this.ph / 3.14) !== this.foot) { this.foot = Math.floor(this.ph / 3.14); sound.footstep(this.foot); } }
@@ -44,10 +44,10 @@ export class Chase extends Play {
   tip() { if (this.done || this.state === 'home') return ''; return this.state === 'wait' ? this.enc.tip : this.isNew && this.t - this.t0 < 3.5 ? this.enc.tip2 || '' : ''; }
   show(dt) {
     const G = this.G, f = G.touch.lead, U = 400 / this.W, HH = this.H * U, y = this.y; this.sheet.draw(dt, (P, t) => {
-      const Y = this.up ? HH * (1 - y) : HH * y, dir = this.up ? -1 : 1, x = 200 + 104 * S((this.s - this.at0) * 4.4), dx = Math.cos((this.s - this.at0) * 4.4) * (this.pause > 0 || this.state === 'wait' ? 0 : 1), tx = f ? f.x * U : 206, ty = f ? f.y * U : HH * (this.up ? 0.72 : 0.6) + 60;
+      const Y = this.up ? HH * (1 - y) : HH * y, dir = this.up ? -1 : 1, x = 200 + 104 * S((this.s - this.at0) * 4.4), dx = Math.cos((this.s - this.at0) * 4.4) * (this.pause > 0 || this.state === 'wait' ? 0 : 1), side = x > 230 ? -1 : 1, tx = f ? f.x * U : x + side * 132, ty = f ? f.y * U : clamp(Y, -60, HH + 60) - 30 + S(t * 2.2) * 9;
       // the string
-      const yy = clamp(Y, -60, HH + 60), hx = x + 8, hy = yy - 62, tight = clamp(Math.max(this.lost / this.slackMax, Math.abs(Y - ty) / HH * 0.9), 0, 1), sag = (1 - tight) * 90, C = P.C, d = []; for (let i = 0; i <= 10; i++) { const k = i / 10; d.push(lerp(hx, tx, k) + S(k * 9 + t * 5) * 9 * (1 - tight) * S(k * Math.PI), lerp(hy, ty, k) + S(k * Math.PI) * sag + S(t * 40 + i) * tight * 2.4); } P.stroke(d, 8, 'cream', { flat: true }); P.stroke(d, 4.6, tight > 0.8 ? 'red' : 'teal', { flat: true }); if (f) P.oval(tx, ty, 30, 30, null, { ink: 4, line: 'teal' });
-      if (this.state === 'home') { this.out += dt; } runner(P, x, yy, 0.72, { t, phase: this.ph, go: this.pause > 0 || this.state === 'wait' ? 0 : 1, face: dx >= 0 ? 1 : -1, wave: this.state === 'wait' ? 1 : this.pause > 0 ? 0.6 : 0, climb: dir < 0 });
+      const yy = clamp(Y, -60, HH + 60), hx = x + 8, hy = yy - 62, tight = clamp(Math.max(this.lost / this.slackMax, Math.abs(Y - ty) / HH * 0.9), 0, 1), sag = (1 - tight) * 64 * clamp(Math.abs(tx - hx) / 130, 0, 1), C = P.C, d = []; for (let i = 0; i <= 10; i++) { const k = i / 10; d.push(lerp(hx, tx, k) + S(k * 9 + t * 5) * 9 * (1 - tight) * S(k * Math.PI), lerp(hy, ty, k) + S(k * Math.PI) * sag + S(t * 40 + i) * tight * 2.4); } P.stroke(d, 8, 'cream', { flat: true }); P.stroke(d, 4.6, tight > 0.8 ? 'red' : 'teal', { flat: true }); if (f) P.oval(tx, ty, 30, 30, null, { ink: 4, line: 'teal' }); else P.oval(tx, ty, 7, 9, 'red', { ink: 2.6 });  // (nobody holding it: it streams out sideways)
+      if (this.state === 'home') { this.out += dt; } runner(P, x, yy, 0.72, { t, phase: this.ph, go: this.state === 'wait' ? 0.5 : this.pause > 0 ? 0 : 1, face: dx >= 0 ? 1 : -1, wave: this.state === 'wait' ? 1 : this.pause > 0 ? 0.6 : 0, climb: dir < 0 });
       if (Y > HH + 10 || Y < -10) { const up = Y < 0, by = up ? 96 : HH - 96, b = S(t * 9) * 6; P.oval(x, by + b, 27, 27, 'red', { ink: 3.4 }); P.stroke([x - 11, by + b + (up ? 6 : -6), x, by + b + (up ? -7 : 7), x + 11, by + b + (up ? 6 : -6)], 5, 'cream'); }
       if (this.up) { const m = G.scroller.pos - this.mo, my = HH + 40 - (1 - clamp(m, 0, 1.1)) * HH * 0.62; if (m < 1.08) mo(P, 200 + S(t * 3) * 20, my + 190, 1.9, { t: t * 1.6, want: clamp(1.2 - m, 0.3, 1), look: [S(t * 2) * 4, -9], armL: 1, armR: 1, hands: true, noArms: false }); }
     });

@@ -120,8 +120,16 @@
    "kicker": "ACT 1",
    "recap": [
     "This app shows posts from next {day}.",
-    "There’s a shadow in them. It wants me to stop scrolling.",
-    "And somebody lost this phone."
+    {
+     "got": "nana",
+     "yes": "There’s a shadow in them. It wants me to stop scrolling.",
+     "no": "Somebody was standing in Nana Bo’s room. Then they’d gone."
+    },
+    {
+     "got": "board",
+     "yes": "And somebody lost this phone.",
+     "no": "And I found this phone on a bench. Why?"
+    }
    ],
    "art": {
     "scene": "act-quilt",
@@ -166,8 +174,8 @@
     "It’s MY phone, from next week. Mine’s still in my pocket!",
     {
      "got": "bench",
-     "yes": "The shadow climbed out of a post, and left it for me.",
-     "no": "Somebody climbed out of a post, and left it for me!"
+     "yes": "The shadow got out for one second, and left it for me.",
+     "no": "Somebody got out of a post for one second, and left it for me!"
     },
     "Two whole days of scrolling! My hand’s gone a funny colour."
    ],
@@ -224,7 +232,6 @@
    "slots": [
     "umbrella",
     "!kitchens",
-    "knot",
     {
      "shadow": "!flour",
      "juno": "!pancakes"
@@ -405,7 +412,7 @@
   "bench": {
    "type": "rewind",
    "post": "bench",
-   "fact": "The shadow climbed out of a post and left me this phone. It’s from next week!",
+   "fact": "The shadow got out for ONE second, and left me this phone. It’s from next week!",
    "loop": 6.5,
    "when": [
     0.56
@@ -426,11 +433,11 @@
    "late": "rain",
    "alts": [
     {
-     "caption": "Same bench. {start}, ten to four. Not a soul.",
+     "caption": "Same bench, a week ago: {start}. Not a soul.",
      "flip": 1
     },
     {
-     "caption": "{start}: the best bench on the pier. Nobody on it."
+     "caption": "One week ago, {start}: the best bench on the pier. Nobody on it."
     }
    ]
   },
@@ -537,7 +544,7 @@
   "calls": {
    "type": "behind",
    "post": "calls",
-   "fact": "Juno rang this phone 17 times! So she KNOWS whose it is. On {left}, she stopped.",
+   "fact": "Next week, Juno rings this phone 17 times! So she KNOWS whose it is.",
    "name": "17 calls",
    "key": 1,
    "thread": "juno",
@@ -983,7 +990,7 @@
   "pancakes": {
    "type": "comment",
    "post": "pancakes",
-   "fact": "Juno isn’t answering anybody. The feed answers for her.",
+   "fact": "Nobody’s seen the real Juno for days! The feed just answers for her.",
    "time": 4,
    "top": 15,
    "tip": "One of these comments isn’t a person. Which one’s the feed?",
@@ -1664,7 +1671,7 @@
      "x-boat"
     ]
    },
-   "tip": "The feed’s hiding the REAL Juno! Skip the fake ones, fast. Tap the heart on anybody else.",
+   "tip": "What’s behind all the fake Junos? Skip them, FAST, till the feed runs out! Like anybody else.",
    "tip2": "Too slow, and it presses the heart FOR you.",
    "tip3": "Hey! The feed pressed the heart! Tap it off.",
    "alts": [
@@ -1919,7 +1926,7 @@
   "cans": {
    "type": "message",
    "post": "cans",
-   "fact": "That’s really her! If the feed has to let go of me, it lets go of Juno too.",
+   "fact": "The REAL Juno! The feed’s holding us both. If it lets go of me, it lets go of her.",
    "name": "two tin cans",
    "twist": "cans",
    "time": 4.8,
@@ -2034,7 +2041,7 @@
    "post": "b-comment",
    "fact": "The feed always tells me to keep going.",
    "style": "busted",
-   "word": "THE FEED\nWROTE IT!",
+   "word": "THAT’S\nTHE FEED!",
    "time": 2.6,
    "top": 17,
    "tip": "Which of these is the feed? Hold it.",
@@ -2153,6 +2160,7 @@
    "type": "freeze",
    "post": "b-freeze",
    "fact": "It can’t feel me if I don’t touch it.",
+   "needs": "freeze",
    "word": "STILL CAN’T\nFEEL ME!",
    "time": 2.6,
    "tip": "Finger off. Keep still.",
@@ -2191,7 +2199,8 @@
   "x-tug",
   "x-park",
   "x-knot",
-  "x-umbrella"
+  "x-umbrella",
+  "knot"
  ],
  "junk": [
   "mo-junk-1",

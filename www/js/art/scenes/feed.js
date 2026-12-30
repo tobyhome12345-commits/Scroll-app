@@ -40,8 +40,8 @@ export default {
     // Gives up and sits down.
     reveal(P, t, k, v, o, St) {
       const C = P.C, z = ease(seg(k, 0.06, 0.4)); wall(P, C.t('navy', 0.06), C.t('navy', 0)); P.flat(poly(-10, 620, 410, 616, 410, 900, -10, 900), C.t('navy', -0.25)); P.light('200,90 330,330 360,640 200,700 40,640 70,330', 0.14, C.t('gold', 0.5));
-      P.at(200, lerp(860, 566, z), 1, 0, () => { mo(P, 0, 0, lerp(3.4, 1.45, z), { t, mood: k > 0.4 ? 'sad' : 'happy', look: [S(t * 1.6) * 7, 2], armL: 0, armR: 0, hands: true, eyes: k > 0.5 && S(t * 1.1) > 0.7 ? 0 : 1 }); });
-      const p = ease(seg(k, 0.44, 0.6)); if (p > 0) for (const [x, on] of [[106, 1], [294, 0]]) P.at(x + (on ? -22 : 22), 682 + (1 - p) * 260, 1, on ? -0.05 : 0.05, () => { phone(P, 0, 0, 1.3, { screen: on ? C.t('red', 0.2) : C.t('navy', 0.25), draw: () => mo(P, 0, 34, 0.24, { t, want: on ? 0.8 : 0, mood: on ? 'happy' : 'sad', armL: on, armR: on }) }); if (on) { hand(P, 34, 40, -2.3, C.skinP, 'point', 1.5); } });
+      P.at(200, lerp(860, 524, z), 1, 0, () => { mo(P, 0, 0, lerp(3.4, 1.45, z), { t, mood: k > 0.4 ? 'sad' : 'happy', look: [S(t * 1.6) * 7, 2], armL: 0, armR: 0, hands: true, eyes: k > 0.5 && S(t * 1.1) > 0.7 ? 0 : 1 }); });
+      const p = ease(seg(k, 0.44, 0.6)); if (p > 0) for (const [x, on] of [[106, 1], [294, 0]]) P.at(x + (on ? -22 : 22), 622 + (1 - p) * 320, 1, on ? -0.05 : 0.05, () => { phone(P, 0, 0, 1.3, { screen: on ? C.t('red', 0.2) : C.t('navy', 0.25), draw: () => mo(P, 0, 34, 0.24, { t, want: on ? 0.8 : 0, mood: on ? 'happy' : 'sad', armL: on, armR: on }) }); if (on) { hand(P, 34, 40, -2.3, C.skinP, 'point', 1.5); } });
       const w = seg(k, 0.62, 0.9); if (w > 0) P.letters(v.word || 'NO TOUCH?\nIT’S LOST.', 200, 184, 78, 'cream', { by: 'me', write: w, edge: 13, weight: 900, lead: 0.9 });
     },
   },

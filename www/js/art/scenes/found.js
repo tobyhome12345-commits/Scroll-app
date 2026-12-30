@@ -140,7 +140,7 @@ export default {
   'juno-gull': {
     bg(P, o) { boards(P, { lx: 48 }); },
     live(P, t, v, o) {
-      const C = P.C; sat(P, 176, 440, 1.3, t, { mood: 'grin', look: [3, 0.5], tilt: 0.06, armsFront: br => { sleeve(P, -62, 60, -88, 112, -30, 122 + br); hand(P, -22, 122 + br, -0.1, C.skinJ, 'hold', 1.3); P.at(70, 116 + br, 1, S(t * 1.5) * 0.03, () => { gull(P, 0, 10, 1.05, t * 0.8); P.shape('30,-138 42,-152 54,-138', 'red', { ink: 2.4 }); }); sleeve(P, 62, 60, 118, 88, 82, 118 + br); hand(P, 76, 118 + br, Math.PI - 0.2, C.skinJ, 'hold', 1.3); } });
+      const C = P.C; sat(P, 176, 440, 1.3, t, { mood: 'grin', look: [3, 0.5], tilt: 0.06, armsFront: br => { sleeve(P, -62, 60, -88, 112, -30, 122 + br); hand(P, -22, 122 + br, -0.1, C.skinJ, 'hold', 1.3); P.at(70, 116 + br, 1, S(t * 1.5) * 0.03, () => { gull(P, 0, 10, 1.05, t * 0.8); }); sleeve(P, 62, 60, 118, 88, 82, 118 + br); hand(P, 76, 118 + br, Math.PI - 0.2, C.skinJ, 'hold', 1.3); } });
       const u = (t * 0.5) % 1; P.letters('♥', 330 - u * 10, 300 - u * 70, 38 + u * 12, 'red', { alpha: S(u * Math.PI), edge: 6 });
     },
     fg() {},

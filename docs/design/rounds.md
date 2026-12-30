@@ -26,6 +26,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 19 | Hard, gets some wrong, likes the shadow · Easy, second game, gets some wrong, likes Juno | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 8 |
 | 20 | Medium, gets some wrong, likes the shadow · Hard, third game, small phone, misses nearly everything | 8 | 8 | 7 | 8 | 8 | 9 | 9 | 8 |
 | 21 | Easy, gets some wrong, likes Juno · Death Wish, second game, gets some wrong | 9 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
+| 22 | Medium, gets some wrong, likes Juno · Hard, third game, likes the shadow | 8 | 8 | 7 | 9 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -463,3 +464,30 @@ so it'll take them longer. How much longer needs a person.) Touch stays 8, becau
 3. **The second chase started with the shadow's head behind the tip.** It starts lower.
 4. **The Act 3 card was dim and its title sat on "in 3 days".** The date's lit up, and every title fits in two lines on every phone.
 5. **The tin-can call had a big empty desk under it, and the gull covered up the flinch.** Three dots while you listen; and when she flinches, the gull goes up so you can see.
+
+## Round 22
+
+Medium (first game, a third wrong) and Hard (third game, short narrow phone). No
+errors; both freed everybody. Then story tester 11.
+
+**Story tester 11.** All five questions right: that's three fresh testers in a row.
+Marks: clarity 7, variety 7, pacing 6, art 9, wanting to keep playing 8.
+
+**Why those scores.** Story and variety go back down to 8. The tester got every
+answer, but had to work round things that didn't add up, and met the "finger off"
+game twice with nothing new. Pacing 7: Act 3 told you Juno was a fake three times.
+Fairness up to 9: missed clues come back in time, hints get better on a second go,
+and the hardest chase leaves more than half a screen to spare with a slow, sloppy
+thumb (measured, not guessed).
+
+**The 5 weakest, all fixed**
+1. **Is the shadow trapped, or can it climb out?** It got out for ONE second, just long enough to leave the phone. The bench, the note and the Act 2 card all say so.
+2. **Mr Pell lost "two days" and "a fortnight" on the same day.** One story now: hooked in the morning, outside by the afternoon.
+3. **"Finger off, keep still" could turn up in Act 1, before the act that teaches it.** Never now.
+4. **Three posts in Act 3 all said "she's a fake".** They each say something new: she's cut out of my photo; nobody's seen the real one for days; it's the feed talking. One quiet post went, too.
+5. **The second hidden post didn't say why you were skipping Junos.** It does now: what's behind them all?
+
+**Also fixed:** the string under the shadow hung in a loop that looked horrible, so
+it streams out sideways and the shadow jogs on the spot; Nana Bo had three hands; a
+ghost moon turned up next to the two-tailed cat; Juno's gull looked like a chicken;
+yellow words on yellow fur; the recap told you things you might have missed.

@@ -275,7 +275,7 @@ export class Game {
   // ── the last post ────────────────────────────────────
   onBeg(on) { this.begLine = -1; if (on) { this.begs = (this.begs || 0) + 1; this.say('...', 11); sound.begin(); haptics.stop(); } else { this.begEl.style.opacity = '0'; sound.begOff(); } }
   onOver() { this.note('let go', this.entry.id); this.feed.won = true; this.scroller.locked = true; this.overT = 0.001; this.name(''); this.said = 0; sound.letGo(); haptics.thud(0.5, 200); }
-  shout(s, secs, you) { this.begEl.className = you ? 'you' : ''; text(this.begEl, s); this.begEl.style.opacity = '1'; this.shoutT = this.time + secs; this.stack(); }
+  shout(s, secs, you) { this.begEl.className = you ? 'you' : this.play && this.play.enc && this.play.enc.type === 'freeze' && !this.play.enc.twist ? 'fur' : ''; text(this.begEl, s); this.begEl.style.opacity = '1'; this.shoutT = this.time + secs; this.stack(); }
   begging(dt) {
     const s = this.stay, F = this.level.finale; if (!s.def) return;
     if (s.state === 'beg') {

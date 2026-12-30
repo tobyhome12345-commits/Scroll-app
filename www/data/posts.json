@@ -772,7 +772,7 @@
  },
  "shut": {
   "user": "pell.bakes",
-  "caption": "Closed! The feed had me for a fortnight. I’m OUTSIDE now. It’s very good, you know.",
+  "caption": "Closed! That app had me for days. Not any more! I’m OUTSIDE. It’s very good, you know.",
   "tags": [
    "food"
   ],
@@ -1220,7 +1220,7 @@
  },
  "bench": {
   "user": "harbour.diary",
-  "caption": "This bench on {start}. Nobody on it.",
+  "caption": "One week ago: {start}. This bench. Nobody on it.",
   "art": {
    "scene": "pier-bench"
   },

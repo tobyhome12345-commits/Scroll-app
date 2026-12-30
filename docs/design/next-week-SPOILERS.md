@@ -57,7 +57,7 @@ somebody who has never seen it.
 * **Never the same kind of encounter twice in a row**, on any path. Inside an act
   every kind is different, so any order is safe. If one comes back and would land
   next to its own kind, something short goes in between: whichever kind you
-  haven't done for longest.
+  haven't done for longest, and never one you haven't been shown yet.
 * **Holding on through a pull is at most a third** of all encounters.
 
 ### Things the intro plants, and where they pay off
@@ -117,11 +117,11 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Dez v. cat | quiet | "trick is, you let go" | (the way out, as a joke) | silly |
 | **The lost property hut** (on the pier) | fake comment (safe) | how the feed talks | The feed writes fake comments. It doesn't want me to ask. | funny |
 | Washing line ⇄ Gerald | quiet | thread flavour | | |
-| **17 missed calls** (J1) | look behind | several covers, some with Mo behind | Juno rang this phone 17 times. So she knows whose it is. | worried |
+| **17 missed calls** (J1) | look behind | several covers, some with Mo behind | Next week, Juno rings this phone 17 times! So she KNOWS whose it is. | worried |
 | Pell's queue | quiet | | | silly |
 | **The photo** (S1) | hold, short and vicious | three fast yanks, then snap | "L" is me: L for Lemon! I took this photo of Juno. How did the feed get it? | tense |
 | Dez's toaster | quiet | | | silly |
-| **The bench** | rewind (safe) | scrub, stop on the wrong moment | The shadow climbed out of a post and left me this phone. It's from next week! | strange |
+| **The bench** | rewind (safe) | scrub, stop on the wrong moment | The shadow got out for ONE second, and left me this phone. It's from next week! | strange |
 | **SET PIECE: the bathroom mirror** | peel race | you never looked on the back! the feed slaps stickers on it as fast as you can peel them | **It's MY phone. That's my lemon sticker.** | frantic |
 
 ### Act 2: WHAT IS THE SHADOW? → *Me, and it's helping.* (day 2. 5 days)
@@ -143,8 +143,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 |---|---|---|---|---|
 | Umbrella | quiet | | | gentle |
 | **Same minute** (J2) | compare (safe) | flick between two of her posts | It can't be sunny AND raining! She's in neither kitchen: she's cut out of MY photo. | off |
-| Nana's knots | quiet | breather | | cosy |
-| **Flour** ⇄ **Pancakes** | look behind ⇄ fake comment | thread depth | The shadow wrote that. Next week, I say "one minute"… and I never stop. ⇄ Juno isn't answering anybody. The feed answers for her. | sad |
+| **Flour** ⇄ **Pancakes** | look behind ⇄ fake comment | thread depth | The shadow wrote that. Next week, I say "one minute"… and I never stop. ⇄ Nobody's seen the real Juno for days! The feed just answers for her. | sad |
 | **Say hi to Juno** (J3) | message (safe) | ask what only Juno knows | The real Juno calls me Lemon. This is the FEED, pretending! So where's the REAL one? | funny, cold |
 | The neighbour's letter | quiet | says which day Juno went looking for you | | sad |
 | **Footprints** ⇄ **The drawer** (only when you play again) | rewind ⇄ look behind | thread depth | First your hands go dark. Then it pulls you in, and only your phone's left. ⇄ The feed's made a fake ME. Once I'm stuck, it'll post as me too. | sad ⇄ creepy-funny |
@@ -162,7 +161,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | The wall, with one missing | quiet | "eight of me is PLENTY!! don't count!!" | | funny |
 | **Before and after** | compare, twist: spot what they put down, then **put it down for them**, three times | practises the ending | They all got out the same way. They put the phone down, and LEFT it down. | brisk |
 | **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | Juno nearly got out! She let go for NINE seconds. Then she touched it. ("Do one more than me!") | tense |
-| **Two tin cans** | message, twist: the feed keeps swapping one of her words | The feed holding on to Juno with one arm and you with the other | That’s really her! If the feed has to let go of me, it lets go of Juno too. | urgent, funny |
+| **Two tin cans** | message, twist: the feed keeps swapping one of her words | The feed holding on to Juno with one arm and you with the other | The REAL Juno! The feed's holding us both. If it lets go of me, it lets go of her. | urgent, funny |
 | **My room** (S4) | freeze, twist: pull the note out only while it isn't looking | | The feed will beg me to stay. Don't touch ANYTHING till the shadow's counted to TEN. | held breath |
 | Power cut | quiet | everyone's outside | | lovely |
 | **SET PIECE: today** | everything at once, then nothing at all | | **I let go.** | enormous, then silent |

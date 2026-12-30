@@ -48,7 +48,7 @@ export default {
   'nana-chess': {
     bg(P, o) { room(P, Object.assign({ time: 'day', lampX: -200 }, o)); const C = P.C; P.g.save(); P.g.translate(-74, -58); chair(P); P.g.restore(); sign(P, 334, 300, 104, 88, 'SOUP 14\nBO 0', 30, { bg: 'ink', color: 'cream', tilt: 0.03 }); P.limb('300,650 296,560', [12, 10], 'brown', { ink: 3 }); },
     live(P, t, v, o) {
-      const C = P.C, u = t % 6, at = u < 2.4 ? [3, 5] : u < 4.6 ? [6, 0] : [3, 5]; nana(P, 122, 440, 1.02, { t, mood: 'flat', look: at, tilt: 0.05, armsFront: () => { P.limb([-72, 60, -98, 112, -40, 134], [44, 38, 30], 'teal', { shade: 7 }); P.limb([72, 62, 92, 104, 46, 40], [44, 36, 28], 'teal', { shade: 7 }); hand(P, 40, 26, -2.2, C.skinN, 'fist', 1); } });
+      const C = P.C, u = t % 6, at = u < 2.4 ? [3, 5] : u < 4.6 ? [6, 0] : [3, 5]; nana(P, 122, 440, 1.02, { t, mood: 'flat', look: at, tilt: 0.05, armsFront: () => { P.limb([-72, 60, -98, 112, -40, 134], [44, 38, 30], 'teal', { shade: 7 }); if (o.held) { P.limb([72, 60, 98, 112, 40, 134], [44, 38, 30], 'teal', { shade: 7 }); return; } P.limb([72, 62, 92, 104, 46, 40], [44, 36, 28], 'teal', { shade: 7 }); hand(P, 40, 26, -2.2, C.skinN, 'fist', 1); } });
       P.shape('250,640 246,520 262,440 306,424 350,440 368,520 366,640', 'red', { shade: 10, ink: 4 }); soup(P, 306, 588, 0.98, { t, look: u > 2.4 && u < 4.6 ? [-4, 0] : [-3, 4], lid: 0.45 });
     },
     fg(P, o) {
