@@ -58,7 +58,7 @@ enc('freeze', 'freeze', 'freeze', 'The feed can’t see me! It only feels me tou
     tip='It’s looking for you. Take your finger off and keep still.', lines=['hello?', 'are you there?', 'i can’t feel you…', 'hello???', 'oh.'], caught=['THERE YOU ARE!', 'I FELT THAT!', 'GOTCHA!'])
 enc('flour', 'behind', 'flour', 'The shadow only meant to scroll for a minute. It never stopped.', time=4,
     tip='Somebody’s been writing in the flour. Move Mr Pell’s things out of the way.', hint1='Drag the bread, the cloth and the bag aside.', ask='That’s the shadow’s writing. Hold it!',
-    sets=[[dict(kind='cloth', at=[196, 672], size=[176, 104], hides=1), dict(kind='bag', at=[330, 640], size=[96, 120], say='just more flour'), dict(kind='loaf', at=[70, 664], size=[104, 74], say='just crumbs'), dict(kind='tray', at=[196, 566], size=[150, 62], say='just the counter')]])
+    sets=[[dict(kind='cloth', at=[196, 672], size=[176, 104], hides=1), dict(kind='bag', at=[330, 640], size=[96, 120], say='just more flour'), dict(kind='loaf', at=[52, 664], size=[104, 74], say='just crumbs'), dict(kind='tray', at=[196, 566], size=[150, 62], say='just the counter')]])
 enc('pancakes', 'comment', 'pancakes', 'Juno isn’t answering anybody. The feed answers for her.', time=4, top=15,
     tip='One of these comments isn’t a person. Which one’s the feed?', hint1='Somebody’s answering for Juno.',
     sets=[dict(
@@ -71,7 +71,7 @@ enc('shake', 'shake', 'shake', 'The shadow is ME, next week. I kept scrolling, a
 
 # ── ACT 3: WHAT'S WRONG WITH JUNO? ──────────────────────
 K = lambda **a: dict(scene='juno-kitchen', **a)
-enc('kitchens', 'compare', 'kitchens', 'Same Juno, twice! The feed cut her out of MY photo, and keeps using her.', name='two kitchens', key=1, thread='juno', time=4.4, clue='Act 3. Two kitchens at ten past four.',
+enc('kitchens', 'compare', 'kitchens', 'Same Juno, both times! She’s a CUT-OUT. The feed snipped her out of MY photo.', name='two kitchens', key=1, thread='juno', time=4.4, clue='Act 3. Two kitchens at ten past four.',
     tip='Two posts from Juno, same day, same minute. Flick sideways to see both.', tip2='They can’t both be true. Hold what gives it away.', hint1='What’s it like outside?', hint2='It can’t rain AND be sunny. Hold the window.',
     sets=[dict(
         easy=[dict(a=K(weather='rain'), b=K(), capA='4:10. rainy day, red mug, no plans', capB='4:10. sunny day, red mug, no plans', spots=[[230, 230, 130], [70, 470, 190, 340]], why='rain AND sun? but Juno hasn’t moved a bit!')],
@@ -100,7 +100,7 @@ enc('prints', 'rewind', 'prints', 'First your hands go dark. Then it pulls you i
 enc('drawer', 'behind', 'drawer', 'The feed’s made a fake ME! Once I’m stuck, it’ll post as me too.', time=4,
     tip='What’s the feed keeping in here? Move things out of the way.', ask='A fake… who? Hold it!',
     sets=[[dict(kind='poster', at=[200, 560], size=[250, 180], text='JUST SOCKS!!', color='teal', hides=1), dict(kind='sticker', at=[98, 330], size=[128, 90], text='JAM', color='red', tilt=0.05, say='a jar of sun. for photos', face=False), dict(kind='sticker', at=[300, 330], size=[128, 90], text='MORE JAM', color='gold', tilt=-0.05, say='a jar of steam. for mugs', face=False), dict(kind='sticker', at=[300, 170], size=[120, 80], text='CLOCKS', color='navy', tilt=0.04, say='they all say ten past four', face=False)]])
-enc('door', 'steer', 'door', 'The real Juno knocked on my door. I was too busy scrolling to hear!', twist='stop', time=4.4, want='juno', label='HIDDEN POST', open='it’s run out of fake Junos! scroll down!',
+enc('door', 'steer', 'door', 'Juno knocked on my door YESTERDAY. I was too busy scrolling to hear!', twist='stop', time=4.4, want='juno', label='HIDDEN POST', open='it’s run out of fake Junos! scroll down!',
     names=dict(juno='juno', bread='bread', nana='nana', dez='dez', bus='rides'),
     topics=dict(juno=['j-1', 'j-2', 'j-3', 'j-4'], bread=['q-bread', 'x-loaf'], nana=['q-nana', 'q-nana2'], dez=['q-dez', 'x-lantern'], bus=['q-bus', 'x-boat']),
     tip='Fake Junos everywhere! If she’s in it, skip it, fast. Tap the heart on anybody else.', tip2='Too slow, and it presses the heart FOR you.', tip3='Hey! The feed pressed the heart! Tap it off.')
@@ -108,25 +108,25 @@ enc('gulls', 'gulls', 'gulls', 'When I didn’t answer, Juno opened the feed to 
     tip='One of these is the REAL Juno! What’s she scared of? Drag the gull over them.', tip2='She flinched! Hold the gull right there.', tip3='Juno always says bye twice. Hold the real one.')
 
 # ── ACT 4: HOW DO I GET OUT? ────────────────────────────
-enc('nobody', 'comment', 'nobody', 'Nana Bo, Mr Pell and Dez couldn’t stop either. But they got out in time!', twist='real', time=3.8, top=17,
-    tip='All of these are the feed… except one. Hold the only real person.', hint1='Who’s talking about being outside?',
+enc('nobody', 'comment', 'nobody', 'People DO get out! Nana Bo, Mr Pell and Dez got stuck, and now they’re outside.', twist='real', time=3.8, top=17,
+    tip='Only ONE of these is a real person. Drag them out through the hole!', hint1='Who’s talking about being outside? Drag them to the hole.',
     sets=[dict(
         one=dict(easy=['nana.bo', 'I got out, dear. I’m in the garden. love Nana Bo'], medium=['nana.bo', 'It isn’t true, dears. I’m in my garden. love Nana Bo'], hard=['nana.bo', 'I put mine down, dear. Lovely out. love Nana Bo'], death=['nana.bo', 'Not everybody, dear. love Nana Bo']),
         rest=[['bigkev88', 'nobody leaves!! why would they!!'], ['tim.tam.tom', 'i’ve been here for ever!! it’s great!!'], ['mrs_okafor', 'who needs outside!! not me!!'], ['nana.bo', 'i love it here!! i’m nana!!']])])
-enc('sticker', 'behind', 'sticker', 'When it grabbed Juno, she let go for NINE seconds. Then she touched it, and it got her!', name='nine seconds', twist='cups', key=1, thread='juno', time=5, clue='Act 4. Juno left a note. Keep your eyes on it.',
+enc('sticker', 'behind', 'sticker', 'Juno nearly got out! She let go for NINE seconds. Then she touched it.', name='nine seconds', twist='cups', key=1, thread='juno', time=5, clue='Act 4. Juno left a note. Keep your eyes on it.',
     y=470, size=[104, 128], words=['HERE!', 'NOPE!', 'ME! ME!', 'PSST!'], note=['*9 SECS!', 'x Juno'],
     tip='Juno left you a note! Watch where it goes…', pick='Which sticker is it under? Pull it off.', hint1='Pull one off and see.')
-P2 = lambda scene, who, **a: dict(scene=scene, quirk=who, **a)
-enc('pairs', 'compare', 'pairs', 'Everyone who got out did the same thing. They put the phone down.', style='putdown', twist='quick', time=4.2,
-    tip='Quick! What did they all put down? Flick sideways, and hold it.', tip2='Hold the thing that’s only in one of them.', hint1='What are they holding?',
+P2 = lambda scene, who, **a: dict(scene=scene, held=who, **a)
+enc('pairs', 'compare', 'pairs', 'They all got out the same way. They put the phone down, and LEFT it down.', style='putdown', twist='quick', put=1, time=4.2,
+    tip='What did they all put down? Flick sideways, and see.', tip2='Got it? Flick back to Before, and put it down for them!', hint1='What are they holding? Drag it down on to the table.',
     sets=[[dict(a=P2('bakery', 'pell'), b=dict(scene='bakery'), capA='Before.', capB='After.', spots=[[200, 596, 74]], why='Mr Pell put his phone down', odd=[dict(at=[200, 470, 70], say='happier, too! but what did they put down?', free=1)]),
            dict(a=P2('nana-chess', 'nana'), b=dict(scene='nana-chess'), capA='Before.', capB='After.', spots=[[112, 560, 74]], why='Nana Bo put hers down', odd=[dict(at=[122, 430, 70], say='happier, too! but what did they put down?', free=1)]),
            dict(a=P2('garage-toaster', 'dez'), b=dict(scene='garage-toaster'), capA='Before.', capB='After.', spots=[[306, 590, 74]], why='so did Dez', odd=[dict(at=[226, 430, 70], say='happier, too! but what did they put down?', free=1)])]])
-enc('twins', 'message', 'twins', 'Every time I touch the screen, the feed squeezes Juno. If I let go, so will it!', twist='twins', time=4.6,
+enc('twins', 'message', 'twins', 'That’s really her! If the feed has to let go of me, it lets go of Juno too.', twist='twins', time=4.6,
     tip='Two Junos! One’s real. Listen to how they talk.', tip2='Hold the real Juno.',
     rounds=[dict(ask='Who am I?', real='You’re Lemon, you lemon.', fake=dict(easy='you’re my FRIEND!!', medium='my best friend!!', hard='my best friend', death='My best friend.')),
             dict(ask='What’s that noise?', real='A gull! Get it OFF!', fake=dict(easy='a lovely gull!!', medium='a cute little gull!!', hard='just a gull', death='A gull. So sweet.')),
-            dict(ask='How do I get you out?', real='Let go! Then it lets go of ME!', fake=dict(easy='don’t go!! touch the screen!!', medium='hold on tight!!', hard='hold on tight', death='Hold on. I’ll help.')),
+            dict(ask='How do I get you out?', real='You get out. Then I get out!', fake=dict(easy='don’t go!! touch the screen!!', medium='hold on tight!!', hard='hold on tight', death='Hold on. I’ll help.')),
             dict(ask='Bye then!', real='Bye! …Bye again!', fake=dict(easy='NO BYE!! STAY!!', medium='don’t say bye!!', hard='bye', death='Bye. See you.'))])
 enc('bed', 'freeze', 'bed', 'The feed will beg me to stay. Don’t touch ANYTHING till I’ve counted to TEN.', name='count to ten', twist='creep', key=1, thread='shadow', time=5.6, clue='Act 4. A note in your room. Pull it out while nobody’s looking.',
     pull=[200, 560, 150], tip='A note from the shadow! Pull it out, but ONLY while the feed isn’t looking.', hint1='Pull it down a bit at a time. When it turns round, let go.', caught=['HANDS OFF THAT!', 'WHAT’S THAT?', 'PUT IT BACK!'])
@@ -182,9 +182,9 @@ ACTS = [
          slots=['mo-hi', 'nap', '!date', 'juno-gull', '!board', 'fan', '!nana'], told=['date', 'board', 'nana']),
     dict(title='WHOSE PHONE IS THIS?', question='Whose phone is this?', today=0, wrong=0.04, mood='friendly', kicker='ACT 1', recap=['This app shows posts from next {day}.', 'There’s a shadow in them. It wants me to stop scrolling.', 'And somebody lost this phone.'], art=dict(scene='act-quilt', n=1),
          slots=['tug', '!found', dict(shadow='line', juno='gerald'), dict(mix=[['!calls', 'queue'], ['!photo', 'toaster']]), '!bench', '!mirror'], told=['bench', 'mirror']),
-    dict(title='WHAT IS THE SHADOW?', question='What is the shadow?', today=2, wrong=0.14, mood='needy', kicker='ACT 2', recap=['It’s MY phone, from next week. So now there are TWO!', dict(got='bench', yes='The shadow left it on the bench for me.', no='Somebody left it on the bench for me.'), 'I’ve been scrolling for two whole days!'], art=dict(scene='act-quilt', n=2),
+    dict(title='WHAT IS THE SHADOW?', question='What is the shadow?', today=2, wrong=0.14, mood='needy', kicker='ACT 2', recap=['It’s MY phone, from next week. Mine’s still in my pocket!', dict(got='bench', yes='The shadow left it on the bench for me.', no='Somebody left it on the bench for me.'), 'I’ve been scrolling for two whole days!'], art=dict(scene='act-quilt', n=2),
          slots=['burnt', '!street', dict(mix=[['chess', '!moons'], ['!hidden'], ['window', '!freeze'], ['knot', dict(shadow='!flour', juno='!pancakes')], ['nightbus', '!machine']]), 'council', '!shake'], told=['street', 'moons', 'shake']),
-    dict(title='WHAT’S WRONG WITH JUNO?', question='What’s wrong with Juno?', today=4, wrong=0.3, mood='needy', kicker='ACT 3', recap=['The shadow is me, next week, stuck inside the feed.', 'It sent me my phone as a warning. The feed came too!', 'Now Juno won’t stop posting. That’s not like her.'], art=dict(scene='act-quilt', n=3),
+    dict(title='WHAT’S WRONG WITH JUNO?', question='What’s wrong with Juno?', today=4, wrong=0.3, mood='needy', kicker='ACT 3', recap=['The shadow is me, next week, stuck inside the feed.', 'It sent me my phone as a warning. The feed came too!', 'Juno’s posts say she LOVES gulls. She HATES gulls!'], art=dict(scene='act-quilt', n=3),
          slots=['umbrella', '!kitchens', dict(mix=[['park', '!chat'], [dict(shadow='!prints', juno='!drawer', again='!singer', later=1)]]), 'letter', '!door', '!upstreet', 'empty', '!gulls'], told=['kitchens', 'gulls']),
     dict(title='HOW DO I GET OUT?', question='How do I get out?', today=6, wrong=0.46, mood='desperate', kicker='ACT 4', recap=['The real Juno’s trapped. The one who posts is a FAKE.', 'My hands are going dark. That’s how it starts!', '{day} is TOMORROW. That’s when it pulls me in.'], art=dict(scene='act-quilt', n=4),
          slots=['shut', '!nobody', dict(mix=[['onegone', '!pairs'], ['!sticker'], ['soupdoor', '!twins']]), 'stars', '!bed', 'friend'], told=[]),
@@ -211,6 +211,6 @@ L = dict(id='next-week', kind='story', lost=LOST, prod=PROD, title='Next Week', 
     endings=dict(
         shadow=dict(scene='end-a', title='ONE HAND', pics=[dict(scene='hands', grab='shadow'), 'end-a', 'end-a', dict(scene='portrait', who='juno', out=0)], lines=['I let go, and counted to ten. Two hands came out of the phone. I only had time to grab one.', 'It was the shadow’s. It stepped out, stretched, and was just… me again.', 'I’m out, and the shadow’s out. I’ll never be stuck in there next week.', 'But Juno’s still inside. The feed’s still posting as her.'], who=dict(you=1, shadow=1, juno=0)),
         juno=dict(scene='end-b', title='THE OTHER HAND', pics=[dict(scene='hands', grab='juno'), 'end-b', 'end-b', dict(scene='portrait', who='shadow', out=0)], lines=['I let go, and counted to ten. Two hands came out of the phone. I only had time to grab one.', 'It was Juno’s! “Took you long enough, Lemon,” she said. Then she hugged me. Twice.', 'I’m out, and the real Juno’s out. No more fake ones.', 'But the shadow’s still inside. It saved us both, and I couldn’t save it.'], who=dict(you=1, shadow=0, juno=1)),
-        true=dict(scene='end-true', title='EVERYBODY OUT', pics=[dict(scene='hands', grab='both'), 'end-a', 'end-b', dict(scene='pier', v=dict(step='shake', done=1, clap=2)), 'end-true'], lines=['I let go, and counted to ten. Two hands came out of the phone. I grabbed BOTH.', 'The shadow climbed out, stretched, and turned back into me. Just one of me again.', 'Then out climbed Juno. The REAL one. “Took you long enough, Lemon.”', 'At ten past four we were on the pier, like we said. High. Low. Too slow!', 'Everybody came. “Bye!” said Juno. “…Bye again!” Nobody posted any of it. The phone’s gone flat.'], who=dict(you=1, shadow=1, juno=1)),
+        true=dict(scene='end-true', title='EVERYBODY OUT', big=2, pics=[dict(scene='hands', grab='both'), 'end-a', 'end-b', dict(scene='pier', v=dict(step='shake', done=1, clap=2)), 'end-true'], lines=['I let go, and counted to ten. Two hands came out of the phone. I grabbed BOTH.', 'The shadow climbed out, stretched, and turned back into me. Just one of me again.', 'Then out climbed Juno. The REAL one. “Took you long enough, Lemon.”', 'At ten past four we were on the pier, like we said. High. Low. Too slow!', 'Everybody came. “Bye!” said Juno. “…Bye again!” Nobody posted any of it. That phone went flat. Mine stayed in my pocket.'], who=dict(you=1, shadow=1, juno=1)),
         death=dict(scene='end-death', title='IT GIVES UP', lines=['Early in the morning, something taps on my window. It’s about the size of a bun.', '“ok,” says the feed. “i did everything. i did PUPPIES. i LIED in the COMMENTS.”', '“nobody ever just looks at things. what do i do now?”', 'Soup thinks about it for a long time. Then he budges up and makes some room.'])))
 os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(L, open(OUT, 'w'), ensure_ascii=False, indent=1); print('level written:', len(E), 'encounters')

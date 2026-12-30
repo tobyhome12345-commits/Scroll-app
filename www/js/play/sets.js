@@ -78,7 +78,7 @@ export const JUNOS = Array.from({ length: 9 }, (_, i) => [72 + (i % 3) * 128, 26
 export class Gulls extends Play {
   get high() { return true; }   // (its shouts go above the wall, not over it)
   constructor(...a) { super(...a); this.rounds = [1, 2, 2, 3][this.level]; this.round = 0; this.g = [200, 660]; this.to = [200, 660]; this.fallen = []; this.scare = 0; this.over = -1; this.on = 0; this.deal(); this.p = 'find'; this.s = 0; }
-  deal() { let n; do n = Math.floor(this.rng.next() * 9); while (n === this.real || n === 7); this.real = n; this.fallen = []; this.shuf = 1; }
+  deal() { let n; if (this.round === this.rounds - 1) n = 4; else do n = Math.floor(this.rng.next() * 9); while (n === this.real || n === 7 || n === 4); this.real = n; this.fallen = []; this.shuf = 1; }
   get locked() { return true; }
   get busy() { return true; }
   down(f) { this.f = f; if (this.p === 'find') { this.to = this.at(f); this.to[1] -= 40; } return this.p !== 'bye'; }
@@ -91,7 +91,7 @@ export class Gulls extends Play {
       const R = JUNOS[this.real], d = Math.hypot(this.g[0] - R[0], this.g[1] - R[1]), reach = [190, 150, 120, 105][this.level] * (1 + this.help); const want = clamp(1 - (d - 40) / (reach - 40), 0, 1); this.scare += (want - this.scare) * Math.min(1, dt * 8); if (this.scare > 0.6 && !this.eek && this.level < 2) { this.eek = 1; sound.eek(); } if (this.scare < 0.2) this.eek = 0;
       if (best >= 0 && this.f && bd < 62) { this.on += dt; if (this.on > 0.95) { this.on = -9; if (best === this.real) { this.p = 'got'; this.s = 0; sound.eek(1); haptics.send([40, 30, 40, 30, 90], [.8, 0, .8, 0, 1]); this.round++; } else { this.fallen.push(best); sound.flop(); haptics.thud(0.6, 40); const f = this.f; this.got0 = true; this.slip(f.x, f.y, ['cardboard!', 'that one’s flat', 'didn’t even blink'][this.fallen.length % 3]); if (this.fallen.length > 5) this.fallen = [JUNOS.findIndex((_, i) => i !== this.real)]; } } } else if (this.on > 0) this.on = Math.max(0, this.on - dt * 2); return;
     }
-    if (this.p === 'got' && this.s > 1.5) { if (this.round < this.rounds) { this.G.shout('THAT ONE’S BROKEN!', 1.3); this.deal(); this.p = 'find'; this.s = 0; this.over = -1; this.on = 0; sound.slap(); } else { this.p = 'bye'; this.s = 0; this.left = this.rng.next() < 0.5; this.bn = -1; sound.whisk(); } return; }
+    if (this.p === 'got' && this.s > 1.5) { if (this.round < this.rounds) { this.G.shout('SHE MOVED! FIND HER!', 1.3); this.deal(); this.p = 'find'; this.s = 0; this.over = -1; this.on = 0; sound.slap(); } else { this.p = 'bye'; this.s = 0; this.left = this.rng.next() < 0.5; this.bn = -1; sound.whisk(); } return; }
     if (this.p === 'bye') { const n = Math.floor(this.s / 1.3); if (n !== this.bn && n < 3) { this.bn = n; sound.comment(); } if (this.fin) { this.fin -= dt; if (this.fin <= 0) this.win(this.left ? [120, 400] : [280, 400]); } }
   }
   holds(x, y) { return this.p === 'bye' && this.s > 2 && !this.done && !this.fin && y > 170 && y < 640; }

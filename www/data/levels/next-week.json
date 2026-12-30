@@ -162,7 +162,7 @@
    "mood": "needy",
    "kicker": "ACT 2",
    "recap": [
-    "It’s MY phone, from next week. So now there are TWO!",
+    "It’s MY phone, from next week. Mine’s still in my pocket!",
     {
      "got": "bench",
      "yes": "The shadow left it on the bench for me.",
@@ -222,7 +222,7 @@
    "recap": [
     "The shadow is me, next week, stuck inside the feed.",
     "It sent me my phone as a warning. The feed came too!",
-    "Now Juno won’t stop posting. That’s not like her."
+    "Juno’s posts say she LOVES gulls. She HATES gulls!"
    ],
    "art": {
     "scene": "act-quilt",
@@ -940,7 +940,7 @@
      {
       "kind": "loaf",
       "at": [
-       70,
+       52,
        664
       ],
       "size": [
@@ -1085,7 +1085,7 @@
   "kitchens": {
    "type": "compare",
    "post": "kitchens",
-   "fact": "Same Juno, twice! The feed cut her out of MY photo, and keeps using her.",
+   "fact": "Same Juno, both times! She’s a CUT-OUT. The feed snipped her out of MY photo.",
    "name": "two kitchens",
    "key": 1,
    "thread": "juno",
@@ -1595,7 +1595,7 @@
   "door": {
    "type": "steer",
    "post": "door",
-   "fact": "The real Juno knocked on my door. I was too busy scrolling to hear!",
+   "fact": "Juno knocked on my door YESTERDAY. I was too busy scrolling to hear!",
    "twist": "stop",
    "time": 4.4,
    "want": "juno",
@@ -1665,12 +1665,12 @@
   "nobody": {
    "type": "comment",
    "post": "nobody",
-   "fact": "Nana Bo, Mr Pell and Dez couldn’t stop either. But they got out in time!",
+   "fact": "People DO get out! Nana Bo, Mr Pell and Dez got stuck, and now they’re outside.",
    "twist": "real",
    "time": 3.8,
    "top": 17,
-   "tip": "All of these are the feed… except one. Hold the only real person.",
-   "hint1": "Who’s talking about being outside?",
+   "tip": "Only ONE of these is a real person. Drag them out through the hole!",
+   "hint1": "Who’s talking about being outside? Drag them to the hole.",
    "sets": [
     {
      "one": {
@@ -1724,7 +1724,7 @@
   "sticker": {
    "type": "behind",
    "post": "sticker",
-   "fact": "When it grabbed Juno, she let go for NINE seconds. Then she touched it, and it got her!",
+   "fact": "Juno nearly got out! She let go for NINE seconds. Then she touched it.",
    "name": "nine seconds",
    "twist": "cups",
    "key": 1,
@@ -1762,19 +1762,20 @@
   "pairs": {
    "type": "compare",
    "post": "pairs",
-   "fact": "Everyone who got out did the same thing. They put the phone down.",
+   "fact": "They all got out the same way. They put the phone down, and LEFT it down.",
    "style": "putdown",
    "twist": "quick",
+   "put": 1,
    "time": 4.2,
-   "tip": "Quick! What did they all put down? Flick sideways, and hold it.",
-   "tip2": "Hold the thing that’s only in one of them.",
-   "hint1": "What are they holding?",
+   "tip": "What did they all put down? Flick sideways, and see.",
+   "tip2": "Got it? Flick back to Before, and put it down for them!",
+   "hint1": "What are they holding? Drag it down on to the table.",
    "sets": [
     [
      {
       "a": {
        "scene": "bakery",
-       "quirk": "pell"
+       "held": "pell"
       },
       "b": {
        "scene": "bakery"
@@ -1804,7 +1805,7 @@
      {
       "a": {
        "scene": "nana-chess",
-       "quirk": "nana"
+       "held": "nana"
       },
       "b": {
        "scene": "nana-chess"
@@ -1834,7 +1835,7 @@
      {
       "a": {
        "scene": "garage-toaster",
-       "quirk": "dez"
+       "held": "dez"
       },
       "b": {
        "scene": "garage-toaster"
@@ -1875,7 +1876,7 @@
   "twins": {
    "type": "message",
    "post": "twins",
-   "fact": "Every time I touch the screen, the feed squeezes Juno. If I let go, so will it!",
+   "fact": "That’s really her! If the feed has to let go of me, it lets go of Juno too.",
    "twist": "twins",
    "time": 4.6,
    "tip": "Two Junos! One’s real. Listen to how they talk.",
@@ -1903,7 +1904,7 @@
     },
     {
      "ask": "How do I get you out?",
-     "real": "Let go! Then it lets go of ME!",
+     "real": "You get out. Then I get out!",
      "fake": {
       "easy": "don’t go!! touch the screen!!",
       "medium": "hold on tight!!",
@@ -2459,6 +2460,7 @@
   "true": {
    "scene": "end-true",
    "title": "EVERYBODY OUT",
+   "big": 2,
    "pics": [
     {
      "scene": "hands",
@@ -2481,7 +2483,7 @@
     "The shadow climbed out, stretched, and turned back into me. Just one of me again.",
     "Then out climbed Juno. The REAL one. “Took you long enough, Lemon.”",
     "At ten past four we were on the pier, like we said. High. Low. Too slow!",
-    "Everybody came. “Bye!” said Juno. “…Bye again!” Nobody posted any of it. The phone’s gone flat."
+    "Everybody came. “Bye!” said Juno. “…Bye again!” Nobody posted any of it. That phone went flat. Mine stayed in my pocket."
    ],
    "who": {
     "you": 1,

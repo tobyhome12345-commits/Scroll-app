@@ -4,6 +4,7 @@ import { juno, hand, shadow, soup, dez, pell, nana } from '../cast.js';
 import { cloud, mug, gerald, clock, windowBox, rain, steam, roofs, sign, lamp, phone, loaf } from '../props.js';
 import { hid, blip, faded } from '../odd.js';
 import { you } from './feed.js';
+import { byLemon } from './found.js';
 const fakeMe = P => you(P, 0, 8, 0.8, 0.4, { noArm: 1, look: [0, 0] });
 const S = Math.sin;
 
@@ -91,7 +92,7 @@ const K = {
       if (f < 1) { const n = 110, c = St.bg, F = St.f, y0 = -F.dy / F.k, h = 480 - y0; for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n, pr = u => { const z = (1 - u) * S(a * 1.55), y = (1 - u) * Math.cos(a * 1.55), q = 1 / (1 + z * 1.3); return [480 - y * h * q, q]; }, [ya, qa] = pr(u0), [yb] = pr(u1); if (yb - ya > 0.05) { const w = 400 * qa; g.drawImage(c, 0, u0 * h * F.k, c.width, h * F.k / n + 1, 200 - w / 2, ya, w, yb - ya + 0.8); } } P.flat(poly(-10, 480, 410, 480, 410, 500, -10, 500), 'ink', 0.3 * (1 - f)); }
       const d = seg(k, 0.5, 0.62), w = Math.max(0, S(d * Math.PI)); if (w > 0) for (const q of [-1, 1]) for (let i = 0; i < 4; i++) P.oval(200 + q * (90 + i * 44 + d * 60), 492 - i * 5 - d * 18, 26 * w, 13 * w, C.t('stone', 0.5), { ink: 2.2, alpha: 0.8 * w });
       const mv = ease(seg(k, 0.6, 0.74)), pq = back(seg(k, 0.64, 0.78)); cutout(P, lerp(198, 284, mv), 520, lerp(1.34, 1.16, mv), { a: S(t * 2.2) * 0.03 * seg(k, 0.5, 0.7) });
-      if (pq > 0) P.at(108, 462, 0.86 * pq, -0.09 + S(t * 1.3) * 0.01, () => { P.dark(poly(-112, -158, 134, -164, 138, 176, -108, 180), 0.35); P.shape(poly(-122, -168, 122, -171, 124, 164, -120, 167), 'white', { ink: 5, shade: 7 }); const d = poly(-106, -152, 106, -154, 107, 100, -105, 102); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => { P.flat(poly(-120, 30, 120, 28, 120, 120, -120, 120), C.t('teal', 0.1)); g.drawImage(cut(P, {}).edge, -127 * 0.98, 42 - 166 * 0.98, 260 * 0.98, 360 * 0.98); }); P.letters('ME, by L.', 0, 146, 40, 'ink', { weight: 900 }); }); St.pic(P, 'fg');
+      if (pq > 0) P.at(108, 462, 0.86 * pq, -0.09 + S(t * 1.3) * 0.01, () => { P.dark(poly(-112, -158, 134, -164, 138, 176, -108, 180), 0.35); P.shape(poly(-122, -168, 122, -171, 124, 164, -120, 167), 'white', { ink: 5, shade: 7 }); byLemon(P, 0.4, (x, y, z) => g.drawImage(cut(P, {}).edge, x - 127 * z, y - 166 * z, 260 * z, 360 * z)); P.letters('ME, by L.', 0, 146, 40, 'ink', { weight: 900 }); }); St.pic(P, 'fg');
     },
   },
   // Gerald, close up. He has opinions about 4:10 too.

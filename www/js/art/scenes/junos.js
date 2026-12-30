@@ -113,7 +113,7 @@ export default {
       const C = P.C, z = ease(seg(k, 0.06, 0.34)), sq = 0.5 + 0.5 * S(t * 3); St.pic(P, 'bg'); P.wash('navy', 0.5 * z); P.light('200,60 360,330 330,700 200,760 70,700 40,330', 0.12, C.t('gold', 0.5));
       juno(P, 200, 480, lerp(1.06, 1.5, z), { t, mood: k > 0.4 ? 'sad' : 'grin', eyes: 1, look: [0, 2], body: '-78,190 -76,104 -68,52 -46,24 -16,12 0,26 18,12 48,24 68,54 76,106 78,190' }); const g = ease(seg(k, 0.26, 0.5)); if (g > 0) for (let i = 0; i < 3; i++) for (const s of [-1, 1]) { const y = 566 + i * 58, X = lerp(430, 34 - sq * 8, g); P.limb([200 + s * 330, y + 50, 200 + s * 150, y + 8, 200 + s * X, y], [54, 50, 42], C.t('gold', i % 2 ? -0.16 : -0.06), { ink: 4, shade: 7 }); P.at(200 + s * X, y, [s, 1], 0, () => { P.oval(0, 0, 27, 24, C.t('gold', -0.02), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-18, j * 12, 5, C.t('red', 0.25)); }); }
       const p = seg(k, 0.4, 0.5); if (p > 0) for (const [x, y] of [[92, 330], [318, 300]]) P.at(x, y, back(p), 0, () => { for (let r = 1; r < 5; r++) P.oval(0, 0, r * 8, r * 10, null, { ink: 3, line: 'cream' }); });
-      const w = seg(k, 0.54, 0.84); if (w > 0) P.letters(v.word || 'STOP\nTOUCHING!', 200, 166, 92, 'cream', { by: 'juno', write: w, edge: 14, weight: 900, lead: 0.88 });
+      const w = seg(k, 0.54, 0.84); if (w > 0) P.letters(v.word || 'GET US\nBOTH OUT!', 200, 166, 92, 'cream', { by: 'juno', write: w, edge: 14, weight: 900, lead: 0.88 });
     },
   },
   // How everybody ended up. o.who, o.out. Seen from about y=150 to y=690.

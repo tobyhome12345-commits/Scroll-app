@@ -3,6 +3,9 @@
 // The music never restarts: it's one long tune in one key, and each post only
 // changes who's playing it. As the acts go by it drifts out of tune, slows
 // down and forgets notes. Tension pulls the whole thing under water.
+// It knows what you know, too. Once you've found out who the shadow is, its three
+// spooky notes get a friendly answer. Once you've found out Juno's trapped, you can
+// hear her real tune, a long way off, whenever it goes quiet.
 import { cfg } from './config.js';
 
 const N = m => 440 * Math.pow(2, (m - 69) / 12), R = Math.random;
@@ -61,7 +64,7 @@ class Sound {
   get ready() { return this.ctx && this.on && this.ctx.state === 'running'; }
 
   // ── the score ────────────────────────────────────────
-  play(mood, wrong = 0) { this.mood = MOODS[mood] || null; this.moodName = mood; this.wrong = wrong; }
+  play(mood, wrong = 0, act = 0) { this.mood = MOODS[mood] || null; this.moodName = mood; this.wrong = wrong; this.known = act; }
   frame(dt) {
     if (!this.ready) return; const c = this.ctx, now = c.currentTime, T = this.tension, P = this.pull, M = this.mood, set = (p, v, k) => p.setTargetAtTime(v, now, k);
     this.duck += (1 - this.duck) * Math.min(1, dt * 0.45); set(this.master.gain, cfg.sound.master, 0.05); set(this.music.gain, cfg.sound.music * (1 - 0.6 * T) * this.duck * (1 - 0.94 * this.still), this.still ? 0.35 : 0.1); this.fx.gain.value = cfg.sound.effects; this.dread.gain.value = cfg.sound.tension;
@@ -85,8 +88,12 @@ class Sound {
     if (M.rain && R() < 0.3) this.note(1400 + R() * 1800, at + R() * 0.1, 0.03, 'sine', 0.03, out, 900); if (M.birds && R() < 0.05) this.bird(at, 0.035, out);
     // Somewhere behind it, three notes going down: the shadow's.
     if (this.moodName !== 'mo' && W > 0.05 && bar % 8 === 5 && (s === 0 || s === 5 || s === 10)) this.breath(N([74, 72, 69][s / 5]), at, 0.045 + W * 0.05, out);
+    if (T > 0.05 || this.run || M.juno || M.all || M.sad || M.up) return; const A = this.known || 0;
+    if (A > 2 && bar % 8 === 6 && s % 4 === 0) this.thumb(N([69, 72, 74, 77][s / 4]), at, 0.12, out);
+    if (A > 3 && bar % 8 < 4 && s % 4 === 2) { const n = JUNO_ALL[(bar % 8) * 4 + (s - 2) / 4]; if (n) this.far(N(n), at, out); }
   }
   // instruments
+  far(f, at, out) { this.note(f, at, 1.8, 'sine', 0.05, out); this.note(f, at + 0.31, 1.5, 'sine', 0.028, out); this.note(f * 3, at, 0.4, 'sine', 0.01, out); }
   thumb(f, at, v, out) { this.note(f, at, 1.1, 'sine', v, out); this.note(f * 2.01, at, 0.35, 'sine', v * 0.28, out); this.note(f * 5.4, at, 0.05, 'sine', v * 0.16, out); }
   box(f, at, v, out) { this.note(f, at, 1.4, 'sine', v, out); this.note(f * 3, at, 0.5, 'sine', v * 0.22, out); this.note(f * 6.2, at, 0.12, 'sine', v * 0.1, out); }
   pad(f, at, len, v, out = this.music) { const c = this.ctx; for (const [d, x, y] of f < 420 ? [[-5, 1, 0.85], [6, 1, 0.85], [2, 2, 0.6]] : [[-5, 1, 1], [6, 1, 1]]) { const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = f * x; o.detune.value = d * (1 + this.wrong * 2); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v * y, at + len * 0.35); g.gain.linearRampToValueAtTime(0, at + len); o.connect(g); g.connect(out); o.start(at); o.stop(at + len + 0.05); } }

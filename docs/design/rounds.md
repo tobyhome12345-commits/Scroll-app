@@ -16,6 +16,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 9 | Easy, second game, misses a third · Death Wish, third game, misses a third | 8 | 8 | 8 | 8 | 8 | 9 | 8 | 8 |
 | 10 | Hard, wins everything · Medium, second game, short phone, misses a third | 8 | 8 | 7 | 6 | 8 | 8 | 8 | 8 |
 | 11 | Easy, likes Juno, wins everything · Death Wish, third game, likes the shadow | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| 12 | Medium, wins everything · Hard, second game, short phone, misses three quarters | 8 | 9 | 8 | 8 | 8 | 8 | 8 | 8 |
 
 ## Round 1
 
@@ -242,3 +243,23 @@ Nothing here earns a 9 yet. It's all good and some of it is still fiddly.
 3. **Your notes never said what the feed was *like*.** There's a new bit, "About the feed", which grows with the acts: friendly, then pushy, then upset, then lonely.
 4. **The tip box sat on the first comment.** You had to read a comment to solve the puzzle, and the tip was covering its name. The comments move down for a long tip now.
 5. **Things that didn't fit.** "more shadows. happy now?" ran off the edge of the screen, EVERYBODY OUT broke onto two lines and squashed the calendar, and in the last picture the word OUT! was printed over the phone.
+
+## Round 12
+
+**Story tester 6** (fresh, Medium, only saw the screens): **5 out of 5 right**.
+Clarity 7, variety 7, pacing 7, art 9, keep playing 8. Favourites: the feed
+begging, the handshake, peeling down to the lemon.
+
+**Why those scores.** Variety goes up to 9, because two posts that used to be
+"find it and hold it" are now things you *do*. Story stays at 8: the answers
+land, but small facts around them were loose. Art stays at 8: see number 3.
+
+**The 5 weakest, all fixed**
+1. **Act 4 was still mostly pressing and holding.** On "Nobody ever leaves" you find the real person and **drag them out through the hole** in the post. On "Before and after" you spot what everybody put down, then **pull their phone down on to the table** yourself. That's the way out of the whole game, done with your own finger, before you need it.
+2. **Nobody said Juno's name.** You met her, liked her, and had to work out later that she was Juno. The pier has name tags now: JUNO and ME. The notebook explains itself the first time too.
+3. **The best picture in the game was broken.** In the true ending two arms reach up out of the phone, and both were being sliced in half diagonally (the hole they come out of was joined up wrong). The shadow's hand was three green stubs. The title also said EVERYBODY OUT before Juno was out.
+4. **One photo, three different pictures.** The picture you take, "ME, by L.", is the clue for two reveals. It's the same photo everywhere now, and when the feed cuts Juno out of it, her waving hand gets left behind.
+5. **Loose facts.** When Juno knocked (yesterday), who got out and how, why there are two phones (mine's still in my pocket), what the shadow wrote in the flour (ONE MINUTE…), and which frame the real Juno was in (she moves now, and the last one is the one that breaks).
+
+Also: from Act 3 the shadow's three notes get a warm answer in the music, and in
+Act 4 you can just about hear Juno's real tune, far away.

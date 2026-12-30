@@ -634,7 +634,7 @@
  },
  "letter": {
   "user": "mrs_okafor",
-  "caption": "Juno’s neighbour here. She went to look for her friend on {left}, and she’s not back.",
+  "caption": "Juno’s neighbour here. She went round to her friend’s on {left}, and never came back.",
   "tags": [
    "juno",
    "town"
@@ -656,7 +656,7 @@
   ],
   "again": [
    {
-    "caption": "Juno’s neighbour again. She went to find her friend. Nobody’s seen either of them."
+    "caption": "Juno’s neighbour again. She went round to her friend’s on {left}. Nobody’s seen either of them."
    }
   ]
  },
@@ -772,7 +772,7 @@
  },
  "shut": {
   "user": "pell.bakes",
-  "caption": "Closed. Tried outside. It's very good, you know.",
+  "caption": "Only popped on to say: closed. I'm OUTSIDE. It's very good, you know.",
   "tags": [
    "food"
   ],
@@ -1091,7 +1091,8 @@
   "likes": 12033,
   "art": {
    "scene": "bakery",
-   "ugly": 1
+   "ugly": 1,
+   "plain": 1
   },
   "mood": "bounce",
   "comments": [
@@ -2033,7 +2034,8 @@
   "caption": "Look what they’ve all put down.",
   "art": {
    "scene": "bakery",
-   "hold": "pell"
+   "hold": "pell",
+   "plain": 1
   },
   "tags": [
    "mo"

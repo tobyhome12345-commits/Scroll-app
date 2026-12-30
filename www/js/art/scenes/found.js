@@ -54,6 +54,14 @@ const chip = (P, x, y, a = 0, s = 1) => P.at(x, y, s, a, () => P.shape(poly(-9, 
 const chips = (P, x, y, s = 1) => P.at(x, y, s, 0, () => { const C = P.C; P.at(12, -44, 1, 0.3, () => { P.limb('0,20 0,-14', [5, 5], 'wood', { ink: 2.2 }); P.shape(poly(-6, -14, -6, -30, -2, -18, 2, -18, 6, -30, 6, -14), 'wood', { ink: 2.2 }); }); P.shape(poly(-34, -40, 34, -42, 26, 34, -24, 34), 'white', { ink: 3.4, shade: 6 }); P.shape(poly(-31, -20, 31, -21, 29, -4, -28, -3), 'red', { ink: 0 }); P.letters('CHIPS', 0, 14, 19, 'ink', { weight: 900 }); });
 const mine = (P, t) => { const C = P.C; P.limb([-30, 960, 40, 830, 92, 724], [92, 82, 66], C.t('navy', 0.06), { shade: 11, ink: 4.4 }); P.limb([80, 752, 104, 706], [72, 66], C.t('navy', 0.18), { ink: 4, shade: 6, cut: 2 }); };
 
+// The little photo with the white edge: her, waving, and the gull. `hole` is what the feed left of it.
+export function byLemon(P, t, hole) {
+  const C = P.C, d = poly(-106, -152, 106, -154, 107, 100, -105, 102); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => {
+    P.flat(poly(-120, -30, 120, -32, 120, 120, -120, 120), C.t('teal', 0.12)); for (const y of [-8, 34]) P.shape(poly(-120, y, 120, y - 2, 120, y + 11, -120, y + 13), C.t('brown', 0.22), { ink: 2.6 }); P.shape(poly(-92, -44, -68, -45, -66, 110, -94, 110), C.t('brown', 0.12), { ink: 3 }); gull(P, -80, -44, 0.6, 0.4);
+    const wave = () => { sleeve(P, 62, 58, 104, 44, 98, -20); hand(P, 98, -38, -1.4, C.skinJ, 'open', 1.5); }; if (hole) { P.at(16, 46, 0.8, 0, wave); hole(16, 46, 0.8); } else juno(P, 16, 46, 0.8, { t, eyes: 1, mood: 'grin', tilt: 0.05, look: [0, 1.5], armsFront: wave });
+  }); P.shape(d, null, { ink: 3 });
+}
+
 // The photo from that afternoon. o.maker: [x, y, size, darkness] of whoever took it.
 // Your phone, held up in front of her. Then the picture, for a moment.
 function snap(P, t, k, done, D) {
@@ -63,7 +71,7 @@ function snap(P, t, k, done, D) {
     P.oval(200, Y + 388, 24, 24, 'white', { ink: 4 }); P.oval(200, Y + 388, 17 - 3 * Math.abs(S(t * 3)), 17 - 3 * Math.abs(S(t * 3)), 'red', { ink: 0 });
     for (let i = 0; i < 4; i++) for (const s of [-1, 1]) P.limb([200 + s * 212, Y + 250 + i * 34, 200 + s * 168, Y + 246 + i * 33], [30, 25], C.skinP, { ink: 3.4 }); }
   if (!done) return; if (D < 0.22) P.light('0,-100! 400,-100! 400,1000! 0,1000!', 0.8 * (1 - D / 0.22), 'white');
-  const q = back(clamp01((D - 0.16) / 0.34)); if (q > 0) P.at(196, 690 - 172 * q, 0.5 + 0.24 * q, -0.06 + S(t * 2) * 0.012, () => { P.dark(poly(-112, -158, 134, -164, 138, 176, -108, 180), 0.35); P.shape(poly(-122, -168, 122, -171, 124, 164, -120, 167), 'white', { ink: 4.6, shade: 7 }); const d = poly(-106, -152, 106, -154, 107, 100, -105, 102); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => { P.flat(poly(-120, 30, 120, 28, 120, 120, -120, 120), C.t('teal', 0.1)); juno(P, 0, 42, 0.98, { t: 0.4, eyes: 1, mood: 'smile' }); }); P.letters('ME, by L.', 0, 146, 40, 'ink', { write: clamp01((D - 0.6) / 0.5), weight: 900 }); });
+  const q = back(clamp01((D - 0.16) / 0.34)); if (q > 0) P.at(196, 690 - 172 * q, 0.5 + 0.24 * q, -0.06 + S(t * 2) * 0.012, () => { P.dark(poly(-112, -158, 134, -164, 138, 176, -108, 180), 0.35); P.shape(poly(-122, -168, 122, -171, 124, 164, -120, 167), 'white', { ink: 4.6, shade: 7 }); byLemon(P, 0.4); P.letters('ME, by L.', 0, 146, 40, 'ink', { write: clamp01((D - 0.6) / 0.5), weight: 900 }); });
 }
 function snapped(P, t, v, o) {
   const C = P.C, wk = v.wake || 0, [mx, my, ms, ma] = o.maker || [200, 640, 1, 0.5], a = Math.min(0.75, ma + wk * 0.4); P.shape(poly(38, 352, 74, 350, 77, 540, 35, 542), C.t('brown', 0.1), { ink: 3.6, shade: 7 }); P.shape(poly(34, 344, 78, 342, 78, 358, 34, 360), C.t('brown', 0.3), { ink: 3.2 }); gull(P, 56, 350, 0.86, t);
@@ -79,13 +87,13 @@ export default {
       const C = P.C, k = v.k === undefined ? 1 : v.k, up = back(seg(k, 0.02, 0.16)), up2 = back(seg(k, 0.07, 0.22)), G = ease(seg(k, 0.24, 0.32)), pull = ease(seg(k, 0.36, 0.9)) * 26, w = S(t * 2.2) * 5, both = o.grab === 'both', mineS = both || o.grab === 'shadow', mineJ = both || o.grab === 'juno';
       phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); for (let i = 0; i < 4; i++) { const u = (t * 0.35 + i / 4) % 1; Q.oval(0, 0, 14 + u * 90, 20 + u * 130, null, { ink: 5 * (1 - u), line: 'gold' }); } });
       for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.27, r = 300 + S(t * 3 + i) * 12; P.g.save(); P.g.globalAlpha *= 0.13; P.flat([200 + Math.cos(a - 0.05) * 90, 540 + S(a - 0.05) * 90, 200 + Math.cos(a - 0.07) * (r + 420), 540 + S(a - 0.07) * (r + 420), 200 + Math.cos(a + 0.07) * (r + 420), 540 + S(a + 0.07) * (r + 420), 200 + Math.cos(a + 0.05) * 90, 540 + S(a + 0.05) * 90], 'gold'); P.g.restore(); }
-      const lost = (u, yes) => yes ? 0 : ease(seg(k, 0.5, 0.95)) * 210, sy = lerp(640, 330, up) - (mineS ? pull : -lost(k, 0)) + w, jy = lerp(640, 316, up2) - (mineJ ? pull : -lost(k, 0)) - w, clip = (x, f) => { P.g.save(); P.g.beginPath(); P.g.rect(-60, -80, 520, 728); P.g.ellipse(158, 646, 42, 17, 0, 0, TAU); P.g.ellipse(242, 646, 44, 17, 0, 0, TAU); P.g.clip(); f(); P.g.restore(); };
+      const lost = (u, yes) => yes ? 0 : ease(seg(k, 0.5, 0.95)) * 210, sy = lerp(640, 330, up) - (mineS ? pull : -lost(k, 0)) + w, jy = lerp(640, 316, up2) - (mineJ ? pull : -lost(k, 0)) - w, clip = (x, f) => { P.g.save(); P.g.beginPath(); P.g.rect(-60, -80, 520, 728); P.g.moveTo(200, 646); P.g.ellipse(158, 646, 42, 17, 0, 0, TAU); P.g.moveTo(286, 646); P.g.ellipse(242, 646, 44, 17, 0, 0, TAU); P.g.clip(); f(); P.g.restore(); };
       for (const [x, u0] of [[158, 0], [242, 0.4]]) for (let i = 0; i < 3; i++) { const u = (t * 0.6 + u0 + i / 3) % 1; P.g.save(); P.g.globalAlpha *= 1 - u; P.oval(x, 648, 40 + u * 34, 15 + u * 15, null, { ink: 4, line: 'red' }); P.g.restore(); }
       clip(0, () => {
         P.limb([166, 700, 150, lerp(690, 520, up), 118, sy + 40], [62, 54, 44], C.t('navy', -0.5), { ink: 5, line: 'sage' }); hand(P, 112, sy + 6, -1.75, C.t('sage', -0.3), 'open', 2.1);
         P.limb([234, 700, 252, lerp(690, 510, up2), 284, jy + 44], [66, 58, 48], 'gold', { shade: 9, ink: 4 }); hand(P, 290, jy + 6, -1.4, C.skinJ, 'open', 2.1);
       });
-      if (G > 0) { const arm = (x, y, sx) => { const X = lerp(sx < 0 ? -90 : 490, x, G), Y = lerp(760, y, G); P.limb([sx < 0 ? -70 : 470, 860, sx < 0 ? 4 : 396, lerp(860, 560, G), X - sx * -26, Y + 42], [84, 70, 54], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, X, Y, sx < 0 ? -0.75 : -2.4, C.skinP, 'hold', 2.2); }; if (mineS) arm(104, sy + 34, -1); if (mineJ) arm(300, jy + 36, 1); if (!both) { const x = mineS ? 146 : 256, y = (mineS ? sy : jy) + 62; const sx = mineS ? 1 : -1; P.limb([sx > 0 ? 470 : -70, 850, sx > 0 ? 350 : 50, lerp(860, 600, G), lerp(sx > 0 ? 470 : -70, x + sx * 26, G), lerp(800, y + 30, G)], [84, 68, 54], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, lerp(sx > 0 ? 470 : -70, x, G), lerp(800, y, G), sx > 0 ? -2.5 : -0.65, C.skinP, 'hold', 2.2); } }
+      if (G > 0) { const arm = (x, y, sx) => { const X = lerp(sx < 0 ? -90 : 490, x, G), Y = lerp(760, y, G); P.limb([sx < 0 ? -70 : 470, 860, sx < 0 ? 4 : 396, lerp(860, 560, G), X - sx * -26, Y + 42], [84, 70, 54], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, X, Y, sx < 0 ? -0.75 : -2.4, C.skinP, 'hold', 2.2); }; if (mineS) arm(112, sy + 58, -1); if (mineJ) arm(292, jy + 58, 1); if (!both) { const x = mineS ? 146 : 256, y = (mineS ? sy : jy) + 84; const sx = mineS ? 1 : -1; P.limb([sx > 0 ? 470 : -70, 850, sx > 0 ? 350 : 50, lerp(860, 600, G), lerp(sx > 0 ? 470 : -70, x + sx * 26, G), lerp(800, y + 30, G)], [84, 68, 54], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, lerp(sx > 0 ? 470 : -70, x, G), lerp(800, y, G), sx > 0 ? -2.5 : -0.65, C.skinP, 'hold', 2.2); } }
     },
     fg() {},
   },
@@ -164,7 +172,7 @@ export default {
       // Walks in from the left, puts it down, walks off.
       const a = seg(u, 0.4, 0.51), b = seg(u, 0.64, 0.76), on = u > 0.4 && u < 0.76, dn = u >= 0.56 && u < 0.97;
       if (dn) lying(P);
-      if (on) { const X = u < 0.6 ? lerp(-90, 128, ease(a)) : lerp(128, 480, ease(b)), step = Math.abs(S(X * 0.09)) * 7, reach = seg(u, 0.5, 0.55) - seg(u, 0.59, 0.64); shadow(P, X, 716 - step, 1.12, { t, solid: 0.8, wake: 0.5 + 0.5 * reach, lean: reach * 0.16, lend: reach > 0 ? 1 : 0, multiply: false, color: '#1b1a2c' }); if (reach > 0) { P.g.save(); P.g.globalAlpha *= 0.86; P.limb([X + 40, 486, X + 84, 540, lerp(X + 60, 226, reach), lerp(600, 572, reach)], [27, 20, 14], '#1b1a2c', { ink: 2, line: C.t('sage', -0.3) }); P.g.restore(); if (!dn) P.at(236, 574, [1, 0.62], 0.1, () => phoneBack(P, 0, 0, 0.48, 1.4, { lemon: false, hush: 1 })); } }
+      if (on) { const X = u < 0.6 ? lerp(-90, 128, ease(a)) : lerp(128, 480, ease(b)), step = Math.abs(S(X * 0.09)) * 7, reach = seg(u, 0.5, 0.55) - seg(u, 0.59, 0.64); shadow(P, X, 716 - step, 1.12, { t, solid: 0.8, wake: 0.5 + 0.5 * reach, lean: reach * 0.16, lend: reach > 0 ? 1 : 0, multiply: false, color: '#1b1a2c' }); if (reach > 0) { P.g.save(); P.g.globalAlpha *= 0.86; P.limb([X + 40, 486, X + 84, 540, lerp(X + 60, 226, reach), lerp(600, 572, reach)], [27, 20, 14], '#1b1a2c', { ink: 2, line: C.t('sage', -0.3) }); P.g.restore(); if (!dn) P.at(0, -10, 1, 0, () => lying(P)); } }
     },
     fg() {},
     reveal(P, t, k, v, o, St) {

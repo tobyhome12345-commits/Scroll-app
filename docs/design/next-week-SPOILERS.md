@@ -141,12 +141,12 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Umbrella | quiet | | | gentle |
-| **Same minute** (J2) | compare (safe) | flick between two of her posts | Same Juno, twice! The feed cut her out of MY photo, and keeps using her. | off |
+| **Same minute** (J2) | compare (safe) | flick between two of her posts | Same Juno, both times! She's a CUT-OUT. The feed snipped her out of MY photo. | off |
 | **Say hi to Juno** (J3) | message (safe) | ask what only Juno knows | This Juno doesn't know I'm Lemon. She isn't Juno. | funny, cold |
 | The neighbour's letter | quiet | says which day Juno went looking for you | | sad |
 | **Footprints** ⇄ **The drawer** (only when you play again) | rewind ⇄ look behind | thread depth | First your hands go dark. Then it pulls you in, and only your phone's left. ⇄ The feed's made a fake ME. Once I'm stuck, it'll post as me too. | sad ⇄ creepy-funny |
 | ↳ **Bathroom singer** (second game, instead) | hold, sideways, stop and start | the feed pulls left and right | She's cardboard! Every time I stop for Juno, the feed makes another one. | creepy |
-| **Stop feeding it** | steer, twist: *stop* it showing you Juno. It cheats: a paw presses the heart for you | | The real Juno knocked on my door. I was too busy scrolling to hear. | clever |
+| **Stop feeding it** | steer, twist: *stop* it showing you Juno. It cheats: a paw presses the heart for you | | Juno knocked on my door YESTERDAY. I was too busy scrolling to hear! | clever |
 | **Back up the street** | chase, twist: upwards, and Mo's chasing too | | The real Juno's stuck INSIDE the feed. | breathless |
 | **SET PIECE: the gull test** | fly the gull along a wall of Junos | cardboard doesn't flinch | **When I didn't answer, Juno opened the feed to look for me. And it grabbed her.** | hilarious, then not |
 
@@ -155,11 +155,11 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Pell's shut | quiet | "gone outside" | | calm |
-| **Nobody ever leaves** | fake comment, twist: find the only REAL one | | Nana Bo, Mr Pell and Dez couldn't stop either. But they got out in time. | desperate |
+| **Nobody ever leaves** | fake comment, twist: find the only REAL one and **drag them out** through the hole | | People DO get out! Nana Bo, Mr Pell and Dez got stuck, and now they're outside. | desperate |
 | The wall, with one missing | quiet | "eight of me is PLENTY!! don't count!!" | | funny |
-| **Spot the difference** | compare, twist: three quick pairs | | Everyone who got out did one thing: they put it down. | brisk |
-| **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | When it grabbed Juno, she let go for NINE seconds. Then she touched it, and it got her! ("Do one more than me!") | tense |
-| **Two Junos** | message, twist: one of them's real | | Every time I touch the screen, the feed squeezes Juno. If I let go, so will it. | urgent |
+| **Before and after** | compare, twist: spot what they put down, then **put it down for them**, three times | practises the ending | They all got out the same way. They put the phone down, and LEFT it down. | brisk |
+| **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | Juno nearly got out! She let go for NINE seconds. Then she touched it. ("Do one more than me!") | tense |
+| **Two Junos** | message, twist: one of them's real | | That's really her! If the feed has to let go of me, it lets go of Juno too. | urgent |
 | **My room** (S4) | freeze, twist: pull the note out only while it isn't looking | | The feed will beg me to stay. Don't touch anything till I've counted to ten. | held breath |
 | Power cut | quiet | everyone's outside | | lovely |
 | **SET PIECE: today** | everything at once, then nothing at all | | **I let go.** | enormous, then silent |
@@ -190,11 +190,11 @@ who's still in (knocking on the inside of the phone).
 | hold | tutorial ×2, acts 1, 2, (3) | on the date, no pull | short / slow tide / sideways |
 | look behind | tutorial, acts 1, (2 or 3), 4 | one sticker | decoys / the cup trick |
 | rewind | acts 1, 2, (3) | the bench | the tape fights back |
-| fake comment | acts 1, (2), 4 | one fake | only one real |
+| fake comment | acts 1, (2), 4 | one fake | only one real: drag them out |
 | chase | acts 2, 3 | down | up, with Mo behind you |
 | steer | acts 2, 3 | ask for something | ask it to stop |
 | freeze | acts 2, 4 | just keep still | creep while it isn't looking |
-| compare | acts 3, 4 | one pair | three quick ones |
+| compare | acts 3, 4 | one pair | three quick ones, and put the phone down |
 | message | acts 3, 4 | catch the lie | two at once |
 | set pieces | end of every act | | |
 

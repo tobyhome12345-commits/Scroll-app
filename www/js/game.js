@@ -212,7 +212,7 @@ export class Game {
     if (this.shoutT) { const top = Math.max(this.H * (this.stay && /beg|over/.test(this.stay.state) || this.play && this.play.high ? 0.095 : 0.17), y + 12); this.begEl.style.top = top + 'px'; y = Math.max(y, top + this.begEl.offsetHeight); }
     if (on) this.toastEl.style.top = y && !this.toastEl.classList.contains('low') ? y + 26 + 'px' : '';
   }
-  toast(s, ms = 1700, low = 0) { text(this.toastEl, s); this.toastEl.classList.toggle('low', !!low); this.toastEl.classList.add('on'); this.stack(); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toastEl.classList.remove('on'), ms); }
+  toast(s, ms = 1700, low = this.play && this.play.low) { text(this.toastEl, s); this.toastEl.classList.toggle('low', !!low); this.toastEl.classList.add('on'); this.stack(); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toastEl.classList.remove('on'), ms); }
   // The feed pops up in person. (Not while you're in the middle of something.)
   pipe(s, secs) { if (!s) return; this.mo.say(this.fill(s), secs); this.moAt = this.time + 9; }
   // It has something to say about whatever just happened. kind: see "mo" in the level.
@@ -257,7 +257,7 @@ export class Game {
   }
   onRevealed() {
     const e = this.entry, b = this.enc(e), c = this.cardFor(this.scroller.index), F = this.feed; c.el.classList.add('true'); c.el.classList.remove('busy', 'tense'); c.write(1); this.scroller.locked = false; haptics.thud(cfg.buzz.reveal * 0.6, 60); sound.scribble(); this.idle = 0; this.note('revealed', e.enc);
-    this.badge(true); if (b.key) { e.big = [Object.keys(F.found).length, F.keys.length]; c.clue(); sound.clue(...e.big); if (e.big[0] === 1) setTimeout(() => this.entry === e && this.toast(this.level.first, 3600), 1500); } this.moAt = Math.min(this.moAt, this.time + 1.2); this.after = this.time + 2.4;
+    this.badge(true); if (b.key) { e.big = [Object.keys(F.found).length, F.keys.length]; c.clue(); sound.clue(...e.big); if (e.big[0] === 1) setTimeout(() => this.entry === e && this.toast(this.level.first, 3600), 1500); } else if (!F.run && !this.told.book) { this.told.book = 1; setTimeout(() => this.entry === e && this.toast('it’s in my notebook now! tap it any time', 3400), 1300); } this.moAt = Math.min(this.moAt, this.time + 1.2); this.after = this.time + 2.4;
   }
   // It got away (not a tug of war: those end in onLost).
   flunk(e, how) {
