@@ -16,7 +16,7 @@ export class Notes {
     P.append(el('div', 'ask', el('small', '', e.kind === 'finale' ? 'WHAT TO DO' : 'WHAT I NEED TO FIND OUT'), el('b', '', e.kind === 'finale' ? 'Hands off the screen. Count to ten.' : L.acts[a].question)));
     // Newest first, the answers to each act's question in red.
     const know = el('ul', 'know'), seen = F.notes.slice(); P.append(el('h3', '', 'What I know')); if (!seen.length) know.append(el('li', '', 'I found a phone on the pier. There’s an app open on it.'));
-    let act = null; for (const id of seen.reverse()) { const b = L.encounters[id], k = F.actOf(id); if (k !== act && k !== undefined) { act = k; know.append(el('li', 'part', L.acts[k].question)); } know.append(el('li', b.must ? 'big' : '', S(b.fact))); }
+    let act = null; for (const id of seen.reverse()) { const b = L.encounters[id], k = F.actOf(id); if (k !== act && k !== undefined) { act = k; know.append(el('li', 'part', L.acts[k].question)); } know.append(el('li', b.must ? 'big' : '', S(F.fact(id)))); }
     P.append(know);
     // The ones that got away for good.
     const lost = F.keys.filter(b => F.state[b.id].result === 'missed' && !F.found[b.id]); if (lost.length) { const u = el('ul', 'know gap'); P.append(el('h3', '', 'What I missed')); for (const b of lost) u.append(el('li', '', b.clue)); P.append(u); }

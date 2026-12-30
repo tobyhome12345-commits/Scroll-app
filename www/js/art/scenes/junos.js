@@ -90,7 +90,8 @@ export default {
           const say = real ? ['Bye!', '…Bye again!'] : [['bye!!', 'don’t go!!'], ['bye!!', 'wait!! stay!!'], ['Bye!', 'see you!!'], ['Bye!', 'Bye.']][v.lv || 0], tx = say[Math.min(1, n)]; if (n < 2 || v.lv < 1) { const q = n < 2 ? clamp01((v.s % 1.3) / 0.16) : 1, m = n > 1 ? 1 : n; bubble(P, X + sd * 2, 258, 178, 74, say[m], sd * -14, { s: back(q), z: say[m].length > 9 ? 29 : 40 }); } }); return; }
       for (let i = 0; i < 9; i++) card(P, i, t, o.gone === undefined ? v : Object.assign({ gone: o.gone }, v), C);
       if (st === 'got') { const [x, y] = AT[v.real]; const q = clamp01(v.s / 0.3); P.at(x, y - 100, back(q), -0.06, () => P.letters('AAAH!', 0, 0, 54, 'cream', { edge: 11, weight: 900 })); }
-      if (v.gull) { const [gx, gy] = v.gull; P.stroke([gx + 6, -20, gx + 4 + (v.gx || 0) * -1.5, gy * 0.4, gx, gy - 60], 3, 'cream', { flat: true }); P.at(gx, gy + 34, [(v.gx || 0) < -0.3 ? -1 : 1, 1], (v.gx || 0) * 0.02, () => seagull(P, 0, 0, 0.74, t, { fly: 1, look: 1 })); }
+      if (v.gull) { const gx = v.gull[0], gy = v.gull[1] - 46 * clamp01(((v.scare || 0) - 0.4) * 2.4);  // (she flinches: up it goes, so you can see her)
+        P.stroke([gx + 6, -20, gx + 4 + (v.gx || 0) * -1.5, gy * 0.4, gx, gy - 60], 3, 'cream', { flat: true }); P.at(gx, gy + 34, [(v.gx || 0) < -0.3 ? -1 : 1, 1], (v.gx || 0) * 0.02, () => seagull(P, 0, 0, 0.74, t, { fly: 1, look: 1 })); }
     },
     fg() {},
     // The frames fall down. One doesn't. That's her, on Saturday night, looking for you on her phone. And something on it looks back.

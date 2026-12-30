@@ -40,18 +40,20 @@ export class Message extends Talk {
 // sat on the string, and it keeps swapping one of her words.
 export class Cans extends Talk {
   constructor(...a) { super(...a); const E = this.enc, n = [2, 3, 3, 4][this.level], m = this.m = ['easy', 'medium', 'hard', 'death'][this.level], L = E.lines; this.lines = [...shuffle(this.rng, L.slice(0, -1)).slice(0, n - 1), L[L.length - 1]].map(l => ({ ...l, bad: l.bad[m] || l.bad.medium })); this.n = 0; this.go('wait'); }
-  begin() { super.begin(); this.box = this.add(el('div', 'chat cans')); this.line = el('div', 'msg them'); this.box.append(this.line); }
+  begin() { super.begin(); this.box = this.add(el('div', 'chat cans')); this.line = el('div', 'msg them'); this.box.append(this.line); this.listen(); }
+  // Something's coming down the string…
+  listen() { this.line.textContent = ''; this.line.classList.remove('good'); this.line.classList.add('on', 'soon'); this.line.append(el('i'), el('i'), el('i')); }
   go(p) { this.p = p; this.s = 0; this.said = false; }
   get busy() { return true; }
   get ready() { return this.p === 'read'; }
   put() {
-    const l = this.lines[this.n], [a, b] = l.say.split('{}'); this.line.textContent = ''; this.line.classList.remove('good'); const add = (t, bad) => { const w = el('b', bad ? 'swap' : '', t); w.dataset.w = bad ? 'swap' : 'hers'; this.line.append(w, ' '); return w; };
+    const l = this.lines[this.n], [a, b] = l.say.split('{}'); this.line.textContent = ''; this.line.classList.remove('good', 'soon'); const add = (t, bad) => { const w = el('b', bad ? 'swap' : '', t); w.dataset.w = bad ? 'swap' : 'hers'; this.line.append(w, ' '); return w; };
     for (const w of a.split(' ').filter(Boolean)) add(w); this.bad = add(l.bad + (l.end || ''), true); for (const w of b.split(' ').filter(Boolean)) add(w); this.line.classList.add('on');
   }
   frame(dt) {
     if (!this.box || this.done || !this.here) return; this.s += dt;
     if (this.p === 'wait') { if (this.s > 0.5) this.go('send'); }
-    else if (this.p === 'send') { if (!this.said) { this.said = true; this.line.classList.remove('on'); sound.voice('juno', this.lines[this.n].say, { tin: 1, max: 6 }); } if (this.s > 0.62 && !this.snap) { this.snap = 1; sound.snap(); } if (this.s > 1.3) { this.snap = 0; this.put(); sound.page(2); haptics.tick(0.5); this.go('read'); } }
+    else if (this.p === 'send') { if (!this.said) { this.said = true; this.listen(); sound.voice('juno', this.lines[this.n].say, { tin: 1, max: 6 }); } if (this.s > 0.62 && !this.snap) { this.snap = 1; sound.snap(); } if (this.s > 1.3) { this.snap = 0; this.put(); sound.page(2); haptics.tick(0.5); this.go('read'); } }
     else if (this.p === 'fix') { if (this.s > 1.75) { if (++this.n < this.lines.length) this.go('send'); else { this.go('off'); this.got = true; this.box.classList.add('gone'); } } }
     else if (this.p === 'off' && this.s > 0.7) this.win([130, 420]);
   }

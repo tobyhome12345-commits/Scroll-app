@@ -11,7 +11,8 @@ import { lerp, ease } from '../art/ink.js';
 const S = Math.sin;
 
 export class Chase extends Play {
-  constructor(...a) { super(...a); this.up = this.enc.twist === 'up'; this.first = this.c.index; this.goal = this.first + this.enc.through.length; this.at0 = this.first + 0.6; this.s = this.at0; this.state = 'wait'; this.lost = 0; this.over1 = 0; this.pause = 0; this.leg = 0; this.mo = this.first - 0.9; this.ph = 0; this.slackMax = this.R.slack * (1 + this.help * 2); }
+  constructor(...a) { super(...a); this.up = this.enc.twist === 'up'; this.first = this.c.index; this.goal = this.first + this.enc.through.length; this.at0 = this.first + (this.up ? 0.42 : 0.6);  // (going up, it starts lower, so the words don't sit on its head)
+    this.s = this.at0; this.state = 'wait'; this.lost = 0; this.over1 = 0; this.pause = 0; this.leg = 0; this.mo = this.first - 0.9; this.ph = 0; this.slackMax = this.R.slack * (1 + this.help * 2); }
   get here() { return true; }
   get locked() { return false; }
   begin() {

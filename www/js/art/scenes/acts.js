@@ -46,7 +46,7 @@ export default {
       if (n < 3) { P.light('-40,-20! 260,-20! 470,470 120,560 -40,330!', 0.16, C.t('gold', 0.6)); }
       cup(P, 60, 92, n < 3, dk); biscuit(P, 330, 84, 0.2, n > 1, dk); if (n === 2) { cup(P, 78, 218, true, dk); biscuit(P, 350, 150, 0.2, true, dk); } if (n === 3) biscuit(P, 60, 380, 1.4, true, dk);
       if (n > 2) for (let i = 0; i < 14; i++) P.dot(290 + rnd(i) * 90, 60 + rnd(i * 3) * 90, 1.6 + rnd(i * 5) * 1.6, C.t('gold', -0.2));
-      if (n === 2) handset(P, 268, 366, 0.86, 0.13, o, dk); handset(P, n === 2 ? 168 : 206, n === 2 ? 330 : 318, n === 2 ? 0.86 : 1.02, -0.07, o, dk);
+      if (n === 2) handset(P, 268, 366, 0.86, 0.13, o, dk); if (n !== 3) handset(P, n === 2 ? 168 : 206, n === 2 ? 330 : 318, n === 2 ? 0.86 : 1.02, -0.07, o, dk);
     },
     live(P, t, v, o) {
       const C = P.C, n = o.n, b = 0.5 + 0.5 * S(t * 1.3); P.light('200,20 330,120 350,330 300,500 200,560 90,510 40,320 80,110', 0.05 + 0.05 * b, C.t('gold', 0.6));
@@ -54,7 +54,7 @@ export default {
       if (n === 1) P.at(62, 512, 0.62, 0.06, () => soup(P, 0, 0, 1, { t, pose: 'loaf', lid: 1 }));
       // A little arrow, hopping on the spot. Go on. Go on.
       const h = Math.pow(Math.max(0, S(t * 3.4)), 2) * 8; if (n < 4) P.at(n === 2 ? 170 : 208, (n === 2 ? 494 : 506) - h, 0.62, -0.07, () => P.shape(poly(0, -26, 26, 4, 11, 4, 11, 24, -11, 24, -11, 4, -26, 4), 'red', { ink: 5, shade: 4 }));
-      if (n === 3) { P.g.save(); P.g.globalAlpha *= 0.62; shadow(P, 196 + S(t * 0.5) * 5, 1096, 3.1, { t, wake: 0.5 + 0.2 * b, solid: 0.75, color: C.t('navy', -0.6) }); P.g.restore(); }
+      if (n === 3) { P.g.save(); P.g.globalAlpha *= 0.62; shadow(P, 196 + S(t * 0.5) * 5, 1096, 3.1, { t, wake: 0.5 + 0.2 * b, solid: 0.75, color: C.t('navy', -0.6) }); P.g.restore(); handset(P, 206, 318, 1.02, -0.07, o, -0.05); }  // (it falls across the quilt, not across the date)
       if (n < 4) holding(P, n, t); pages(P, t, o.gone);
       if (n === 4) { P.wash('navy', 0.1 + 0.05 * b); for (const s of [-1, 1]) { const d = 6 + 5 * S(t * 1.1 + s); P.limb([200 + s * 240, 640, 200 + s * 190, 520, 200 + s * (150 + d), 396], [66, 52, 40], C.t('navy', -0.5), { ink: 3, line: C.t('navy', 0.25) }); P.at(200 + s * (148 + d), 372, [1.9 * s, 1.9], 0, () => hand(P, 0, 0, -1.75, C.t('navy', -0.5), 'open', 1, { extra: true, line: C.t('navy', 0.25) })); } }
     },

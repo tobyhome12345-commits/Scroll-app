@@ -25,6 +25,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 18 | Medium, gets some wrong, likes Juno, reads the notebook · Death Wish, wins everything, frees everybody | 8 | 8 | 7 | 8 | 8 | 9 | 9 | 8 |
 | 19 | Hard, gets some wrong, likes the shadow · Easy, second game, gets some wrong, likes Juno | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 8 |
 | 20 | Medium, gets some wrong, likes the shadow · Hard, third game, small phone, misses nearly everything | 8 | 8 | 7 | 8 | 8 | 9 | 9 | 8 |
+| 21 | Easy, gets some wrong, likes Juno · Death Wish, second game, gets some wrong | 9 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -442,3 +443,23 @@ already guessed the answer. Everything else is where it was.
 no hand; Juno's note gave away "nine seconds" early; the feed's checking game used
 the same big words twice; my arms were in a knot in two endings; Juno's 17 calls
 now say when they stopped.
+
+## Round 21
+
+Easy (first game) and Death Wish (second game), each getting about a third wrong.
+No errors. Both missed clues, won them back, and freed everybody. The Death Wish
+one got the feed's own ending.
+
+**Why those scores.** Story goes back up to 9: the endings, the kitchens and the
+"what was wrong" posts all say what they mean, and every act card now shows the days
+left. Variety up to 9: Easy 27 encounters, Death Wish 31, never two of a kind
+together, and the second game had posts the first didn't. Pacing 8: eight and a half
+minutes of robot for 65 posts (a person takes about twice that), 75 with a third
+wrong. Touch stays 8, because a robot's finger isn't a finger.
+
+**The 5 weakest, all fixed**
+1. **"Count to ten" could turn up with five posts still to go.** That's how you get out! Anything you missed now comes back *before* it. There's a test for that on every path.
+2. **A clue won back late asked a question you'd already answered** ("Where's the REAL one?" just after finding her). Notes know what you know now.
+3. **The second chase started with the shadow's head behind the tip.** It starts lower.
+4. **The Act 3 card was dim and its title sat on "in 3 days".** The date's lit up, and every title fits in two lines on every phone.
+5. **The tin-can call had a big empty desk under it, and the gull covered up the flinch.** Three dots while you listen; and when she flinches, the gull goes up so you can see.

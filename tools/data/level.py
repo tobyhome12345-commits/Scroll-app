@@ -83,7 +83,7 @@ enc('kitchens', 'compare', 'kitchens', 'It can’t be sunny AND raining! She’s
         medium=[dict(a=K(), b=K(odd='chimney'), capA='4:10. so cosy!!', capB='4:10. cosy!! so!!', spots=[[196, 240, 74]], why='a new chimney! but Juno hasn’t moved a bit', odd=[dict(at=[62, 246, 56], say='same time in both. so what’s different?', free=1)])],
         hard=[dict(a=K(), b=K(odd='plaster'), capA='4:10. so cosy!!', capB='4:10. so cosy!!', spots=[[206, 420, 66]], why='her plaster swapped sides')],
         death=[dict(a=K(), b=K(odd='gerald'), capA='4:10. so cosy!!', capB='4:10. so cosy!!', spots=[[300, 316, 62]], why='Gerald’s lost his face')])])
-enc('chat', 'message', 'chat', 'The real Juno calls me Lemon. This is the FEED, pretending! So where’s the REAL one?', name='“friend”', key=1, thread='juno', time=4.2, clue='Act 3. Ask her something only Juno knows.',
+enc('chat', 'message', 'chat', 'The real Juno calls me Lemon. This is the FEED, pretending! So where’s the REAL one?', known=dict(id='upstreet', fact='The real Juno calls me Lemon. This one’s just the FEED, pretending to be her!'), name='“friend”', key=1, thread='juno', time=4.2, clue='Act 3. Ask her something only Juno knows.',
     tip='Is that really Juno? Ask things only she would know. Don’t tell her the answers!', hint1='Your Notes say what you know about Juno.',
     hello=['hi friend!! it’s me, juno!! why did you stop scrolling??', 'heyyy it’s juno!! don’t go anywhere!!'], bust='…', bye='ok bye!! keep scrolling!!',
     asks=[dict(ask='What do you call me?', leak='You call me Lemon, right?', dull='How are you?', lie='haha i call you FRIEND of course!!', why='the real Juno calls me Lemon!', thanks='yes!! LEMON!! that’s what i call you!!', chat='so good!! i’m always so good!!'),
@@ -108,7 +108,7 @@ enc('gulls', 'gulls', 'gulls', 'When I didn’t answer, Juno opened the feed to 
     tip='One of these is the REAL Juno! What’s she scared of? Drag the gull over them.', tip2='She flinched! Hold the gull right there.', tip3='Juno always says bye twice. Hold the real one.')
 
 # ── ACT 4: HOW DO I GET OUT? ────────────────────────────
-enc('nobody', 'comment', 'nobody', 'The feed had Nana Bo, Mr Pell and Dez too. And they all got OUT! But HOW?', twist='real', time=3.8, top=17,
+enc('nobody', 'comment', 'nobody', 'The feed had Nana Bo, Mr Pell and Dez too. And they all got OUT! But HOW?', known=dict(id='pairs', fact='The feed had Nana Bo, Mr Pell and Dez too. And they ALL got out!'), twist='real', time=3.8, top=17,
     tip='The feed wrote all of these… except ONE! Drag the real one out through the hole.', hint1='Who’s talking about being outside? Drag that one to the hole.',
     sets=[dict(
         one=dict(easy=['nana.bo', 'I got out, dear. I’m in the garden. love Nana Bo'], medium=['nana.bo', 'It isn’t true, dears. I’m in my garden. love Nana Bo'], hard=['nana.bo', 'I put mine down, dear. Lovely out. love Nana Bo'], death=['nana.bo', 'Not everybody, dear. love Nana Bo']),
@@ -129,7 +129,7 @@ enc('cans', 'message', 'cans', 'That’s really her! If the feed has to let go o
            dict(say='I always say bye {}', end='!', ok='TWICE', why='bye! …bye again!', bad=dict(easy='NEVER!', medium='never', hard='nicely', death='once')),
            dict(say='{} put the phone down, Lemon!', ok='JUST', why='put it down. got it!', bad=dict(easy='DON’T!!', medium='don’t', hard='Never', death='Don’t')),
            dict(say='If it lets go of you, it lets go of {}', end='!', ok='ME TOO', why='of BOTH of us!', bad=dict(easy='NOBODY!', medium='nobody', hard='no one', death='the gull'))])
-enc('bed', 'freeze', 'bed', 'The feed will beg me to stay. Don’t touch ANYTHING till the shadow’s counted to TEN.', name='count to ten', twist='creep', key=1, thread='shadow', time=5.6, clue='Act 4. A note in your room. Pull it out while nobody’s looking.',
+enc('bed', 'freeze', 'bed', 'The feed will beg me to stay. Don’t touch ANYTHING till the shadow’s counted to TEN.', last=1, name='count to ten', twist='creep', key=1, thread='shadow', time=5.6, clue='Act 4. A note in your room. Pull it out while nobody’s looking.',
     pull=[200, 560, 150], tip='A note from the shadow! Pull it out, but ONLY while the feed isn’t looking.', hint1='Pull it down a bit at a time. When it turns round, let go.', caught=['HANDS OFF THAT!', 'WHAT’S THAT?', 'PUT IT BACK!'])
 
 # ── bridges: short ones, only used to keep two of a kind apart ──

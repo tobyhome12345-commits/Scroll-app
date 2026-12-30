@@ -39,6 +39,8 @@ export class Story {
   safe(e) { return (e.act || 0) === 0 && e.kind !== 'finale' || !!(e.enc && this.level.encounters[e.enc].safe); }
   // (A line can depend on what you've really seen, so it never gives away something that's still to come.)
   recap(a) { return this.level.acts[a].recap.map(l => l.got ? (this.notes.includes(l.got) ? l.yes : l.no) : l); }
+  // What you write down. (It never asks something you've already found out.)
+  fact(id) { const b = this.level.encounters[id], k = b.known, n = this.notes.indexOf(id), m = k ? this.notes.indexOf(k.id) : -1; return m >= 0 && (n < 0 || m < n) ? k.fact : b.fact; }
   // Which act does this one belong to?
   actOf(id) { if (!this.home) { this.home = {}; this.level.acts.forEach((a, i) => { const go = s => { if (typeof s === 'string') { if (s[0] === '!') this.home[s.slice(1)] = i; } else (s.mix ? s.mix.flat() : Object.values(s)).forEach(go); }; a.slots.forEach(go); }); } return this.home[id]; }
   // The question you're trying to answer right now.
@@ -64,12 +66,12 @@ export class Story {
   post(e) {
     const p = this.posts[e.id]; if (!p) return p; const enc = e.enc && this.level.encounters[e.enc], m = e.mode || 'easy';
     if (this.gone(e)) return this.empty(e);
-    const key = (e.mode || '') + e.id + '*' + (e.enc || '') + (e.v || 0) + (e.pick || 0) + (e.back ? 'b' : ''); if (this.worn[key]) return this.worn[key];
+    const key = (e.mode || '') + e.id + '*' + (e.enc || '') + (e.v || 0) + (e.pick || 0) + (e.back ? 'b' : '') + (enc && this.fact(enc.id) !== enc.fact ? 'k' : ''); if (this.worn[key]) return this.worn[key];
     if (e.kind === 'secret') {
       const L = (this.level.hunts || {})[enc.id], set = L && (L[m] || L.medium || L.easy), v = set ? set[(e.v || 0) % set.length] : null, look = enc.looks && enc.looks[(e.v || 0) % enc.looks.length];
       const n = (e.v || 0) % ((enc.alts || []).length + 1), alt = n ? enc.alts[n - 1] : null, wear = alt && { caption: alt.caption, art: alt.flip ? { flip: p.art.flip ? 0 : 1 } : {} };
       const q = dress(p, enc.look, look, wear, L && L.all, v); if (enc.low && q.art.low === undefined) { q.art.low = enc.low; q.art.top = enc.low - 300; } if (e.back && enc.late) q.art.late = enc.late; if (e.back && alt && !(v && v.caption)) q.caption = alt.caption;
-      return this.worn[key] = Object.assign(q, { truth: { user: 'my notes', caption: enc.fact } });
+      return this.worn[key] = Object.assign(q, { truth: { user: 'my notes', caption: this.fact(enc.id) } });
     }
     if (e.pick) return this.worn[key] = dress(p, p.again[(e.pick - 1) % p.again.length]);
     const k = (this.level.looks || {})[e.id]; if (!k || e.kind !== 'normal') return p; const d = cfg[m].decoys; return this.worn[key] = dress(p, k.all, d > 0 && k.hard, d > 1 && k.death);
@@ -131,7 +133,7 @@ export class Story {
       if (typeof s !== 'string') { if (s.later && !this.run) { at.slot++; continue; } const t = this.lean(); if (this.algo.score(t) >= 1) why = this.level.threads[t].why; if (s.again && this.run % 2) { s = s.again; why = null; } else s = s[t]; }
       if (s[0] !== '!') { at.slot++; at.wait.forEach(w => w.n--); const e = { id: s, kind: 'normal', act: at.act }; if (why) e.why = why; return e; }
       const id = s.slice(1), b = E[id]; if (this.state[id].result && !b.must) { at.slot++; continue; }
-      if (b.must && at.wait.length) return this.settle(after);              // loose ends first
+      if ((b.must || b.last) && at.wait.length) return this.settle(after);  // loose ends first
       if (b.type === at.type) return after ? this.filler() : this.bridge(b.type);
       at.slot++; const e = this.meet(id); if (why) e.why = why; return e;
     }

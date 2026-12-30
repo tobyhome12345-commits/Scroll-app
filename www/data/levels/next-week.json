@@ -1377,6 +1377,10 @@
    "type": "message",
    "post": "chat",
    "fact": "The real Juno calls me Lemon. This is the FEED, pretending! So where’s the REAL one?",
+   "known": {
+    "id": "upstreet",
+    "fact": "The real Juno calls me Lemon. This one’s just the FEED, pretending to be her!"
+   },
    "name": "“friend”",
    "key": 1,
    "thread": "juno",
@@ -1694,6 +1698,10 @@
    "type": "comment",
    "post": "nobody",
    "fact": "The feed had Nana Bo, Mr Pell and Dez too. And they all got OUT! But HOW?",
+   "known": {
+    "id": "pairs",
+    "fact": "The feed had Nana Bo, Mr Pell and Dez too. And they ALL got out!"
+   },
    "twist": "real",
    "time": 3.8,
    "top": 17,
@@ -1992,6 +2000,7 @@
    "type": "freeze",
    "post": "bed",
    "fact": "The feed will beg me to stay. Don’t touch ANYTHING till the shadow’s counted to TEN.",
+   "last": 1,
    "name": "count to ten",
    "twist": "creep",
    "key": 1,

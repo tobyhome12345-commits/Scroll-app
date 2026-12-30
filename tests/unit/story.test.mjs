@@ -52,3 +52,9 @@ test('nothing comes back after an act has had its big moment, even if you walk s
     }
   }
 });
+// "Count to ten" is how you get out. Nothing you missed is allowed to turn up after it and make you forget.
+test('the last thing you find out is how to get out', () => { for (const p of PATHS) { let bed = 0; walk(p, (F, e) => { if (e.kind === 'secret') { if (e.enc === 'bed') bed = 1; else assert.ok(!bed || E[e.enc].type !== 'freeze' && level.bridges.includes(e.enc), `${JSON.stringify(p)}: ${e.enc} after the note`); } }); } });
+test('a note never asks something you already know', () => {
+  for (const [id, b] of Object.entries(E)) if (b.known) { assert.ok(E[b.known.id], id); assert.ok(b.known.fact.length <= 92, id); const F = tell(); assert.equal(F.fact(id), b.fact); F.notes.push(id, b.known.id); assert.equal(F.fact(id), b.fact, 'it was a good question at the time'); F.notes.reverse(); assert.equal(F.fact(id), b.known.fact); }
+  assert.ok(Object.values(E).filter(b => b.fact.trim().endsWith('?')).every(b => b.known || b.id === 'photo'), 'every question knows when it’s been answered');
+});
