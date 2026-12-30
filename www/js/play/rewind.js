@@ -16,8 +16,8 @@ export class Rewind extends Play {
   }
   begin() { this.u = (this.when + 0.35) % 1; }
   get busy() { return !!this.f || this.moved > 0; }
-  // Is this the wrong moment?
-  get right() { return gap(this.u, this.when) < this.wide; }
+  // Is this the wrong moment? (If you can SEE it, it counts, however mean the mode is: that's what `seen` is for.)
+  get right() { const s = this.enc.seen; return gap(this.u, this.when) < this.wide || !!s && this.u >= s[0] && this.u <= s[1]; }
   down(f) { if (this.done || f.y < this.H * 0.08 || f.target && f.target.closest && f.target.closest('.foot, [data-tap]')) return false; this.f = f; this.x = f.x; this.was = 0; this.still = 0; this.side = null; this.drag = false; sound.wind(0); return true; }
   move(f) {
     const dx = f.x - f.x0, dy = f.y - f.y0; if (!this.side) { if (Math.hypot(dx, dy) < cfg.play.slop) return; this.side = Math.abs(dy) > Math.abs(dx) * 1.25 && !this.got0 ? 'y' : 'x'; if (this.side === 'y') { this.f = null; this.G.release(f); return; } this.x = f.x - Math.sign(dx) * 2; }
@@ -32,7 +32,7 @@ export class Rewind extends Play {
     if (this.fight) { this.push = (this.push || 0) + dt; const w = 0.55 + 0.45 * S(this.push * 2.1); this.wind(this.fight * w * dt * 0.16); }
     const need = this.fight ? 0.95 : this.drag ? 1.05 : cfg.search.holdTime * 1.2; if (this.fight && !this.right) this.still = Math.max(0, this.still - dt * 2.5); else this.still += dt; this.k = clamp((this.still - 0.18) / (need - 0.18), 0, 1); if (this.k < 1) return;
     this.still = -99; this.k = 0; if (this.right) { this.got = true; return this.win(this.at(this.f)); }
-    const o = this.odd.find(o => gap(this.u, o.when) < o.wide), f = this.f; this.got0 = true; this.slip(f.x, f.y, o ? o.say : null);
+    const o = this.odd.find(o => gap(this.u, o.when) < o.wide), f = this.f; this.got0 = true; o && o.free ? this.G.wrong({ x: f.x, y: f.y }, this.e, o) : this.slip(f.x, f.y, o ? o.say : null);
   }
   // It winds itself, slower and slower, and stops where you should have.
   show(dt) {

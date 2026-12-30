@@ -8,7 +8,7 @@ const S = Math.sin, DARK = '#15131f';
 
 const wall = (P, c, d) => { const C = P.C; P.fill(c); for (let i = 0; i < 9; i++) P.flat(poly(i * 50 - 10, 0, i * 50 + 14, 0, i * 50 + 14, 700, i * 50 - 10, 700), d, 0.6); };
 // A snapshot with somebody in it who the feed would rather wasn't.
-const snap = (P, i, t, s = 1) => { const C = P.C, bg = [C.t('sage', 0.2), C.t('pink', 0.2), 'gold', C.t('teal', 0.3), C.t('red', 0.3), C.t('gold', 0.4)][i % 6]; P.at(0, 0, s, 0, () => { P.dark(poly(-58, -66, 68, -68, 70, 84, -56, 86), 0.3); P.shape(poly(-62, -72, 62, -73, 63, 76, -61, 77), 'white', { ink: 3.4, shade: 4 }); const d = poly(-52, -62, 52, -63, 52, 46, -52, 47); P.shape(d, bg, { ink: 2.6 }); P.clip(d, () => { P.flat(poly(-60, 22, 60, 20, 60, 60, -60, 60), C.t('brown', 0.3)); shadow(P, (i % 3 - 1) * 14, 58, 0.31, { t: t + i, wake: 1, wave: i % 2 ? 1 : 0, solid: 0.92, multiply: false, color: DARK }); }); P.letters(['LOOK UP', 'STOP', 'IT’S ME', 'PSST', 'HI', 'WAIT'][i % 6], 0, 68, 19, 'ink'); }); };
+const snap = (P, i, t, s = 1) => { const C = P.C, bg = [C.t('sage', 0.2), C.t('pink', 0.2), 'gold', C.t('teal', 0.3), C.t('red', 0.3), C.t('gold', 0.4)][i % 6]; P.at(0, 0, s, 0, () => { P.dark(poly(-58, -66, 68, -68, 70, 84, -56, 86), 0.3); P.shape(poly(-62, -72, 62, -73, 63, 76, -61, 77), 'white', { ink: 3.4, shade: 4 }); const d = poly(-52, -62, 52, -63, 52, 46, -52, 47); P.shape(d, bg, { ink: 2.6 }); P.clip(d, () => { P.flat(poly(-60, 22, 60, 20, 60, 60, -60, 60), C.t('brown', 0.3)); shadow(P, (i % 3 - 1) * 14, 58, 0.31, { t: t + i, wake: 1, wave: i % 2 ? 1 : 0, solid: 0.92, color: DARK }); }); P.letters(['LOOK UP', 'STOP', 'IT’S ME', 'PSST', 'HI', 'WAIT'][i % 6], 0, 68, 19, 'ink'); }); };
 
 export default {
   // Under the stairs of the feed. v.lift: somebody rattling the doors.
@@ -21,7 +21,7 @@ export default {
     fg() {},
     reveal(P, t, k, v, o, St) {
       const C = P.C, op = back(seg(k, 0.16, 0.34)), jig = k < 0.16 ? S(t * 55) * 5 : 0; St.pic(P, 'bg'); P.light('60,214! 340,210! 420,700! -20,700!', 0.1 * op, 'white');
-      if (op > 0) { P.clip(poly(58, 208, 342, 208, 344, 672, 56, 672), () => { shadow(P, 200, 760, 1.42, { t, wake: seg(k, 0.4, 0.5), solid: 1, multiply: false, color: C.t('navy', -0.2), up: 0 }); }); }
+      if (op > 0) { P.clip(poly(58, 208, 342, 208, 344, 672, 56, 672), () => { shadow(P, 200, 760, 1.42, { t, wake: seg(k, 0.4, 0.5), solid: 1, color: C.t('navy', -0.2), up: 0 }); }); }
       P.at(jig, 0, 1, 0, () => doors(P, t, op, 0)); const n = 9; for (let i = 0; i < n; i++) { const q = seg(k, 0.2 + i * 0.03, 0.44 + i * 0.03); if (q <= 0) continue; const x0 = 200, x1 = [74, 328, 200, 60, 346, 140, 268, 96, 312][i], y1 = [650, 660, 716, 762, 772, 800, 806, 730, 726][i], y = lerp(420, y1, q * q) - S(q * Math.PI) * 170; P.at(lerp(x0, x1, q), y, 1, (1 - q) * 5 + (rnd(i) - 0.5) * 0.7, () => snap(P, i, t, 0.8)); }
       const w = seg(k, 0.62, 0.9); if (w > 0) P.letters(v.word || 'IT HIDES\nME.', 200, 172, 96, 'cream', { by: 'shadow', write: w, edge: 14, weight: 900, lead: 0.88 });
     },
@@ -62,7 +62,7 @@ export default {
     fg() {},
     // The light goes on. It's wearing your hoodie. It's you.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, on = seg(k, 0.12, 0.2), day = ease(seg(k, 0.4, 0.7)); if (on < 1 && k < 0.12) { St.pic(P, 'bg'); shadow(P, 252, 860, 1.6, { t, wake: 1, solid: 1, multiply: false, color: C.t('navy', -0.62), still: true }); return; }
+      const C = P.C, on = seg(k, 0.12, 0.2), day = ease(seg(k, 0.4, 0.7)); if (on < 1 && k < 0.12) { St.pic(P, 'bg'); shadow(P, 252, 860, 1.6, { t, wake: 1, solid: 1, color: C.t('navy', -0.62), still: true }); return; }
       P.fill(C.t('pink', 0.2)); P.flat(poly(-10, -10, 200, -10, 200, 900, -10, 900), C.t('navy', -0.3)); const go = ease(seg(k, 0.46, 0.62)), had = go > 0; you(P, 100, 620, 1, t, { dark: 1, up: seg(k, 0.26, 0.34), empty: had }); you(P, 300, 620, 1, t, { up: seg(k, 0.26, 0.34) * (go < 1 ? 0.4 : 1), empty: go < 1, tips: 1 }); P.shape(poly(194, -20, 206, -20, 204, 900, 196, 900), 'cream', { ink: 3.4 });
       if (had && go < 1) phoneBack(P, lerp(58, 258, go), 646 - S(go * Math.PI) * 120, 0.42 + 0.2 * S(go * Math.PI), -0.1 + S(go * Math.PI) * 0.5, { noShade: true });
       P.letters('NEXT WEEK', 100, 380, 33, 'cream', { write: seg(k, 0.38, 0.48), edge: 8 }); P.letters('TODAY', 300, 380, 33, 'cream', { write: seg(k, 0.44, 0.52), edge: 8 });

@@ -24,7 +24,7 @@ export default {
     bg(P, o) {
       room(P, o); const C = P.C;
       if (o.time !== 'night') { P.light('40,128! 170,128! 420,560! 420,760! 200,760!', 0.3, C.t('gold', 0.75)); P.dark('-10,436! 30,436! 150,760! -10,760!', 0.2); } else P.wash('navy', 0.55);
-      P.flat('60,700 100,560 200,520 300,560 350,700', 'navy', 0.2, 'multiply');
+      P.flat('60,700 100,560 200,520 300,560 350,700', P.deep('navy'), 0.2);
     },
     live(P, t, v, o) {
       const C = P.C, y = 520; const sad = o.mood === 'sad'; if (o.who && !v.hide) { shadow(P, 128, 660, 1.06, { t, wake: v.wake || 0, wave: v.reach || 0, solid: 0.4 + 0.45 * (v.wake || 0), stretch: 1.02, color: o.time === 'night' ? C.t('navy', -0.7) : undefined }); }

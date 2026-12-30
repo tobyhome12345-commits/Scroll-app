@@ -15,11 +15,11 @@ export class Comment extends Play {
     this.real = E.twist === 'real'; const one = pick(set.one), rest = (Array.isArray(set.rest) ? set.rest : pick(set.rest)).slice(); while (rest.length > n) rest.splice(Math.floor(this.rng.next() * rest.length), 1);
     const at = Math.floor(this.rng.next() * (rest.length + 1)); rest.splice(at, 0, one); this.lines = rest.map(l => ({ u: l[0], t: l[1], why: l[2], one: l === one })); this.n = 0; this.wait = 0.5;
   }
-  begin() { const B = this.box = this.add(el('div', 'said')); B.classList.toggle('many', this.lines.length > 4); if (this.enc.top) B.style.top = this.enc.top + '%'; }
+  begin() { const B = this.box = this.add(el('div', 'said')); B.classList.toggle('many', this.lines.length > 4); if (this.real) B.classList.add(this.way > 0 ? 'gapR' : 'gapL'); if (this.enc.top) B.style.top = this.enc.top + '%'; }
   // A long tip pushes the comments down, so it never sits on the first one.
   clear() { const T = this.G.tipEl, s = this.G.hintS; if (this.under === s) return; this.under = s; if (!s || T.classList.contains('low')) return; const y = T.offsetTop + T.offsetHeight + 5; if (y > this.box.offsetTop) this.box.style.setProperty('top', y + 'px', 'important'); }
   frame(dt) {
-    if (this.done || !this.box) return; this.clear(); if (this.n < this.lines.length && (this.wait -= dt) <= 0) { const L = this.lines[this.n++], d = L.el = el('div', 'say big'), b = el('b', '', L.u); d.append(b, ' ' + L.t); d.dataset.c = this.n - 1; d.style.setProperty('--r', (((this.n * 37) % 5) - 2) * 0.35 + 'deg'); this.box.append(d); sound.voice(L.u, L.t); this.wait = 0.55 + L.t.length * 0.012; }
+    if (this.done || !this.box) return; this.clear(); if (this.n < this.lines.length && (this.wait -= dt) <= 0) { const L = this.lines[this.n++], d = L.el = el('div', 'say big'), b = el('b', '', L.u); d.append(b, ' ' + L.t.replace(/Nana Bo/g, 'Nana\u00a0Bo')); d.dataset.c = this.n - 1; d.style.setProperty('--r', (((this.n * 37) % 5) - 2) * 0.35 + 'deg'); this.box.append(d); sound.voice(L.u, L.t); this.wait = 0.55 + L.t.length * 0.012; }
     if (this.fin) { this.fin -= dt; if (this.fin <= 0) { this.box.classList.add('gone'); this.win([200, 420]); } }
   }
   line(t) { const d = t && t.closest && t.closest('.say.big'); return d && this.lines[+d.dataset.c]; }

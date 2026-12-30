@@ -45,12 +45,13 @@ export class Play {
   tick(dt) { this.t += dt; if (!this.done && this.here) this.stuck += dt; this.frame(dt);
     // Watch this! (But if you want a go yourself, it's yours.)
     if (this.e.told && !this.done && this.here) { this.own = this.G.mine ? (this.own || 0) + dt : 0; if (this.own > 0.3) this.mine = 5; else if (this.mine > 0) this.mine -= dt; else this.show(dt); } }
-  // Say what to do the first time, on every difficulty. After that only easy gets nudged.
+  // Say what to do, on every difficulty, and leave it up. While you're still looking only
+  // easy gets nudged. But if it's got away once, everybody gets the better clue.
+  get nudge() { return this.enc.hint1; }
+  get nudge2() { return this.enc.hint2; }
   tip() {
-    const e = this.enc, P = cfg.play; if (this.done) return ''; if (this.e.told && !(this.mine > 0)) return e.show; if (e.hint2 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintTwo) return e.hint2; if (e.hint1 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintOne) return e.hint1;
-    // Second go at it: somebody who needs a hand gets the better hint straight away.
-    if (this.tries && !this.got && e.hint1 && this.level < 2) return e.hint1;
-    return !this.got && (this.isNew || this.easy || this.stuck < 6) ? e.tip || '' : '';
+    const e = this.enc, P = cfg.play; if (this.done) return ''; if (this.e.told && !(this.mine > 0)) return e.show; if (this.nudge2 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintTwo) return this.nudge2; const n = this.got ? '' : this.nudge; if (n && (this.tries || (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintOne)) return n;
+    return this.got ? '' : e.tip || '';
   }
   add(node, to = this.c.slot) { to.append(node); this.kids.push(node); return node; }
   win(grip) { if (this.done) return; this.done = true; this.G.won(this.e, grip); }

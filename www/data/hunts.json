@@ -19,6 +19,50 @@
      ],
      "why": "that’s not Nana Bo’s shadow"
     }
+   ],
+   "hard": [
+    {
+     "art": {
+      "solid": 0.44
+     },
+     "spots": [
+      [
+       262,
+       316,
+       140,
+       284
+      ],
+      [
+       262,
+       470,
+       110
+      ]
+     ],
+     "why": "that’s not Nana Bo’s shadow",
+     "hint": "Is that just wallpaper, behind Nana Bo?"
+    }
+   ],
+   "death": [
+    {
+     "art": {
+      "solid": 0.34
+     },
+     "spots": [
+      [
+       262,
+       316,
+       140,
+       284
+      ],
+      [
+       262,
+       470,
+       110
+      ]
+     ],
+     "why": "that’s not Nana Bo’s shadow",
+     "hint": "Nana Bo lives on her own. Or does she?"
+    }
    ]
   },
   "photo": {
@@ -97,7 +141,7 @@
        130,
        668,
        0.72,
-       0.34
+       0.44
       ]
      },
      "spots": [
@@ -126,7 +170,7 @@
        282,
        672,
        0.7,
-       0.34
+       0.44
       ]
      },
      "spots": [
@@ -157,8 +201,8 @@
       "maker": [
        318,
        676,
-       0.5,
-       0.26
+       0.52,
+       0.42
       ]
      },
      "spots": [
@@ -187,7 +231,7 @@
        92,
        684,
        0.52,
-       0.26
+       0.42
       ]
      },
      "spots": [
@@ -218,20 +262,26 @@
       "maker": [
        74,
        652,
-       0.36,
-       0.2
+       0.4,
+       0.4
       ]
      },
      "spots": [
       [
        74,
-       659,
-       39
+       660,
+       42
       ],
       [
        74,
-       692,
-       40
+       698,
+       46
+      ],
+      [
+       74,
+       735,
+       92,
+       70
       ]
      ],
      "why": "that’s the shadow of whoever TOOK it!",
@@ -251,20 +301,26 @@
       "maker": [
        330,
        668,
-       0.36,
-       0.2
+       0.4,
+       0.4
       ]
      },
      "spots": [
       [
        330,
-       675,
-       39
+       676,
+       42
       ],
       [
        330,
-       708,
-       40
+       714,
+       46
+      ],
+      [
+       330,
+       745,
+       92,
+       60
       ]
      ],
      "why": "that’s the shadow of whoever TOOK it!",
@@ -288,7 +344,7 @@
      "fair": 1
     },
     "mood": "night",
-    "caption": "Clear night. Couldn’t sleep. Lovely moon.",
+    "caption": "Couldn’t sleep. Lovely moon.",
     "comments": [
      [
       "nightowl_ines",
@@ -309,10 +365,15 @@
       [
        318,
        385,
-       40
+       46
+      ],
+      [
+       122,
+       248,
+       50
       ]
      ],
-     "why": "there’s a moon up there already.",
+     "why": "TWO moons?!",
      "hint": "Count the moons. Look low down, too."
     },
     {
@@ -321,19 +382,24 @@
      },
      "spots": [
       [
-       46,
-       620,
-       34
+       50,
+       608,
+       38
       ],
       [
        163,
        620,
-       30
+       32
+      ],
+      [
+       96,
+       596,
+       56
       ]
      ],
      "why": "one cat. two tails.",
      "caption": "Still can’t sleep. The cat can’t either.",
-     "hint": "Have a good look at the cat."
+     "hint": "Have a good look at the cat. BOTH ends of it."
     }
    ],
    "hard": [
@@ -343,17 +409,24 @@
      },
      "spots": [
       [
-       285,
+       262,
        712,
+       64
+      ],
+      [
+       350,
+       700,
        60
       ],
       [
-       370,
-       712,
-       46
+       352,
+       610,
+       44
       ]
      ],
-     "why": "one chimney, one moon, two shadows."
+     "why": "one chimney, one moon, two shadows.",
+     "hint": "The moon makes ONE shadow for each thing. Count them.",
+     "caption": "Couldn’t sleep. The moon’s so bright, everything’s got a shadow."
     },
     {
      "art": {
@@ -361,28 +434,39 @@
      },
      "spots": [
       [
-       136,
-       192,
-       40
+       122,
+       248,
+       48
       ]
      ],
      "why": "that part of the moon’s still there. you can’t see a star through it.",
-     "caption": "Still can’t sleep. Thinner moon tonight."
+     "caption": "Still can’t sleep. Thinner moon tonight.",
+     "hint": "The dark part of a moon is still MOON. So what’s wrong with it?"
     }
    ],
    "death": [
     {
      "art": {
-      "odd": "tile"
+      "odd": "notcat"
      },
      "spots": [
       [
-       240,
-       678,
-       36
+       176,
+       694,
+       56
+      ],
+      [
+       122,
+       676,
+       40
+      ],
+      [
+       96,
+       600,
+       52
       ]
      ],
-     "why": "there’s a tile missing. something’s looking out.",
+     "why": "that’s not a cat’s shadow. it’s waving.",
      "comments": [
       [
        "more.",
@@ -392,7 +476,9 @@
        "nightowl_ines",
        "gorgeous"
       ]
-     ]
+     ],
+     "hint": "Every shadow should look like the thing that made it.",
+     "caption": "Couldn’t sleep. The moon’s so bright, everything’s got a shadow."
     },
     {
      "art": {
@@ -402,7 +488,7 @@
       [
        205,
        325,
-       26
+       34
       ]
      ],
      "why": "a window. with no house round it.",
@@ -416,7 +502,8 @@
        "more.",
        "count the chimneys! something’s up with the chimneys!"
       ]
-     ]
+     ],
+     "hint": "Every lit window should have a house round it."
     }
    ],
    "easy": [
@@ -471,34 +558,60 @@
      },
      "spots": [
       [
-       268,
-       452,
-       60
+       256,
+       430,
+       70
+      ],
+      [
+       256,
+       350,
+       64
       ]
      ],
      "why": "who’s got a wooden stand up their back?",
-     "hint": "What’s that up her back, in the mirror?"
+     "hint": "What’s that stuck to her back, in the mirror?",
+     "odd": [
+      {
+       "at": [
+        329,
+        252,
+        40
+       ],
+       "say": "mirrors write backwards. so that one’s right",
+       "free": 1
+      }
+     ]
     },
     {
      "art": {
-      "odd": "arm"
+      "odd": "mug"
      },
      "spots": [
       [
-       294,
+       338,
        390,
-       116,
-       170
+       48
       ],
       [
-       185,
-       480,
-       52
+       214,
+       490,
+       50
       ]
      ],
-     "why": "her arm’s up. the mirror’s isn’t.",
+     "why": "a hairbrush here. a MUG in there.",
      "caption": "singer of the year!! again!!",
-     "hint": "Which way’s her arm going, in the mirror?"
+     "hint": "What’s she holding? And in the mirror?",
+     "odd": [
+      {
+       "at": [
+        329,
+        252,
+        40
+       ],
+       "say": "mirrors write backwards. so that one’s right",
+       "free": 1
+      }
+     ]
     }
    ],
    "hard": [
@@ -509,11 +622,23 @@
      "spots": [
       [
        329,
-       176,
-       42
+       252,
+       46
       ]
      ],
-     "why": "mirrors write backwards. that one doesn’t."
+     "why": "mirrors write backwards. that sign doesn’t.",
+     "hint": "Mirrors turn writing backwards. Is ALL of it backwards?",
+     "odd": [
+      {
+       "at": [
+        223,
+        228,
+        40
+       ],
+       "say": "mirrors write backwards. so that one’s right",
+       "free": 1
+      }
+     ]
     },
     {
      "art": {
@@ -521,18 +646,30 @@
      },
      "spots": [
       [
-       318,
-       374,
-       42
+       338,
+       376,
+       44
       ],
       [
-       160,
-       480,
-       44
+       214,
+       486,
+       48
       ]
      ],
      "why": "red brush. blue brush.",
-     "caption": "singer of the year!! again!!"
+     "caption": "singer of the year!! again!!",
+     "hint": "What’s in her hand? And in the mirror?",
+     "odd": [
+      {
+       "at": [
+        329,
+        252,
+        44
+       ],
+       "say": "mirrors write backwards. so that one’s right",
+       "free": 1
+      }
+     ]
     }
    ],
    "death": [
@@ -542,12 +679,17 @@
      },
      "spots": [
       [
-       268,
-       375,
-       74
+       256,
+       390,
+       84
+      ],
+      [
+       330,
+       400,
+       50
       ]
      ],
-     "why": "her reflection turned round.",
+     "why": "the mirror’s BEHIND her. it should show her back.",
      "comments": [
       [
        "more.",
@@ -557,20 +699,33 @@
        "juno.and.co",
        "so shiny!"
       ]
+     ],
+     "hint": "The mirror’s BEHIND her. So which side of her should it show?",
+     "caption": "my back’s to the mirror and i STILL sound great!!",
+     "odd": [
+      {
+       "at": [
+        329,
+        252,
+        40
+       ],
+       "say": "mirrors write backwards. so that one’s right",
+       "free": 1
+      }
      ]
     },
     {
      "art": {
-      "odd": "wave"
+      "odd": "hood"
      },
      "spots": [
       [
-       92,
-       250,
-       42
+       256,
+       378,
+       84
       ]
      ],
-     "why": "the photo waved.",
+     "why": "her hood’s down. the mirror’s is UP.",
      "caption": "singer of the year!! again!!",
      "comments": [
       [
@@ -581,6 +736,18 @@
        "tim.tam.tom",
        "what song"
       ]
+     ],
+     "hint": "What’s on her head? And in the mirror?",
+     "odd": [
+      {
+       "at": [
+        329,
+        252,
+        40
+       ],
+       "say": "mirrors write backwards. so that one’s right",
+       "free": 1
+      }
      ]
     }
    ],
@@ -591,9 +758,14 @@
      },
      "spots": [
       [
-       268,
-       440,
-       92
+       256,
+       430,
+       80
+      ],
+      [
+       330,
+       390,
+       60
       ]
      ],
      "why": "who’s got a wooden stand up their back?",

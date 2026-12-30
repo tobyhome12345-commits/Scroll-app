@@ -25,7 +25,7 @@ export const quirks = {
   // The moon, out in the daytime.
   daymoon: { bg(P) { const C = P.C; P.g.save(); P.g.globalAlpha *= 0.8; P.clip([300, 118, 320, 126, 327, 144, 320, 162, 300, 169, 281, 162, 274, 144, 281, 126], () => { P.oval(300, 144, 25, 25, 'white', { ink: 0 }); for (const [x, y, r] of [[291, 136, 5], [306, 150, 6], [308, 132, 3]]) P.dot(x, y, r, C.t('sage', 0.45)); P.oval(320, 134, 22, 27, C.t('sage', 0.56), { ink: 0 }); }); P.g.restore(); } },
   // Two lamps, two shadows.
-  twolamps: { bg(P) { P.flat([172, 648, 214, 650, 262, 700, 268, 720, 238, 716, 196, 676], 'ink', 0.42, 'multiply'); P.flat([176, 648, 140, 650, 92, 700, 86, 720, 116, 716, 158, 676], 'ink', 0.42, 'multiply'); } },
+  twolamps: { bg(P) { P.flat([172, 648, 214, 650, 262, 700, 268, 720, 238, 716, 196, 676], 'ink', 0.42); P.flat([176, 648, 140, 650, 92, 700, 86, 720, 116, 716, 158, 676], 'ink', 0.42); } },
   // Boats reflect upside down. That's how it works.
   boatglass: { live(P, t) { const C = P.C; P.g.save(); P.g.globalAlpha *= 0.5; P.at(97, 558 + S(t * 1.1) * 1.5, [1, -0.62], 0.02, () => { P.flat('-58,-2 -50,-34 56,-36 60,-6 40,2 -40,3', 'red'); P.flat('-30,-40 4,-118 6,-40', 'cream'); P.flat('12,-40 14,-112 44,-42', 'cream'); }); P.g.restore(); for (let i = 0; i < 6; i++) P.stroke([44 + rnd(i) * 20, 566 + i * 11, 96, 564 + i * 11, 140 + rnd(i * 3) * 18, 567 + i * 11], 3.2, C.t('teal', 0.02), { flat: true }); } },
   // Somebody knitted the king a scarf.

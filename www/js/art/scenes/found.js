@@ -1,6 +1,6 @@
 // The phone: an afternoon on the pier, the morning after, and what's on the
 // back of it. (Also the intro, which is a playable picture.)
-import { lerp, rnd, seg, ease, out, back, clamp01, poly, TAU } from '../ink.js';
+import { mix, lerp, rnd, seg, ease, out, back, clamp01, poly, TAU } from '../ink.js';
 import { juno, hand, shadow, mo, furry, seagull as gull } from '../cast.js';
 import { cloud, rain, phone, sign, roofs, mug } from '../props.js';
 const S = Math.sin;
@@ -85,9 +85,12 @@ function snap(P, t, k, done, D) {
   const q = back(clamp01((D - 0.16) / 0.34)); if (q > 0) P.at(196, 690 - 172 * q, 0.5 + 0.24 * q, -0.06 + S(t * 2) * 0.012, () => { P.dark(poly(-112, -158, 134, -164, 138, 176, -108, 180), 0.35); P.shape(poly(-122, -168, 122, -171, 124, 164, -120, 167), 'white', { ink: 4.6, shade: 7 }); byLemon(P, 0.4); P.letters('ME, by L.', 0, 146, 40, 'ink', { write: clamp01((D - 0.6) / 0.5), weight: 900 }); });
 }
 function snapped(P, t, v, o) {
-  const C = P.C, wk = v.wake || 0, [mx, my, ms, ma] = o.maker || [200, 640, 1, 0.5], a = Math.min(0.75, ma + wk * 0.4); P.shape(poly(38, 352, 74, 350, 77, 540, 35, 542), C.t('brown', 0.1), { ink: 3.6, shade: 7 }); P.shape(poly(34, 344, 78, 342, 78, 358, 34, 360), C.t('brown', 0.3), { ink: 3.2 }); gull(P, 56, 350, 0.86, t);
+  const C = P.C, wk = v.wake || 0, [mx, my, ms, ma] = o.maker || [200, 640, 1, 0.5], a = Math.min(0.75, ma + (o.clear ? 0.14 : 0) + wk * 0.4); P.shape(poly(38, 352, 74, 350, 77, 540, 35, 542), C.t('brown', 0.1), { ink: 3.6, shade: 7 }); P.shape(poly(34, 344, 78, 342, 78, 358, 34, 360), C.t('brown', 0.3), { ink: 3.2 }); gull(P, 56, 350, 0.86, t);
   sat(P, 216, 396, 1.02, t, { mood: 'grin', tilt: 0.05, look: [0, 1.5], armsFront: br => { sleeve(P, -62, 58, -92, 104, -52, 120 + br); hand(P, -46, 120 + br, 0.2, C.skinJ, 'hold', 1.3); sleeve(P, 62, 58, 108, 44, 104, -20); hand(P, 104, -38, -1.4 + S(t * 6) * 0.22, C.skinJ, 'open', 1.5); } }); chips(P, 336, 566, 0.9);
-  if (o.gone) return; P.at(mx, my, ms, 0, () => { P.g.save(); P.g.globalAlpha *= a; P.g.globalCompositeOperation = 'multiply'; const N = { ink: 0 }; P.shape('-104,330 -100,140 -78,74 -38,48 38,48 78,74 100,140 104,330', 'navy', N); P.shape('-38,56 -46,14 -36,-30 0,-46 36,-30 46,14 38,56 0,70', 'navy', N); for (const s of [-1, 1]) P.limb([s * 82, 110, s * 104, 40, s * 44, -48], [40, 32, 24], 'navy', N); P.shape(poly(-46, -92, 46, -92, 46, -40, -46, -40), 'navy', N); P.g.restore(); });
+  if (o.gone) return;
+  // Whoever took it: solid paint, mixed to look like a shadow (see _shadow in cast.js), with the gaps between the boards drawn back in.
+  const N = { ink: 0 }, c = mix(C.t('brown', 0.34), C.t('navy', -0.3), a); P.at(mx, my, ms, 0, () => { P.shape('-104,330 -100,140 -78,74 -38,48 38,48 78,74 100,140 104,330', c, N); P.shape('-38,56 -46,14 -36,-30 0,-46 36,-30 46,14 38,56 0,70', c, N); for (const s of [-1, 1]) P.limb([s * 82, 110, s * 104, 40, s * 44, -48], [40, 32, 24], c, N); P.shape(poly(-46, -92, 46, -92, 46, -40, -46, -40), c, N); });
+  for (let y = 508, i = 0; i < 9; i++) { y += 18 + i * 7; const l = (y - my) / ms, w = l < 50 ? 0 : l < 74 ? lerp(38, 78, (l - 50) / 24) : l < 140 ? lerp(78, 100, (l - 74) / 66) : l < 326 ? 101 : 0; if (w) P.stroke([mx - w * ms, y, mx + w * ms, y], 2 + i * 0.18, 'ink', { flat: true }); }
 }
 
 export default {
@@ -185,11 +188,11 @@ export default {
       // Walks in from the left, puts it down, walks off.
       const a = seg(u, 0.4, 0.51), b = seg(u, 0.64, 0.76), on = u > 0.4 && u < 0.76, dn = u >= 0.56 && u < 0.97;
       if (dn) lying(P);
-      if (on) { const X = u < 0.6 ? lerp(-90, 128, ease(a)) : lerp(128, 480, ease(b)), step = Math.abs(S(X * 0.09)) * 7, reach = seg(u, 0.5, 0.55) - seg(u, 0.59, 0.64); shadow(P, X, 716 - step, 1.12, { t, solid: 0.8, wake: 0.5 + 0.5 * reach, lean: reach * 0.16, lend: reach > 0 ? 1 : 0, multiply: false, color: '#1b1a2c' }); if (reach > 0) { P.g.save(); P.g.globalAlpha *= 0.86; P.limb([X + 40, 486, X + 84, 540, lerp(X + 60, 226, reach), lerp(600, 572, reach)], [27, 20, 14], '#1b1a2c', { ink: 2, line: C.t('sage', -0.3) }); P.g.restore(); if (!dn) P.at(0, -10, 1, 0, () => lying(P)); } }
+      if (on) { const X = u < 0.6 ? lerp(-90, 128, ease(a)) : lerp(128, 480, ease(b)), step = Math.abs(S(X * 0.09)) * 7, reach = seg(u, 0.5, 0.55) - seg(u, 0.59, 0.64); shadow(P, X, 716 - step, 1.12, { t, solid: 0.8, wake: 0.5 + 0.5 * reach, lean: reach * 0.16, lend: reach > 0 ? 1 : 0, color: '#1b1a2c' }); if (reach > 0) { P.g.save(); P.g.globalAlpha *= 0.86; P.limb([X + 40, 486, X + 84, 540, lerp(X + 60, 226, reach), lerp(600, 572, reach)], [27, 20, 14], '#1b1a2c', { ink: 2, line: C.t('sage', -0.3) }); P.g.restore(); if (!dn) P.at(0, -10, 1, 0, () => lying(P)); } }
     },
     fg() {},
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.04, 0.4)), g = P.g; g.save(); g.translate(200, 444); g.scale(1 + z * 0.3, 1 + z * 0.3); g.translate(-200 + z * 2, -lerp(444, 520 - (P.top || 0), z)); St.pic(P, 'bg'); shadow(P, lerp(128, 116, z), 716, 1.12, { t, solid: 0.92, wake: 1, lean: 0.1 * (1 - z), multiply: false, wave: seg(k, 0.5, 0.6) }); lying(P); g.restore();
+      const C = P.C, z = ease(seg(k, 0.04, 0.4)), g = P.g; g.save(); g.translate(200, 444); g.scale(1 + z * 0.3, 1 + z * 0.3); g.translate(-200 + z * 2, -lerp(444, 520 - (P.top || 0), z)); St.pic(P, 'bg'); shadow(P, lerp(128, 116, z), 716, 1.12, { t, solid: 0.92, wake: 1, lean: 0.1 * (1 - z), wave: seg(k, 0.5, 0.6) }); lying(P); g.restore();
       P.letters('FOR YOU', 214, 190, 104, 'cream', { by: 'shadow', write: seg(k, 0.6, 0.86), edge: 14, weight: 900 }); const q = seg(k, 0.84, 0.94); if (q > 0) { P.stroke([318, 214, 356, 280, 330, lerp(290, 456, q)], 8, 'red', { flat: true }); if (q === 1) P.stroke([308, 436, 329, 462, 356, 442], 8, 'red', { flat: true }); }
     },
   },

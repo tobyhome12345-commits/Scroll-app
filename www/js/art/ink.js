@@ -121,8 +121,12 @@ export class Ink {
   dot(x, y, r, color, ry) { const g = this.g; g.fillStyle = this.C[color] || color; g.beginPath(); g.ellipse(x, y, r, ry || r, 0, 0, TAU); g.fill(); }
   stroke(d, w = 2.6, color, o) { this.pen(this.line(d, false), w, this.C[color] || color, o); }
   // Flat colour, no line. For light, cast shadows, patterns.
-  flat(d, color, alpha = 1, op) { const g = this.g; g.save(); g.globalAlpha *= alpha; if (op) g.globalCompositeOperation = op; g.fillStyle = this.C[color] || color; g.beginPath(); this.trace(this.line(d, true)); g.fill(); g.restore(); }
-  dark(d, a = 0.3) { this.flat(d, 'navy', a, 'multiply'); }
+  flat(d, color, alpha = 1) { const g = this.g; g.save(); g.globalAlpha *= alpha; g.fillStyle = this.C[color] || color; g.beginPath(); this.trace(this.line(d, true)); g.fill(); g.restore(); }
+  // (Not 'multiply'. Some phones' graphics chips quietly skip it, and one of them
+  // left the shadow out of a post where the shadow WAS the answer. So everything
+  // is painted the plain way, in a darker colour instead: see deep().)
+  dark(d, a = 0.3) { this.flat(d, this.deep('navy'), a); }
+  deep(color) { return this.C.t(color, -0.3); }
   light(d, a = 0.35, c = 'cream') { this.flat(d, c, a); }
   clip(d, fn) { const g = this.g; g.save(); g.beginPath(); this.trace(this.line(d, true)); g.clip(); fn(); g.restore(); }
 
@@ -174,7 +178,7 @@ export class Ink {
   }
   fill(color) { this.g.fillStyle = this.C[color] || color; this.g.fillRect(-60, -60, W + 120, H + 160); }
   // Tint everything drawn so far. Night, dawn, dread.
-  wash(color, a, op = 'multiply') { const g = this.g; g.save(); g.globalCompositeOperation = op; g.globalAlpha = a; this.fill(color); g.restore(); }
+  wash(color, a) { if (color === 'white') return; const g = this.g; g.save(); g.globalAlpha = a; this.fill(this.deep(color)); g.restore(); }
 }
 
 // ── drawing in bites ─────────────────────────────────────

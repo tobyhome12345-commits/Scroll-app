@@ -46,9 +46,9 @@ export default {
     bg(P, o) { street(P, o); },
     live(P, t, v, o) {
       const C = P.C, wk = v.wake || 0, see = hid(o, wk), dark = C.t('navy', -0.5); if (o.shadow !== false && !v.gone && see > 0) P.clip('98,246! 306,238! 420,470! 420,620! 40,620! 60,480!', () => { shadow(P, 206, 512, 0.62, { t, wake: Math.max(0, wk * 1.2 - 0.3), wave: v.reach || 0, solid: (0.5 + 0.38 * wk) * see, color: dark }); });
-      if (o.odd === 'puddle') { shadow(P, 172, 528, 0.46, { t, solid: 0.5, stretch: -0.42, still: true, color: C.t('navy', -0.4), multiply: false }); for (let i = 0; i < 4; i++) P.stroke([112 + i * 9 + S(t * 1.1 + i) * 5, 542 + i * 15, 168 + S(t + i) * 4, 540 + i * 15, 226 - i * 6 + S(t * 0.9 + i * 2) * 5, 543 + i * 15], 2.4, C.t('sage', -0.12), { alpha: 0.42 }); }   // standing there. in the water only
+      if (o.odd === 'puddle') { shadow(P, 172, 528, 0.46, { t, solid: 0.5, stretch: -0.42, still: true, color: C.t('navy', -0.4) }); for (let i = 0; i < 4; i++) P.stroke([112 + i * 9 + S(t * 1.1 + i) * 5, 542 + i * 15, 168 + S(t + i) * 4, 540 + i * 15, 226 - i * 6 + S(t * 0.9 + i * 2) * 5, 543 + i * 15], 2.4, C.t('sage', -0.12), { alpha: 0.42 }); }   // standing there. in the water only
       if (o.odd === 'breath') { const b = 0.5 + 0.5 * S(t * 1.25); P.g.save(); P.g.globalAlpha *= 0.3 + 0.35 * b; P.oval(134, 378, 24 + 4 * b, 20 + 3 * b, C.t('sage', 0.62), { ink: 0 }); P.g.restore(); P.letters('hi', 134, 387, 26, C.t('teal', 0.12), { alpha: 0.45 + 0.4 * b }); }
-      const lap = (t * 1.7) % (Math.PI * 2); if (o.odd === 'wiper' && lap > 1.45 && lap < 2.6) P.clip('100,250! 247,244! 249,470! 100,480!', () => shadow(P, 250, 500, 0.53, { t, solid: 0.72, still: true, color: dark, multiply: false }));   // behind the advert
+      const lap = (t * 1.7) % (Math.PI * 2); if (o.odd === 'wiper' && lap > 1.45 && lap < 2.6) P.clip('100,250! 247,244! 249,470! 100,480!', () => shadow(P, 250, 500, 0.53, { t, solid: 0.72, still: true, color: dark }));   // behind the advert
       const sp = 1 - 0.75 * wk; const up = o.odd === 'uprain'; P.clip(up ? '-10,40! 410,40! 410,640! -10,640! -10,470! 100,470! 170,470! 170,252! 100,252! 100,470! -10,470!' : '-10,40! 410,40! 410,640! -10,640!', () => rain(P, t, { n: 46, box: [0, 30, 400, 610], len: 30, speed: 1.5 * sp + 0.05, a: 0.5 })); if (up) P.clip('100,252! 170,250! 170,470! 100,474!', () => { const u = blip(t, 5.2, 2.2, 0.3) > 0; rain(P, u ? 900 - t : t, { n: 15, box: [96, 240, 70, 240], len: 26, speed: 1.5, a: 0.72, w: 2.2, slant: u ? -0.1 : 0.18, color: C.t('navy', 0.1) }); });
       const a = lerp(L, R, 0.5 - 0.5 * Math.cos(t * 1.7 * sp)); wiper(P, a);
     },
@@ -58,7 +58,7 @@ export default {
     reveal(P, t, k, v, o, S_) {
       const C = P.C, g = P.g, a1 = seg(k, 0.02, 0.24), a2 = seg(k, 0.3, 0.5), a3 = seg(k, 0.56, 0.76); let A = L;
       if (k < 0.24) A = lerp(L, R, ease(a1)); else if (k < 0.3) A = R; else if (k < 0.5) A = lerp(R, L, ease(a2)); else if (k < 0.56) A = L; else if (k < 0.76) A = lerp(L, R, ease(a3)); else A = R;
-      const near = [[206, 512, 0.62], [204, 640, 1.18], [122, 712, 1.1]], who = i => { const [x, y, s] = near[i]; shadow(P, x, y, s, { t: t, wake: 1, solid: 0.97, multiply: false, wave: i === 2 ? 1 : 0, color: '#16141f' }); if (i === 2) smiley(P, seg(k, 0.62, 0.8), t); };
+      const near = [[206, 512, 0.62], [204, 640, 1.18], [122, 712, 1.1]], who = i => { const [x, y, s] = near[i]; shadow(P, x, y, s, { t: t, wake: 1, solid: 0.97, wave: i === 2 ? 1 : 0, color: '#16141f' }); if (i === 2) smiley(P, seg(k, 0.62, 0.8), t); };
       const still = i => { S_.pic(P, 'under'); if (i > 0) P.wash('ink', 0.1 * i); who(i); rainStill(P, i); };
       S_.pic(P, 'bg'); shadow(P, 206, 512, 0.62, { t, wake: 1, solid: 0.8, color: C.t('navy', -0.5) }); rainStill(P, 0);
       if (k > 0.02) { a1 < 1 ? P.clip(swept(L, A), () => still(0)) : still(0); } if (k > 0.3) { a2 < 1 ? P.clip(swept(A, R), () => still(1)) : still(1); } if (k > 0.56) { a3 < 1 ? P.clip(swept(L, A), () => still(2)) : still(2); }

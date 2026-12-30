@@ -70,7 +70,7 @@ export class Story {
     if (e.kind === 'secret') {
       const L = (this.level.hunts || {})[enc.id], set = L && (L[m] || L.medium || L.easy), v = set ? set[(e.v || 0) % set.length] : null, look = enc.looks && enc.looks[(e.v || 0) % enc.looks.length];
       const n = (e.v || 0) % ((enc.alts || []).length + 1), alt = n ? enc.alts[n - 1] : null, wear = alt && { caption: alt.caption, art: alt.flip ? { flip: p.art.flip ? 0 : 1 } : {} };
-      const q = dress(p, enc.look, look, wear, L && L.all, v); if (enc.low && q.art.low === undefined) { q.art.low = enc.low; q.art.top = enc.low - 300; } if (e.back && enc.late) q.art.late = enc.late; if (e.back && alt && !(v && v.caption)) q.caption = alt.caption;
+      const q = dress(p, enc.look, look, wear, L && L.all, v); if (enc.low && q.art.low === undefined) { q.art.low = enc.low; q.art.top = enc.low - 300; } if (e.back) { q.art.clear = 1; if (enc.late) q.art.late = enc.late; } if (e.back && alt && !(v && v.caption)) q.caption = alt.caption;
       return this.worn[key] = Object.assign(q, { truth: { user: 'my notes', caption: this.fact(enc.id) } });
     }
     if (e.pick) return this.worn[key] = dress(p, p.again[(e.pick - 1) % p.again.length]);

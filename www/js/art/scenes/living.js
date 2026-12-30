@@ -2,7 +2,7 @@
 import { lerp, rnd, seg, ease, poly, W, H, TAU } from '../ink.js';
 import { nana, soup, hand, shadow } from '../cast.js';
 import { steam, lamp, windowBox, roofs, sign, cloud, mug, phone, clock } from '../props.js';
-import { there, faded } from '../odd.js';
+import { there } from '../odd.js';
 const S = Math.sin;
 
 function room(P, o) {
@@ -31,7 +31,7 @@ export default {
     bg(P, o) { room(P, o); chair(P); },
     live(P, t, v, o) {
       const C = P.C, tug = o.knot ? Math.pow(Math.max(0, S(t * 2.2)), 3) : 0;
-      const hi = there(o, v); if (hi) P.clip('150,100! 420,100! 420,452! 150,452!', () => faded(P, hi, () => shadow(P, 262, 514, 0.86, { t, wake: v.wake || 0, wave: v.reach || 0, solid: 0.4 + 0.42 * (v.wake || 0), stretch: 1.06 })));
+      const hi = there(o, v); if (hi) shadow(P, 262, 514, 0.86, { t, wake: v.wake || 0, wave: v.reach || 0, on: C.t('pink', 0.28), solid: (k => k + (0.9 - k) * (v.wake || 0))((o.solid || 0.6) + (o.clear ? 0.12 : 0)), stretch: 1.06 });   // (solid paint, no tricks: it's the first thing anybody has to find)
       if (o.who) { chair(P); }
       nana(P, 192, 500, 1.02, { t, mood: o.knot ? 'flat' : 'smile', look: o.knot ? [2, 4] : [0, 3], armsFront: () => { for (const s of [-1, 1]) P.limb([s * 74, 62, s * 84, 108, s * (52 + tug * 14), 120], [44, 38, 30], 'teal', { shade: 7 }); } });
       arms(P);

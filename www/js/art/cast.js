@@ -1,7 +1,7 @@
 // The people (and cat) of the feed. Same faces every time, whatever they're doing.
 // Every figure is drawn around its own origin; see each one for where that is.
 import { jelly } from './prod.js';
-import { lerp, clamp01, rnd, poly, TAU } from './ink.js';
+import { lerp, clamp01, rnd, poly, mix, TAU } from './ink.js';
 
 export const blink = (t, seed = 0) => { const p = (t + seed * 1.7) % (3.4 + rnd(seed) * 1.6); return p < 0.16 ? 0.12 : 1; };
 const S = Math.sin;
@@ -127,17 +127,21 @@ export function furry(P, d, ws, fill, o = {}) {
 function _shadow(P, x, y, s, p = {}) {
   const t = p.t || 0, g = P.g, C = P.C, wk = p.wake || 0, w = p.wave || 0, u = p.up || 0, solid = p.solid === undefined ? 0.62 : p.solid, ink = p.color || '#1b1a2c', st = p.stretch || 1;
   const sway = S(t * 0.7) * 2.5, wv = p.still ? 0 : S(t * 5.2) * w, cn = p.count !== undefined && u > 0.5, n10 = p.count || 0;
-  // Drawn solid on its own sheet first, so overlapping limbs don't show through.
-  const sh = sheet(), c = sh.getContext('2d'), q = 1.6, w0 = 360, h0 = 460; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, sh.width, sh.height); c.setTransform(q, 0, 0, q, w0 * q / 2, (h0 - 24) * q);
-  const I = P.sub(c), O = { ink: 0 };
-  I.limb([-14, -150, -19 + sway * 0.2, -76, -17, -2], [27, 19, 13], ink, O); I.limb([14, -150, 20 + sway * 0.2, -76, 20, -2], [27, 19, 13], ink, O); I.shape('-30,4 -26,-9 -10,-8 -9,4', ink, O); I.shape('12,4 13,-8 29,-9 34,4', ink, O);
-  I.shape([-33, -146, -38, -200, -46 + sway, -262, -26 + sway, -286, 0 + sway, -290, 27 + sway, -286, 47 + sway, -262, 39, -200, 34, -146, 0, -138], ink, O);                        // hoodie body
-  I.shape([-34 + sway, -286, -40 + sway * 1.3, -326, -25 + sway * 1.5, -360, 2 + sway * 1.6, -371, 28 + sway * 1.5, -358, 41 + sway * 1.3, -326, 34 + sway, -286, 0 + sway, -278], ink, O); // hood
-  const arm = (k, lift) => { const e = lerp(0, 1, lift), sx = k * 42 + sway, hx = lerp(k * 60, k * ((p.count !== undefined ? 74 : 96) + wv * 13), e) + sway, hy = lerp(-108, -336 + Math.abs(wv) * 6, e), ex = lerp(k * 62, k * 92, e), ey = lerp(-190, -246, e); I.limb([sx, -262, ex, ey, hx, hy], [25, 18, 13], ink, O); const a = Math.atan2(hy - ey, hx - ex); if (cn) return; for (const b of [-0.62, -0.22, 0.16, 0.54]) I.limb([hx, hy, hx + Math.cos(a + b) * 17, hy + S(a + b) * 17, hx + Math.cos(a + b * 1.15) * 31, hy + S(a + b * 1.15) * 31], [8, 5.6, 3], ink, O); I.limb([hx, hy, hx + Math.cos(a - k * 1.25) * 20, hy + S(a - k * 1.25) * 20], [7, 4], ink, O); };
-  if (!p.lend) arm(-1, u); if (p.lend !== 1) arm(1, Math.max(w, u)); else arm(-1, u);   // lend: 1 = somebody else is drawing its other arm
+  // p.on: the colour of whatever's behind it. Then it's plain solid paint, already
+  // mixed to look see-through, same as everybody else is drawn. Use that wherever the
+  // shadow is the ANSWER: one phone didn't draw the clever see-through one at all.
+  // Otherwise: drawn solid on its own sheet first, so overlapping limbs don't show through.
+  const O = { ink: 0 }, body = (I, ink) => {
+    I.limb([-14, -150, -19 + sway * 0.2, -76, -17, -2], [27, 19, 13], ink, O); I.limb([14, -150, 20 + sway * 0.2, -76, 20, -2], [27, 19, 13], ink, O); I.shape('-30,4 -26,-9 -10,-8 -9,4', ink, O); I.shape('12,4 13,-8 29,-9 34,4', ink, O);
+    I.shape([-33, -146, -38, -200, -46 + sway, -262, -26 + sway, -286, 0 + sway, -290, 27 + sway, -286, 47 + sway, -262, 39, -200, 34, -146, 0, -138], ink, O);                        // hoodie body
+    I.shape([-34 + sway, -286, -40 + sway * 1.3, -326, -25 + sway * 1.5, -360, 2 + sway * 1.6, -371, 28 + sway * 1.5, -358, 41 + sway * 1.3, -326, 34 + sway, -286, 0 + sway, -278], ink, O); // hood
+    const arm = (k, lift) => { const e = lerp(0, 1, lift), sx = k * 42 + sway, hx = lerp(k * 60, k * ((p.count !== undefined ? 74 : 96) + wv * 13), e) + sway, hy = lerp(-108, -336 + Math.abs(wv) * 6, e), ex = lerp(k * 62, k * 92, e), ey = lerp(-190, -246, e); I.limb([sx, -262, ex, ey, hx, hy], [25, 18, 13], ink, O); const a = Math.atan2(hy - ey, hx - ex); if (cn) return; for (const b of [-0.62, -0.22, 0.16, 0.54]) I.limb([hx, hy, hx + Math.cos(a + b) * 17, hy + S(a + b) * 17, hx + Math.cos(a + b * 1.15) * 31, hy + S(a + b * 1.15) * 31], [8, 5.6, 3], ink, O); I.limb([hx, hy, hx + Math.cos(a - k * 1.25) * 20, hy + S(a - k * 1.25) * 20], [7, 4], ink, O); };
+    if (!p.lend) arm(-1, u); if (p.lend !== 1) arm(1, Math.max(w, u)); else arm(-1, u);   // lend: 1 = somebody else is drawing its other arm
+  };
+  const sh = p.on ? null : sheet(), q = 1.6, w0 = 360, h0 = 460; if (sh) { const c = sh.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, sh.width, sh.height); c.setTransform(q, 0, 0, q, w0 * q / 2, (h0 - 24) * q); body(P.sub(c), ink); }
   P.at(x, y, [s * (p.flip ? -1 : 1), s * st], p.lean || 0, () => {
     if (cn) for (const k of [-1, 1]) digits(P, k * 74 + sway, -352, k, clamp01u((k > 0 ? n10 : n10 - 5), 5), p.pop || 0, C);
-    g.save(); g.globalAlpha *= solid; if (p.multiply !== false && solid < 0.95) g.globalCompositeOperation = 'multiply'; g.drawImage(sh, -w0 / 2, -(h0 - 24), w0, h0); g.restore();
+    if (sh) { g.save(); g.globalAlpha *= solid; g.drawImage(sh, -w0 / 2, -(h0 - 24), w0, h0); g.restore(); } else body(P, mix(C[p.on] || p.on, ink, solid));
     if (solid > 0.5 || wk > 0.3) { const a = clamp01(solid * 0.5 + wk * 0.5); g.save(); g.globalAlpha *= a * 0.55; P.stroke([-24 + sway, -300, -30 + sway * 1.3, -328, -18 + sway * 1.4, -350, 2 + sway * 1.5, -357, 21 + sway * 1.4, -349, 31 + sway * 1.3, -327, 25 + sway, -300], 2, C.t('sage', -0.25)); P.stroke([-9 + sway, -284, -11 + sway, -252, -10 + S(t * 1.1) * 2, -234], 2.6, C.t('sage', -0.1)); P.stroke([10 + sway, -284, 12 + sway, -240, 10 + S(t * 1.1 + 1) * 3, -196], 2.6, C.t('sage', -0.1)); P.stroke('-26,-190 -22,-166 22,-166 27,-190', 2, C.t('sage', -0.35)); g.restore(); }
     if (wk > 0.05) { const b = blink(t, 11) < 0.5 ? 0.15 : 1, k = clamp01(wk); g.save(); g.globalAlpha *= k; for (const e of [-1, 1]) P.dot(e * 12.5 + sway * 1.5, -323, 4.6, 'cream', 7.5 * b); g.restore(); }
   });
@@ -155,7 +159,7 @@ export function walker(P, x, y, s, p = {}) {
     P.shape('-40,-138 -44,-200 -50,-262 -26,-288 26,-288 50,-262 44,-200 40,-138 0,-130', 'navy', { shade: 9, dark: 0.45 }); P.shape('-38,-284 -44,-326 -28,-360 2,-371 30,-358 44,-326 38,-284 0,-274', 'navy', { shade: 7, dark: 0.45 }); P.stroke('-2,-366 0,-320 -4,-280', 2, C.t('navy', -0.4)); P.stroke('-30,-282 0,-270 32,-282', 2.4);
     if (u < 0.5) { P.g.save(); P.g.globalAlpha *= 0.75 + 0.25 * S(t * 3); P.stroke('-46,-318 -30,-362 2,-375 32,-361 47,-318', 4, C.t('gold', 0.3)); P.g.restore(); } if (u >= 0.5) { arm(-1); arm(1); }
   });
-  if (d > 0) { const y1 = y + lerp(-376, 14, d) * s, e = i => S(i * 2.1 + t * 3) * 7 * (d < 1 ? 1 : 0), sh = () => shadow(P, x, y, s, { t, up: u, wake: p.wake === undefined ? clamp01((d - 0.7) * 4) : p.wake, solid: 1, multiply: false, still: true, color: '#1b1a2c' }); if (d >= 1) sh(); else P.clip([x - 170 * s, y - 420 * s, x + 170 * s, y - 420 * s, x + 170 * s, y1 + e(1), x + 90 * s, y1 + e(2), x + 20 * s, y1 + e(3), x - 60 * s, y1 + e(4), x - 170 * s, y1 + e(5)], sh); }
+  if (d > 0) { const y1 = y + lerp(-376, 14, d) * s, e = i => S(i * 2.1 + t * 3) * 7 * (d < 1 ? 1 : 0), sh = () => shadow(P, x, y, s, { t, up: u, wake: p.wake === undefined ? clamp01((d - 0.7) * 4) : p.wake, solid: 1, still: true, color: '#1b1a2c' }); if (d >= 1) sh(); else P.clip([x - 170 * s, y - 420 * s, x + 170 * s, y - 420 * s, x + 170 * s, y1 + e(1), x + 90 * s, y1 + e(2), x + 20 * s, y1 + e(3), x - 60 * s, y1 + e(4), x - 170 * s, y1 + e(5)], sh); }
 }
 let sh0 = null; function sheet() { if (!sh0) { sh0 = document.createElement('canvas'); sh0.width = 360 * 1.6; sh0.height = 460 * 1.6; } return sh0; }
 

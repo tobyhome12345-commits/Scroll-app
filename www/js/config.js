@@ -66,9 +66,6 @@ const SPEC = {
   play: {
     hintOne:        [9,    3, 60, 1,     'Seconds of getting nowhere before a gentle hint (easy, and the first time on medium)'],
     hintTwo:        [18,   5, 90, 1,     'Seconds before a clear one'],
-    tipRead:        [2.6,  1, 9, 0.1,    'Seconds a tip stays up, plus…'],
-    tipLetter:      [0.055, 0.02, 0.2, 0.005, '…this much for every letter in it. Then it gets out of the way'],
-    tipBack:        [5,    2, 20, 0.5,   'Seconds without touching anything before it comes back'],
     slop:           [9,    3, 30, 1,     'Pixels a finger moves before a drag starts'],
     fps:            [30,   10, 60, 1,    'How often the picture is redrawn while you are moving things in it'],
     help:           [0.16, 0, 0.5, 0.01, 'How much kinder an encounter gets each time you lose it'],

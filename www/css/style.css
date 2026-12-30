@@ -83,6 +83,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 
 /* ── encounters ──────────────────────── */
 .said { position: absolute; left: 16px; right: 16px; top: max(17%, calc(156px + var(--top))); display: flex; flex-direction: column; align-items: stretch; pointer-events: auto; transition: opacity .3s, transform .4s; } .gone { opacity: 0 !important; transform: scale(.94); }
+/* (room for the hole in the wall, and whoever's outside it) */ .said.gapR .say.big { margin-right: 66px; } .said.gapL .say.big { margin-left: 66px; }
 .say.big { font-size: 17.5px; line-height: 1.24; border-width: 13px; margin-top: 7px; padding: 1px 3px 2px; transform: rotate(var(--r)); transition: transform .16s, opacity .3s, translate .3s, scale .4s; } .say.big.drag { transition: transform .16s; } .say.big b { display: block; font-size: 15.5px; } .said.many .say.big { margin-top: 3px; font-size: 16.5px; }
 .say.big.held { transform: scale(1.035) rotate(var(--r)); } .say.big.no { animation: wag .4s; } @keyframes wag { 0%, 100% { translate: 0; } 25% { translate: -9px; } 75% { translate: 9px; } } .say.big.dim { opacity: .28; }
 .say.big.busted { border-image-source: var(--box-red); --fill: var(--red); color: var(--cream); transform: scale(1.06) rotate(-2deg); } .say.big.busted b { color: var(--gold); } .say.big.true1 { border-image-source: var(--box-teal); --fill: var(--teal); color: var(--cream); transform: scale(1.05); } .say.big.true1 b { color: var(--gold); }

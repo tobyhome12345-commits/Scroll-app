@@ -68,6 +68,6 @@ export class Cans extends Talk {
   mend(w) {
     const l = this.lines[this.n]; w.textContent = l.ok + (l.end || ''); w.className = 'fixed'; this.line.classList.add('good'); sound.crack(Math.min(3, this.n + 1)); haptics.thud(0.6 + 0.1 * this.n, 40); sound.boing(); sound.voice('juno', l.say, { tin: 1, max: 6, wait: 0.16 }); this.G.toast(l.why, 1700); this.go('fix');
   }
-  tip() { if (this.done || this.got) return ''; const E = this.enc; if (this.e.told && !(this.mine > 0)) return E.show; return this.p === 'fix' ? '' : this.n && !this.easy ? '' : (this.easy || this.isNew && this.level < 2) && this.stuck > 14 && this.ready ? E.hint1 : this.ready ? E.tip2 : E.tip; }
+  tip() { if (this.done || this.got) return ''; const E = this.enc; if (this.e.told && !(this.mine > 0)) return E.show; return this.p === 'fix' ? '' : this.n && !this.easy ? '' : this.ready && (this.tries || (this.easy || this.isNew && this.level < 2) && this.stuck > 14) ? E.hint1 : this.ready ? E.tip2 : E.tip; }
   look(v) { v.p = this.p; v.s = this.s; v.n = this.n; v.of = this.lines.length; }
 }

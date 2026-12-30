@@ -614,3 +614,37 @@ Three scores never reached 9. This is where to start next time.
 swiping in from the edge, and battery. The Android emulator here installs the game over
 0.4.1 fine, but its web engine crashes on any page, even a blank one, so the
 playing was all done in a desktop browser with real touch events.
+
+## Round 28 (version 0.5.1): "how was I meant to know?"
+
+A real player got stuck on Hard at Nana Bo's room, on a real phone. They were right,
+and the game was wrong.
+
+**What had happened.** The shadow behind the chair is the whole puzzle, and their
+phone wasn't drawing it. It was painted with three tricks at once (a cut-out, a
+"multiply" blend and a pasted layer). Every computer here draws that. Their phone
+quietly didn't. So the game said "press somebody" and there was nobody there.
+
+**The fix.** Nothing in the game uses a blend like that any more. The shadow's plain,
+solid paint, the same kind as Nana Bo herself, who their phone draws perfectly.
+`tests/play/plain.mjs` draws all 177 pictures and complains if a fancy blend sneaks back in.
+
+**Then every other searchable post,** on Medium, Hard and Death Wish, was shown to 17
+fresh testers who had only the screenshot and the notebook.
+
+| Round | Testers | What they found | What changed |
+|---|---|---|---|
+| 1 | 6 | Nana Bo: 6 out of 6, all sure. One couldn't solve the rooftop on Death Wish. The mirror, the last tin-can sentence and "which gull word?" were half guesses. | Mirror and rooftop redrawn. Three sentences rewritten. The hole in the wall can be seen. |
+| 2 | 6 | Every answer right. Not certain about two mirrors, the word "hug", and Juno BLINKING in one kitchen. | A mug in the mirror. "My back's to the mirror." No blinking. Both kitchens use exactly the same paint. |
+| 3 | 3 | Only the changed ones: every answer right. One wasn't sure which of the cat's two tails to press (both count). | The cat's shadow has its tail on the correct side. |
+| 4 | 2 | Nana Bo's new fainter shadow on Hard and Death Wish, and a smaller lit window. All found. Difficulty 2 out of 5 at most. | Nothing. |
+
+**Also fixed**
+1. **Instructions vanished after a few seconds** on every mode but Easy. They stay now.
+2. **"Have another go!" gave you the same words again.** Now it's a hint about that exact picture, on every mode, and the odd thing is easier to see.
+3. **Not too easy, though.** Nana Bo's shadow used to look the same on every mode. Now it fades from Medium to Hard to Death Wish, and the Hard hint is a nudge, not the answer.
+4. **Stopping a tape a hair early counted as wrong.** If you can see it, it counts.
+5. **`tests/play/seen.mjs`** checks that no instruction or label is ever sitting on an answer.
+
+**Not tested:** the fix on that exact phone. All the evidence says it works (the paint is
+the same kind it already draws), but only the phone can prove it.

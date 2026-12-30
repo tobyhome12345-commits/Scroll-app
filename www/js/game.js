@@ -223,8 +223,7 @@ export class Game {
   badge(on) { this.bookEl.classList.toggle('new', on); }
   // What to do, under the logo. It stays until it's done.
   hint(s) {
-    // Long enough to read twice, then it gets out of the way. Stop for a bit and it comes back.
-    if (s !== this.tipS) { this.tipS = s; this.tipOn = this.time; this.tipOff = 0; } if (s) { const f = this.touch.lead; if (this.tipOff) { if (f) this.tipOff = this.time; else if (this.time - this.tipOff > cfg.play.tipBack) { this.tipOff = 0; this.tipOn = this.time; } } else if (this.time - this.tipOn > cfg.play.tipRead + s.length * cfg.play.tipLetter) this.tipOff = this.time; if (this.tipOff) s = ''; }
+    // (It used to fade out once you'd had time to read it. Then you're stuck, and nothing's telling you why.)
     const low = !!(s && this.play && this.play.low), T = this.tipEl; if (this.hintS === s && this.hintLow === low) return; this.hintS = s; if (s) text(T, s); T.classList.toggle('on', !!s); if (!s) return;
     this.hintLow = low; T.classList.toggle('low', low); const c = low && this.cardFor(this.scroller.index).el, foot = c && (c.querySelector('.tags') || c.querySelector('.label')); T.style.bottom = foot ? Math.round(this.H - foot.getBoundingClientRect().top + 8) + 'px' : '';
   }

@@ -216,6 +216,48 @@ The quiet posts in between come out of a pile of ten, least-seen first.
 
 ---
 
+### The clue in every post, in one sentence
+
+The rule: if you can't write the clue in one sentence, the post gets redesigned.
+Everything here is something you can SEE on that screen, or something already in
+your Notes. M = Medium, H = Hard, D = Death Wish. (On Easy the answers are the
+Medium ones, bigger.) Two versions means the second one's for when it comes back.
+
+| Post | The clue |
+|---|---|
+| **Nana Bo's room** (M H D) | There's a person-shaped shadow standing behind Nana Bo's chair, and she's sitting down. Fainter on Hard, fainter again on Death Wish, never invisible. |
+| **Boats** (M H D) | Only one comment talks about the NEXT post, and the feed always wants you to scroll. |
+| **Lost & found** (M H D) | Everybody wants to know whose phone it is, except the one comment that says forget it. |
+| **The bench** (M H D) | "Nobody on it", but part way through a shadow walks in and puts a phone down. |
+| **Missed calls** (M H D) | Stickers saying BORING are covering up a phone, so something under them isn't boring. |
+| **Who took this?** (M H D) | Juno's alone in the photo, but a shadow with its arms up, holding a camera, falls on the planks. It gets smaller, never invisible. |
+| **Rooftop**, M | One: there are two moons. Two: the cat's got two tails. |
+| **Rooftop**, H | One: "everything's got a shadow", but the chimney's got TWO, and one points at the moon. Two: a star's shining through the solid, dark part of the moon. |
+| **Rooftop**, D | One: "everything's got a shadow", but the cat's is shaped like a person. Two: a lit window's hanging in the sky with no house round it. |
+| **Hidden post** (M H D) | Heart it if there's a see-through person in the picture. |
+| **Flour** (M H D) | There's writing poking out from under the cloth. |
+| **Pancakes** (M H D) | Everybody says Juno's missing, except "Juno", who says don't come round. |
+| **Machine 4** (M H D) | The dark thing going round turns to face you once: a hoodie, one string longer. (Notes: one of my strings is longer.) |
+| **Two kitchens** | Both are at 4:10, so they should match, and ONE thing doesn't. M: rain and sun, or a new red chimney. H: a flower on the plant, or her plaster on the other cheek. D: the plaster, or the plant pot's lost its face. |
+| **"Juno" messages you** (M H D) | Your Notes know four things about her: ask about one WITHOUT saying the answer. |
+| **Mirror**, M | One: there's a plank taped to her back in there. Two: she's holding a hairbrush, and the mirror's holding a mug. |
+| **Mirror**, H | One: mirrors turn writing backwards. JUNO is backwards, SING LOUD isn't. Two: red brush, blue brush. |
+| **Mirror**, D | One: "my back's to the mirror", so why's it showing her face? Two: her hood's down, and up in the mirror. |
+| **Beach** (M H D) | Footprints go one way, and part way through, the feed's arms come out of a phone in the sand. |
+| **Drawer** (M H D) | A drawer marked JUNO 1-412, with the biggest sign saying JUST SOCKS!! |
+| **Too many Junos** (M H D) | Heart the first post that hasn't got Juno in it. |
+| **Real Juno** (M H D) | Notes: she's scared of gulls. Only one of them flinches at one. |
+| **Nobody leaves** (M H D) | Four comments shout "it's great!!", and one signs off "love Nana Bo", who's waving through the hole. |
+| **Stickers** (M H D) | You SEE the note go under one, so follow it. |
+| **Two tin cans** (M H D) | One word fights with your Notes: Lemon, scared of gulls, bye twice, LEAVE the phone down. Last one: we're all stuck TOGETHER, so if you get out, "nobody" gets out? |
+
+**When you miss one,** the instruction turns into a hint about THAT version ("Every
+shadow should look like the thing that made it"), and the odd thing itself is
+drawn darker or bigger.
+
+**Things that look wrong and aren't** never cost a strike: backwards writing in the
+mirror, or a phone that's already been left on the bench. The game says why they're all right.
+
 ## 4. The three endings
 
 The shadow counts to ten on its fingers, the feed lets go of EVERYBODY, and two

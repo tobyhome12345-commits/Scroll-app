@@ -21,11 +21,12 @@ export class Compare extends Play {
   }
   // Pair number i, being drawn a little at a time behind the scenes.
   ahead(i) {
-    const p = this.pairs[i], q = { b: new Scene(this.two, p.b, 0, true), a: null }; q.b.v = { side: 1 }; q.b.el.style.visibility = 'hidden';
-    if (i) { const S = this.c.stage; q.a = new Stage(...[0, 1, 2].map(() => document.createElement('canvas'))); q.a.size(S.w, S.h); q.a.set(this.dress(p.a), 0); } return q;
+    const p = this.pairs[i], wrong = this.c.stage.wrong || 0, q = { b: new Scene(this.two, p.b, wrong, true), a: null };   // (the same paint for both, so the ONLY difference is the one to find)
+    q.b.v = { side: 1 }; q.b.el.style.visibility = 'hidden';
+    if (i) { const S = this.c.stage; q.a = new Stage(...[0, 1, 2].map(() => document.createElement('canvas'))); q.a.size(S.w, S.h); q.a.set(this.dress(p.a), wrong); } return q;
   }
   load() {
-    const p = this.pair, q = this.next || this.ahead(this.n); if (this.scene) this.scene.end(); if (q.a) { this.c.stage.set(this.dress(p.a), 0); this.c.stage.take(q.a); this.c.art = this.dress(p.a); this.c.dirty = true; }
+    const p = this.pair, q = this.next || this.ahead(this.n); if (this.scene) this.scene.end(); if (q.a) { this.c.stage.set(this.dress(p.a), this.c.stage.wrong || 0); this.c.stage.take(q.a); this.c.art = this.dress(p.a); this.c.dirty = true; }
     this.scene = q.b; q.b.el.style.visibility = ''; this.next = this.n + 1 < this.pairs.length ? this.ahead(this.n + 1) : null; this.side = 0; this.x = 0; this.clock = 0; this.write(); this.place();
   }
   write() { const p = this.pair; this.c.cap.textContent = (this.side ? p.capB : p.capA) || this.c.cap.textContent; if (this.dots) [...this.dots.children].forEach((d, i) => d.classList.toggle('on', i === this.side)); }
@@ -63,7 +64,10 @@ export class Compare extends Play {
     const p = this.pair, fl = this.side && p.b.flip ? 400 - x : x; if (this.enc.put && hit(p.spots, fl, y)) return { say: this.side ? 'yes! it’s gone! flick back, and put it down for them' : 'that’s it! now drag it DOWN, on to the table', free: true }; if (hit(this.side ? p.spotsB || p.spots : p.spots, fl, y)) { this.got = true; this.spot = [x, y]; this.fin = 0.55; if (p.why) this.G.toast(p.why, 1500); return { ok: true }; }
     const o = (p.odd || []).find(o => hit([o.at], fl, y)); return o ? { say: o.say, free: o.free } : {};
   }
-  tip() { if (this.flicks && !this.e.told && !this.got && this.isNew && this.stuck < cfg.play.hintOne) return this.enc.tip2 || this.enc.tip; return super.tip(); }
+  get nudge() { return this.pair && this.pair.hint || this.enc.hint1; }
+  get nudge2() { return this.pair && this.pair.hint || this.enc.hint2; }
+  // First how to look, then what for. The better clue only makes sense once you've seen both.
+  tip() { const e = this.enc, n = super.tip(); if (!n || this.e.told && !(this.mine > 0)) return n; return !this.flicks ? e.tip : n === e.tip ? e.tip2 || e.tip : n; }
   look(v) { v.side = 0; const who = this.enc.put && this.pair && this.pair.a.held; if (who) v.paint = (P, t, _, St) => this.hand(St, who); }
   // The phone gets its own sheet, in front of the table.
   hand(St, who) {

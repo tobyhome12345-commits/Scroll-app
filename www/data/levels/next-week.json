@@ -398,7 +398,6 @@
      ]
     }
    },
-   "late": "night",
    "alts": [
     {
      "caption": "Who keeps moving my lamp? love Nana Bo",
@@ -418,9 +417,13 @@
    "when": [
     0.56
    ],
+   "seen": [
+    0.44,
+    0.74
+   ],
    "bar": 700,
    "time": 4,
-   "tip": "This one’s on a loop. Drag sideways to wind it. Stop when something’s wrong, and keep still.",
+   "tip": "This one’s on a loop. Drag the knob. Stop when somebody’s there, and keep still.",
    "hint1": "Wind it slowly. Watch the bench.",
    "hint2": "Somebody puts something down. Stop right there and keep still.",
    "odd": [
@@ -428,10 +431,15 @@
      "when": 0.2,
      "wide": 0.07,
      "say": "just a gull"
+    },
+    {
+     "when": 0.88,
+     "wide": 0.14,
+     "say": "a phone! but who put it there? wind it back a bit",
+     "free": 1
     }
    ],
    "low": 714,
-   "late": "rain",
    "alts": [
     {
      "caption": "Same bench, a week ago: {start}. Not a soul.",
@@ -450,8 +458,8 @@
    "word": "THE FEED\nWROTE IT!",
    "time": 3.4,
    "top": 17,
-   "tip": "One of these comments was written by the feed. Work out which one, and hold it.",
-   "hint1": "Who doesn’t want you to ask about the phone?",
+   "tip": "The feed wrote one of these comments! It doesn’t want you asking about the phone. Hold it.",
+   "hint1": "Most people want to find out whose phone it is. Who changes the subject?",
    "hint2": "Everybody’s trying to help… except one.",
    "sets": [
     {
@@ -737,7 +745,6 @@
     ],
     "tricks": []
    },
-   "late": "dusk",
    "alts": [
     {
      "caption": "me and… nobody!! who took this one??"
@@ -795,9 +802,9 @@
    "key": 1,
    "thread": "shadow",
    "time": 4.2,
-   "clue": "Act 2. A clear night. Something in it can’t be true.",
+   "clue": "Act 2. A bright moon. Something under it can’t be true.",
    "tip": "Something in this picture can’t be true. Hold it.",
-   "hint1": "Count the moons.",
+   "hint1": "One of everything, please. Count.",
    "fight": {
     "rhythm": "tide",
     "end": "fade",
@@ -876,7 +883,7 @@
      "x-boat"
     ]
    },
-   "tip": "The feed’s hiding a post about shadows. Tap the heart if there’s a shadow in it. Skip the rest!",
+   "tip": "The feed’s hiding a post about shadows. Tap the heart if there’s a shadow in it. If not, scroll on!",
    "tip2": "It shows you more of whatever you like.",
    "alts": [
     {
@@ -994,7 +1001,7 @@
    "fact": "Nobody’s seen the real Juno for days! The feed just answers for her.",
    "time": 4,
    "top": 15,
-   "tip": "One of these comments isn’t a person. Which one’s the feed?",
+   "tip": "One of these comments isn’t a person. Which one’s the feed? Hold it.",
    "hint1": "Somebody’s answering for Juno.",
    "sets": [
     {
@@ -1059,13 +1066,16 @@
    "when": [
     0.62
    ],
+   "seen": [
+    0.572,
+    0.668
+   ],
    "bar": 646,
    "time": 4.2,
    "clue": "Act 2. Something’s going round and round in machine 4.",
-   "tip": "What’s in machine 4? Wind it to the right moment. The feed will try to push past it!",
+   "tip": "What’s in machine 4? Drag the knob, and stop at the right moment.",
    "hint1": "Hold it at the bit where you can see the strings.",
    "low": 664,
-   "late": "night",
    "alts": [
     {
      "caption": "Rang the man about machine 4. The man won’t come.",
@@ -1107,8 +1117,8 @@
    "thread": "juno",
    "time": 4.4,
    "clue": "Act 3. Two kitchens at ten past four.",
-   "tip": "Two posts from Juno, both at TEN PAST FOUR. Flick sideways to see both.",
-   "tip2": "They can’t both be true. Hold what gives it away.",
+   "tip": "Two posts, both at TEN PAST FOUR! Flick sideways to see both.",
+   "tip2": "Same place, same minute. So they should MATCH! Hold what doesn’t.",
    "hint1": "What’s it like outside?",
    "hint2": "It can’t rain AND be sunny. Hold the window.",
    "sets": [
@@ -1124,8 +1134,8 @@
         "scene": "juno-kitchen",
         "same": 1
        },
-       "capA": "4:10. rainy day, red mug, no plans",
-       "capB": "4:10. sunny day, red mug, no plans",
+       "capA": "4:10. so cosy!! no plans",
+       "capB": "4:10. so cosy!! no plans",
        "spots": [
         [
          230,
@@ -1151,10 +1161,9 @@
        },
        "b": {
         "scene": "juno-kitchen",
-        "same": 1,
-        "odd": "plate"
+        "same": 1
        },
-       "capA": "4:10. so cosy!!",
+       "capA": "4:10. so cosy!! no plans",
        "capB": "4:10. so cosy!! no plans",
        "spots": [
         [
@@ -1171,14 +1180,6 @@
        ],
        "why": "rain AND sun? but Juno hasn’t moved a bit!",
        "odd": [
-        {
-         "at": [
-          330,
-          690,
-          90
-         ],
-         "say": "she just ate a biscuit"
-        },
         {
          "at": [
           62,
@@ -1203,7 +1204,7 @@
         "odd": "flower"
        },
        "capA": "4:10. so cosy!!",
-       "capB": "4:10. so cosy!! no plans",
+       "capB": "4:10. so cosy!!",
        "spots": [
         [
          302,
@@ -1212,6 +1213,7 @@
         ]
        ],
        "why": "a new flower! but Juno hasn’t moved a bit",
+       "hint": "Something’s GROWN. In no time at all!",
        "odd": [
         {
          "at": [
@@ -1246,6 +1248,7 @@
         ]
        ],
        "why": "her plaster swapped sides",
+       "hint": "Look at her face. Then look at it in the other one.",
        "odd": [
         {
          "at": [
@@ -1272,8 +1275,8 @@
         "same": 1,
         "weather": "rain"
        },
-       "capA": "4:10. sunny day!! no plans",
-       "capB": "4:10. rainy day!! no plans",
+       "capA": "4:10. so cosy!!",
+       "capB": "4:10. so cosy!!",
        "spots": [
         [
          230,
@@ -1302,15 +1305,16 @@
         "odd": "chimney"
        },
        "capA": "4:10. so cosy!!",
-       "capB": "4:10. cosy!! so!!",
+       "capB": "4:10. so cosy!!",
        "spots": [
         [
-         196,
+         166,
          240,
-         74
+         70
         ]
        ],
        "why": "a new chimney! but Juno hasn’t moved a bit",
+       "hint": "Look at the houses out of the window, in both.",
        "odd": [
         {
          "at": [
@@ -1344,7 +1348,8 @@
          66
         ]
        ],
-       "why": "her plaster swapped sides"
+       "why": "her plaster swapped sides",
+       "hint": "Look at her face. Then look at it in the other one."
       }
      ],
      "death": [
@@ -1367,7 +1372,8 @@
          62
         ]
        ],
-       "why": "Gerald’s lost his face"
+       "why": "Gerald’s lost his face",
+       "hint": "Juno’s fine. How’s her plant pot?"
       }
      ]
     }
@@ -1422,10 +1428,10 @@
      "chat": "it’s always sunny in here!!"
     },
     {
-     "ask": "What did you give me on the pier?",
+     "ask": "What did you stick on my phone?",
      "leak": "Thanks for the lemon sticker!",
      "dull": "What are you eating?",
-     "lie": "i gave you a LIKE!! one million likes!!",
+     "lie": "i stuck a LIKE on it!! one million likes!!",
      "why": "it was a lemon sticker, not a like!",
      "thanks": "you’re welcome!! i love that sticker!!",
      "chat": "pancakes!! always pancakes!!"
@@ -1455,7 +1461,7 @@
    "post": "singer",
    "fact": "She’s cardboard! Every time I stop for Juno, the feed makes another one.",
    "time": 5,
-   "tip": "Look at her. Look at the mirror. Hold what doesn’t match.",
+   "tip": "Look at her. Look at the mirror. Hold what’s wrong IN the mirror!",
    "hint1": "What’s her reflection doing?",
    "fight": {
     "axis": "x",
@@ -1488,11 +1494,9 @@
      ]
     }
    },
-   "late": "night",
    "alts": [
     {
-     "caption": "la la laaa!! toothbrush concert!!",
-     "flip": 1
+     "caption": "la la laaa!! hairbrush concert!!"
     },
     {
      "caption": "singing!! again!! same song!!"
@@ -1531,12 +1535,23 @@
    "when": [
     0.5
    ],
+   "seen": [
+    0.43,
+    0.75
+   ],
    "bar": 646,
    "time": 4,
-   "tip": "Somebody walked down this beach and never walked back. Wind it and see why.",
-   "hint1": "Stop it when their hands go dark.",
+   "tip": "Somebody walked down this beach and never walked back. Drag the knob, and stop when you see why.",
+   "hint1": "Stop it when something’s got them, and keep still.",
+   "odd": [
+    {
+     "when": 0.88,
+     "wide": 0.13,
+     "say": "only their phone’s left! so what happened? wind it back a bit",
+     "free": 1
+    }
+   ],
    "low": 724,
-   "late": "dusk",
    "alts": [
     {
      "caption": "Footprints. They only go one way.",
@@ -1554,6 +1569,7 @@
    "time": 4,
    "tip": "What’s the feed keeping in here? Move things out of the way.",
    "ask": "A fake… who? Hold it!",
+   "hint1": "Start with the biggest sign. What’s it covering up?",
    "sets": [
     [
      {
@@ -1672,7 +1688,7 @@
      "x-boat"
     ]
    },
-   "tip": "What’s behind all these Junos? Skip them, FAST! Tap the heart on anybody who ISN’T Juno.",
+   "tip": "What’s behind all these Junos? Scroll past her, FAST! Tap the heart on posts with NO Juno in.",
    "tip2": "Too slow, and it presses the heart FOR you.",
    "tip3": "Hey! The feed pressed the heart! Tap it off.",
    "alts": [
@@ -1713,8 +1729,8 @@
    "twist": "real",
    "time": 3.8,
    "top": 17,
-   "tip": "The feed wrote all of these… except ONE! Drag the real one out through the hole.",
-   "hint1": "Who’s talking about being outside? Drag that one to the hole.",
+   "tip": "The feed wrote all of these but ONE. Drag the real one out THROUGH the hole!",
+   "hint1": "The feed LOVES it in here. Who disagrees? Drag that one to the hole.",
    "sets": [
     {
      "one": {
@@ -1934,8 +1950,8 @@
    "twist": "cans",
    "time": 4.8,
    "tip": "The REAL Juno’s calling! But the feed keeps swapping one of her words…",
-   "tip2": "Which word isn’t hers? Tap it!",
-   "hint1": "Which word would Juno never say?",
+   "tip2": "Read what she says. Which word isn’t hers? Tap it!",
+   "hint1": "Think what the REAL Juno’s like. Which word would she never say?",
    "lines": [
     {
      "say": "It’s really me, {}",
@@ -1950,15 +1966,14 @@
      }
     },
     {
-     "say": "There’s a gull in here. It’s {}",
-     "end": "!",
-     "ok": "HORRIBLE",
+     "say": "You know me and gulls. I {} them!",
+     "ok": "HATE",
      "why": "that’s more like it!",
      "bad": {
-      "easy": "LOVELY!",
-      "medium": "lovely",
-      "hard": "sweet",
-      "death": "tiny"
+      "easy": "LOVE!!",
+      "medium": "love",
+      "hard": "like",
+      "death": "miss"
      }
     },
     {
@@ -1969,31 +1984,30 @@
      "bad": {
       "easy": "NEVER!",
       "medium": "never",
-      "hard": "nicely",
-      "death": "once"
+      "hard": "once",
+      "death": "quietly"
      }
     },
     {
-     "say": "{} put the phone down, Lemon!",
-     "ok": "JUST",
-     "why": "put it down. got it!",
+     "say": "Put the phone down, Lemon. And {} it!",
+     "ok": "LEAVE",
+     "why": "put it down and LEAVE it. got it!",
      "bad": {
-      "easy": "DON’T!!",
-      "medium": "don’t",
-      "hard": "Never",
-      "death": "Don’t"
+      "easy": "GRAB!!",
+      "medium": "grab",
+      "hard": "check",
+      "death": "watch"
      }
     },
     {
-     "say": "If it lets go of you, it lets go of {}",
-     "end": "!",
-     "ok": "ME TOO",
-     "why": "of BOTH of us!",
+     "say": "We’re all stuck TOGETHER! If you get out, {} gets out!",
+     "ok": "EVERYBODY",
+     "why": "you, me, EVERYBODY!",
      "bad": {
       "easy": "NOBODY!",
       "medium": "nobody",
-      "hard": "no one",
-      "death": "the gull"
+      "hard": "nobody",
+      "death": "nobody"
      }
     }
    ],
@@ -2047,7 +2061,8 @@
    "word": "THAT’S\nTHE FEED!",
    "time": 2.6,
    "top": 17,
-   "tip": "Which of these is the feed? Hold it.",
+   "tip": "The feed wrote one of these! It always wants you to keep scrolling. Hold it.",
+   "hint1": "Which one’s about the NEXT post, not this one?",
    "sets": [
     {
      "one": {
@@ -2087,7 +2102,7 @@
       ],
       "hard": [
        "dad_of_dez",
-       "the next one is about you, son"
+       "the next one is even better, son"
       ]
      },
      "rest": [
@@ -2097,7 +2112,7 @@
       ],
       [
        "gull_facts",
-       "gull fact: they can see you"
+       "gull fact: gulls like boats"
       ],
       [
        "mrs_okafor",
