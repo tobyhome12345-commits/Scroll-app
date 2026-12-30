@@ -162,7 +162,7 @@
    "mood": "needy",
    "kicker": "ACT 2",
    "recap": [
-    "The phone’s mine, from next {day}. But mine’s still in my pocket!",
+    "It’s MY phone, from next week. So now there are TWO!",
     {
      "got": "bench",
      "yes": "The shadow left it on the bench for me.",
@@ -221,7 +221,7 @@
    "kicker": "ACT 3",
    "recap": [
     "The shadow is me, next week, stuck inside the feed.",
-    "It sent me my phone, to warn me. But the feed was still on it.",
+    "It sent me my phone as a warning. The feed came too!",
     "Now Juno won’t stop posting. That’s not like her."
    ],
    "art": {
@@ -266,7 +266,7 @@
    "mood": "desperate",
    "kicker": "ACT 4",
    "recap": [
-    "The feed grabbed Juno when she came looking for me. Her posts are fake.",
+    "The real Juno’s trapped. The one who posts is a FAKE.",
     "My hands are going dark. That’s how it starts!",
     "{day} is TOMORROW. That’s when it pulls me in."
    ],

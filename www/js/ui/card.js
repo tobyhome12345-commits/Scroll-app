@@ -71,7 +71,7 @@ export class Card {
   paint(v) { v.calm = this.calm; if (this.entry.revealed && v.r === undefined) v.r = 1; this.stage.paint(this.t, v); this.dirty = false; }
 }
 // It starts out helpful. It doesn't stay that way.
-const WHY = [['fine. more ', ' then'], ['more ', '. happy now?'], ['you can’t resist ', '']];
+const WHY = [['fine. more ', ''], ['more ', '. happy?'], ['you can’t resist ', '']];
 const JUNK = '#%&?/=+*<>_-!';
 function mix(a, b, k, seed) {
   if (k <= 0) return a; if (k >= 1) return b;

@@ -15,6 +15,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 8 | Medium, likes the shadow · Death Wish, fourth game, likes Juno | 8 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
 | 9 | Easy, second game, misses a third · Death Wish, third game, misses a third | 8 | 8 | 8 | 8 | 8 | 9 | 8 | 8 |
 | 10 | Hard, wins everything · Medium, second game, short phone, misses a third | 8 | 8 | 7 | 6 | 8 | 8 | 8 | 8 |
+| 11 | Easy, likes Juno, wins everything · Death Wish, third game, likes the shadow | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
 
 ## Round 1
 
@@ -224,3 +225,20 @@ Art drops to 8 (a shadow with three arms). Act 3 sags in the middle (pacing 7).
 Also: tips and messages don't fade through each other, the strikes explain
 themselves the first time, the two dots under a pair of posts have a background,
 and the first line of the ending tells you it's safe to touch the screen again.
+
+## Round 11
+
+Easy (first game, saved everybody) and Death Wish (third game, saved Juno). No
+errors, nothing got stuck.
+
+**Why those scores.** Pacing and fairness are back to 8: Act 3 doesn't sag, and
+everything you can see is something you can press. Art stays at 8, because five
+different things were covered up, cut off or squashed on *somebody's* phone.
+Nothing here earns a 9 yet. It's all good and some of it is still fiddly.
+
+**The 5 weakest, all fixed**
+1. **The photo you take at the start had its name covered up.** "ME, by L." is how you work out Act 1, and on most phones the speech box was sitting on the words. The photo's smaller and higher now, Juno peeks over the top of it, and the speech box moves down on short phones.
+2. **The countdown was hidden on short phones.** The act cards had got wordy, so "in 5 days" disappeared under them. Every recap line is two short lines at most now, and the countdown shows on every size.
+3. **Your notes never said what the feed was *like*.** There's a new bit, "About the feed", which grows with the acts: friendly, then pushy, then upset, then lonely.
+4. **The tip box sat on the first comment.** You had to read a comment to solve the puzzle, and the tip was covering its name. The comments move down for a long tip now.
+5. **Things that didn't fit.** "more shadows. happy now?" ran off the edge of the screen, EVERYBODY OUT broke onto two lines and squashed the calendar, and in the last picture the word OUT! was printed over the phone.
