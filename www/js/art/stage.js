@@ -7,6 +7,7 @@ import { scenes } from './scenes/index.js';
 import { styles } from './styles.js';
 import { quirks } from './quirks.js';
 import { sketch } from './ink.js';
+import { rain } from './props.js';
 
 export const OVER = 1.1; // the front sheet is a little taller, so it can slide
 // Short phones lose a bit off the top and bottom. If this picture has something
@@ -15,6 +16,7 @@ const fit = (g, w, h, art = {}) => {
   const k = Math.max(w / W, h / H), dx = (w - W * k) / 2, spare = h - H * k; let dy = spare * (h / k < H ? 0.42 : 0);
   if (spare < -1 && art.low !== undefined) { dy = Math.min(dy, h - w * 0.43 - art.low * k); dy = Math.max(dy, w * 0.17 - art.top * k); dy = Math.max(spare, Math.min(0, dy)); }
   g.setTransform(k, 0, 0, k, dx, dy); return { k, dx, dy }; };
+const LATE = { rain: ['#34505c', 0.3], dusk: ['#b4552e', 0.24], night: ['#1b2540', 0.46] };
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 
 export class Stage {
@@ -29,12 +31,14 @@ export class Stage {
   // One sheet, for up to `ms`. Returns true when it's finished.
   bake(what, ms = Infinity) {
     const o = this.art, D = this.def, done = this.done, first = !done; let k = -1;
-    if (what === 'bg') k = bite(this.ink(this.bg), P => { P.fill('cream'); D.bg(P, o, this); this.quirk('bg', P, o); this.night(P, o); P.grain(); }, done, ms);
+    if (what === 'bg') k = bite(this.ink(this.bg), P => { P.fill('cream'); D.bg(P, o, this); this.quirk('bg', P, o); P.grain(); }, done, ms);
     if (what === 'fg') { if (first) { const g = this.fg.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.fg.width, this.fg.height); } const q = o.quirk && quirks[o.quirk]; if (D.fg || q && q.fg) k = bite(this.ink(this.fg, this.h), P => { if (D.fg) D.fg(P, o, this); this.quirk('fg', P, o); P.grain(); }, done, ms); }
     if (what === 'under') { if (first) this.under = canvas(this.w, this.h); k = bite(this.ink(this.under), P => { P.fill('ink'); if (this.style && this.style.under) this.style.under(P, o, this); else D.under(P, o, this); P.grain(); }, done, ms); }
+    if (k < 0) this.late(this[what]);
     this.done = k < 0 ? 0 : k; return k < 0;
   }
-  night() {}
+  // A post that comes round again isn't at the same time of day: see LATE.
+  late(c) { const l = LATE[this.art.late]; if (!l) return; const g = c.getContext('2d'); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = l[1]; g.globalCompositeOperation = 'source-atop'; g.fillStyle = l[0]; g.fillRect(0, 0, c.width, c.height); g.restore(); }
   quirk(where, P, o, t) { const q = o.quirk && quirks[o.quirk]; if (q && q[where]) q[where](P, t); }
   // Do one piece of the still drawing. Returns true while there's more to do.
   work(ms) { const j = this.jobs[0]; if (!j) return false; if (!this.bake(j, ms)) return true; this.jobs.shift(); if (j === 'fg') this.ready = true; return this.jobs.length > 0; }
@@ -47,7 +51,7 @@ export class Stage {
     const g = this.live.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, this.w, this.h);
     const P = this.ink(this.live), D = this.def; P.boil = v.still || v.calm ? 0 : Math.floor(t * 5) % 3; P.K = this.f.k; P.prod = v.prod;
     const reveal = v.r > 0 && (D.reveal || this.style && this.style.draw); this.fg.style.visibility = reveal ? 'hidden' : '';
-    if (reveal) (D.reveal ? D : this.style)[D.reveal ? 'reveal' : 'draw'](P, t, v.r, v, this.art, this); else { if (D.live) D.live(P, t, v, this.art, this); this.quirk('live', P, this.art, t); }
+    if (reveal) (D.reveal ? D : this.style)[D.reveal ? 'reveal' : 'draw'](P, t, v.r, v, this.art, this); else { if (D.live) D.live(P, t, v, this.art, this); this.quirk('live', P, this.art, t); if (this.art.late) { this.late(this.live); if (this.art.late === 'rain') rain(P, t, { n: 54, a: 0.6, w: 2.2, len: 30 }); } }
     P.prod = null; if (v.paint) v.paint(P, t, v, this);   // whatever an encounter puts on top
   }
   // Everything as it normally looks, in one go.

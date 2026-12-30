@@ -68,7 +68,7 @@
   ]
  },
  "title": "Next Week",
- "maxTries": 3,
+ "maxTries": 2,
  "retryGap": 2,
  "threads": {
   "shadow": {
@@ -166,8 +166,8 @@
     "It’s MY phone, from next week. Mine’s still in my pocket!",
     {
      "got": "bench",
-     "yes": "The shadow brought it back here for me.",
-     "no": "Somebody brought it back here for me."
+     "yes": "The shadow climbed out of a post, and left it for me.",
+     "no": "Somebody climbed out of a post, and left it for me!"
     },
     "Two whole days of scrolling! My hand’s gone a funny colour."
    ],
@@ -188,7 +188,6 @@
        "!hidden"
       ],
       [
-       "window",
        "!freeze"
       ],
       [
@@ -312,6 +311,7 @@
    "time": 3.6,
    "tip": "Something’s wrong here. Read the date. Then press and hold it.",
    "hint1": "The little red tag. Press it and keep holding.",
+   "late": "night",
    "alts": [
     {
      "caption": "It looked better in the oven.",
@@ -348,6 +348,7 @@
      "face": false
     }
    ],
+   "late": "rain",
    "alts": [
     {
      "caption": "Lost property. The teapot is not lost. It’s resting.",
@@ -392,6 +393,7 @@
      ]
     }
    },
+   "late": "night",
    "alts": [
     {
      "caption": "Who keeps moving my lamp? love Nana Bo",
@@ -405,7 +407,7 @@
   "bench": {
    "type": "rewind",
    "post": "bench",
-   "fact": "The shadow brought this phone back from next week, and left it out for me!",
+   "fact": "The shadow climbed out of a post and left me this phone. It’s from next week!",
    "loop": 6.5,
    "when": [
     0.56
@@ -423,6 +425,7 @@
     }
    ],
    "low": 714,
+   "late": "rain",
    "alts": [
     {
      "caption": "Same bench. {start}, ten to four. Not a soul.",
@@ -522,6 +525,7 @@
      ]
     }
    ],
+   "late": "night",
    "alts": [
     {
      "caption": "This phone’s still in my box. It’s been buzzing all day. Anyone?",
@@ -691,6 +695,7 @@
     }
    ],
    "low": 620,
+   "late": "night",
    "alts": [
     {
      "caption": "Seventeen missed calls. I counted. Twice."
@@ -726,6 +731,7 @@
     ],
     "tricks": []
    },
+   "late": "dusk",
    "alts": [
     {
      "caption": "me and… nobody!! who took this one??"
@@ -965,6 +971,7 @@
     ]
    ],
    "low": 722,
+   "late": "night",
    "alts": [
     {
      "caption": "Wiped it twice. It came back twice. Still just flour.",
@@ -1023,6 +1030,7 @@
      ]
     }
    ],
+   "late": "dusk",
    "alts": [
     {
      "caption": "pancakes again!! i’m not even hungry!! so fun!!",
@@ -1051,6 +1059,7 @@
    "tip": "What’s in machine 4? Wind it to the right moment. The feed will try to push past it!",
    "hint1": "Hold it at the bit where you can see the strings.",
    "low": 664,
+   "late": "night",
    "alts": [
     {
      "caption": "Rang the man about machine 4. The man won’t come.",
@@ -1086,7 +1095,7 @@
   "kitchens": {
    "type": "compare",
    "post": "kitchens",
-   "fact": "Sun AND rain? She was never there! The feed cut her out of MY photo.",
+   "fact": "Sun AND rain? The shadow’s helping again! This Juno’s just cut out of MY photo.",
    "name": "two kitchens",
    "key": 1,
    "thread": "juno",
@@ -1369,7 +1378,7 @@
   "chat": {
    "type": "message",
    "post": "chat",
-   "fact": "She never calls me Lemon! She’s the feed, pretending. So where’s the REAL Juno?",
+   "fact": "The real Juno calls me Lemon. This is the FEED, pretending! So where’s the REAL one?",
    "name": "“friend”",
    "key": 1,
    "thread": "juno",
@@ -1421,6 +1430,7 @@
      "chat": "you can see me right now!!"
     }
    ],
+   "late": "dusk",
    "alts": [
     {
      "caption": "hi hi hi!! it’s juno!! ask me anything!!"
@@ -1468,6 +1478,7 @@
      ]
     }
    },
+   "late": "night",
    "alts": [
     {
      "caption": "la la laaa!! toothbrush concert!!",
@@ -1515,6 +1526,7 @@
    "tip": "Somebody walked down this beach and never walked back. Wind it and see why.",
    "hint1": "Stop it when their hands go dark.",
    "low": 724,
+   "late": "dusk",
    "alts": [
     {
      "caption": "Footprints. They only go one way.",
@@ -1599,6 +1611,7 @@
     ]
    ],
    "low": 650,
+   "late": "night",
    "alts": [
     {
      "caption": "ignore this one!! there’s nothing in my drawer!!",
@@ -1682,7 +1695,7 @@
   "nobody": {
    "type": "comment",
    "post": "nobody",
-   "fact": "People DO get out! Nana Bo, Mr Pell and Dez all did. But HOW?",
+   "fact": "The feed had Nana Bo, Mr Pell and Dez too. And they all got OUT! But HOW?",
    "twist": "real",
    "time": 3.8,
    "top": 17,
@@ -1728,6 +1741,7 @@
      ]
     }
    ],
+   "late": "dusk",
    "alts": [
     {
      "caption": "EVERYBODY LOVES IT HERE!!! nobody’s EVER gone outside!!",

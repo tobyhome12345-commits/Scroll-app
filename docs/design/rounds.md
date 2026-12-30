@@ -22,6 +22,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 15 | Hard, likes Juno, misses a third · Medium, second game, likes the shadow, wins everything | 8 | 9 | 8 | 7 | 8 | 9 | 8 | 8 |
 | 16 | Medium, wins everything · Death Wish, third game, likes Juno, misses a third | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
 | 17 | Easy, likes the shadow, wins everything, small tall phone · Hard, second game, misses nearly everything | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
+| 18 | Medium, gets some wrong, likes Juno, reads the notebook · Death Wish, wins everything, frees everybody | 8 | 8 | 7 | 8 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -374,3 +375,27 @@ score goes up. It's round 18's job to say whether they add up to anything.
 3. **On small tall phones, "WHOSE IS IT?" was half behind the date**, and so was what Juno wrote on her photo. Both moved up.
 4. **Lonely words.** "that's the shadow of whoever TOOK / it!" Pop-ups and captions share their words out between the lines now.
 5. **The count to ten was tucked behind "i have puppies!"** The shadow stands lower.
+
+## Round 18
+
+Medium (first game, got a third of it wrong, opened the notebook three times)
+and Death Wish (first game, everything right, everybody saved). No errors.
+
+**Story tester 9** (never seen the game): all five questions right. Said: story
+clarity 7, variety 6, pacing 6, art 9, keep playing 8.
+
+**Why those scores.** Variety and pacing go DOWN. If you miss things, they came
+back looking nearly the same, and Act 2 sagged. A perfect player never sees that,
+which is why my own runs hadn't shown it.
+
+**The 5 weakest, all fixed**
+1. **Missed puzzles came back nearly unchanged.** Now they come back at a different time of day, or in the rain, with new words and a better hint (Easy and Medium) that fits what's wrong in *that* version. They come back once, not twice, and then wait for you on the clue page.
+2. **The neighbours "got out" and nobody knew they'd been in.** Mr Pell now loses two days to "that app" at the start of Act 2, the bus is empty because everybody's stuck on it in Act 3, and the clue says "The feed had Nana Bo, Mr Pell and Dez too. And they all got OUT!"
+3. **The clue page hid its own hint** behind the red button. The hints come first now.
+4. **How did the phone get here?** "The shadow climbed out of a post and left me this phone." And the last page says who's still in there: "That's the me who kept scrolling!"
+5. **"She never calls me Lemon!" read backwards.** "The real Juno calls me Lemon. This is the FEED, pretending!"
+
+**Also:** the notebook's Back button is always on screen (the robot couldn't find
+it), a lost picture keeps its caption, the note under the feed doesn't show its
+secret early, "SHE'S IN HERE" doesn't cover the phone, and there's one quiet post
+less in Act 2.

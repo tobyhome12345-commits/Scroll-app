@@ -22,7 +22,7 @@ enc('nana', 'hold', 'nana', 'There’s a shadow in the posts. It wants me to sto
     fight=dict(phases=[ph(3.2, 0.8), ph(6.5, 0.95, 'loading')], tricks=['loading'], says=dict(loading=['loading something better', 'nearly there', 'all done! let go'])))
 
 # ── ACT 1: WHOSE PHONE IS THIS? ─────────────────────────
-enc('bench', 'rewind', 'bench', 'The shadow brought this phone back from next week, and left it out for me!', loop=6.5, when=[0.56], bar=700, time=4,
+enc('bench', 'rewind', 'bench', 'The shadow climbed out of a post and left me this phone. It’s from next week!', loop=6.5, when=[0.56], bar=700, time=4,
     tip='This one’s on a loop. Drag sideways to wind it. Stop when something’s wrong, and keep still.', hint1='Wind it slowly. Watch the bench.', hint2='Somebody puts something down. Stop right there and keep still.',
     odd=[dict(when=0.2, wide=0.07, say='just a gull')])
 enc('found', 'comment', 'found', 'The feed writes fake comments. It doesn’t want me asking about the phone.', style='busted', word='THE FEED\nWROTE IT!', time=3.4, top=17,
@@ -71,7 +71,7 @@ enc('shake', 'shake', 'shake', 'The shadow is ME, next week. I kept scrolling, a
 
 # ── ACT 3: WHAT'S WRONG WITH JUNO? ──────────────────────
 K = lambda **a: dict(scene='juno-kitchen', same=1, **a)
-enc('kitchens', 'compare', 'kitchens', 'Sun AND rain? She was never there! The feed cut her out of MY photo.', name='two kitchens', key=1, thread='juno', time=4.4, clue='Act 3. Two kitchens at ten past four.',
+enc('kitchens', 'compare', 'kitchens', 'Sun AND rain? The shadow’s helping again! This Juno’s just cut out of MY photo.', name='two kitchens', key=1, thread='juno', time=4.4, clue='Act 3. Two kitchens at ten past four.',
     tip='Two posts from Juno, same day, same minute. Flick sideways to see both.', tip2='They can’t both be true. Hold what gives it away.', hint1='What’s it like outside?', hint2='It can’t rain AND be sunny. Hold the window.',
     sets=[dict(
         easy=[dict(a=K(weather='rain'), b=K(), capA='4:10. rainy day, red mug, no plans', capB='4:10. sunny day, red mug, no plans', spots=[[230, 230, 130], [70, 470, 190, 340]], why='rain AND sun? but Juno hasn’t moved a bit!')],
@@ -83,7 +83,7 @@ enc('kitchens', 'compare', 'kitchens', 'Sun AND rain? She was never there! The f
         medium=[dict(a=K(), b=K(odd='chimney'), capA='4:10. so cosy!!', capB='4:10. cosy!! so!!', spots=[[196, 240, 74]], why='a new chimney! but Juno hasn’t moved a bit', odd=[dict(at=[62, 246, 56], say='same time in both. so what’s different?', free=1)])],
         hard=[dict(a=K(), b=K(odd='plaster'), capA='4:10. so cosy!!', capB='4:10. so cosy!!', spots=[[206, 420, 66]], why='her plaster swapped sides')],
         death=[dict(a=K(), b=K(odd='gerald'), capA='4:10. so cosy!!', capB='4:10. so cosy!!', spots=[[300, 316, 62]], why='Gerald’s lost his face')])])
-enc('chat', 'message', 'chat', 'She never calls me Lemon! She’s the feed, pretending. So where’s the REAL Juno?', name='“friend”', key=1, thread='juno', time=4.2, clue='Act 3. Ask her something only Juno knows.',
+enc('chat', 'message', 'chat', 'The real Juno calls me Lemon. This is the FEED, pretending! So where’s the REAL one?', name='“friend”', key=1, thread='juno', time=4.2, clue='Act 3. Ask her something only Juno knows.',
     tip='Is that really Juno? Ask things only she would know. Don’t tell her the answers!', hint1='Your Notes say what you know about Juno.',
     hello=['hi friend!! it’s me, juno!! why did you stop scrolling??', 'heyyy it’s juno!! don’t go anywhere!!'], bust='…', bye='ok bye!! keep scrolling!!',
     asks=[dict(ask='What do you call me?', leak='You call me Lemon, right?', dull='How are you?', lie='haha i call you FRIEND of course!!', why='the real Juno calls me Lemon!', thanks='yes!! LEMON!! that’s what i call you!!', chat='so good!! i’m always so good!!'),
@@ -108,7 +108,7 @@ enc('gulls', 'gulls', 'gulls', 'When I didn’t answer, Juno opened the feed to 
     tip='One of these is the REAL Juno! What’s she scared of? Drag the gull over them.', tip2='She flinched! Hold the gull right there.', tip3='Juno always says bye twice. Hold the real one.')
 
 # ── ACT 4: HOW DO I GET OUT? ────────────────────────────
-enc('nobody', 'comment', 'nobody', 'People DO get out! Nana Bo, Mr Pell and Dez all did. But HOW?', twist='real', time=3.8, top=17,
+enc('nobody', 'comment', 'nobody', 'The feed had Nana Bo, Mr Pell and Dez too. And they all got OUT! But HOW?', twist='real', time=3.8, top=17,
     tip='The feed wrote all of these… except ONE! Drag the real one out through the hole.', hint1='Who’s talking about being outside? Drag that one to the hole.',
     sets=[dict(
         one=dict(easy=['nana.bo', 'I got out, dear. I’m in the garden. love Nana Bo'], medium=['nana.bo', 'It isn’t true, dears. I’m in my garden. love Nana Bo'], hard=['nana.bo', 'I put mine down, dear. Lovely out. love Nana Bo'], death=['nana.bo', 'Not everybody, dear. love Nana Bo']),
@@ -176,6 +176,8 @@ ALT = dict(
     shake=[('STILL NOTHING!! DARK AND BORING!!', 0), ('WHO TURNED THE LIGHTS OFF?? NOT ME!!', 0)],
     gulls=[('it’s me!! no, me!! over here!!', 0), ('which one’s juno?? ALL of them!! ha ha!!', 0)],
     **{'b-comment': [('Another boat.', F), ('Boat number three.', 0), ('Boats all day.', F)], 'b-behind': [('Is there a hole in this one, dear? love Nana Bo', F), ('It’s stuck a sign on my jigsaw! love Nana Bo', 0)], 'b-freeze': [('i can’t feel you. are you there??', F), ('knock knock?? anybody??', 0)]})
+# …and it's not the same time of day, either.
+for k, v in dict(board='rain', bench='rain', photo='dusk', calls='night', found='night', nana='night', flour='night', machine='night', pancakes='dusk', singer='night', prints='dusk', drawer='night', nobody='dusk', chat='dusk', date='night').items(): E[k]['late'] = v
 for k, v in ALT.items(): E[k]['alts'] = [dict(caption=c, **(dict(flip=1) if f else {})) for c, f in v]
 
 ACTS = [
@@ -183,8 +185,8 @@ ACTS = [
          slots=['mo-hi', 'nap', '!date', 'juno-gull', '!board', 'fan', '!nana'], told=['date', 'board', 'nana']),
     dict(title='WHOSE PHONE IS THIS?', question='Whose phone is this?', today=0, wrong=0.04, mood='friendly', kicker='ACT 1', recap=['This app shows posts from next {day}.', 'There’s a shadow in them. It wants me to stop scrolling.', 'And somebody lost this phone.'], art=dict(scene='act-quilt', n=1),
          slots=['tug', '!found', dict(shadow='line', juno='gerald'), dict(mix=[['!calls', 'queue'], ['!photo', 'toaster']]), '!bench', 'q-nana2', '!mirror'], told=['bench', 'mirror']),
-    dict(title='WHAT IS THE SHADOW?', question='What is the shadow?', today=2, wrong=0.14, mood='needy', kicker='ACT 2', recap=['It’s MY phone, from next week. Mine’s still in my pocket!', dict(got='bench', yes='The shadow brought it back here for me.', no='Somebody brought it back here for me.'), 'Two whole days of scrolling! My hand’s gone a funny colour.'], art=dict(scene='act-quilt', n=2),
-         slots=['burnt', '!street', dict(mix=[['chess', '!moons'], ['!hidden'], ['window', '!freeze'], ['knot', dict(shadow='!flour', juno='!pancakes')], ['nightbus', '!machine']]), 'council', '!shake'], told=['street', 'moons', 'shake']),
+    dict(title='WHAT IS THE SHADOW?', question='What is the shadow?', today=2, wrong=0.14, mood='needy', kicker='ACT 2', recap=['It’s MY phone, from next week. Mine’s still in my pocket!', dict(got='bench', yes='The shadow climbed out of a post, and left it for me.', no='Somebody climbed out of a post, and left it for me!'), 'Two whole days of scrolling! My hand’s gone a funny colour.'], art=dict(scene='act-quilt', n=2),
+         slots=['burnt', '!street', dict(mix=[['chess', '!moons'], ['!hidden'], ['!freeze'], ['knot', dict(shadow='!flour', juno='!pancakes')], ['nightbus', '!machine']]), 'council', '!shake'], told=['street', 'moons', 'shake']),
     dict(title='WHAT’S WRONG WITH JUNO?', question='What’s wrong with Juno?', today=4, wrong=0.3, mood='needy', kicker='ACT 3', recap=['The shadow is me, next week, stuck inside the feed.', 'It left me the phone as a warning. But the feed was on it!', 'And Juno says she LOVES gulls now. She HATES gulls!'], art=dict(scene='act-quilt', n=3),
          slots=['umbrella', '!kitchens', dict(mix=[['park', '!chat'], [dict(shadow='!prints', juno='!drawer', again='!singer', later=1)]]), 'letter', '!door', '!upstreet', 'empty', '!gulls'], told=['kitchens', 'gulls']),
     dict(title='HOW DO I GET OUT?', question='How do I get out?', today=6, wrong=0.46, mood='desperate', kicker='ACT 4', recap=['The real Juno’s trapped. The one who posts is a FAKE.', 'My hands are going dark. That’s how it starts!', '{day} is TOMORROW. That’s when it pulls me in.'], art=dict(scene='act-quilt', n=4),
@@ -201,7 +203,7 @@ MO = dict(
 PROD = dict(soup=['prrt?', 'mrow.', 'one more.', 'MROW.'], mo=['hee!', 'again!', 'tickles!', 'hee hee!'], pell=['Oi!', 'Floury!', 'Ho ho!'], nana=['Ooh!', 'Cheeky!', 'Hello, love!'], dez=['Boop!', 'Ha!', 'Gerroff!'], marguerite=['Hmph.', 'Tickets.', 'Sit down.'],
     pigeon=['coo?', 'COO.', 'crumbs?'], gull=['MINE.', 'CHIP?', 'SQUAWK!'], gerald=['rustle.', '…', 'rustle?'], shadow=['shh!', 'shhh.', 'SHH!'], juno=['tok.', 'tok tok.', 'tok?'])
 LOST = {'any': 'it got away. it’ll be back', 'lost it': 'you lost it. it’ll be back', 'ran past': 'you went past it! it’ll be back', 'caught': 'the feed caught you! try again soon', 'bored': 'the feed got bored. it’ll be back'}
-L = dict(id='next-week', kind='story', lost=LOST, prod=PROD, title='Next Week', maxTries=3, retryGap=2, threads=dict(shadow=dict(name='THE SHADOW', why='shadows'), juno=dict(name='JUNO', why='juno')),
+L = dict(id='next-week', kind='story', lost=LOST, prod=PROD, title='Next Week', maxTries=2, retryGap=2, threads=dict(shadow=dict(name='THE SHADOW', why='shadows'), juno=dict(name='JUNO', why='juno')),
     acts=ACTS, encounters=E, bridges=['b-comment', 'b-behind', 'b-freeze'], extras=['x-loaf', 'x-lantern', 'x-gerald', 'x-boat', 'x-queue', 'x-nap', 'x-tug', 'x-park', 'x-knot', 'x-umbrella'], junk=['mo-junk-1', 'mo-junk-2', 'mo-junk-3'], bait='mo-bait', mo=MO,
     first='A SECRET CLUE! There are 8. Find them all!',
     about=dict(me=['Only Juno calls me Lemon.', 'One of my hoodie strings is longer.', 'Juno put a lemon sticker on my phone.'], juno=['She’s scared of gulls.', 'She always says bye twice.', 'Our handshake: high, low, too slow!'],

@@ -11,7 +11,7 @@ import { hit } from '../core/hunt.js';
 import { phone } from '../art/quirks.js';
 
 export class Compare extends Play {
-  constructor(...a) { super(...a); const E = this.enc, all = E.sets[(this.e.v || 0) % E.sets.length], m = ['easy', 'medium', 'hard', 'death'][this.level]; this.pairs = (Array.isArray(all) ? all : all[m] || all.medium).slice(0, E.twist ? [2, 2, 2, 3][this.level] : 1); if (E.twist && this.F.run) this.pairs.push(this.pairs.shift()); this.n = 0; this.x = 0; this.side = 0; this.v = 0; this.flicks = 0; this.clock = 0; }
+  constructor(...a) { super(...a); const E = this.enc, all = E.sets[(this.e.v || 0) % E.sets.length], m = ['easy', 'medium', 'hard', 'death'][this.level]; this.pairs = (Array.isArray(all) ? all : all[m] || all.medium).slice(0, E.twist ? [2, 2, 2, 3][this.level] : 1); if (E.twist && this.F.run + this.tries & 1) this.pairs.push(this.pairs.shift()); this.n = 0; this.x = 0; this.side = 0; this.v = 0; this.flicks = 0; this.clock = 0; }
   get pair() { return this.pairs[this.n]; }
   get art() { return this.dress(this.pairs[0].a); }
   dress(a) { return Object.assign({ style: this.enc.style }, a); }

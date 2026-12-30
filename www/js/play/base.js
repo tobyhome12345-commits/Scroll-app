@@ -41,6 +41,8 @@ export class Play {
   // Say what to do the first time, on every difficulty. After that only easy gets nudged.
   tip() {
     const e = this.enc, P = cfg.play; if (this.done) return ''; if (e.hint2 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintTwo) return e.hint2; if (e.hint1 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintOne) return e.hint1;
+    // Second go at it: somebody who needs a hand gets the better hint straight away.
+    if (this.tries && !this.got && e.hint1 && this.level < 2) return e.hint1;
     return !this.got && (this.isNew || this.easy || this.stuck < 6) ? e.tip || '' : '';
   }
   add(node, to = this.c.slot) { to.append(node); this.kids.push(node); return node; }

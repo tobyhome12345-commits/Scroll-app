@@ -551,7 +551,7 @@
  },
  "burnt": {
   "user": "pell.bakes",
-  "caption": "Only looked at my phone for a second. Where did two days go?",
+  "caption": "Only opened that “more” app for a second. Where did two days go?",
   "tags": [
    "food"
   ],
@@ -571,7 +571,7 @@
    ],
    [
     "pell.bakes",
-    "I'm going to try something. Bear with me."
+    "I can’t seem to put it down. Bear with me."
    ]
   ],
   "again": [
@@ -744,7 +744,7 @@
  },
  "empty": {
   "user": "last.bus.47",
-  "caption": "Empty tonight. Somebody rang the bell, though.",
+  "caption": "Empty again. They’re all at home, stuck on that app. Somebody rang the bell, though.",
   "tags": [
    "town",
    "shadow"

@@ -64,11 +64,11 @@ export class Story {
   post(e) {
     const p = this.posts[e.id]; if (!p) return p; const enc = e.enc && this.level.encounters[e.enc], m = e.mode || 'easy';
     if (this.gone(e)) return this.empty(e);
-    const key = (e.mode || '') + e.id + '*' + (e.enc || '') + (e.v || 0) + (e.pick || 0); if (this.worn[key]) return this.worn[key];
+    const key = (e.mode || '') + e.id + '*' + (e.enc || '') + (e.v || 0) + (e.pick || 0) + (e.back ? 'b' : ''); if (this.worn[key]) return this.worn[key];
     if (e.kind === 'secret') {
       const L = (this.level.hunts || {})[enc.id], set = L && (L[m] || L.medium || L.easy), v = set ? set[(e.v || 0) % set.length] : null, look = enc.looks && enc.looks[(e.v || 0) % enc.looks.length];
       const n = (e.v || 0) % ((enc.alts || []).length + 1), alt = n ? enc.alts[n - 1] : null, wear = alt && { caption: alt.caption, art: alt.flip ? { flip: p.art.flip ? 0 : 1 } : {} };
-      const q = dress(p, enc.look, look, wear, L && L.all, v); if (enc.low && q.art.low === undefined) { q.art.low = enc.low; q.art.top = enc.low - 300; }
+      const q = dress(p, enc.look, look, wear, L && L.all, v); if (enc.low && q.art.low === undefined) { q.art.low = enc.low; q.art.top = enc.low - 300; } if (e.back && enc.late) q.art.late = enc.late; if (e.back && alt && !(v && v.caption)) q.caption = alt.caption;
       return this.worn[key] = Object.assign(q, { truth: { user: 'my notes', caption: enc.fact } });
     }
     if (e.pick) return this.worn[key] = dress(p, p.again[(e.pick - 1) % p.again.length]);
@@ -79,7 +79,9 @@ export class Story {
   // Once a fight's been lost, what was wrong has left that picture.
   // It comes back later, hiding somewhere else.
   gone(e) { return e.kind === 'secret' && e.type === 'hold' && !!e.lost && !e.live && !!this.enc(e).fight; }
-  empty(e) { const back = !this.state[e.enc].result, key = 'gone' + back + e.id, enc = this.enc(e), L = (this.level.hunts || {})[enc.id]; return this.worn[key] = this.worn[key] || dress(this.posts[e.id], enc.look, L && L.all, { free: back ? 'it’s gone. it’ll be back' : 'it’s not here any more' }); }
+  empty(e) { const back = !this.state[e.enc].result, key = ['gone', back, e.id, e.mode, e.v, e.back].join(), enc = this.enc(e), L = (this.level.hunts || {})[enc.id]; if (this.worn[key]) return this.worn[key];
+    // The same post you were just looking at, only without the odd thing.
+    const { caption, art: { flip, late } } = this.post({ ...e, lost: false }); return this.worn[key] = dress(this.posts[e.id], enc.look, L && L.all, { caption, art: { flip, late }, free: back ? 'it’s gone. it’ll be back' : 'it’s not here any more' }); }
   // Back for another look? Then it wakes up again (unless you lost the fight: see gone).
   wake(e, here) {
     if (e.kind !== 'secret' || e.live || e.revealed || this.gone(e) && !e.walked) return false; const st = this.state[e.enc];

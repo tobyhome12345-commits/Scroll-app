@@ -312,7 +312,8 @@
        40
       ]
      ],
-     "why": "there’s a moon up there already."
+     "why": "there’s a moon up there already.",
+     "hint": "Count the moons. Look low down, too."
     },
     {
      "art": {
@@ -331,7 +332,8 @@
       ]
      ],
      "why": "one cat. two tails.",
-     "caption": "Still can’t sleep. The cat can’t either."
+     "caption": "Still can’t sleep. The cat can’t either.",
+     "hint": "Have a good look at the cat."
     }
    ],
    "hard": [
@@ -440,7 +442,8 @@
        230
       ]
      ],
-     "why": "TWO moons?!"
+     "why": "TWO moons?!",
+     "hint": "Count the moons."
     }
    ]
   },
@@ -473,7 +476,8 @@
        60
       ]
      ],
-     "why": "who’s got a wooden stand up their back?"
+     "why": "who’s got a wooden stand up their back?",
+     "hint": "What’s that up her back, in the mirror?"
     },
     {
      "art": {
@@ -493,7 +497,8 @@
       ]
      ],
      "why": "her arm’s up. the mirror’s isn’t.",
-     "caption": "singer of the year!! again!!"
+     "caption": "singer of the year!! again!!",
+     "hint": "Which way’s her arm going, in the mirror?"
     }
    ],
    "hard": [
@@ -591,7 +596,8 @@
        92
       ]
      ],
-     "why": "who’s got a wooden stand up their back?"
+     "why": "who’s got a wooden stand up their back?",
+     "hint": "What’s that up her back, in the mirror?"
     }
    ]
   }
