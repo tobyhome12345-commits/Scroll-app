@@ -2496,7 +2496,7 @@
     "I let go. The shadow counted to ten… and the feed let go of EVERYBODY! Two hands came out of the phone.",
     "It was the shadow’s. It stepped out, stretched, and was just… me again.",
     "I’m out, and the shadow’s out. I’ll never be stuck in there next week.",
-    "But Juno’s hand slipped away. I’d missed too many of her clues to find it in time. She’s still in there."
+    "But Juno’s hand slipped away! I’d missed {gap} of her clues, so I couldn’t find it in time. She’s still in there."
    ],
    "who": {
     "you": 1,
@@ -2524,7 +2524,7 @@
     "I let go. The shadow counted to ten… and the feed let go of EVERYBODY! Two hands came out of the phone.",
     "It was Juno’s! “Took you long enough, Lemon,” she said. Then she hugged me. Twice.",
     "I’m out, and the real Juno’s out. No more fake ones.",
-    "But the shadow’s hand slipped away. I’d missed too many of its clues to find it in time."
+    "But the shadow’s hand slipped away! I’d missed {gap} of its clues, so I couldn’t find it in time."
    ],
    "who": {
     "you": 1,

@@ -23,9 +23,10 @@ const art = p => { const { v, ...a } = typeof p === 'string' ? { scene: p } : p;
 
 // One of the endings: a picture, a few lines, tap to go on, then who got out.
 export class Ending {
-  constructor(def, done, mode, born) {
+  constructor(def, done, mode, born, gap = 2) {
     const R = this.root = $('#cut'); R.innerHTML = ''; R.className = 'native on'; this.def = def; this.done = done; this.t = 0; this.n = -1; this.pics = def.pics || []; this.pic = this.pics[0] || def.scene; this.scene = new Scene(R, art(this.pic)); this.scene.v = { k: 0 }; this.s0 = 0; this.h = el('h1', { textContent: def.title }); this.p = el('p'); R.append(this.h, this.p); this.mode = mode; this.at = 1.6;
-    this.lines = def.lines.map(l => words(l, born, 7)); this.steps = this.lines.length + (def.who ? 1 : 0); R.onclick = () => { if (this.n < 0 || this.t > this.at - 1.2) this.next(); };
+    this.lines = def.lines.map(l => words(l, born, 7).replace('{gap}', ['none', 'ONE', 'two', 'three', 'ALL'][gap]));   // (how many clues you missed)
+    this.steps = this.lines.length + (def.who ? 1 : 0); R.onclick = () => { if (this.n < 0 || this.t > this.at - 1.2) this.next(); };
   }
   next() {
     this.n++; const L = this.lines, last = this.n >= this.steps - 1; if (this.n >= this.steps) { if (!this.gone) { this.gone = true; sound.tap(); this.done(); } return; } sound.page(this.n); haptics.tick(0.3); this.p.classList.remove('on'); this.at = this.t + 2.2; if (this.n === (this.def.big || 1)) this.h.classList.add('on');

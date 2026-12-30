@@ -24,6 +24,8 @@ export class Play {
   get W() { return this.G.W; }
   get H() { return this.G.H; }
   get here() { return this.G.scroller.index === this.c.index && !this.G.scroller.moving; }
+  // A second go is shorter than the first: you've done some of it already.
+  less(n, least = 1) { return Math.max(least, n - this.tries); }
   begin() {}
   again() {}
   frame() {}

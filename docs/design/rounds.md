@@ -27,6 +27,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 20 | Medium, gets some wrong, likes the shadow · Hard, third game, small phone, misses nearly everything | 8 | 8 | 7 | 8 | 8 | 9 | 9 | 8 |
 | 21 | Easy, gets some wrong, likes Juno · Death Wish, second game, gets some wrong | 9 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
 | 22 | Medium, gets some wrong, likes Juno · Hard, third game, likes the shadow | 8 | 8 | 7 | 9 | 8 | 9 | 9 | 8 |
+| 23 | Easy, second game, misses nearly everything · Hard, gets some wrong, likes the shadow | 9 | 9 | 7 | 9 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -491,3 +492,20 @@ thumb (measured, not guessed).
 it streams out sideways and the shadow jogs on the spot; Nana Bo had three hands; a
 ghost moon turned up next to the two-tailed cat; Juno's gull looked like a chicken;
 yellow words on yellow fur; the recap told you things you might have missed.
+
+## Round 23
+
+Easy, played terribly on purpose (89 posts, 42 goes at things) and Hard with some
+mistakes (73 posts, 31). No errors, no two kinds alike in a row, both got home.
+
+**Why those scores.** Story 9: the shadow, Mr Pell and the recaps all agree with
+each other now. Variety 9: a lost puzzle comes back different, and shorter. Pacing
+is still 7: somebody who misses a lot had to do every long puzzle twice at full
+length.
+
+**The 5 weakest, all fixed**
+1. **Second goes were as long as first goes.** Whatever you'd already got, you keep: one fewer lie to catch, one fewer word to fix, one fewer phone to put down. About a third quicker.
+2. **Sequels turned up before the post they were joking about.** ("Same bench. Even LESS happened.") They wait their turn now, which also means fewer repeated pictures.
+3. **An ending said "I'd missed too many of its clues"... after finding 7 out of 8.** It says how many you really missed. A new test checks it.
+4. **On tiny phones, five comments covered the caption.** They all fit, with room for the picture.
+5. **The LOST & FOUND sign was always behind the tip.** It's on the lid of the box now.

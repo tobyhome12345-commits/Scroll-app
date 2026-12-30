@@ -168,9 +168,9 @@ export class Story {
   // Breathers. First a few new ones, then the feed repeats itself (and says so).
   filler() {
     const at = this.at, X = this.level.extras, look = id => { const p = this.posts[id]; return p && p.art && p.art.scene; }; at.wait.forEach(w => w.n--);
-    // Never a picture you've only just seen; then whichever you've seen least; then it's got something new to say.
-    const near = this.entries.slice(-9).map(e => look(e.id)), seen = id => this.entries.filter(e => e.id === id).length, turn = i => (i - at.extra % X.length + X.length) % X.length;
-    const id = X.map((x, i) => [x, near.includes(look(x)) ? 1 : 0, seen(x), turn(i)]).sort((p, q) => p[1] - q[1] || p[2] - q[2] || p[3] - q[3])[0][0]; at.extra++; return { id, kind: 'normal', act: at.act };
+    // Never a picture you've only just seen, or a sequel to a post you've not met; then whichever you've seen least; then it's got something new to say.
+    const near = this.entries.slice(-9).map(e => look(e.id)), seen = id => this.entries.filter(e => e.id === id).length, turn = i => (i - at.extra % X.length + X.length) % X.length, early = x => x !== 'knot' && !this.entries.some(e => look(e.id) === look(x)) ? 1 : 0;
+    const id = X.map((x, i) => [x, near.includes(look(x)) ? 1 : 0, seen(x), turn(i), early(x)]).sort((p, q) => p[1] - q[1] || p[4] - q[4] || p[2] - q[2] || p[3] - q[3])[0][0]; at.extra++; return { id, kind: 'normal', act: at.act };
   }
 
   // ── fights ───────────────────────────────────────────
@@ -221,6 +221,8 @@ export class Story {
   // ── the end ──────────────────────────────────────────
   counts() { const n = t => this.keys.filter(b => b.thread === t && this.found[b.id]).length; return { shadow: n('shadow'), juno: n('juno') }; }
   // Clues from earlier games count towards saving everybody. Once you've done that, only this game's do (or you'd never see the other two again).
+  // How many of the other one's clues you missed. (That's why you couldn't find their hand.)
+  gap(kind) { return this.missed.filter(b => b.thread !== kind).length; }
   ending(p) { const c = this.counts(), all = p && !p.endings.true && this.keys.every(b => this.found[b.id] || p.found[b.id]); if (!this.missed.length || all) return 'true'; return c.shadow === c.juno ? this.lean() : c.shadow > c.juno ? 'shadow' : 'juno'; }
 
   serialize(index) {

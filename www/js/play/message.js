@@ -14,7 +14,7 @@ class Talk extends Play {
 }
 
 export class Message extends Talk {
-  constructor(...a) { super(...a); const E = this.enc, n = this.need = [2, 3, 3, 3][this.level]; this.asks = (this.F.run || this.e.v ? shuffle(this.rng, E.asks) : E.asks.slice()).slice(0, 4); this.got1 = 0; this.queue = []; this.wait = 0.5; this.nice = 0; this.need = Math.min(n, this.asks.length); }
+  constructor(...a) { super(...a); const E = this.enc, n = this.need = this.less([2, 3, 3, 3][this.level]); this.asks = (this.F.run || this.e.v ? shuffle(this.rng, E.asks) : E.asks.slice()).slice(0, 4); this.got1 = 0; this.queue = []; this.wait = 0.5; this.nice = 0; this.need = Math.min(n, this.asks.length); }
   begin() { super.begin(); const B = this.box = this.add(el('div', 'chat')); this.log = el('div', 'log'); this.opts = el('div', 'opts'); B.append(this.log, this.opts); this.say('them', this.enc.hello[(this.e.v || 0) % this.enc.hello.length]); this.queue.push(() => this.offer()); }
   get busy() { return this.flash > 0; }
   say(who, text, cls = '') { this.queue.push(() => { const d = el('div', 'msg ' + who + ' ' + cls, text); this.log.append(d); while (this.log.children.length > 4) this.log.firstChild.remove(); who === 'them' ? sound.voice('fake', text, { sly: this.level > 1 && cls !== 'lie' }) : sound.bip(true); this.wait = 0.55 + Math.min(1.1, text.length * 0.022); }); }
@@ -39,7 +39,7 @@ export class Message extends Talk {
 // It's really her this time, down a tin can and a bit of string. But the feed's
 // sat on the string, and it keeps swapping one of her words.
 export class Cans extends Talk {
-  constructor(...a) { super(...a); const E = this.enc, n = [2, 3, 3, 4][this.level], m = this.m = ['easy', 'medium', 'hard', 'death'][this.level], L = E.lines; this.lines = [...shuffle(this.rng, L.slice(0, -1)).slice(0, n - 1), L[L.length - 1]].map(l => ({ ...l, bad: l.bad[m] || l.bad.medium })); this.n = 0; this.go('wait'); }
+  constructor(...a) { super(...a); const E = this.enc, n = this.less([2, 3, 3, 4][this.level]), m = this.m = ['easy', 'medium', 'hard', 'death'][this.level], L = E.lines; this.lines = [...shuffle(this.rng, L.slice(0, -1)).slice(0, n - 1), L[L.length - 1]].map(l => ({ ...l, bad: l.bad[m] || l.bad.medium })); this.n = 0; this.go('wait'); }
   begin() { super.begin(); this.box = this.add(el('div', 'chat cans')); this.line = el('div', 'msg them'); this.box.append(this.line); this.listen(); }
   // Something's coming down the string…
   listen() { this.line.textContent = ''; this.line.classList.remove('good'); this.line.classList.add('on', 'soon'); this.line.append(el('i'), el('i'), el('i')); }
