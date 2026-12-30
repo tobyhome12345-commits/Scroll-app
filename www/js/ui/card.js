@@ -12,7 +12,9 @@ export const dateOf = (n, born = Date.now()) => new Date(born + n * DAY);
 export const stamp = (n, born) => { const d = dateOf(n, born), k = LAST - n; return [d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '').toUpperCase(), k > 1 ? `in ${k} days` : k === 1 ? 'tomorrow' : 'today']; };
 const long = (n, born) => dateOf(n, born).toLocaleDateString('en-GB', { weekday: 'long' });
 // {day} = the weekday on every post, {today} = the day it is now
-export const words = (s, born, n = 0) => s && s.replace(/\{day\}/g, long(LAST, born)).replace(/\{DAY\}/g, long(LAST, born).toUpperCase()).replace(/\{today\}/g, long(n, born)).replace(/\{TODAY\}/g, long(n, born).toUpperCase());
+// {left} = the day Juno went looking for you, {start} = the date you found the phone, like the calendar shows it
+const LEFT = 3, short = born => dateOf(0, born).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
+export const words = (s, born, n = 0) => s && s.replace(/\{left\}/g, long(LEFT, born)).replace(/\{start\}/g, short(born)).replace(/\{day\}/g, long(LAST, born)).replace(/\{DAY\}/g, long(LAST, born).toUpperCase()).replace(/\{today\}/g, long(n, born)).replace(/\{TODAY\}/g, long(n, born).toUpperCase());
 
 export class Card {
   constructor(root) {

@@ -4,7 +4,7 @@ import { pigeon, shadow, walker, hand, marguerite, soup, dez, nana, seagull } fr
 import { cloud, roofs, rain, sign, phone, steam } from '../props.js';
 import { hid, blip, faded, there } from '../odd.js';
 // A bare foot. left = big toe on the right.
-function foot(P, x, y, s, a, left, o = {}) { const C = P.C, c = o.color || C.t('brown', 0.32), ln = o.line || C.t('brown', 0); P.at(x, y, [left ? s : -s, s], a, () => { P.g.save(); P.g.globalAlpha *= o.a === undefined ? 1 : o.a; P.shape('-6,20 -9,6 -11,-6 -7,-15 3,-16 10,-9 8,2 5,12 5,22 0,26', c, { ink: 2, line: ln }); for (const [q, r, w] of [[-10, -19, 2.7], [-5, -23, 3], [1, -25, 3.3], [9, -24, 5]]) P.oval(q, r, w, w * 1.15, c, { ink: 1.6, line: ln }); P.g.restore(); }); }
+function foot(P, x, y, s, a, left, o = {}) { const C = P.C, c = o.color || C.t('brown', 0.32), ln = o.line || C.t('brown', 0); P.at(x, y, [left ? s : -s, s], a, () => { P.g.save(); P.g.globalAlpha *= o.a === undefined ? 1 : o.a; P.shape('-8,4 -11,-8 -8,-21 1,-27 10,-19 10,-6 6,5', c, { ink: 2, line: ln }); P.shape('-6,11 6,11 7,21 0,26 -6,21', c, { ink: 2, line: ln }); for (const y of [-18, -11, -4]) P.stroke([-6, y, 6, y + 1], 1.8, ln); P.g.restore(); }); }
 const S = Math.sin;
 
 function sea(P, y0, y1, c, o = {}) { const C = P.C; P.flat(`-10,${y0}! 410,${y0 - 1}! 410,${y1}! -10,${y1}!`, c); P.brush(`-10,${y0}! 410,${y0}! 410,${y1}! -10,${y1}!`, o.light || C.t(c, 0.22), { n: 30, len: 70, w: 4, alpha: 0.6, seed: 5, box: [0, y0 + 4, 400, y1 - y0], bend: 3 }); }

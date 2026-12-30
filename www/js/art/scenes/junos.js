@@ -22,7 +22,7 @@ function card(P, i, t, v, C) {
   P.at(x + sh, y, 1 + over * 0.04, (rnd(i + 3) - 0.5) * 0.05, () => {
     P.dark(poly(-50, -64, 64, -66, 66, 78, -48, 80), 0.32); P.shape(poly(-56, -70, 56, -71, 57, 70, -56, 71), 'white', { ink: 3.6, shade: 4 }); const d = poly(-47, -61, 47, -62, 48, 60, -47, 61); P.shape(d, fell ? C.t('ink', 0.18) : bg, { ink: 2.8 });
     P.clip(d, () => {
-      if (v.gone === i) { P.fill(C.t('ink', 0.16)); P.stroke([-18, -30, 14, -8, -16, 18], 3, C.t('ink', 0.4), { flat: true }); P.at(2, 26, 1, -0.12, () => { P.shape(poly(-40, -18, 40, -20, 41, 19, -39, 20), 'cream', { ink: 2.6 }); P.letters('BACK SOON!', 1, 7, 17, 'red', { weight: 900 }); }); return; }
+      if (v.gone === i) { P.fill(C.t('ink', 0.16)); P.stroke([-18, -30, 14, -8, -16, 18], 3, C.t('ink', 0.4), { flat: true }); P.at(2, 26, 1, -0.12, () => { P.shape(poly(-40, -18, 40, -20, 41, 19, -39, 20), 'cream', { ink: 2.6 }); P.letters('BROKEN', 1, 8, 22, 'red', { weight: 900 }); }); return; }
       if (fell) { cutout(P, 4, 66, 0.62, { stick: false, turn: -1, a: 1.2, back: 'FAKE' }); return; }
       const lean = real ? clamp01((sc - 0.25) * 1.6) : 0, gx = v.gull ? clamp01(Math.abs(v.gull[0] - x) / 90) * Math.sign(v.gull[0] - x) : 0;
       if (real && sc < 0.12) cutout(P, 0, 62, 0.74, { stick: false });

@@ -145,13 +145,13 @@ export default {
       const note = (x, y, w, h, a, bg) => P.at(x, y, 1, a, () => { P.dark(poly(-w / 2 + 5, -h / 2 + 6, w / 2 + 6, -h / 2 + 6, w / 2 + 6, h / 2 + 7, -w / 2 + 5, h / 2 + 7), 0.3); P.shape(poly(-w / 2, -h / 2, w / 2, -h / 2 - 1, w / 2 - 1, h / 2, -w / 2 + 1, h / 2 + 1), bg, { ink: 3, shade: [0, 4], dark: 0.18 }); P.oval(0, -h / 2 + 8, 5.4, 5.4, 'red', { ink: 2 }); });
       note(122, 296, 112, 106, -0.05, 'white'); P.at(122, 300, 0.8, -0.05, () => { P.shape('-34,28 -30,-6 -6,-14 24,-6 32,28 0,36', 'red', { ink: 3, shade: 5 }); P.limb('30,-2 50,-14 54,-26', [9, 7], 'red', { ink: 2.6 }); P.stroke('-34,4 -52,2 -50,22 -32,20', 5); P.oval(0, -16, 16, 5, 'red', { ink: 2.6 }); P.dot(0, -24, 4.6, 'gold'); }); P.letters('TEAPOT', 122, 344, 17, 'ink', { tilt: -0.05 });
       note(282, 290, 106, 92, 0.06, 'pink'); P.letters('ONE\nWELLY', 282, 286, 27, 'ink', { tilt: 0.06, weight: 900 }); P.letters('(left)', 282, 326, 16, 'ink', { tilt: 0.06 });
-      note(200, 470, 246, 190, 0.01, 'cream'); P.letters('LOST: 1 PHONE', 200, 412, 36, 'red', { weight: 900 }); P.letters('It belongs to', 200, 446, 22, 'ink'); P.shape('98,468 122,460 150,470 186,458 214,468 250,460 282,466 304,474 298,494 280,504 246,498 212,508 176,500 144,508 116,500 94,496', C.t('gold', -0.14), { ink: 3 }); P.stroke([106, 466, 100, 458, 116, 456], 2.6); P.stroke([262, 504, 274, 512, 288, 504], 2.6); P.letters('If found: DON’T SCROLL', 200, 530, 25, C.t('teal', -0.2), { weight: 900 }); P.letters('Just bring it back!', 200, 554, 20, 'ink');
+      note(200, 470, 246, 190, 0.01, 'cream'); P.letters('LOST: 1 PHONE', 200, 419, 36, 'red', { weight: 900 }); P.letters('It belongs to', 200, 447, 22, 'ink'); P.shape('98,468 122,460 150,470 186,458 214,468 250,460 282,466 304,474 298,494 280,504 246,498 212,508 176,500 144,508 116,500 94,496', C.t('gold', -0.14), { ink: 3 }); P.stroke([106, 466, 100, 458, 116, 456], 2.6); P.stroke([262, 504, 274, 512, 288, 504], 2.6); P.letters('If found: DON’T SCROLL', 200, 535, 25, C.t('teal', -0.2), { weight: 900 }); P.letters('Just bring it back!', 200, 556, 19, 'ink');
     },
     live(P, t) { const C = P.C; P.at(352, 160, 1, 0, () => gull(P, 0, 0, 0.62, t)); P.at(330, 566, 1, S(t * 2.2) * 0.06, () => P.shape('0,0 26,6 30,34 6,40 -4,20', 'sage', { ink: 2.6 })); },
     fg() {},
     // The name fills itself in as far as it dares.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.06, 0.4)), g = P.g, s = lerp(1, 1.52, z); g.save(); g.translate(200, 444); g.scale(s, s); g.translate(-200, -lerp(444, 474, z)); St.whole(P, t, {}); if (k > 0.24) { const c = seg(k, 0.24, 0.62); P.at(200, 492, 1, 0.01, () => P.stroke([-112, -12, -60, -42, 50, -44, 114, -20, 70, 14, -50, 18, -116, -8, -96, -26].slice(0, 2 * Math.max(2, Math.ceil(c * 8))), 7, 'red', { flat: true })); } g.restore();
+      const C = P.C, z = ease(seg(k, 0.06, 0.4)), g = P.g, s = lerp(1, 1.6, z); g.save(); g.translate(200, 444); g.scale(s, s); g.translate(-200, -lerp(444, 494, z)); St.whole(P, t, {}); if (k > 0.24) { const c = seg(k, 0.24, 0.62); P.at(200, 492, 1, 0.01, () => P.stroke([-116, -6, -70, -30, 50, -32, 118, -8, 74, 11, -50, 15, -118, 0, -98, -18].slice(0, 2 * Math.max(2, Math.ceil(c * 8))), 7, 'red', { flat: true })); } g.restore();
       const w = seg(k, 0.66, 0.9); if (w > 0) { P.letters('WHOSE IS IT?', 200, 690, 62, 'cream', { write: w, edge: 11, weight: 900 }); }
     },
   },
@@ -164,7 +164,7 @@ export default {
       // Walks in from the left, puts it down, walks off.
       const a = seg(u, 0.4, 0.51), b = seg(u, 0.64, 0.76), on = u > 0.4 && u < 0.76, dn = u >= 0.56 && u < 0.97;
       if (dn) lying(P);
-      if (on) { const X = u < 0.6 ? lerp(-90, 128, ease(a)) : lerp(128, 480, ease(b)), step = Math.abs(S(X * 0.09)) * 7, reach = seg(u, 0.5, 0.55) - seg(u, 0.59, 0.64); shadow(P, X, 716 - step, 1.12, { t, solid: 0.8, wake: 0.5 + 0.5 * reach, lean: reach * 0.16, multiply: false, color: '#1b1a2c' }); if (reach > 0) { P.limb([X + 46, 490, X + 84, 540, lerp(X + 60, 226, reach), lerp(600, 572, reach)], [27, 20, 14], '#1b1a2c', { ink: 2, line: C.t('sage', -0.3) }); if (!dn) P.at(236, 574, [1, 0.62], 0.1, () => phoneBack(P, 0, 0, 0.48, 1.4, { lemon: false, hush: 1 })); } }
+      if (on) { const X = u < 0.6 ? lerp(-90, 128, ease(a)) : lerp(128, 480, ease(b)), step = Math.abs(S(X * 0.09)) * 7, reach = seg(u, 0.5, 0.55) - seg(u, 0.59, 0.64); shadow(P, X, 716 - step, 1.12, { t, solid: 0.8, wake: 0.5 + 0.5 * reach, lean: reach * 0.16, lend: reach > 0 ? 1 : 0, multiply: false, color: '#1b1a2c' }); if (reach > 0) { P.g.save(); P.g.globalAlpha *= 0.86; P.limb([X + 40, 486, X + 84, 540, lerp(X + 60, 226, reach), lerp(600, 572, reach)], [27, 20, 14], '#1b1a2c', { ink: 2, line: C.t('sage', -0.3) }); P.g.restore(); if (!dn) P.at(236, 574, [1, 0.62], 0.1, () => phoneBack(P, 0, 0, 0.48, 1.4, { lemon: false, hush: 1 })); } }
     },
     fg() {},
     reveal(P, t, k, v, o, St) {
@@ -209,7 +209,7 @@ export default {
     fg() {},
     reveal(P, t, k, v, o, St) {
       const C = P.C, z = ease(seg(k, 0.02, 0.34)), g = P.g, s = lerp(1, 1.8, z); g.save(); g.translate(200, 420); g.scale(s, s); g.translate(-200, -lerp(420, 380, z)); St.pic(P, 'bg'); St.def.live(P, t, {}, o, St); g.restore();
-      if (k > 0.3) { const q = seg(k, 0.3, 0.4); P.wash('ink', 0.12 * q); const pic = ease(seg(k, 0.32, 0.46)); P.at(lerp(-240, 104, pic), 640, 1, -0.09, () => { P.shape(poly(-92, -104, 92, -106, 94, 116, -90, 118), 'white', { ink: 4, shade: 6 }); const d = poly(-78, -90, 78, -92, 78, 66, -78, 68); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => { P.flat(poly(-80, 20, 80, 18, 80, 90, -80, 90), C.t('teal', 0.1)); juno(P, 8, 34, 0.86, { eyes: 1, t: 1, mood: 'grin', armsFront: () => lemon(P, 48, 14, 0.52, 0.1) }); }); P.letters('a lemon for a Lemon', 0, 100, 21, 'ink'); }); }
+      if (k > 0.3) { const q = seg(k, 0.3, 0.4); P.wash('ink', 0.12 * q); const pic = ease(seg(k, 0.32, 0.46)); P.at(lerp(-240, 104, pic), 600, 1, -0.09, () => { P.shape(poly(-92, -104, 92, -106, 94, 116, -90, 118), 'white', { ink: 4, shade: 6 }); const d = poly(-78, -90, 78, -92, 78, 66, -78, 68); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => { P.flat(poly(-80, 20, 80, 18, 80, 90, -80, 90), C.t('teal', 0.1)); juno(P, 8, 34, 0.86, { eyes: 1, t: 1, mood: 'grin', armsFront: () => lemon(P, 48, 14, 0.52, 0.1) }); }); P.letters('a lemon for a Lemon', 0, 100, 21, 'ink'); }); }
       const w = seg(k, 0.5, 0.74); if (w > 0) P.letters('IT’S\nMINE.', 200, 196, 132, 'cream', { by: 'me', write: w, edge: 16, weight: 900, lead: 0.86 });
     },
   },

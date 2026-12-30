@@ -141,12 +141,11 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Umbrella | quiet | | | gentle |
-| **Same minute** (J2) | compare (safe) | flick between two of her posts | It's MY photo of Juno. The feed cut her out and keeps using it. | off |
+| **Same minute** (J2) | compare (safe) | flick between two of her posts | Same Juno, twice! The feed cut her out of MY photo, and keeps using her. | off |
 | **Say hi to Juno** (J3) | message (safe) | ask what only Juno knows | This Juno doesn't know I'm Lemon. She isn't Juno. | funny, cold |
-| Gerald | quiet | | | silly |
-| **Footprints** ⇄ **The drawer** | rewind ⇄ look behind | thread depth | First your hands go dark. Then it pulls you in, and only your phone's left. ⇄ The feed's made a fake ME. Once I'm stuck, it'll post as me too. | sad ⇄ creepy-funny |
+| The neighbour's letter | quiet | says which day Juno went looking for you | | sad |
+| **Footprints** ⇄ **The drawer** (only when you play again) | rewind ⇄ look behind | thread depth | First your hands go dark. Then it pulls you in, and only your phone's left. ⇄ The feed's made a fake ME. Once I'm stuck, it'll post as me too. | sad ⇄ creepy-funny |
 | ↳ **Bathroom singer** (second game, instead) | hold, sideways, stop and start | the feed pulls left and right | She's cardboard! Every time I stop for Juno, the feed makes another one. | creepy |
-| Nana, asleep on the phone | quiet | it gets everybody | | funny, sad |
 | **Stop feeding it** | steer, twist: *stop* it showing you Juno. It cheats: a paw presses the heart for you | | The real Juno knocked on my door. I was too busy scrolling to hear. | clever |
 | **Back up the street** | chase, twist: upwards, and Mo's chasing too | | The real Juno's stuck INSIDE the feed. | breathless |
 | **SET PIECE: the gull test** | fly the gull along a wall of Junos | cardboard doesn't flinch | **When I didn't answer, Juno opened the feed to look for me. And it grabbed her.** | hilarious, then not |
@@ -159,11 +158,19 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | **Nobody ever leaves** | fake comment, twist: find the only REAL one | | Nana Bo, Mr Pell and Dez couldn't stop either. But they got out in time. | desperate |
 | The wall, with one missing | quiet | "eight of me is PLENTY!! don't count!!" | | funny |
 | **Spot the difference** | compare, twist: three quick pairs | | Everyone who got out did one thing: they put it down. | brisk |
-| **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | Juno nearly got away! She let go for nine seconds. Nine isn't enough. ("Do one more than me!") | tense |
+| **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | When it grabbed Juno, she let go for NINE seconds. Then she touched it, and it got her! ("Do one more than me!") | tense |
 | **Two Junos** | message, twist: one of them's real | | Every time I touch the screen, the feed squeezes Juno. If I let go, so will it. | urgent |
 | **My room** (S4) | freeze, twist: pull the note out only while it isn't looking | | The feed will beg me to stay. Don't touch anything till I've counted to ten. | held breath |
 | Power cut | quiet | everyone's outside | | lovely |
 | **SET PIECE: today** | everything at once, then nothing at all | | **I let go.** | enormous, then silent |
+
+### When Juno was taken
+
+Wednesday: you're on the pier together. All week: you scroll, she rings 17 times,
+and you don't hear. Saturday: she knocks, you still don't hear, so she opens the
+feed to look for you. It grabs her. She lets go for nine seconds, touches it, and
+it pulls her in. The note is from those nine seconds. Everything the feed posts
+as her after that is a cut-out from your photo.
 
 ### Prodding people
 

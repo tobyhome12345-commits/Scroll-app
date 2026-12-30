@@ -14,6 +14,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 7 | Medium, likes Juno · Easy, small old phone, skips everything · Hard, skips everything | 8 | 8 | 8 | 7 | 8 | 9 | 8 | 8 |
 | 8 | Medium, likes the shadow · Death Wish, fourth game, likes Juno | 8 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
 | 9 | Easy, second game, misses a third · Death Wish, third game, misses a third | 8 | 8 | 8 | 8 | 8 | 9 | 8 | 8 |
+| 10 | Hard, wins everything · Medium, second game, short phone, misses a third | 8 | 8 | 7 | 6 | 8 | 8 | 8 | 8 |
 
 ## Round 1
 
@@ -203,3 +204,23 @@ them but look (touch, variety, keep playing: 8).
 3. **Words on top of words, again.** The "who's talking" sticker still nibbled the tops of the letters, the washing machine's clock hid behind THAT'S MY HOODIE!, and in the last post "you let go." was written across the shadow. All moved.
 4. **A hiccup the first time a cardboard Juno was drawn.** Making her white edge took one long go. Now it's two short ones (66 ms down to 32, on a phone four times slower than this computer).
 5. **Prodding on the pier did nothing.** It's the first minute, and everybody pokes things. She laughs now.
+
+## Round 10
+
+**Story tester 5** (fresh, Hard, only saw the screens): **5 out of 5 right**.
+Clarity 6, variety 7, pacing 6, art 8, keep playing 7. "The big answers land,
+but Juno's timeline and near-escape don't."
+
+**Why those scores.** Fairness drops to 6, and it earned it: see number 1.
+Art drops to 8 (a shadow with three arms). Act 3 sags in the middle (pacing 7).
+
+**The 5 weakest, all fixed**
+1. **The very first "press and hold them" said you were wrong when you were right.** Nana Bo's shadow stood in one place and the answer was in another, so pressing its head or chest was "nothing wrong there". The robots never noticed, because they press where the data says and not what they can see. The tester did. So there's a new check, `eyes.mjs`: it draws every picture with its mistake and without it, finds the bits that changed, and makes sure pressing them counts. It found 8 more pictures where the target was too small: the other moon, the shadow under the moons, the legs of the photo's shadow, the sunbeam in the sunny kitchen. All 32 pass.
+2. **Nobody could work out when Juno was taken.** Now it's one line: you ignore 17 calls, she knocks, she goes to look for you on *Saturday* (her neighbour says the day), it grabs her, she lets go for nine seconds, touches it, and it's got her. The note is from *then*, not from inside.
+3. **Act 3 was too long.** One encounter shorter on your first game. The footprints, the drawer and the singer are saved for when you play again, so there's something new to find.
+4. **Two kitchens didn't prove anything.** It says SAME JUNO! now, and the clue is that everything moved except her.
+5. **Pictures that looked wrong.** Three arms on the shadow (twice), bare footprints from somebody in red shoes, Dez's hair looking like a top hat, white wedges beside the cupboard (an opacity of minus nothing, which paints solid white), a torn-off name with the words cut in half, the missing Juno's frame saying BACK SOON!
+
+Also: tips and messages don't fade through each other, the strikes explain
+themselves the first time, the two dots under a pair of posts have a background,
+and the first line of the ending tells you it's safe to touch the screen again.

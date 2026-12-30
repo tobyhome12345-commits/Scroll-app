@@ -149,7 +149,8 @@ export class Game {
     if (!odd) this.toastEl.classList.remove('on'); this.say('mine now.', 2.4); this.scroller.locked = true; this.scroller.grab = null; if (e.mode === 'death') this.fall(); else this.drift(); return false;
   }
   showStrikes(hurt) {
-    const F = this.feed, e = this.entry, n = !F.safe(e) && e.kind !== 'finale' ? F.rules.strikes : 0, el = this.strikeEl, key = n + '/' + F.strikes; if (this.strikeK !== key) { this.strikeK = key; el.textContent = ''; for (let i = 0; i < n; i++) { const s = document.createElement('i'); if (i >= F.strikes) s.className = 'x' + (hurt && i === F.strikes ? ' now' : ''); el.append(s); } }
+    const F = this.feed, e = this.entry, n = !F.safe(e) && e.kind !== 'finale' ? F.rules.strikes : 0; if (n && !F.run && !this.told.tries && e.kind === 'normal') { this.told.tries = 1; setTimeout(() => this.entry === e && this.toast(n > 1 ? `${n} strikes. a wrong guess loses one` : 'one strike. don’t guess wrong', 3400), 1500); }
+    const el = this.strikeEl, key = n + '/' + F.strikes; if (this.strikeK !== key) { this.strikeK = key; el.textContent = ''; for (let i = 0; i < n; i++) { const s = document.createElement('i'); if (i >= F.strikes) s.className = 'x' + (hurt && i === F.strikes ? ' now' : ''); el.append(s); } }
     el.classList.toggle('on', n > 0);
   }
   // Out of strikes. The feed drags you through some rubbish of its own.

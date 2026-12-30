@@ -162,7 +162,7 @@
    "mood": "needy",
    "kicker": "ACT 2",
    "recap": [
-    "It’s MY phone, from next week!",
+    "The phone’s mine, from next {day}. But mine’s still in my pocket!",
     {
      "got": "bench",
      "yes": "The shadow left it on the bench for me.",
@@ -221,7 +221,7 @@
    "kicker": "ACT 3",
    "recap": [
     "The shadow is me, next week, stuck inside the feed.",
-    "It sent my phone back in time, to warn me. But the feed came too.",
+    "It sent me my phone, to warn me. But the feed was still on it.",
     "Now Juno won’t stop posting. That’s not like her."
    ],
    "art": {
@@ -238,16 +238,16 @@
        "!chat"
       ],
       [
-       "letter",
        {
         "shadow": "!prints",
         "juno": "!drawer",
-        "again": "!singer"
+        "again": "!singer",
+        "later": 1
        }
       ]
      ]
     },
-    "asleep",
+    "letter",
     "!door",
     "!upstreet",
     "empty",
@@ -266,8 +266,8 @@
    "mood": "desperate",
    "kicker": "ACT 4",
    "recap": [
-    "The Juno in the posts is a fake. The real one’s stuck in the feed.",
-    "My hands have gone dark. They won’t put the phone down!",
+    "The feed grabbed Juno when she came looking for me. Her posts are fake.",
+    "My hands are going dark. That’s how it starts!",
     "{day} is TOMORROW. That’s when it pulls me in."
    ],
    "art": {
@@ -424,11 +424,11 @@
    "low": 714,
    "alts": [
     {
-     "caption": "Same bench, a week ago today. Not a soul.",
+     "caption": "Same bench. {start}, ten to four. Not a soul.",
      "flip": 1
     },
     {
-     "caption": "A week ago today: the best bench on the pier. Nobody on it."
+     "caption": "{start}: the best bench on the pier. Nobody on it."
     }
    ]
   },
@@ -702,13 +702,13 @@
   "photo": {
    "type": "hold",
    "post": "photo",
-   "fact": "“L” is me! It’s the photo I took on the pier. How did the feed get it?",
+   "fact": "“L” is me, and that’s MY shadow! I took this photo. How did the feed get it?",
    "name": "my photo",
    "key": 1,
    "thread": "shadow",
    "time": 4.2,
    "clue": "Act 1. A photo of Juno on the pier. Who took it?",
-   "tip": "Juno’s all alone in this photo. Or is she? Hold what’s wrong.",
+   "tip": "Juno’s on her own in this photo. So who took it? Hold what gives them away.",
    "hint1": "Look down at the planks.",
    "fight": {
     "rhythm": "yanks",
@@ -737,7 +737,7 @@
   "mirror": {
    "type": "mirror",
    "post": "mirror",
-   "fact": "It’s MY phone. That’s the lemon sticker Juno gave me!",
+   "fact": "It’s MY phone, from next week! There’s the lemon sticker Juno gave me.",
    "must": 1,
    "time": 5,
    "tip": "I’ve turned the phone over! Peel off all this stuff, fast!",
@@ -1085,7 +1085,7 @@
   "kitchens": {
    "type": "compare",
    "post": "kitchens",
-   "fact": "It’s MY photo of Juno! The feed cut her out, and keeps using it.",
+   "fact": "Same Juno, twice! The feed cut her out of MY photo, and keeps using her.",
    "name": "two kitchens",
    "key": 1,
    "thread": "juno",
@@ -1113,6 +1113,12 @@
          230,
          230,
          130
+        ],
+        [
+         70,
+         470,
+         190,
+         340
         ]
        ],
        "why": "rain AND sun? but Juno hasn’t moved a bit!"
@@ -1135,6 +1141,12 @@
          230,
          230,
          126
+        ],
+        [
+         70,
+         470,
+         190,
+         340
         ]
        ],
        "why": "rain AND sun? but Juno hasn’t moved a bit!",
@@ -1241,6 +1253,12 @@
          230,
          230,
          130
+        ],
+        [
+         70,
+         470,
+         190,
+         340
         ]
        ],
        "why": "rain AND sun? but Juno hasn’t moved a bit!"
@@ -1706,7 +1724,7 @@
   "sticker": {
    "type": "behind",
    "post": "sticker",
-   "fact": "Juno nearly got away! She let go for NINE seconds. Nine isn’t enough.",
+   "fact": "When it grabbed Juno, she let go for NINE seconds. Then she touched it, and it got her!",
    "name": "nine seconds",
    "twist": "cups",
    "key": 1,
@@ -1771,7 +1789,17 @@
        ]
       ],
       "why": "Mr Pell put his phone down",
-      "odd": []
+      "odd": [
+       {
+        "at": [
+         200,
+         470,
+         70
+        ],
+        "say": "happier, too! but what did they put down?",
+        "free": 1
+       }
+      ]
      },
      {
       "a": {
@@ -1790,7 +1818,18 @@
         74
        ]
       ],
-      "why": "Nana Bo put hers down"
+      "why": "Nana Bo put hers down",
+      "odd": [
+       {
+        "at": [
+         122,
+         430,
+         70
+        ],
+        "say": "happier, too! but what did they put down?",
+        "free": 1
+       }
+      ]
      },
      {
       "a": {
@@ -1809,7 +1848,18 @@
         74
        ]
       ],
-      "why": "so did Dez"
+      "why": "so did Dez",
+      "odd": [
+       {
+        "at": [
+         226,
+         430,
+         70
+        ],
+        "say": "happier, too! but what did they put down?",
+        "free": 1
+       }
+      ]
      }
     ]
    ],

@@ -634,7 +634,7 @@
  },
  "letter": {
   "user": "mrs_okafor",
-  "caption": "Juno’s neighbour here. She went to look for her friend last week, and she’s not back.",
+  "caption": "Juno’s neighbour here. She went to look for her friend on {left}, and she’s not back.",
   "tags": [
    "juno",
    "town"
@@ -1218,7 +1218,7 @@
  },
  "bench": {
   "user": "harbour.diary",
-  "caption": "A week ago today. Nobody on the bench.",
+  "caption": "This bench on {start}. Nobody on it.",
   "art": {
    "scene": "pier-bench"
   },

@@ -126,7 +126,7 @@ export class Story {
       if (!after) { const k = at.wait.findIndex(w => w.n <= 0 && this.type(w.id) !== at.type); if (k >= 0) return this.meet(at.wait.splice(k, 1)[0].id); }
       let s = slots[at.slot], why;
       if (s === undefined) { if (at.wait.length) return this.settle(after); at.act = this.nextAct(at.act); at.slot = -1; continue; }
-      if (typeof s !== 'string') { const t = this.lean(); if (this.algo.score(t) >= 1) why = this.level.threads[t].why; if (s.again && this.run % 2) { s = s.again; why = null; } else s = s[t]; }
+      if (typeof s !== 'string') { if (s.later && !this.run) { at.slot++; continue; } const t = this.lean(); if (this.algo.score(t) >= 1) why = this.level.threads[t].why; if (s.again && this.run % 2) { s = s.again; why = null; } else s = s[t]; }
       if (s[0] !== '!') { at.slot++; at.wait.forEach(w => w.n--); const e = { id: s, kind: 'normal', act: at.act }; if (why) e.why = why; return e; }
       const id = s.slice(1), b = E[id]; if (this.state[id].result && !b.must) { at.slot++; continue; }
       if (b.must && at.wait.length) return this.settle(after);              // loose ends first

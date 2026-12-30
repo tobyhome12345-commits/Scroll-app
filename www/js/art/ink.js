@@ -5,7 +5,7 @@ export const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
 export const lerp = (a, b, k) => a + (b - a) * k;
 export const ease = k => { k = clamp01(k); return k * k * (3 - 2 * k); };
 export const out = k => 1 - Math.pow(1 - clamp01(k), 3);
-export const back = k => { k = clamp01(k); return 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2); };
+export const back = k => { k = clamp01(k); return !k ? 0 : 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2); };
 export const seg = (k, a, b) => clamp01((k - a) / (b - a));   // part of a timeline as 0..1
 export const rnd = n => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
