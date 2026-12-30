@@ -1,13 +1,16 @@
 // Junos. Most of them are cardboard.
 import { lerp, rnd, seg, ease, out, back, clamp01, poly, TAU } from '../ink.js';
-import { juno, hand, shadow, mo, seagull, dez } from '../cast.js';
+import { juno, hand, shadow, mo, seagull, dez, furry } from '../cast.js';
 import { gerald } from '../props.js';
 import { cutout, junoBack, warm } from './juno.js';
 import { you } from './feed.js';
 import { lemon } from './found.js';
 const S = Math.sin;
 const AT = Array.from({ length: 9 }, (_, i) => [72 + (i % 3) * 128, 262 + Math.floor(i / 3) * 158]);
-const crack = (P, pts, w) => { P.stroke(pts, w + 5, 'white', { flat: true }); P.stroke(pts, w, 'ink', { flat: true }); };
+// A proper crack: wide where it starts, thin where it stops, with a torn white edge.
+const crack = (P, pts, w) => {
+  const n = pts.length / 2, side = (k, W) => Array.from({ length: n }, (_, i) => [pts[i * 2] + k * W * (1 - i / (n - 0.6)) * (i % 2 ? 1 : 0.75), pts[i * 2 + 1] + (i % 2 ? 3 : -3)]), P2 = W => [...side(-1, W), ...side(1, W).reverse()].flat(); P.flat(poly(...P2(w + 6)), 'white'); P.flat(poly(...P2(w)), 'ink');
+};
 
 // Three photos, all smiling, stuck on a door that isn't hers.
 const flyer = (P, x, y, a, s, words, t) => P.at(x, y, s, a, () => { const C = P.C; P.dark(poly(-66, -86, 78, -88, 80, 96, -64, 98), 0.3); P.shape(poly(-72, -92, 72, -94, 74, 88, -70, 90), 'white', { ink: 3.6, shade: 4 }); const d = poly(-60, -80, 60, -82, 60, 34, -60, 36); P.shape(d, C.t('teal', 0.3), { ink: 2.6 }); P.clip(d, () => cutout(P, 0, 58, 0.72, { stick: false, mood: 'grin' })); words.split('\n').forEach((l, i, L) => P.letters(l, 0, 58 + i * 20 + (L.length < 2 ? 8 : 0), l.length > 11 ? 18 : 22, 'red', { weight: 900 })); });
@@ -41,7 +44,7 @@ export default {
     live(P, t, v, o) {
       const C = P.C, c = v.crack || 0, f = v.flash || 0, talk = v.talk && t * 6 % 2 < 1, j = f > 0 ? S(t * 60) * 7 * f : 0; P.light('200,130 330,230 330,440 200,560 70,440 70,230', 0.22, 'white');
       cutout(P, 190 + j, 470, 1.24, { stick: false, mood: talk ? 'grin' : 'smile', rim: 1 + c * 0.5, a: S(t * 1.4) * 0.014 + (f > 0 ? S(t * 30) * 0.03 : 0) });
-      if (c > 0.2) crack(P, [150 + j, 330, 176 + j, 366, 164 + j, 398, 190 + j, 430], 4); if (c > 0.5) { crack(P, [246 + j, 324, 224 + j, 360, 240 + j, 388, 214 + j, 420], 4); P.at(262 + j, 402, 1, 0.4 + S(t * 2) * 0.04, () => { P.shape(poly(-14, -16, 22, -10, 14, 22, -10, 14), C.t('gold', -0.1), { ink: 3 }); }); }
+      if (c > 0.2) crack(P, [146 + j, 322, 170 + j, 348, 158 + j, 370, 182 + j, 392, 172 + j, 412, 190 + j, 436], 8); if (c > 0.5) { crack(P, [250 + j, 318, 228 + j, 346, 244 + j, 368, 222 + j, 392, 232 + j, 410, 214 + j, 428], 8); P.at(262 + j, 402, 1, 0.4 + S(t * 2) * 0.04, () => { P.shape(poly(-14, -16, 22, -10, 14, 22, -10, 14), C.t('gold', -0.1), { ink: 3 }); }); }
       if (c >= 0.99) for (const [x, y, a] of [[150, 372, -0.3], [236, 440, 0.2]]) P.at(x + j, y, 1, a, () => P.oval(0, 0, 15, 11, 'gold', { ink: 3 }));
     },
     fg() {},
@@ -104,7 +107,7 @@ export default {
           for (const s of [-1, 1]) { P.limb([200 + s * 104, 580, 200 + s * 122, py + 50, 200 + s * 62, py + 30], [54, 50, 42], 'gold', { ink: 3.8, shade: 8 }); for (let i = 0; i < 4; i++) P.limb([200 + s * 58, py + 2 + i * 17, 200 + s * 30, py + i * 17], [17, 15], C.skinJ, { ink: 2.6 }); }
         }));
         // GOT you.
-        if (g > 0) for (const s of [-1, 1]) { const hx = lerp(46, 92, g) - sq * 0.4, hy = lerp(560, 452, g) + (s > 0 ? 14 : 0); P.limb([200 + s * 34, py - 66, 200 + s * lerp(60, 172, g), lerp(570, 566, g), 200 + s * lerp(56, 178, g), lerp(560, 474, g), 200 + s * hx, hy], [36, 36, 34, 32], C.t('gold', 0.12), { ink: 4, shade: 7 }); P.at(200 + s * hx, hy, [s, 1], 0, () => { P.oval(-6, 0, 25, 22, C.t('gold', 0.16), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-22, j * 11, 4.6, C.t('red', 0.25)); }); }
+        if (g > 0) for (const s of [-1, 1]) { const hx = lerp(46, 92, g) - sq * 0.4, hy = lerp(560, 452, g) + (s > 0 ? 14 : 0); furry(P, [200 + s * 34, py - 66, 200 + s * lerp(60, 172, g), lerp(570, 566, g), 200 + s * lerp(56, 178, g), lerp(560, 474, g), 200 + s * hx, hy], [32, 32, 30, 28], C.t('gold', 0.2), { ink: 3.6, shade: 5, tufts: 11 }); P.at(200 + s * hx, hy, [s, 1], 0, () => { P.oval(-6, 0, 25, 22, C.t('gold', 0.16), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-22, j * 11, 4.6, C.t('red', 0.25)); }); }
       }
       const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'IT GOT\nME TOO!', 200, 168, 100, 'cream', { by: 'juno', write: w, edge: 15, weight: 900, lead: 0.86 });
     },
@@ -116,6 +119,7 @@ export default {
       const N = ['JUNO', 'SOUP', 'GULLS', 'NANA', 'BUS', 'DEZ', 'CAKE', 'MR P', 'MOON', 'YOU']; for (let r = 0; r < 7; r++) for (let c = 0; c < 6; c++) { const x = 34 + c * 66 + (r % 2) * 6, y = 86 + r * 88, n = r * 6 + c; P.shape(poly(x - 23, y + 18, x + 23, y + 17, x + 23, y + 33, x - 23, y + 34), 'cream', { ink: 2.2 }); P.letters(N[(n * 3) % 10], x, y + 30, 13, 'ink', { weight: 900 }); P.oval(x, y, 12, 12, C.t('teal', -0.52), { ink: 3 }); P.oval(x, y, 5, 5, 'ink', { ink: 0 }); if (rnd(n + 4) > 0.62) P.dot(x + 21, y - 8, 4.6, rnd(n) > 0.5 ? 'red' : 'gold'); }
       const plug = (a, b, col, sag) => { P.stroke([a[0], a[1], (a[0] + b[0]) / 2, Math.max(a[1], b[1]) + sag, b[0], b[1]], 9, 'ink', { flat: true }); P.stroke([a[0], a[1], (a[0] + b[0]) / 2, Math.max(a[1], b[1]) + sag, b[0], b[1]], 5, col, { flat: true }); for (const q of [a, b]) P.oval(q[0], q[1], 8, 8, col, { ink: 3 }); }; const at = (r, c) => [34 + c * 66 + (r % 2) * 6, 86 + r * 88];
       plug(at(0, 3), at(1, 5), 'red', 54); plug(at(1, 3), at(2, 5), 'gold', 60); plug(at(3, 4), at(4, 5), C.t('pink', 0), 40); plug(at(5, 0), at(5, 2), 'red', 44); plug(at(6, 1), at(6, 4), 'gold', 40);
+      P.wash(C.t('teal', -0.36), 0.42);
       P.shape(poly(-10, 640, 410, 636, 410, 660, -10, 664), 'wood', { ink: 4, shade: [0, 6] }); P.shape(poly(-10, 660, 410, 656, 410, 900, -10, 900), C.t('brown', -0.16), { ink: 3.6 }); P.dark(poly(-10, 662, 410, 658, 410, 680, -10, 684), 0.35);
     },
     live(P, t, v, o) {
@@ -134,7 +138,7 @@ export default {
       else { const hop = ping > 0 ? S(ping * Math.PI) * 74 : 0, busy = p === 'send' && s > 0.45 && s < 1.05; P.at(mx + 4, my - hop - 2, 1, ping > 0 ? S(ping * Math.PI * 2) * 0.3 : 0, () => { mo(P, 0, 0, 0.72, { t, hands: 1, mood: ping > 0 && s < 1.2 ? 'sad' : 'happy', look: p === 'read' ? [-3 + 6 * (S(t * 1.6) > 0 ? 1 : 0), -7] : [-5, 3], armL: busy ? 0.9 : 0.1, armR: busy ? 0.9 + S(t * 26) * 0.3 : 0.15, eyes: 1 }); if (ping <= 0) { P.at(-58, busy ? -78 : -44, 0.8, -0.3, () => { P.shape(poly(-13, -9, 13, -10, 14, 9, -13, 10), 'red', { ink: 2.6 }); P.stroke([-8, 0, 0, -2, 8, 0], 2.2, 'cream', { flat: true }); }); } }); }
       if (twang) for (const [x, y] of [[214, 470], [306, 536]]) for (let i = 1; i < 3; i++) P.stroke([x - 10, y - 14 - i * 9, x, y - 18 - i * 9, x + 10, y - 14 - i * 9], 3, 'cream', { flat: true });
       // me, holding on. Look at my fingers.
-      const dk = '#2a2940'; can(M[0], M[1], -1.15 + twang * 0.06, 'teal', 1.25); P.limb([430, 742, 392, 676, 350, 632], [70, 62, 50], 'navy', { ink: 4, shade: 8, cut: true }); for (let i = 0; i < 4; i++) { P.limb([M[0] + 34, M[1] + 26 - i * 15, M[0] + 8, M[1] + 14 - i * 14, M[0] - 18, M[1] + 14 - i * 13], [17, 15, 13], C.skinP, { ink: 2.8 }); P.limb([M[0] + 2, M[1] + 13 - i * 14, M[0] - 18, M[1] + 14 - i * 13], [14, 13], dk, { ink: 2.2 }); }
+      const dk = '#2a2940'; can(M[0], M[1], -1.15 + twang * 0.06, 'teal', 1.25); P.limb([430, 742, 392, 676, 350, 632], [70, 62, 50], 'navy', { ink: 4, shade: 8, cut: true }); for (let i = 0; i < 4; i++) { P.limb([M[0] + 34, M[1] + 26 - i * 15, M[0] + 8, M[1] + 14 - i * 14, M[0] - 18, M[1] + 14 - i * 13], [17, 15, 13], dk, { ink: 2.8, line: '#121019' }); P.limb([M[0] + 2, M[1] + 13 - i * 14, M[0] - 18, M[1] + 14 - i * 13], [14, 13], dk, { ink: 2.2 }); }
     },
     fg() {},
     // One feed, two people. It can't let go of one without the other.
@@ -142,7 +146,7 @@ export default {
       const C = P.C, z = ease(seg(k, 0.06, 0.34)), sq = S(t * 2.6); St.pic(P, 'bg'); P.wash('navy', 0.55 * z); P.light('200,240 420,480 330,760 70,760 -20,480', 0.14, C.t('gold', 0.5)); const y = lerp(960, 566, z);
       mo(P, 200, y + 40, 1.5, { t, noArms: 1, want: 0.2, look: [S(t * 1.4) * 8, 2] });
       juno(P, lerp(-80, 84, z), 566, 1.12, { t, mood: k > 0.42 ? 'sad' : 'o', eyes: 1, look: [3, 1], tilt: 0.05 }); you(P, lerp(480, 318, z), 596, 0.92, t, { empty: 1, noArm: 1, sad: 1, look: [-2.4, 0] });
-      const g = ease(seg(k, 0.3, 0.5)); if (g > 0) for (const s of [-1, 1]) { const X = lerp(20, 166, g) - sq * 3; P.limb([200 + s * 40, 700, 200 + s * 100, 712, 200 + s * X, 672], [58, 54, 46], C.t('gold', -0.1), { ink: 4, shade: 7 }); P.at(200 + s * X, 668, [s, 1], 0, () => { P.oval(0, 0, 28, 25, C.t('gold', -0.02), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(18, j * 12, 5, C.t('red', 0.25)); }); }
+      const g = ease(seg(k, 0.3, 0.5)); if (g > 0) for (const s of [-1, 1]) { const X = lerp(20, 166, g) - sq * 3; furry(P, [200 + s * 40, 700, 200 + s * 100, 712, 200 + s * X, 672], [52, 48, 40], C.t('gold', 0.2), { ink: 4, shade: 7, tufts: 5, fur: 17 }); P.at(200 + s * X, 668, [s, 1], 0, () => { P.oval(0, 0, 28, 25, C.t('gold', 0.24), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(18, j * 12, 5, C.t('red', 0.25)); }); }
       const w = seg(k, 0.54, 0.84); if (w > 0) P.letters(v.word || 'GET US\nBOTH OUT!', 200, 166, 92, 'cream', { by: 'juno', write: w, edge: 14, weight: 900, lead: 0.88 });
     },
   },

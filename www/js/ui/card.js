@@ -45,10 +45,14 @@ export class Card {
     if (entry.back && !entry.revealed) { this.why.textContent = 'have another go!'; this.why.style.display = ''; } else if (entry.why && !entry.revealed) { const w = WHY[(entry.whyN || h) % WHY.length]; this.why.innerHTML = ''; const b = document.createElement('b'); b.textContent = entry.why; this.why.append(w[0], b, w[1]); this.why.style.display = ''; } else this.why.style.display = 'none'; this.why.classList.toggle('clue', !!(entry.revealed && entry.big)); if (entry.revealed && entry.big) this.clue();
   }
   // One of the eight that decide the ending? It says so, next to the date.
+  // ('done': the reveal's over, so the date under it is the day I wrote it down)
   clue() { const [n, all] = this.entry.big; this.why.textContent = `secret clue ${n} of ${all}`; this.why.classList.add('clue'); this.why.style.display = ''; }
   stampIt() {
     const e = this.entry, b = this.date.querySelector('b'), i = this.date.querySelector('i'); this.date.style.display = '';
-    if (e.kind === 'finale') { this.date.style.display = 'none'; return; } b.textContent = stamp(LAST, this.o.born)[0]; i.textContent = stamp(this.o.day, this.o.born)[1];
+    if (e.kind === 'finale') { this.date.style.display = 'none'; return; } 
+    // Once it's in my notes it's not the feed's post any more: I wrote that today.
+    const mine = !!(e.revealed && this.truth && e.enc !== 'date'); this.date.classList.toggle('mine', mine); if (mine) { b.textContent = stamp(this.o.day, this.o.born)[0]; i.textContent = 'today'; return; }
+    b.textContent = stamp(LAST, this.o.born)[0]; i.textContent = stamp(this.o.day, this.o.born)[1];
   }
   count() { this.n.textContent = nice(this.post.likes + (this.entry.liked ? 1 : 0)); }
   // k: 0 = what the feed says, 1 = the truth, between = scrambled

@@ -29,8 +29,8 @@ const TEAR = [[366, 246], [338, 280], [352, 312], [318, 340], [338, 376], [304, 
 // It's sitting on the note. It isn't always looking.
 function guard(P, t, v) {
   const C = P.C, p = v.p || 0, tn = v.turn || 0, w = Math.cos(tn * Math.PI), j = v.jolt ? S(t * 50) * 6 * v.jolt : 0; P.light('200,210 330,420 330,640 200,700 70,640 70,420', 0.12, C.t('gold', 0.5));
-  P.at(200 + (v.grab ? S(t * 30) * 0.8 : 0), 556 + p * 150, 1, -0.02, () => { P.dark(poly(-78, -170, 92, -174, 96, 48, -76, 52), 0.4); P.shape(poly(-86, -178, 86, -181, 88, 40, -85, 43), 'white', { ink: 4, shade: 6 }); P.letters('WHEN IT BEGS:', 0, -140, 27, 'ink', { weight: 900 }); P.letters('HANDS OFF!', 0, -100, 39, 'red', { weight: 900 }); P.letters('then count', 0, -66, 28, 'ink'); P.letters('to TEN', 0, -24, 46, 'red', { weight: 900 }); P.stroke('-46,16 0,20 48,14', 4, 'ink'); });
-  P.at(200 + j, 582, [Math.max(0.12, Math.abs(w)), 1 - 0.04 * (v.warn || 0) * Math.abs(S(t * 14))], (v.warn || 0) * S(t * 9) * 0.03, () => mo(P, 0, 0, 1.86, { t, back: w > 0, want: v.stare ? 0.7 : 0.1, armL: 0.2, armR: 0.2, look: v.jolt ? [0, 9] : [S(t * 1.6) * 8, 4], hands: true })); if (v.warn) for (const [x, y] of [[74, 330], [326, 322]]) P.letters('!', x, y, 74, 'red', { edge: 10, weight: 900 });
+  P.at(200 + (v.grab ? S(t * 30) * 0.8 : 0), 590 + p * 130, 1, -0.02, () => { P.dark(poly(-78, -170, 92, -174, 96, 48, -76, 52), 0.4); P.shape(poly(-86, -178, 86, -181, 88, 40, -85, 43), 'white', { ink: 4, shade: 6 }); P.letters('WHEN IT BEGS:', 0, -140, 27, 'ink', { weight: 900 }); P.letters('HANDS OFF!', 0, -100, 39, 'red', { weight: 900 }); P.letters('then count', 0, -66, 28, 'ink'); P.letters('to TEN', 0, -24, 46, 'red', { weight: 900 }); P.stroke('-46,16 0,20 48,14', 4, 'ink'); });
+  P.at(200 + j, 556, [Math.max(0.12, Math.abs(w)), 1 - 0.04 * (v.warn || 0) * Math.abs(S(t * 14))], (v.warn || 0) * S(t * 9) * 0.03, () => mo(P, 0, 0, 1.86, { t, back: w > 0, want: v.stare ? 0.7 : 0.1, armL: 0.2, armR: 0.2, look: v.jolt ? [0, 9] : [S(t * 1.6) * 8, 4], hands: true })); if (v.warn) for (const [x, y] of [[74, 330], [326, 322]]) P.letters('!', x, y, 74, 'red', { edge: 10, weight: 900 });
   if (p < 0.04 && !v.stare) { const q = Math.pow(Math.max(0, S(t * 1.8)), 6) * 4; P.stroke([176, 606 + q, 200, 616 + q, 224, 606 + q], 4, C.t('cream', -0.3)); }
 }
 // A garden, seen through a hole in the feed's nice clean wall.
@@ -125,7 +125,7 @@ export default {
     // v: want 0..1, small 0..1 (how far it has shrunk), up (shadow lifts its hands), mood, gone
     live(P, t, v, o) {
       const C = P.C, w = v.want === undefined ? 0.4 : v.want, sm = v.small || 0; if (sm > 0) P.wash('ink', Math.min(0.85, sm)); const wide = 1 - sm; 
-      shadow(P, lerp(326, 200, sm), lerp(452, 560, sm), lerp(0.86, 1.05, sm), { t, wake: 1, solid: 0.9 - 0.25 * sm, multiply: false, color: sm > 0.4 ? C.t('navy', -0.2) : '#121019', up: v.up || 0, wave: v.wave || 0 });
+      const cr = v.count === undefined ? 0 : ease(clamp01(v.raise)); shadow(P, lerp(lerp(326, 288, cr), 200, sm), lerp(lerp(452, 512, cr), 590, sm), lerp(lerp(0.86, 0.9, cr), 1.05, sm), { t, wake: 1, solid: 0.9 - 0.25 * sm * (1 - cr), multiply: false, color: sm > 0.4 ? C.t('navy', -0.2) : '#121019', up: Math.max(v.up || 0, cr), wave: v.wave || 0, count: v.count, pop: v.pop });
       const s = lerp(3.1 + w * 0.5, 0.42, ease(sm)), y = lerp(850, 700, sm), jit = w > 0.8 && !v.calm ? S(t * 47) * 2 : 0; mo(P, 200 + jit, y, s, { t, mood: v.mood || 'happy', want: w, bald: sm, noArms: true, eyes: v.mood === 'cry' ? undefined : 1, look: v.look || [0, 0] });
       if (sm < 0.75) for (const k of [-1, 1]) { const c = C.t('gold', -0.1), q = 1 - sm; P.limb([200 + k * (260 - 40 * sm), 760, 200 + k * (210 * q + 60), 660, 200 + k * (120 * q + 40), 690 + S(t * 3 + k) * 4], [80 * q + 14, 66 * q + 10, 50 * q + 10], c, { shade: 8, ink: 4 }); for (const b of [-26, 0, 26]) P.limb([200 + k * (122 * q + 40), 690 + b * q, 200 + k * (78 * q + 30), 690 + b * 1.25 * q + S(t * 3 + k) * 4], [24 * q + 4, 18 * q + 4], c, { shade: 3, ink: 3.4 }); }
     },
@@ -151,7 +151,7 @@ export default {
       back(P, 38, 596, 1.12, 'pell', t); back(P, 94, 594, 0.88, 'nana', t); back(P, 144, 596, 0.94, 'ros', t); back(P, 198, 596, 0.98, 'juno', t); back(P, 256, 596, 1.0, 'you', t); back(P, 312, 594, 1.08, 'dez', t); back(P, 364, 596, 1.0, 'marg', t); soupBack(P, 228, 640, 0.5, t); pigeon(P, 330, 652, 0.72, { t, hat: true });
       for (let i = 0; i < 3; i++) { const x = (t * 13 + i * 150) % 480 - 40, y = 200 + i * 30 + S(t + i) * 8, w = S(t * 5 + i * 2) * 8; P.stroke([x - 17, y - w, x - 6, y - 5, x, y, x + 6, y - 5, x + 17, y - w], 3); }
     },
-    fg(P, o) { P.at(138, 716, 0.8, -0.5, () => { P.dark(poly(-20, -44, 30, -46, 32, 56, -18, 58), 0.3); phone(P, 0, 0, 1, { down: true }); }); },
+    fg(P, o) { P.at(104, 652, 0.72, -0.5, () => { P.dark(poly(-20, -44, 30, -46, 32, 56, -18, 58), 0.3); phone(P, 0, 0, 1, { down: true }); }); },
   },
   // Only for beating Death Wish. It has run out of ideas.
   'end-death': {

@@ -647,7 +647,7 @@
   "comments": [
    [
     "nana.bo",
-    "Oh, I do hope she’s wrapped up warm. love Nana Bo"
+    "I do hope the feed hasn’t got her. It had me for eleven days once. love Nana Bo"
    ],
    [
     "dez.fixes.it",
@@ -772,7 +772,7 @@
  },
  "shut": {
   "user": "pell.bakes",
-  "caption": "Only popped on to say: closed. I'm OUTSIDE. It's very good, you know.",
+  "caption": "Closed! The feed had me for a fortnight. I’m OUTSIDE now. It’s very good, you know.",
   "tags": [
    "food"
   ],
@@ -1607,7 +1607,8 @@
   "likes": 6071,
   "art": {
    "scene": "night-bus",
-   "mood": "smile"
+   "mood": "smile",
+   "plain": 1
   },
   "mood": "night",
   "comments": [

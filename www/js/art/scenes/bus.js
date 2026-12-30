@@ -74,4 +74,4 @@ function smiley(P, k, t) {
   const x = 298, y = 392; arc(x, y, 58, -1.6, 4.78, q(0, 0.4)); if (k > 0.42) for (const d of [-20, 20]) { P.dot(x + d, y - 14, 8.4, C.t('navy', -0.35)); P.dot(x + d, y - 14, 5.6, w); } arc(x, y - 2, 32, 0.35, 2.8, q(0.5, 0.7), 10);
   const h = q(0.72, 0.9), j = S(t * 5) * 4; if (h > 0) for (const [W, c] of [[15, C.t('navy', -0.35)], [9, w]]) { P.stroke([250 + j, 512, lerp(250, 296, h) + j, 508, lerp(250, 346, h) + j, 512], W, c, { flat: true }); if (h === 1) P.stroke([326 + j, 490, true, 350 + j, 512, true, 328 + j, 536, true].reduce((r, v, i, l) => (i % 3 === 0 && r.push([l[i], l[i + 1], true]), r), []), W, c, { flat: true }); }
 }
-function rainStill(P, i) { rain(P, 0.37 + i * 0.1, { n: 46, box: [0, 30, 400, 610], len: 7, w: 3, slant: 0.02, a: 0.5 }); }
+function rainStill(P, i) { rain(P, 0.37 + i * 0.1, { n: i > 1 ? 26 : 46, box: i > 1 ? [0, 300, 400, 340] : [0, 30, 400, 610], len: 7, w: 3, slant: 0.02, a: 0.5 }); }

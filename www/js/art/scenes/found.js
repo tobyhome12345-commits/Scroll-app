@@ -1,7 +1,7 @@
 // The phone: an afternoon on the pier, the morning after, and what's on the
 // back of it. (Also the intro, which is a playable picture.)
 import { lerp, rnd, seg, ease, out, back, clamp01, poly, TAU } from '../ink.js';
-import { juno, hand, shadow, mo, seagull as gull } from '../cast.js';
+import { juno, hand, shadow, mo, furry, seagull as gull } from '../cast.js';
 import { cloud, rain, phone, sign, roofs, mug } from '../props.js';
 const S = Math.sin;
 
@@ -58,7 +58,7 @@ const mine = (P, t) => { const C = P.C; P.limb([-30, 960, 40, 830, 92, 724], [92
 export function byLemon(P, t, hole) {
   const C = P.C, d = poly(-106, -152, 106, -154, 107, 100, -105, 102); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => {
     P.flat(poly(-120, -30, 120, -32, 120, 120, -120, 120), C.t('teal', 0.12)); for (const y of [-8, 34]) P.shape(poly(-120, y, 120, y - 2, 120, y + 11, -120, y + 13), C.t('brown', 0.22), { ink: 2.6 }); P.shape(poly(-92, -44, -68, -45, -66, 110, -94, 110), C.t('brown', 0.12), { ink: 3 }); gull(P, -80, -44, 0.6, 0.4);
-    const wave = () => { sleeve(P, 62, 58, 104, 44, 98, -20); hand(P, 98, -38, -1.4, C.skinJ, 'open', 1.5); }; if (hole) { P.at(16, 46, 0.8, 0, wave); hole(16, 46, 0.8); } else juno(P, 16, 46, 0.8, { t, eyes: 1, mood: 'grin', tilt: 0.05, look: [0, 1.5], armsFront: wave });
+    const wave = () => { sleeve(P, 62, 58, 104, 44, 98, -20); hand(P, 98, -38, -1.4, C.skinJ, 'open', 1.5); }; if (hole) hole(16, 46, 0.8); else juno(P, 16, 46, 0.8, { t, eyes: 1, mood: 'grin', tilt: 0.05, look: [0, 1.5], armsFront: wave });
   }); P.shape(d, null, { ink: 3 });
 }
 
@@ -161,6 +161,8 @@ export default {
     reveal(P, t, k, v, o, St) {
       const C = P.C, z = ease(seg(k, 0.06, 0.4)), g = P.g, s = lerp(1, 1.6, z); g.save(); g.translate(200, 444); g.scale(s, s); g.translate(-200, -lerp(444, 494, z)); St.whole(P, t, {}); if (k > 0.24) { const c = seg(k, 0.24, 0.62); P.at(200, 492, 1, 0.01, () => P.stroke([-116, -6, -70, -30, 50, -32, 118, -8, 74, 11, -50, 15, -118, 0, -98, -18].slice(0, 2 * Math.max(2, Math.ceil(c * 8))), 7, 'red', { flat: true })); } g.restore();
       const w = seg(k, 0.66, 0.9); if (w > 0) { P.letters('WHOSE IS IT?', 200, 690, 62, 'cream', { write: w, edge: 11, weight: 900 }); }
+      // …and there's the paw that tore it off, still holding the bit with the name on.
+      const m = 1 - back(seg(k, 0.4, 0.58)); if (m < 1) { P.at(330 + m * 190, 356, 1, -0.16 + S(t * 2.4) * 0.05, () => { P.dark(poly(-34, -8, 38, -12, 40, 18, -30, 20), 0.3); P.shape('-42,-10 -26,-17 -8,-9 10,-17 30,-10 46,-13 42,14 20,9 4,17 -16,10 -36,15', 'cream', { ink: 3, shade: 4 }); P.stroke([-28, 2, -18, -5, -9, 5, 0, -4, 10, 3], 3, 'ink', { flat: true }); }); furry(P, [450 + m * 190, 300, 408 + m * 190, 322, 378 + m * 190, 346], [36, 32, 26], C.t('gold', 0.2), { ink: 3.4, shade: 5, tufts: 5 }); P.at(372 + m * 190, 350, 1, 0, () => { P.oval(0, 0, 21, 19, C.t('gold', 0.24), { ink: 3.4, shade: 4 }); for (const q of [-1, 0, 1]) P.dot(-13, q * 9, 4, C.t('red', 0.25)); }); }
     },
   },
   // Ten seconds of an empty bench. Except it isn't, at one point.

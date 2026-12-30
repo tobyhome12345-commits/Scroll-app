@@ -166,8 +166,8 @@
     "It’s MY phone, from next week. Mine’s still in my pocket!",
     {
      "got": "bench",
-     "yes": "The shadow left it on the bench for me.",
-     "no": "Somebody left it on the bench for me."
+     "yes": "The shadow brought it back here for me.",
+     "no": "Somebody brought it back here for me."
     },
     "Two whole days of scrolling! My hand’s gone a funny colour."
    ],
@@ -223,7 +223,7 @@
    "recap": [
     "The shadow is me, next week, stuck inside the feed.",
     "It left me the phone as a warning. But the feed was on it!",
-    "And Juno keeps posting that she LOVES gulls. She HATES gulls!"
+    "And Juno says she LOVES gulls now. She HATES gulls!"
    ],
    "art": {
     "scene": "act-quilt",
@@ -405,7 +405,7 @@
   "bench": {
    "type": "rewind",
    "post": "bench",
-   "fact": "The shadow left the phone on that bench for me to find.",
+   "fact": "The shadow brought this phone back from next week, and left it out for me!",
    "loop": 6.5,
    "when": [
     0.56
@@ -1086,7 +1086,7 @@
   "kitchens": {
    "type": "compare",
    "post": "kitchens",
-   "fact": "Same Juno, both times! The feed cut her out of MY photo. It was on my phone!",
+   "fact": "Sun AND rain? She was never there! The feed cut her out of MY photo.",
    "name": "two kitchens",
    "key": 1,
    "thread": "juno",
@@ -1649,7 +1649,7 @@
      "x-boat"
     ]
    },
-   "tip": "Fake Junos everywhere! If she’s in it, skip it, fast. Tap the heart on anybody else.",
+   "tip": "The feed’s hiding the REAL Juno! Skip the fake ones, fast. Tap the heart on anybody else.",
    "tip2": "Too slow, and it presses the heart FOR you.",
    "tip3": "Hey! The feed pressed the heart! Tap it off.",
    "alts": [
@@ -1682,7 +1682,7 @@
   "nobody": {
    "type": "comment",
    "post": "nobody",
-   "fact": "People DO get out! The feed had hold of Nana Bo, Mr Pell and Dez too. Not now!",
+   "fact": "People DO get out! It had Nana Bo, Mr Pell and Dez once, and they all got away.",
    "twist": "real",
    "time": 3.8,
    "top": 17,
@@ -1979,7 +1979,7 @@
   "bed": {
    "type": "freeze",
    "post": "bed",
-   "fact": "The feed will beg me to stay. Don’t touch ANYTHING till I’ve counted to TEN.",
+   "fact": "The feed will beg me to stay. Don’t touch ANYTHING till the shadow’s counted to TEN.",
    "name": "count to ten",
    "twist": "creep",
    "key": 1,
@@ -2462,7 +2462,7 @@
     }
    ],
    "lines": [
-    "I let go, and counted to ten. Two hands came out of the phone. I only had time to grab one.",
+    "I let go. The shadow counted to ten. Two hands came out of the phone. I only had time to grab one.",
     "It was the shadow’s. It stepped out, stretched, and was just… me again.",
     "I’m out, and the shadow’s out. I’ll never be stuck in there next week.",
     "But Juno’s still inside. The feed’s still posting as her."
@@ -2490,7 +2490,7 @@
     }
    ],
    "lines": [
-    "I let go, and counted to ten. Two hands came out of the phone. I only had time to grab one.",
+    "I let go. The shadow counted to ten. Two hands came out of the phone. I only had time to grab one.",
     "It was Juno’s! “Took you long enough, Lemon,” she said. Then she hugged me. Twice.",
     "I’m out, and the real Juno’s out. No more fake ones.",
     "But the shadow’s still inside. It saved us both, and I couldn’t save it."
@@ -2523,7 +2523,7 @@
     "end-true"
    ],
    "lines": [
-    "I let go, and counted to ten. Two hands came out of the phone. I grabbed BOTH.",
+    "I let go. The shadow counted to ten. Two hands came out of the phone. I grabbed BOTH.",
     "The shadow climbed out, stretched, and turned back into me. Just one of me again.",
     "Then out climbed Juno. The REAL one. “Took you long enough, Lemon.”",
     "At ten past four we were on the pier, like we said. High. Low. Too slow!",

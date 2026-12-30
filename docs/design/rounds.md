@@ -20,6 +20,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 13 | Easy, second game, short phone, misses a third · Death Wish, likes Juno, wins everything | 8 | 9 | 8 | 8 | 8 | 9 | 8 | 8 |
 | 14 | Easy, wins everything · Medium, third game, short phone, misses a third | 8 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
 | 15 | Hard, likes Juno, misses a third · Medium, second game, likes the shadow, wins everything | 8 | 9 | 8 | 7 | 8 | 9 | 8 | 8 |
+| 16 | Medium, wins everything · Death Wish, third game, likes Juno, misses a third | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -327,3 +328,32 @@ look away and come back isn't fair.
 5. **Sound for the new bits.** The switchboard rings, Juno's voice is tinny down the can, and both new pictures have their own sounds and buzzes. Her tune starts when she's grabbed, and stops.
 
 Also: the padlocks no longer sit on top of the bakery's sign.
+
+## Round 16
+
+Medium (first game, saved everybody) and Death Wish (third game, one try left
+from the second minute, still saved everybody). No errors.
+
+**Story tester 8** (hadn't seen anything before): **5 out of 5**. That's eight
+testers in a row. Their scores: clarity 7, variety 7, pacing 6, art 9, keep
+playing 8.
+
+**Why those scores.** Fair goes back up to 8: puzzles survive being left. Sound
+goes up to 9: the count to ten is a tune now, and the new scenes all have their
+own noises. Story stays at 8, because tester 8 still got muddled in five places.
+
+**The 5 weakest, all fixed**
+1. **"There's no count on screen, so I wouldn't know how long was left."** The whole ending is "count to ten", and nobody counted. Now the shadow does, on its fingers, with a little note for each one. You can see it get to nine, which is where Juno slipped up. The words match: "till the shadow's counted to TEN".
+2. **"I couldn't fit the phone's history together."** The bench now says it straight: "The shadow brought this phone back from next week, and left it out for me!"
+3. **"They'd seemed cheerful all game, so THEY GOT OUT! answers a question I never had."** Now you've been told twice first: Nana Bo ("It had me for eleven days once") and Mr Pell ("The feed had me for a fortnight. I'm OUTSIDE now").
+4. **"The WED 6 JAN tag is on all my own notes, so they look like they come from the future."** They did! A note in my own writing now has today's date on it, in green.
+5. **"The feed's arms match Juno's coat, so people seem to have paws."** The feed's got hairy arms now. Nobody's confusing those with a raincoat.
+
+**Little ones, also fixed:** you see the paw that tore the name off the poster ·
+sun AND rain is why Juno can't be in both kitchens, and the words say so · the
+hidden post in Act 3 tells you what's hidden · my fingers are dark in every
+picture from Act 2 on · the crack in the fake Juno looks like a crack, not a bit
+of string · the switchboard's calmer · the note under the feed sticks out more ·
+the phones in "NO TOUCH?" aren't behind the caption · no raindrop turns LEMON
+into LEMÓN · no bus posters behind the padlocks · the sign in the dark isn't
+behind the tip · the dead phone in the last picture isn't behind the words.

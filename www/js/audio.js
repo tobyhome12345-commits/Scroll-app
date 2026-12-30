@@ -254,6 +254,7 @@ class Sound {
   // ── the last post ────────────────────────────────────
   begin() { this.duck = 0.05; this.fxAt(t => { this.note(520, t, 0.7, 'triangle', 0.24, null, 190); this.hiss(t, 0.8, 1800, 0.3, null, 1.5, 240); }); }
   plead(n, of) { this.duck = Math.min(this.duck, 0.12); this.fxAt(t => { const k = 1 - n / of, f = 520 + 160 * k; [0, 0.13, 0.26].slice(0, 1 + Math.round(k * 2)).forEach((d, i) => this.note(f * (1 - i * 0.12), t + d, 0.16, 'triangle', 0.05 + 0.16 * k, null, f * (0.8 - i * 0.1))); this.note(N(50), t, 0.9, 'sine', 0.12); }); }
+  finger(n) { this.fxAt(t => { this.wood(t, 0.34, 330 + n * 22); this.thumb(N([62, 64, 65, 67, 69, 70, 72, 74, 76, 77][n - 1]), t, 0.07 + n * 0.006); }); }
   begOff() { this.duck = 1; this.fxAt(t => { for (let i = 0; i < 6; i++) this.note(440 + i * 120, t + i * 0.03, 0.08, 'square', 0.07); this.thud(t, 0.5); }); }
   letGo() { this.duck = 0; this.mood = null; this.fxAt(t => { this.note(660, t, 0.5, 'sine', 0.08, null, 330); this.down3(t + 0.9, 0.5, 0.15); this.warm(t + 2.4, 0.04, [50, 57, 62, 66, 69]); }); }
 

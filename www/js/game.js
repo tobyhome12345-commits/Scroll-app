@@ -256,7 +256,7 @@ export class Game {
     save.learn([b.twist || b.type]); this.say('no', 1.2); const len = this.stay.opts.time || cfg.reveal.time; sound.reveal(b.style || b.id, len); haptics.story(b.style || b.id, len, cfg.buzz.reveal); this.store(); if (b.key) save.find(b.id, e.mode);
   }
   onRevealed() {
-    const e = this.entry, b = this.enc(e), c = this.cardFor(this.scroller.index), F = this.feed; c.el.classList.add('true'); c.el.classList.remove('busy', 'tense'); c.write(1); this.scroller.locked = false; haptics.thud(cfg.buzz.reveal * 0.6, 60); sound.scribble(); this.idle = 0; this.note('revealed', e.enc);
+    const e = this.entry, b = this.enc(e), c = this.cardFor(this.scroller.index), F = this.feed; c.el.classList.add('true'); c.el.classList.remove('busy', 'tense'); c.write(1); c.stampIt(); this.scroller.locked = false; haptics.thud(cfg.buzz.reveal * 0.6, 60); sound.scribble(); this.idle = 0; this.note('revealed', e.enc);
     this.badge(true); if (b.key) { e.big = [Object.keys(F.found).length, F.keys.length]; c.clue(); sound.clue(...e.big); if (e.big[0] === 1) setTimeout(() => this.entry === e && this.toast(this.level.first, 3600, 2), 1500); } else if (!F.run && !this.told.book) { this.told.book = 1; setTimeout(() => this.entry === e && this.toast('it’s in my notebook now! tap it any time', 3400, 2), 1300); } this.moAt = Math.min(this.moAt, this.time + 1.2); this.after = this.time + 2.4;
   }
   // It got away (not a tug of war: those end in onLost).
@@ -280,6 +280,7 @@ export class Game {
     const s = this.stay, F = this.level.finale; if (!s.def) return;
     if (s.state === 'beg') {
       const n = Math.min(F.beg.length - 1, Math.floor(s.beg * F.beg.length)), k = 1 - s.beg; if (n !== this.begLine) { this.begLine = n; this.shout(F.beg[n], 99); this.begEl.classList.toggle('aside', n < 3); sound.plead(n, F.beg.length); haptics.send([40, 60, 40], [.7 * k + .1, 0, .5 * k + .08]); }
+      const c = Math.floor(s.beg * 10); if (c !== this.fingers) { this.fingers = c; if (c) { sound.finger(c); haptics.tick(0.35 + c * 0.05); } }
       this.begEl.style.transform = `scale(${(1.12 - 0.5 * s.beg + Math.sin(this.time * 9) * 0.015 * k).toFixed(3)}) rotate(${(Math.sin(this.time * 2) * 2 * k).toFixed(2)}deg)`;
     } else if (s.state === 'panic') { if (this.hintAt && s.t > this.hintAt) { this.hintAt = 0; this.shout('LET GO', 3.4, true); this.begEl.style.transform = ''; sound.chalk(); } if (this.shoutT && this.time > this.shoutT) { this.shoutT = 0; this.begEl.style.opacity = '0'; } }
     else if (s.state === 'over') { this.overT += dt; this.begEl.style.opacity = clamp01(1.6 - this.overT).toFixed(2); if (this.overT > 3.4) this.finish(); }
@@ -370,7 +371,7 @@ export class Game {
     if (cur && e.live) { v.wake = st.state === 'panic' || st.state === 'warn' ? 1 : st.tension; v.reach = st.gripping ? clamp01(0.4 + Math.abs(st.fight.y) * 2) : 0; }
     if (c.prod) v.prod = c.prod; if (c.play && !e.revealed) c.play.look(v);
     if (e.revealed) { v.word = this.fill(this.enc(e).word || ''); v.today = stamp(this.feed.day(e), this.feed.born)[0]; v.then = stamp(7, this.feed.born)[0]; v.grip = this.gripAt; v.wake = 1; v.r = cur && st.state === 'turn' ? Math.max(0.0001, st.r) : 1; }
-    if (e.kind === 'finale') { const help = (e.loop || 0) + (this.begs || 0); v.want = cur ? st.want : 0.35; v.small = cur ? st.small : 0; v.up = help > 0 ? 1 : 0; v.wave = help ? 0 : 0.6; v.mood = cur && st.state === 'beg' ? (st.beg > 0.62 ? 'cry' : st.beg > 0.1 ? 'sad' : 'happy') : cur && st.state === 'over' ? 'sad' : 'happy'; if (st.state === 'beg') v.want *= 0.4; const f = this.touch.lead; v.look = f ? [(f.x / this.W - 0.5) * 12, (f.y / this.H - 0.6) * 12] : [Math.sin(this.time) * 4, 0]; }
+    if (e.kind === 'finale') { const help = (e.loop || 0) + (this.begs || 0); v.want = cur ? st.want : 0.35; v.small = cur ? st.small : 0; v.up = help > 0 ? 1 : 0; v.wave = help ? 0 : 0.6; v.mood = cur && st.state === 'beg' ? (st.beg > 0.62 ? 'cry' : st.beg > 0.1 ? 'sad' : 'happy') : cur && st.state === 'over' ? 'sad' : 'happy'; if (st.state === 'beg') { v.want *= 0.4; const q = st.beg * 10; v.count = Math.min(10, Math.floor(q)); v.raise = st.t / 0.45; v.pop = v.count ? Math.max(0, 1 - (q % 1) * 4) : 0; } else if (cur && st.state === 'over') { v.count = 10; v.raise = 1; v.pop = 0; } const f = this.touch.lead; v.look = f ? [(f.x / this.W - 0.5) * 12, (f.y / this.H - 0.6) * 12] : [Math.sin(this.time) * 4, 0]; }
     return v;
   }
 

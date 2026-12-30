@@ -47,7 +47,7 @@ export function showRecap(F, posts, progress, kind, { mode = 'easy', death } = {
   if (miss.length) { const ul = el('ul', { className: 'clues' }); for (const b of miss) ul.append(el('li', {}, b.clue)); E.append(ul); }
   else { const ph = el('div', { className: 'ph' }, snapshot({ scene: L0.endings.true.scene }, 330, 733, { k: 1 })); E.append(el('div', { className: 'postcard' }, ph, el('p', { textContent: '(one picture. nobody posted it.)' })));
     // Some of the notes only turn up in a different game.
-    const all = Object.keys(L0.encounters).filter(k => L0.encounters[k].fact && !L0.bridges.includes(k)), got = all.filter(k => (progress.notes || []).includes(k)).length; E.append(el('p', { className: 'rest' }, el('b', { textContent: `${got} of ${all.length} notes.` }), got < all.length ? ' The rest only turn up if you play again!' : ' That’s every single one. There’s nothing left to scroll for.')); }
+    const all = Object.keys(L0.encounters).filter(k => L0.encounters[k].fact && !L0.bridges.includes(k)), got = all.filter(k => (progress.notes || []).includes(k)).length; E.append(el('p', { className: 'rest' }, got < all.length ? 'My notebook has ' : '', el('b', { textContent: `${got} of ${all.length} notes` }), got < all.length ? ' in it. The rest only turn up if you play again!' : '. That’s every single one. There’s nothing left to scroll for.')); }
   const L = []; if (miss.length) L.push([miss.length > 1 ? `Go back for those ${miss.length}` : 'Go back for that one', 'missed', 'hot']); L.push(['Title screen', 'title', 'quiet']); L.foot = miss.length > 0; buttons(E, L, go); E.scrollTop = 0; E.classList.add('on');
 }
 export const hideEnd = () => { const E = $('#end'); E.className = 'native'; E.innerHTML = ''; E.scrollTop = 0; };

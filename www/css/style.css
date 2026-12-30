@@ -207,7 +207,7 @@ button.quiet { border-image-source: var(--box-stone); } button.hot { border-imag
 
 /* Fills the hairline gaps between the slices of a paper box. */
 .label, .say, .msg, .opt1, .speech, #notes .paper, #notes .ask, #mo p, .steer, .topic, #tip, .act p, #cut p, #end .sum, button, #panel .sheet0, .tags .date, .tags .why, .act .n, .bubble, #toast, #end .clues li { background: linear-gradient(var(--fill, var(--cream)), var(--fill, var(--cream))) center / calc(100% - 12px) calc(100% - 12px) no-repeat border-box; }
-.tags .date, .act .n, button.hot { --fill: var(--red); } .tags .why, button, #toast { --fill: var(--gold); } #mo p { --fill: var(--gold); } .topic { --fill: var(--teal); } .steer { --fill: var(--ink); } .say.you, #end .clues li { --fill: var(--ink); } button.quiet { --fill: #d5c9b4; }
+.tags .date, .act .n, button.hot { --fill: var(--red); } .tags .date.mine { --fill: var(--teal); border-image-source: var(--box-teal); } .tags .why, button, #toast { --fill: var(--gold); } #mo p { --fill: var(--gold); } .topic { --fill: var(--teal); } .steer { --fill: var(--ink); } .say.you, #end .clues li { --fill: var(--ink); } button.quiet { --fill: #d5c9b4; }
 #debug button { background: var(--navy); }
 /* Short or narrow phones */
 @media (max-height: 800px) { #cut h1 { top: calc(var(--top) + 2.6%); } .speech { left: 12px; right: 12px; bottom: calc(66px + var(--bottom)); border-width: 12px; font-size: 18.5px; } .dothis { bottom: calc(18px + var(--bottom)); } .act h1 { font-size: 60px; } .chapter .act { bottom: calc(38px + var(--bottom)); } .act p { font-size: 17.5px; } }
