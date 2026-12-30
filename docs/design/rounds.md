@@ -29,6 +29,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 22 | Medium, gets some wrong, likes Juno · Hard, third game, likes the shadow | 8 | 8 | 7 | 9 | 8 | 9 | 9 | 8 |
 | 23 | Easy, second game, misses nearly everything · Hard, gets some wrong, likes the shadow | 9 | 9 | 7 | 9 | 8 | 9 | 9 | 8 |
 | 24 | Medium, gets some wrong, likes the shadow · Death Wish, second game, likes Juno, small phone | 8 | 8 | 7 | 7 | 8 | 9 | 9 | 8 |
+| 25 | Easy, gets everything right, small phone · Hard, second game, gets some wrong · Medium, first game, likes Juno | 8 | 9 | 7 | 8 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -534,3 +535,27 @@ missed puzzles all came back in a lump at the end of the act.
 shadow stood on Nana Bo's face (it runs between her and Dez now); the clue page hid
 Juno's row of pictures; the hidden-Juno puzzle's tip; "somebody LOSES this phone
 next week" when you've already found it.
+
+## Round 25
+
+Easy (first game, all right, 360 wide), Hard (second game, some wrong) and Medium
+(first game, some wrong, likes Juno). Then story tester 13.
+
+**Story tester 13.** All five questions right: five fresh testers in a row. Marks:
+clarity 7, variety 7, pacing 6, art 9, wanting to keep playing 8.
+
+**Why those scores.** Story 8: the answers land, but somebody who scrolled past
+the bench read about it in a recap as if they'd seen it. Pacing 7: missed puzzles
+make a long game longer. Fairness 8: on a second game, the ending and the clue page
+disagreed about whose clue was missing.
+
+**The 5 weakest, all fixed**
+1. **Scroll past the bench twice and you never find out how the phone got to you.** Same for "how did they get out?" and Juno's call. Those three now come back once, say "watch this!", and play themselves. (Touch it, and it's yours to do instead.) One repeat fewer, and nobody misses the plot.
+2. **The ending blamed the wrong clue.** On a second game it said I'd missed one of Juno's, next to a page showing all four of hers. Both count clues from earlier games now.
+3. **"It can't be sunny AND raining!" on Hard, where it isn't.** The note now says what's true on every difficulty: she never moved, because the feed cut her out of MY photo. Badly. It forgot an arm, and you can see it still waving in the photo.
+4. **"If it lets go of me, it lets go of her": says who?** Now there's a reason: the feed hugs everybody at once. And "why don't I just ring Juno?" I do. No answer.
+5. **The feed's arms disappeared into Juno's coat** in the Act 3 answer, and the loose calendar pages blew right across the date on the act cards. Both redrawn.
+
+**Also fixed:** in Act 3 the notebook puts the answer on top once you've got it;
+"scroll down" and "pull the posts DOWN" meant opposite things, so now it's push UP
+and pull DOWN; the first secret clue says what they're for; the 15 on the cake.
