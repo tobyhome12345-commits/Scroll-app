@@ -8,7 +8,7 @@ export const save = {
   settings: () => Object.assign({ sound: true, buzz: true, calm: false, plays: 0, mode: 'medium' }, get(O)), setSettings: v => put(O, v),
   // What's been reached: {acts:{level:n}, found:{key:true}, best:{key:hardest mode it was found on},
   //   endings:{kind:true}, runs:how many times it's been finished, intro:true, learned:{skill:true}, beaten:{mode:true}}
-  progress: () => Object.assign({ v: 3, acts: {}, found: {}, best: {}, endings: {}, learned: {}, beaten: {}, runs: 0 }, get(P)),
+  progress: () => Object.assign({ v: 3, acts: {}, found: {}, best: {}, endings: {}, learned: {}, beaten: {}, notes: [], runs: 0 }, get(P)),
   edit(fn) { const p = save.progress(); fn(p); put(P, p); return p; },
   reach: (level, act) => save.edit(p => { p.acts[level] = Math.max(p.acts[level] || 0, act); }),
   find: (id, mode) => save.edit(p => { p.found[id] = true; p.best[id] = Math.max(p.best[id] || 0, rank(mode)); }),

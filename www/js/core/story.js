@@ -152,7 +152,9 @@ export class Story {
   steering() {
     const at = this.at, s = at.steer, b = this.level.encounters[s.id], need = this.need(s.id); if (s.got >= need) { at.steer = null; return this.secret(s.id); }
     const near = this.entries.slice(-5).map(e => e.id), T = b.topics, dry = this.entries.slice(-2).every(e => e.kind === 'steer' && e.topic !== b.want), right = dry || (s.n * 37 + this.run * 13 + this.state[s.id].turn * 7) % 10 < 5; s.n++;
-    const names = Object.keys(T).filter(t => (t === b.want) === right), t = names[(s.n * 3 + this.run) % names.length], pool = T[t].filter(id => !near.includes(id)), list = pool.length ? pool : T[t]; return { id: list[(s.n * 5 + this.run + this.state[s.id].turn) % list.length], kind: 'steer', enc: s.id, topic: t, n: s.n - 1, got: s.got, act: at.act };
+    // Not a place you've only just been, and somewhere new if there's any choice.
+    const look = id => { const p = this.posts[id]; return p && p.art && p.art.scene; }, last = this.entries.slice(-3).map(e => look(e.id)), names = Object.keys(T).filter(t => (t === b.want) === right), f = names[(s.n * 3 + this.run) % names.length], order = [f, ...names.filter(n => n !== f)], ok = n => T[n].filter(id => !near.includes(id) && !last.includes(look(id)));
+    const t = order.find(n => ok(n).length) || f, pool = ok(t).length ? ok(t) : T[t].filter(id => !near.includes(id)), all = pool.length ? pool : T[t], been = id => this.entries.filter(e => look(e.id) === look(id)).length, least = Math.min(...all.map(been)), list = all.filter(id => been(id) === least); return { id: list[(s.n * 5 + this.run + this.state[s.id].turn) % list.length], kind: 'steer', enc: s.id, topic: t, n: s.n - 1, got: s.got, act: at.act };
   }
   need(id) { return Math.max(1, this.rules.likes - Math.min(2, this.state[id].tries)); }
   // Did that help? d = +1 / -1. The next post nobody's seen yet follows from it.

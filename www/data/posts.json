@@ -634,7 +634,7 @@
  },
  "letter": {
   "user": "mrs_okafor",
-  "caption": "Juno’s neighbour here. She went to look for her friend on Friday, and she’s not back.",
+  "caption": "Juno’s neighbour here. She went to look for her friend last week, and she’s not back.",
   "tags": [
    "juno",
    "town"
@@ -1265,7 +1265,7 @@
  },
  "calls": {
   "user": "harbour.diary",
-  "caption": "Still buzzing. I wish somebody would answer it.",
+  "caption": "Look at all the calls it’s missed! Did nobody ever pick up?",
   "art": {
    "scene": "calls"
   },
@@ -1302,7 +1302,7 @@
   "comments": [
    [
     "dez.fixes.it",
-    "nice chips"
+    "that chip box is EMPTY"
    ],
    [
     "tim.tam.tom",
@@ -1707,37 +1707,32 @@
  },
  "q-dez": {
   "user": "dez.fixes.it",
-  "caption": "fixed the toaster again. duck",
+  "caption": "fixed this doorbell. it moos now. nobody ever comes to the door though",
   "tags": [
    "dez",
-   "food"
+   "town"
   ],
   "likes": 8810,
   "art": {
-   "scene": "garage-toaster",
-   "flip": 1
+   "scene": "doorbell"
   },
   "mood": "bounce",
   "comments": [
    [
     "dad_of_dez",
-    "Is that my toaster"
+    "Is that my cow"
    ],
    [
-    "pell.bakes",
-    "My poor children."
-   ],
-   [
-    "bigkev88",
-    "BREAD (airborne)"
+    "mrs_okafor",
+    "Nobody’s come out of that flat for days."
    ]
   ],
   "again": [
    {
-    "caption": "fixed the toaster. it does two slices and a bang now"
+    "caption": "doorbell’s still mooing. still nobody in 9A"
    },
    {
-    "caption": "toast’s on the roof. going up"
+    "caption": "mooed it for ten minutes. somebody’s in there. i can see the light of a phone"
    }
   ]
  },
@@ -1865,20 +1860,23 @@
  },
  "c-street": {
   "user": "nightowl_ines",
-  "caption": "Somebody ran past in a hoodie. In this rain!",
+  "caption": "The town clock’s stopped at ten past four. And there’s somebody climbing it!",
   "tags": [
-   "cat",
+   "town",
    "pretty"
   ],
   "likes": 3310,
   "art": {
-   "scene": "rain-street"
+   "scene": "clock-tower"
   },
-  "mood": "rain",
+  "mood": "night",
   "comments": [],
   "again": [
    {
-    "caption": "There they go again. No umbrella."
+    "caption": "The clock’s STILL stopped. They’re climbing it again."
+   },
+   {
+    "caption": "Ten past four again. It’s been ten past four for days."
    }
   ]
  },
@@ -2018,7 +2016,7 @@
   "caption": "NOBODY EVER LEAVES!!! everybody’s so happy here!!",
   "art": {
    "scene": "mo-selfie",
-   "banner": "NOBODY LEAVES!",
+   "banner": "",
    "color": "red",
    "tear": 1
   },

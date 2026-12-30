@@ -12,6 +12,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 5 | Hard, likes the shadow · Death Wish, likes Juno | 8 | 8 | 8 | 8 | 8 | 9 | 7 | 8 |
 | 6 | Easy, likes the shadow · Hard, third game, likes Juno | 7 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
 | 7 | Medium, likes Juno · Easy, small old phone, skips everything · Hard, skips everything | 8 | 8 | 8 | 7 | 8 | 9 | 8 | 8 |
+| 8 | 8 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
 
 ## Round 1
 
@@ -156,3 +157,31 @@ Fairness drops to 7, because a player got **stuck**. Nothing else moved.
 **Also:** the ME sticker had slid off MY PHOTO!. And good news: a player who
 skipped nearly everything, on Hard, still got all four answers and an ending that
 made sense ("There's a way to save everybody…").
+
+## Round 8
+
+Two people who play *well*: Medium following the shadow, and a fourth game on
+Death Wish following Juno. Both got everybody out, no errors.
+
+**Why those scores.** Pacing drops back to 7: Acts 3 and 4 were still telling you
+things you'd worked out ("let go" five different ways). Fairness is back to 8
+with nobody stuck. Story stays at 8: see below.
+
+**Story tester 4:** whose phone ✔ · the shadow ✔ · Juno ✔ · the feed ✔ · how to
+escape ✔. Clarity 7, variety 7, pacing 6, art 9, keep playing 8. Loved the finale
+and the gull. Found the *rules* fuzzy: is Nana Bo "trapped", or just scrolling
+too much? What happens to the phone? Why does letting go help Juno?
+
+**The 5 weakest, all fixed**
+1. **What does "getting pulled in" actually look like?** The beach used to show a shadow being grabbed. Now it's *you*, walking along looking at a phone. Your hands go dark, then the rest of you, then it pulls you in, and only your phone's left on the sand (which is how it ends up in lost property). It explains the act cards, where your own hands keep getting darker.
+2. **"Let go" five times.** Each clue in Act 4 now has a job of its own: people got out in time → they put it down → nine seconds isn't enough → every time I touch the screen it squeezes Juno, so if I let go, so will it → don't touch *anything* till ten.
+3. **"FOLLOW ME" led to a smiley.** Now the shadow waves and writes **HI, LEMON!**. Only one person calls you that. So who *is* it?
+4. **"It's MY photo" wasn't proved.** Now the photo from the pier slides in with a Juno-shaped hole in it.
+5. **Act 3 kept going back to places you'd been.** Two new pictures: the town clock, stuck at ten past four, and Dez fixing the doorbell of 9A (it moos; nobody comes to the door). And the feed now picks places you haven't seen yet.
+
+**Also:** the next pair's chessboard popped up in front of Mr Pell for a moment
+(a real glitch: a picture that should have been hidden wasn't). "Last chip", said
+Juno, holding a full box. The missed calls say how long ago they were. The three
+phones look like *their* phones. The sticker that says who's talking never covers
+the letters. The shadow turns back into you while you're reading about it. The
+clue page says what each clue was.

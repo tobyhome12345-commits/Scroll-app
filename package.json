@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node tools/serve.mjs",
     "test": "node --test tests/unit/*.test.mjs",
-    "play": "node tests/play/run.mjs",
+    "play": "node tests/play/full.mjs medium good tests/out/full",
     "apk": "tools/build-apk.sh"
   },
   "devDependencies": {

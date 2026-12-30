@@ -65,7 +65,7 @@ class App {
 
   // ── the end ──────────────────────────────────────────
   ended(kind) {
-    const F = this.game.feed, mode = F.played, keys = F.keys; save.setGame(null); const p = save.edit(p => { p.endings[kind] = true; if (kind === 'true') p.beaten[mode] = true; p.scores = F.algo.scores; }), death = kind === 'true' && mode === 'death' && keys.every(b => p.best[b.id] >= 3), E = this.level.endings; if (death) save.edit(p => { p.deathwish = true; });
+    const F = this.game.feed, mode = F.played, keys = F.keys; save.setGame(null); const p = save.edit(p => { p.endings[kind] = true; if (kind === 'true') p.beaten[mode] = true; p.scores = F.algo.scores; p.notes = [...new Set([...(p.notes || []), ...F.notes.slice(F.prior || 0)])]; }), death = kind === 'true' && mode === 'death' && keys.every(b => p.best[b.id] >= 3), E = this.level.endings; if (death) save.edit(p => { p.deathwish = true; });
     const recap = d => this.fade(() => this.recap(F, kind, mode, d)); this.fade(() => { this.game.empty(); sound.play(kind === 'true' ? 'dawn' : 'quiet', 0); this.show(E[kind], mode, F.born, () => death ? this.fade(() => { sound.play('quiet', 0); this.show(E.death, mode, F.born, () => recap(true)); }) : recap()); });
   }
   show(def, mode, born, then) { this.clear(); this.cut = new Ending(def, then, mode, born); }

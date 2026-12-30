@@ -133,6 +133,15 @@ export function shadow(P, x, y, s, p = {}) {
     if (wk > 0.05) { const b = blink(t, 11) < 0.5 ? 0.15 : 1, k = clamp01(wk); g.save(); g.globalAlpha *= k; for (const e of [-1, 1]) P.dot(e * 12.5 + sway * 1.5, -323, 4.6, 'cream', 7.5 * b); g.restore(); }
   });
 }
+export function walker(P, x, y, s, p = {}) {
+  const t = p.t || 0, u = p.up || 0, d = p.dark || 0, C = P.C, st = p.step || 0; if (d < 1) P.at(x, y, s, p.lean || 0, () => {
+    for (const k of [-1, 1]) { const f = k * st; P.limb([k * 14, -150, k * 19, -76 - Math.max(0, f) * 8, k * 18, -6 - Math.max(0, f) * 16], [29, 25, 22], C.t('teal', -0.35), { shade: 4, ink: 3 }); P.shape([k * 20 - 16, 4 - Math.max(0, f) * 16, k * 20 - 12, -11 - Math.max(0, f) * 16, k * 20 + 12, -11 - Math.max(0, f) * 16, k * 20 + 16, 4 - Math.max(0, f) * 16], 'red', { ink: 2.6 }); }
+    const arm = k => { const hx = lerp(k * 40, k * 96, u), hy = lerp(-196, -330, u), ex = lerp(k * 68, k * 92, u), ey = lerp(-188, -246, u); if (u > 0.3) hand(P, hx, hy - 8, -1.57 + k * 0.2, C.skinP, 'open', 1.1); P.limb([k * 42, -258, ex, ey, hx, hy], [31, 27, 22], 'navy', { shade: 5, ink: 3 }); }; if (u < 0.5) { arm(-1); arm(1); }
+    P.shape('-40,-138 -44,-200 -50,-262 -26,-288 26,-288 50,-262 44,-200 40,-138 0,-130', 'navy', { shade: 9, dark: 0.45 }); P.shape('-38,-284 -44,-326 -28,-360 2,-371 30,-358 44,-326 38,-284 0,-274', 'navy', { shade: 7, dark: 0.45 }); P.stroke('-2,-366 0,-320 -4,-280', 2, C.t('navy', -0.4)); P.stroke('-30,-282 0,-270 32,-282', 2.4);
+    if (u < 0.5) { P.g.save(); P.g.globalAlpha *= 0.75 + 0.25 * S(t * 3); P.stroke('-46,-318 -30,-362 2,-375 32,-361 47,-318', 4, C.t('gold', 0.3)); P.g.restore(); } if (u >= 0.5) { arm(-1); arm(1); }
+  });
+  if (d > 0) { const y1 = y + lerp(-376, 14, d) * s, e = i => S(i * 2.1 + t * 3) * 7 * (d < 1 ? 1 : 0), sh = () => shadow(P, x, y, s, { t, up: u, wake: p.wake === undefined ? clamp01((d - 0.7) * 4) : p.wake, solid: 1, multiply: false, still: true, color: '#1b1a2c' }); if (d >= 1) sh(); else P.clip([x - 170 * s, y - 420 * s, x + 170 * s, y - 420 * s, x + 170 * s, y1 + e(1), x + 90 * s, y1 + e(2), x + 20 * s, y1 + e(3), x - 60 * s, y1 + e(4), x - 170 * s, y1 + e(5)], sh); }
+}
 let sh0 = null; function sheet() { if (!sh0) { sh0 = document.createElement('canvas'); sh0.width = 360 * 1.6; sh0.height = 460 * 1.6; } return sh0; }
 
 // ── Nana Bo. Origin: base of the neck. ───────────────────

@@ -30,7 +30,7 @@ const MOODS = {
 };
 
 // Which little noise belongs to which picture.
-const PLACES = { 'soup-window': 'purr', 'nana-asleep': 'snore', 'nana-scarf': 'needles', 'nana-chess': 'clock', 'nana-jigsaw': 'cards', bakery: 'bread', 'bakery-burnt': 'bread', 'bakery-flour': 'flap', 'bakery-queue': 'coo', 'bakery-closed': 'leaves', 'pigeon-council': 'coo', 'garage-toaster': 'toaster', 'garage-fan': 'fan', 'garage-tug': 'rope', laundrette: 'wash', 'juno-gull': 'gull', pier: 'gull', 'pier-bench': 'boat', 'lost-board': 'flap', lighthouse: 'boat', 'harbour-dusk': 'boat', 'beach-prints': 'boat', 'bus-lost': 'boat', 'rain-street': 'drip', 'bus-stop': 'drip', 'night-bus': 'bus', 'bus-empty': 'bus', 'juno-kitchen': 'spoon', 'juno-pancakes': 'munch', 'letter-box': 'letters', 'park-bench': 'leaves', 'roof-moons': 'crickets', 'flats-night': 'crickets', 'town-blackout': 'crickets', 'washing-line': 'flap', lantern: 'rope', 'juno-birthday': 'party', 'juno-booth': 'shutter', 'juno-wall': 'cards', 'juno-drawer': 'cards', 'mo-eye': 'breath', 'juno-mirror': 'hum', 'juno-door': 'letters', gerald: 'drip', 'soup-door': 'scratch', 'your-room': 'clock' };
+const PLACES = { doorbell: 'moo', 'clock-tower': 'stuck', 'soup-window': 'purr', 'nana-asleep': 'snore', 'nana-scarf': 'needles', 'nana-chess': 'clock', 'nana-jigsaw': 'cards', bakery: 'bread', 'bakery-burnt': 'bread', 'bakery-flour': 'flap', 'bakery-queue': 'coo', 'bakery-closed': 'leaves', 'pigeon-council': 'coo', 'garage-toaster': 'toaster', 'garage-fan': 'fan', 'garage-tug': 'rope', laundrette: 'wash', 'juno-gull': 'gull', pier: 'gull', 'pier-bench': 'boat', 'lost-board': 'flap', lighthouse: 'boat', 'harbour-dusk': 'boat', 'beach-prints': 'boat', 'bus-lost': 'boat', 'rain-street': 'drip', 'bus-stop': 'drip', 'night-bus': 'bus', 'bus-empty': 'bus', 'juno-kitchen': 'spoon', 'juno-pancakes': 'munch', 'letter-box': 'letters', 'park-bench': 'leaves', 'roof-moons': 'crickets', 'flats-night': 'crickets', 'town-blackout': 'crickets', 'washing-line': 'flap', lantern: 'rope', 'juno-birthday': 'party', 'juno-booth': 'shutter', 'juno-wall': 'cards', 'juno-drawer': 'cards', 'mo-eye': 'breath', 'juno-mirror': 'hum', 'juno-door': 'letters', gerald: 'drip', 'soup-door': 'scratch', 'your-room': 'clock' };
 class Sound {
   constructor() { this.on = true; this.ctx = null; this.tension = 0; this.pull = 0; this.mood = null; this.wrong = 0; this.step = 0; this.at = 0; this.duck = 1; this.up = 1; this.run = 0; this.still = 0; }
 
@@ -155,6 +155,8 @@ class Sound {
       purr: () => { for (let i = 0; i < 26; i++) h(i * 0.043, 0.026, i % 13 < 7 ? 420 : 340, 0.27, 2.4); },
       snore: () => { h(0, 0.8, 300, 0.2, 2.6, 520, 0.7); n(760, 1.05, 0.42, 0.075, 470, 'sine'); },
       needles: () => { for (let i = 0; i < 6; i++) w(i * 0.17 + (i % 2) * 0.03, i % 2 ? 1650 : 1980, 0.12); },
+      moo: () => { w(0, 520, 0.12); n(172, 0.1, 0.85, 0.13, 128, 'sawtooth'); n(344, 0.12, 0.6, 0.04, 262, 'sine'); },
+      stuck: () => { for (let i = 0; i < 3; i++) { w(i * 0.62, 460, 0.16); w(i * 0.62 + 0.1, 390, 0.1); } n(196, 1.9, 1, 0.06, 0, 'sine'); },
       clock: () => { for (let i = 0; i < 4; i++) w(i * 0.5, i % 2 ? 620 : 820, 0.15); },
       bread: () => { for (let i = 0; i < 8; i++) h(R() * 0.9, 0.014, 3200 + R() * 2400, 0.2, 5); n(220, 1, 0.16, 0.09, 262); n(262, 1.18, 0.2, 0.08, 208); },
       coo: () => { for (const [d, f, l] of [[0, 330, 0.16], [0.2, 392, 0.34], [0.6, 330, 0.2]]) for (let i = 0; i < l / 0.04; i++) n(f + (i % 2) * 26, d + i * 0.04, 0.045, 0.12, 0, 'sine'); },

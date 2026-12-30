@@ -1,6 +1,6 @@
 // The harbour, the lighthouse and the beach.
 import { lerp, rnd, seg, ease, out, W, H, TAU, clamp01, poly } from '../ink.js';
-import { pigeon, shadow, hand, marguerite, soup, dez, nana, seagull } from '../cast.js';
+import { pigeon, shadow, walker, hand, marguerite, soup, dez, nana, seagull } from '../cast.js';
 import { cloud, roofs, rain, sign, phone, steam } from '../props.js';
 import { hid, blip, faded, there } from '../odd.js';
 // A bare foot. left = big toe on the right.
@@ -31,12 +31,12 @@ function sunk(P, x, y, s, t, on = 0) {
   const C = P.C; P.at(x, y, [s, s * 0.5], 0.04, () => { P.dark(poly(-62, -108, 84, -112, 90, 124, -56, 126), 0.3); P.shape('-72,-104 -60,-116 60,-116 72,-104 72,104 60,116 -60,116 -72,104', 'ink', { ink: 4 }); const d = poly(-60, -100, 60, -102, 61, 100, -61, 101); P.shape(d, C.t('gold', 0.3), { ink: 0 }); P.clip(d, () => { for (let i = 0; i < 4; i++) { const r = ((t * (0.3 + on * 0.5) + i / 4) % 1) * 96; P.pen(P.line([-r, 0, 0, -r, r, 0, 0, r], true), 6, C.t(i % 2 ? 'cream' : 'red', 0.2)); } }); });
 }
 const above = (P, y, fn) => P.clip(poly(-40, -60, 440, -60, 440, y, -40, y), fn);
-// What happened on the beach. u: 0 nobody, 0.42 looks down at a phone, 0.5 it grabs, 0.75 gone.
+// What happened on the beach. u: 0 nobody, 0.42 it won't let go of your hands, 0.5 it's halfway, 0.75 gone. The phone's still there.
 function walked(P, t, v) {
-  const C = P.C, u = v.u === undefined ? (t / 6) % 1 : v.u, n = 6, at = i => [206 + (i % 2 ? 24 : -22) * (1.15 - i * 0.075) - i * 2, 726 - i * 32], s = i => 1.15 - i * 0.075, walk = seg(u, 0.05, 0.42) * n, gone = seg(u, 0.84, 0.98), X = 196, Q = 478;
+  const C = P.C, u = v.u === undefined ? (t / 6) % 1 : v.u, n = 6, at = i => [206 + (i % 2 ? 24 : -22) * (1.15 - i * 0.075) - i * 2, 726 - i * 32], s = i => 1.15 - i * 0.075, walk = seg(u, 0.05, 0.4) * n, gone = seg(u, 0.84, 0.98), X = 196, Q = 478;
   for (let i = 0; i < n; i++) if (i < walk) { const [x, Y] = at(i); foot(P, x, Y, s(i), i % 2 ? 0.12 : -0.08, !(i % 2), { a: 1 - clamp01(gone * 3 - i * 0.1) }); }
-  const grab = seg(u, 0.42, 0.475), drag = ease(seg(u, 0.56, 0.74)), z = lerp(1.1, 0.8, seg(u, 0.05, 0.42)), Y = lerp(745, Q + 12, ease(seg(u, 0.05, 0.42))) + drag * 230; sunk(P, X, Q, 0.92, t, grab);
-  const him = () => shadow(P, X, Y - (u < 0.42 ? Math.abs(S(walk * Math.PI)) * 6 : 0), z, { t, wake: grab, solid: 1, multiply: false, color: '#1b1a2c', up: grab * (0.6 + 0.4 * S(t * 9)), lean: S(walk * Math.PI) * 0.05 }); if (u > 0.05 && drag < 1) { drag > 0 ? above(P, Q + 8, him) : him(); }
+  const grab = seg(u, 0.42, 0.475), drag = ease(seg(u, 0.56, 0.74)), z = lerp(1.1, 0.8, seg(u, 0.05, 0.42)), Y = lerp(745, Q + 12, ease(seg(u, 0.05, 0.42))) + drag * 230, drop = seg(u, 0.4, 0.44), shut = ease(seg(u, 0.76, 0.84)); if (drop > 0) sunk(P, X + shut * 6, lerp(Y - 190 * z, Q, drop * drop), lerp(0.3, 0.92, drop) * (1 - 0.62 * shut), t, grab * (1 - shut));
+  const him = () => walker(P, X, Y - (u < 0.4 ? Math.abs(S(walk * Math.PI)) * 6 : 0), z, { t, step: u > 0.05 && u < 0.4 ? S(walk * Math.PI) : 0, up: grab * (0.94 + 0.06 * S(t * 9)), dark: seg(u, 0.44, 0.58), lean: S(walk * Math.PI) * 0.03 }); if (u > 0.05 && drag < 1) { drag > 0 ? above(P, Q + 8, him) : him(); }
   // Two big fluffy arms, out of the screen.
   if (grab > 0 && u < 0.78) { const arms = () => { for (const sd of [-1, 1]) { const g = ease(grab), hx = X + sd * lerp(46, 27, g), hy = lerp(Q + 40, Y - 172 * z, g); P.limb([X + sd * 40, Q + 26, X + sd * (92 - 20 * drag), Math.min(Q + 20, lerp(Q, hy + 34, g)), hx, hy], [36, 36, 32], C.t('gold', -0.06), { ink: 3.6, shade: 6 }); P.at(hx, hy, [sd, 1], 0, () => { P.oval(0, 0, 24, 21, C.t('gold', 0), { ink: 3.4, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-15, j * 10, 4.4, C.t('red', 0.25)); }); } }; above(P, Q + 16, arms); }
 }
@@ -95,13 +95,13 @@ export default {
     fg(P, o) { const C = P.C; P.shape('306,900! 296,790 320,744 372,732 420,744 420,900!', C.t('stone', 0.05), { shade: 12, ink: 4 }); P.shape('-20,900! -20,800 30,784 74,806 90,900!', C.t('stone', -0.1), { shade: 10, ink: 4 }); P.shape('318,752 330,738 344,750 338,760 324,760', 'gold', { ink: 2.2 }); },
     // The wave slides all the way up, and drags back, and there are words.
     reveal(P, t, k, v, o, St) {
-      const C = P.C; St.pic(P, 'bg'); const lines = (v.word || 'I STOPPED\nTO SCROLL.\nIT GOT ME.').split('\n').map((s, i) => [s, 566 + i * 54]), n = lines.length; const tide = i => { const a = seg(k, i * 0.3, i * 0.3 + 0.14), b = seg(k, i * 0.3 + 0.16, i * 0.3 + 0.3); return lerp(lerp(396, 574 + i * 56, ease(a)), 398, ease(b)); };
+      const C = P.C; St.pic(P, 'bg'); const lines = (v.word || 'FIRST YOUR\nHANDS.\nTHEN YOU.').split('\n').map((s, i) => [s, 566 + i * 54]), n = lines.length; const tide = i => { const a = seg(k, i * 0.3, i * 0.3 + 0.14), b = seg(k, i * 0.3 + 0.16, i * 0.3 + 0.3); return lerp(lerp(396, 574 + i * 56, ease(a)), 398, ease(b)); };
       const i = Math.min(n - 1, Math.floor(k / 0.3)), y = k >= 0.9 ? 398 + S(t) * 6 : tide(i), wet = Math.max(...[0, 1, 2].filter(j => k >= j * 0.3).map(j => lerp(396, 580 + j * 56, ease(seg(k, j * 0.3, j * 0.3 + 0.14)))));
       P.clip([-10, 380, 410, 380, 410, wet, 300, wet + 8, 200, wet - 5, 100, wet + 7, -10, wet], () => { P.flat('-10,380! 410,380! 410,900! -10,900!', C.t('gold', 0.18)); P.brush('-10,380! 410,380! 410,900! -10,900!', C.t('gold', 0.02), { n: 26, len: 130, w: 4, alpha: 0.5, box: [0, 400, 400, 350] }); });
       lines.forEach(([s, ly], j) => { const b = seg(k, j * 0.3 + 0.15, j * 0.3 + 0.27); if (b > 0) P.clip([-10, lerp(ly + 10, ly - 80, b), 410, lerp(ly + 10, ly - 80, b), 410, ly + 20, -10, ly + 20], () => { P.letters(s, 201.5, ly + 2.5, 56, C.t('cream', 0), { alpha: 0.7 }); P.letters(s, 200, ly, 56, C.t('brown', -0.15)); }); });
       sunk(P, 196, 446, 0.92, t, 1);
       const p = [-20, 330], e = []; for (let x = -20; x <= 430; x += 25) { const Y = y + S(x * 0.035 + t * 0.7) * 10; p.push(x, Y); e.push(x, Y); } p.push(430, 330); P.shape(p, C.t('teal', 0.12), { ink: 0, alpha: y > 480 ? 0.86 : 1 }); P.limb(e, [10, 15, 10, 14], 'white', { ink: 2.2 }); if (y > 470) for (let j = 0; j < 8; j++) P.stroke([j * 54 - 10, y - 30 - rnd(j) * 60, j * 54 + 20, y - 36 - rnd(j) * 60, j * 54 + 44, y - 30 - rnd(j) * 60], 4, 'white');
-      { const Y = lerp(464, 554, ease(seg(k, 0, 0.8))), z = 0.84, G = C.t('gold', -0.06); above(P, 454, () => { shadow(P, 196, Y, z, { t, wake: 1, solid: 1, multiply: false, up: ease(seg(k, 0.45, 0.75)), color: C.t('navy', -0.5) }); for (const sd of [-1, 1]) { const hx = 196 + sd * 30, hy = Y - 172 * z; P.limb([196 + sd * 44, 472, 196 + sd * 82, Math.min(444, hy + 46), hx, hy], [36, 36, 32], G, { ink: 3.6, shade: 6 }); P.at(hx, hy, [sd, 1], 0, () => { P.oval(0, 0, 23, 20, C.t('gold', 0), { ink: 3.4, shade: 4 }); for (const q of [-1, 0, 1]) P.dot(-14, q * 9, 4.2, C.t('red', 0.25)); }); } }); }
+      { const Y = lerp(464, 554, ease(seg(k, 0, 0.8))), z = 0.84, G = C.t('gold', -0.06); above(P, 454, () => { walker(P, 196, Y, z, { t, up: 1, dark: ease(seg(k, 0.02, 0.6)) }); for (const sd of [-1, 1]) { const hx = 196 + sd * 30, hy = Y - 172 * z; P.limb([196 + sd * 44, 472, 196 + sd * 82, Math.min(444, hy + 46), hx, hy], [36, 36, 32], G, { ink: 3.6, shade: 6 }); P.at(hx, hy, [sd, 1], 0, () => { P.oval(0, 0, 23, 20, C.t('gold', 0), { ink: 3.4, shade: 4 }); for (const q of [-1, 0, 1]) P.dot(-14, q * 9, 4.2, C.t('red', 0.25)); }); } }); }
       St.pic(P, 'fg');
     },
   },

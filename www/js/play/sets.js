@@ -69,7 +69,7 @@ export class Shake extends Play {
       case 'lit': if (this.s > 1.4) { this.n = Math.max(-1, this.n - 2); this.nextStep(); } break;
     }
   }
-  tip() { if (this.done) return ''; const E = this.enc; return this.p === 'dark' ? 'The light’s coming. Hands off!' : this.p === 'light' ? '' : this.step === 'palm' ? E.tip2 : this.n < 1 || this.p === 'no' ? E.tip : ''; }
+  tip() { if (this.done) return ''; const E = this.enc; return this.p === 'dark' ? 'The light’s coming. Hands off!' : this.p === 'light' ? '' : this.step === 'palm' ? E.tip2 : this.n < 0 ? '' : this.n < 1 || this.p === 'no' ? E.tip : ''; }
   look(v) { v.step = this.step || 'none'; v.p = this.p; v.k = this.p === 'no' || this.p === 'back' ? Math.max(0, 1 - this.s * 5) : this.k; v.s = this.s; v.torch = this.torch; v.grip = null; v.palm = this.grip; v.me = this.f ? this.at(this.f) : null; }
 }
 

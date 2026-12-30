@@ -6,7 +6,8 @@ import { sign } from './props.js';
 const S = Math.sin;
 
 // Somebody who hasn't put it down yet.
-const holding = (x, y, skin, up, a = 0.1) => ({ fg(P) { const C = P.C; P.light(poly(x - 26, y - 46, x + 26, y - 46, up[0] + 62, up[1], up[0] - 62, up[1]), 0.3, C.t('gold', 0.75)); P.at(x, y, 1.1, a, () => { P.shape('-31,-54 -24,-61 24,-61 31,-54 31,54 24,61 -24,61 -31,54', C2(C, 'navy'), { ink: 4, shade: 6, lit: 3 }); P.oval(-16, -44, 6, 6, 'ink', { ink: 2 }); P.letters('more.', 0, 10, 23, 'gold', { weight: 900 }); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) P.limb([s * 40, 12 + i * 15, s * 20, 10 + i * 15], [15, 13], C[skin], { ink: 2.8 }); }); } });
+export const theirs = P => { P.shape('-31,-54 -24,-61 24,-61 31,-54 31,54 24,61 -24,61 -31,54', C2(P.C, 'navy'), { ink: 4, shade: 6, lit: 3 }); P.oval(-16, -44, 6, 6, 'ink', { ink: 2 }); P.letters('more.', 0, 10, 23, 'gold', { weight: 900 }); };
+const holding = (x, y, skin, up, a = 0.1) => ({ fg(P) { const C = P.C; P.light(poly(x - 26, y - 46, x + 26, y - 46, up[0] + 62, up[1], up[0] - 62, up[1]), 0.3, C.t('gold', 0.75)); P.at(x, y, 1.1, a, () => { theirs(P); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) P.limb([s * 40, 12 + i * 15, s * 20, 10 + i * 15], [15, 13], C[skin], { ink: 2.8 }); }); } });
 const C2 = (C, n) => C.t(n, 0.08);
 
 export const quirks = {

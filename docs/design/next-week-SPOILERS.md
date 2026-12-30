@@ -127,7 +127,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Pell burnt it | quiet | "looked at my phone for a second. it was Thursday" | the feed eats days | funny, then not |
-| **Down the street** | chase (safe) | follow the string from post to post | The shadow isn't scary. It wants to show me something. | breathless |
+| **Down the street** | chase (safe) | follow the string from post to post | It isn't scary! It waved, and it knows I'm called Lemon. (HI, LEMON! on the windscreen. Only Juno calls me that…) | breathless |
 | Nana's chess | quiet | "some things you win by sitting still" | | cosy |
 | **Two moons** (S2) | hold, a slow heavy tide, downwards | ends with the feed giving up | The shadow puts the mistakes in. It wants me to stop and look. | eerie |
 | **What the feed is hiding** | steer (safe) | like shadows on purpose | The feed was hiding this one. It doesn't want me and the shadow to talk. | cheeky |
@@ -144,7 +144,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | **Same minute** (J2) | compare (safe) | flick between two of her posts | It's MY photo of Juno. The feed cut her out and keeps using it. | off |
 | **Say hi to Juno** (J3) | message (safe) | ask what only Juno knows | This Juno doesn't know I'm Lemon. She isn't Juno. | funny, cold |
 | Gerald | quiet | | | silly |
-| **Footprints** ⇄ **The drawer** | rewind ⇄ look behind | thread depth | The feed reached out and pulled the shadow in. That's how it gets you. ⇄ The feed's made a fake ME. Once I'm stuck, it'll post as me too. | sad ⇄ creepy-funny |
+| **Footprints** ⇄ **The drawer** | rewind ⇄ look behind | thread depth | First your hands go dark. Then it pulls you in, and only your phone's left. ⇄ The feed's made a fake ME. Once I'm stuck, it'll post as me too. | sad ⇄ creepy-funny |
 | ↳ **Bathroom singer** (second game, instead) | hold, sideways, stop and start | the feed pulls left and right | She's cardboard! Every time I stop for Juno, the feed makes another one. | creepy |
 | Nana, asleep on the phone | quiet | it gets everybody | | funny, sad |
 | **Stop feeding it** | steer, twist: *stop* it showing you Juno. It cheats: a paw presses the heart for you | | The real Juno knocked on my door. I was too busy scrolling to hear. | clever |
@@ -156,12 +156,12 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Pell's shut | quiet | "gone outside" | | calm |
-| **Nobody ever leaves** | fake comment, twist: find the only REAL one | | Nana Bo, Mr Pell and Dez were stuck scrolling too. And they got out. | desperate |
+| **Nobody ever leaves** | fake comment, twist: find the only REAL one | | Nana Bo, Mr Pell and Dez couldn't stop either. But they got out in time. | desperate |
 | The wall, with one missing | quiet | "eight of me is PLENTY!! don't count!!" | | funny |
 | **Spot the difference** | compare, twist: three quick pairs | | Everyone who got out did one thing: they put it down. | brisk |
-| **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | Juno let go for nine seconds. Then the feed grabbed her again. So close! ("Do one more than me!") | tense |
-| **Two Junos** | message, twist: one of them's real | | When the feed feels me touch the screen, it holds us tighter. | urgent |
-| **My room** (S4) | freeze, twist: pull the note out only while it isn't looking | | When it begs: hands off. Count to ten. | held breath |
+| **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | Juno nearly got away! She let go for nine seconds. Nine isn't enough. ("Do one more than me!") | tense |
+| **Two Junos** | message, twist: one of them's real | | Every time I touch the screen, the feed squeezes Juno. If I let go, so will it. | urgent |
+| **My room** (S4) | freeze, twist: pull the note out only while it isn't looking | | The feed will beg me to stay. Don't touch anything till I've counted to ten. | held breath |
 | Power cut | quiet | everyone's outside | | lovely |
 | **SET PIECE: today** | everything at once, then nothing at all | | **I let go.** | enormous, then silent |
 

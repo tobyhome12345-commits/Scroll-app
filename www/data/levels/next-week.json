@@ -103,7 +103,7 @@
    "mood": "needy",
    "kicker": "ACT 2",
    "recap": [
-    "It’s MY phone, from next week. Now there are two of them!",
+    "It’s MY phone, from next week!",
     {
      "got": "bench",
      "yes": "The shadow left it on the bench for me.",
@@ -162,8 +162,8 @@
    "kicker": "ACT 3",
    "recap": [
     "The shadow is me, next week, stuck inside the feed.",
-    "Shadow-me sent my phone back, to warn me.",
-    "I still can’t stop. And Juno sounds… odd."
+    "It sent my phone back in time, to warn me. But the feed came too.",
+    "Now Juno won’t stop posting. That’s not like her."
    ],
    "art": {
     "scene": "act-quilt",
@@ -208,7 +208,7 @@
    "kicker": "ACT 4",
    "recap": [
     "The Juno in the posts is a fake. The real one’s stuck in the feed.",
-    "My hands have gone dark. I can’t put the phone down!",
+    "My hands have gone dark. They won’t put the phone down!",
     "{day} is TOMORROW. That’s when it pulls me in."
    ],
    "art": {
@@ -464,11 +464,11 @@
    ],
    "alts": [
     {
-     "caption": "This phone’s still in my box. It’s been ringing all day. Anyone?",
+     "caption": "This phone’s still in my box. It’s been buzzing all day. Anyone?",
      "flip": 1
     },
     {
-     "caption": "It’s ringing again. The gulls have started humming along."
+     "caption": "It’s buzzing again. The gulls have started humming along."
     }
    ]
   },
@@ -476,6 +476,7 @@
    "type": "behind",
    "post": "calls",
    "fact": "Juno rang this phone 17 times! So she KNOWS whose it is.",
+   "name": "17 calls",
    "key": 1,
    "thread": "juno",
    "time": 3.8,
@@ -632,10 +633,10 @@
    "low": 620,
    "alts": [
     {
-     "caption": "It rang all through my lunch. Somebody answer it!"
+     "caption": "Seventeen missed calls. I counted. Twice."
     },
     {
-     "caption": "Seventeen times now. I counted."
+     "caption": "It buzzed all through my lunch. It isn’t a call. It’s that app."
     }
    ]
   },
@@ -643,6 +644,7 @@
    "type": "hold",
    "post": "photo",
    "fact": "“L” is me! It’s the photo I took on the pier. How did the feed get it?",
+   "name": "my photo",
    "key": 1,
    "thread": "shadow",
    "time": 4.2,
@@ -693,14 +695,14 @@
   "street": {
    "type": "chase",
    "post": "street",
-   "fact": "The shadow isn’t scary. It wants to show me something.",
+   "fact": "It isn’t scary! It waved at me. And it knows I’m called Lemon…",
    "through": [
     "c-lamp",
     "c-line",
     "c-queue"
    ],
    "time": 4,
-   "word": "FOLLOW\nME",
+   "word": "HI,\nLEMON!",
    "tip": "The shadow wants you to follow it. Scroll down with it!",
    "tip2": "Not too slow, not too fast.",
    "alts": [
@@ -717,6 +719,7 @@
    "type": "hold",
    "post": "moons",
    "fact": "The shadow puts the mistakes in! It wants me to stop and look.",
+   "name": "two moons",
    "key": 1,
    "thread": "shadow",
    "time": 4.2,
@@ -779,7 +782,7 @@
     "shadow": "shadows",
     "cat": "cats",
     "bread": "bread",
-    "bus": "buses"
+    "bus": "rides"
    },
    "topics": {
     "shadow": [
@@ -974,6 +977,7 @@
    "type": "rewind",
    "post": "machine",
    "fact": "The shadow wears my hoodie. One string’s longer, just like mine.",
+   "name": "the hoodie",
    "key": 1,
    "thread": "shadow",
    "twist": "pull",
@@ -1023,6 +1027,7 @@
    "type": "compare",
    "post": "kitchens",
    "fact": "It’s MY photo of Juno! The feed cut her out, and keeps using it.",
+   "name": "two kitchens",
    "key": 1,
    "thread": "juno",
    "time": 4.4,
@@ -1271,6 +1276,7 @@
    "type": "message",
    "post": "chat",
    "fact": "This Juno doesn’t know she calls me Lemon. It’s the feed, pretending!",
+   "name": "“friend”",
    "key": 1,
    "thread": "juno",
    "time": 4.2,
@@ -1405,7 +1411,7 @@
   "prints": {
    "type": "rewind",
    "post": "prints",
-   "fact": "The feed reached out and pulled the shadow in. That’s how it gets you.",
+   "fact": "First your hands go dark. Then it pulls you in, and only your phone’s left.",
    "loop": 6,
    "when": [
     0.5
@@ -1413,7 +1419,7 @@
    "bar": 646,
    "time": 4,
    "tip": "Somebody walked down this beach and never walked back. Wind it and see why.",
-   "hint1": "Stop it when the feed grabs them.",
+   "hint1": "Stop it when their hands go dark.",
    "low": 724,
    "alts": [
     {
@@ -1523,7 +1529,7 @@
     "bread": "bread",
     "nana": "nana",
     "dez": "dez",
-    "bus": "buses"
+    "bus": "rides"
    },
    "topics": {
     "juno": [
@@ -1582,7 +1588,7 @@
   "nobody": {
    "type": "comment",
    "post": "nobody",
-   "fact": "Nana Bo, Mr Pell and Dez were stuck scrolling too. And they got OUT!",
+   "fact": "Nana Bo, Mr Pell and Dez couldn’t stop either. But they got out in time!",
    "twist": "real",
    "time": 3.8,
    "top": 17,
@@ -1641,7 +1647,8 @@
   "sticker": {
    "type": "behind",
    "post": "sticker",
-   "fact": "Juno let go for NINE seconds. Then the feed grabbed her again. So close!",
+   "fact": "Juno nearly got away! She let go for NINE seconds. Nine isn’t enough.",
+   "name": "nine seconds",
    "twist": "cups",
    "key": 1,
    "thread": "juno",
@@ -1759,7 +1766,7 @@
   "twins": {
    "type": "message",
    "post": "twins",
-   "fact": "When the feed feels me touch the screen, it holds us tighter!",
+   "fact": "Every time I touch the screen, the feed squeezes Juno. If I let go, so will it!",
    "twist": "twins",
    "time": 4.6,
    "tip": "Two Junos! One’s real. Listen to how they talk.",
@@ -1786,8 +1793,8 @@
      }
     },
     {
-     "ask": "How do I get out?",
-     "real": "Stop touching the screen!",
+     "ask": "How do I get you out?",
+     "real": "Let go! Then it lets go of ME!",
      "fake": {
       "easy": "don’t go!! touch the screen!!",
       "medium": "hold on tight!!",
@@ -1818,7 +1825,8 @@
   "bed": {
    "type": "freeze",
    "post": "bed",
-   "fact": "When the feed begs: hands off, and count to TEN.",
+   "fact": "The feed will beg me to stay. Don’t touch ANYTHING till I’ve counted to TEN.",
+   "name": "count to ten",
    "twist": "creep",
    "key": 1,
    "thread": "shadow",
@@ -2125,7 +2133,7 @@
  "first": "A BIG CLUE! There are 8. Find them all!",
  "about": {
   "me": [
-   "Juno calls me Lemon.",
+   "Only Juno calls me Lemon.",
    "One of my hoodie strings is longer.",
    "Juno put a lemon sticker on my phone."
   ],

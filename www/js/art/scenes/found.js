@@ -48,9 +48,10 @@ function sat(P, x, y, s, t, o = {}) {
     for (const k of [-1, 1]) { P.limb([k * 40, 136, k * 108, 150, k * 60, 172, k * 4, 168], [44, 40, 34, 30], 'navy', { shade: 6, ink: 3.4 }); P.shape([k * -6, 156, k * -40, 154, k * -54, 168, k * -44, 184, k * -8, 184], 'red', { shade: 5, ink: 3.2 }); } });
   juno(P, x, y, s, Object.assign({ t, body: '-78,150 -76,104 -68,52 -46,24 -16,12 0,26 18,12 48,24 68,54 76,106 78,150 40,160 -40,160' }, o));
 }
+const lying = P => P.at(236, 584, [1, 0.62], 0.1, () => phoneFront(P, 0, 0, 0.46, 1.4, Q => { Q.letters('more.', 0, 6, 46, 'red', { weight: 900 }); }));
 const sleeve = (P, x0, y0, x1, y1, x2, y2, c, k = 1) => P.limb([x0, y0, x1, y1, x2, y2], [40 * k, 36 * k, 28 * k], c || 'gold', { shade: 7, ink: 3.4 });
 const chip = (P, x, y, a = 0, s = 1) => P.at(x, y, s, a, () => P.shape(poly(-9, -36, 9, -38, 11, 34, -8, 36), P.C.t('gold', 0.3), { ink: 3, shade: [4, 3] }));
-const chips = (P, x, y, s = 1) => P.at(x, y, s, 0, () => { const C = P.C; for (const [i, a, h] of [[-16, -0.24, 0], [-4, -0.06, -10], [9, 0.1, -4], [20, 0.28, 2]]) P.at(i, -40 + h, 1, a, () => P.shape(poly(-7, -24, 7, -25, 7, 22, -7, 22), C.t('gold', 0.3), { ink: 2.6 })); P.shape(poly(-34, -40, 34, -42, 26, 34, -24, 34), 'white', { ink: 3.4, shade: 6 }); P.shape(poly(-31, -20, 31, -21, 29, -4, -28, -3), 'red', { ink: 0 }); P.letters('CHIPS', 0, 14, 19, 'ink', { weight: 900 }); });
+const chips = (P, x, y, s = 1) => P.at(x, y, s, 0, () => { const C = P.C; P.at(12, -44, 1, 0.3, () => { P.limb('0,20 0,-14', [5, 5], 'wood', { ink: 2.2 }); P.shape(poly(-6, -14, -6, -30, -2, -18, 2, -18, 6, -30, 6, -14), 'wood', { ink: 2.2 }); }); P.shape(poly(-34, -40, 34, -42, 26, 34, -24, 34), 'white', { ink: 3.4, shade: 6 }); P.shape(poly(-31, -20, 31, -21, 29, -4, -28, -3), 'red', { ink: 0 }); P.letters('CHIPS', 0, 14, 19, 'ink', { weight: 900 }); });
 const mine = (P, t) => { const C = P.C; P.limb([-30, 960, 40, 830, 92, 724], [92, 82, 66], C.t('navy', 0.06), { shade: 11, ink: 4.4 }); P.limb([80, 752, 104, 706], [72, 66], C.t('navy', 0.18), { ink: 4, shade: 6, cut: 2 }); };
 
 // The photo from that afternoon. o.maker: [x, y, size, darkness] of whoever took it.
@@ -162,12 +163,12 @@ export default {
       for (let i = 0; i < 3; i++) { const q = (u * 1.4 + i / 3) % 1, y = 300 + i * 40 + S(q * 9) * 14; P.at(430 - q * 470, y, 0.7, q * 12, () => P.shape('-12,0 0,-8 14,0 0,8', i % 2 ? 'gold' : 'red', { ink: 2.2 })); }
       // Walks in from the left, puts it down, walks off.
       const a = seg(u, 0.4, 0.51), b = seg(u, 0.64, 0.76), on = u > 0.4 && u < 0.76, dn = u >= 0.56 && u < 0.97;
-      if (dn) P.at(236, 584, [1, 0.62], 0.1, () => phoneBack(P, 0, 0, 0.48, 1.4, { lemon: false, hush: 1 }));
+      if (dn) lying(P);
       if (on) { const X = u < 0.6 ? lerp(-90, 128, ease(a)) : lerp(128, 480, ease(b)), step = Math.abs(S(X * 0.09)) * 7, reach = seg(u, 0.5, 0.55) - seg(u, 0.59, 0.64); shadow(P, X, 716 - step, 1.12, { t, solid: 0.8, wake: 0.5 + 0.5 * reach, lean: reach * 0.16, multiply: false, color: '#1b1a2c' }); if (reach > 0) { P.limb([X + 46, 490, X + 84, 540, lerp(X + 60, 226, reach), lerp(600, 572, reach)], [27, 20, 14], '#1b1a2c', { ink: 2, line: C.t('sage', -0.3) }); if (!dn) P.at(236, 574, [1, 0.62], 0.1, () => phoneBack(P, 0, 0, 0.48, 1.4, { lemon: false, hush: 1 })); } }
     },
     fg() {},
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.04, 0.4)), g = P.g; g.save(); g.translate(200, 444); g.scale(1 + z * 0.3, 1 + z * 0.3); g.translate(-200 + z * 2, -lerp(444, 520, z)); St.pic(P, 'bg'); shadow(P, lerp(128, 116, z), 716, 1.12, { t, solid: 0.92, wake: 1, lean: 0.1 * (1 - z), multiply: false, wave: seg(k, 0.5, 0.6) }); P.at(236, 584, [1, 0.62], 0.1, () => phoneBack(P, 0, 0, 0.48, 1.4, { lemon: false, hush: 1 })); g.restore();
+      const C = P.C, z = ease(seg(k, 0.04, 0.4)), g = P.g; g.save(); g.translate(200, 444); g.scale(1 + z * 0.3, 1 + z * 0.3); g.translate(-200 + z * 2, -lerp(444, 520, z)); St.pic(P, 'bg'); shadow(P, lerp(128, 116, z), 716, 1.12, { t, solid: 0.92, wake: 1, lean: 0.1 * (1 - z), multiply: false, wave: seg(k, 0.5, 0.6) }); lying(P); g.restore();
       P.letters('FOR YOU', 214, 190, 104, 'cream', { by: 'shadow', write: seg(k, 0.6, 0.86), edge: 14, weight: 900 }); const q = seg(k, 0.84, 0.94); if (q > 0) { P.stroke([318, 214, 356, 280, 330, lerp(290, 456, q)], 8, 'red', { flat: true }); if (q === 1) P.stroke([308, 436, 329, 462, 356, 442], 8, 'red', { flat: true }); }
     },
   },
@@ -176,7 +177,7 @@ export default {
     bg(P, o) {
       const C = P.C; P.fill(C.t('teal', -0.36)); for (let i = 0; i < 9; i++) P.stroke([-20, 60 + i * 110, 420, 40 + i * 110], 30, C.t('teal', -0.28), { flat: true }); P.shape('-30,250 30,180 110,150 60,300 40,560 60,760 -30,820', 'brown', { ink: 4, shade: 9 }); P.dark(poly(84, 160, 346, 154, 350, 744, 90, 750), 0.5);
       P.shape('68,176 84,150 316,146 334,172 336,716 318,742 86,746 68,720', 'ink', { ink: 5 }); P.shape(poly(82, 164, 320, 160, 322, 730, 82, 732), C.t('navy', 0.16), { ink: 2.4 }); P.light(poly(82, 164, 160, 163, 100, 730, 82, 732), 0.08, 'white'); P.letters(o.time || '4:10', 200, 238, 66, 'cream', { weight: 900 }); P.letters('SOMEBODY’S PHONE', 200, 262, 18, C.t('cream', -0.2));
-      const row = (y, bg, a, b, icon, hot) => { P.shape(poly(94, y - 36, 306, y - 38, 307, y + 34, 93, y + 36), bg, { ink: 3, shade: [0, 4], dark: 0.2 }); icon(y); P.letters(a, 150, y - 2, 27, hot ? 'red' : 'ink', { align: 'left', weight: 900 }); P.letters(b, 150, y + 22, 18, 'ink', { align: 'left' }); };
+      const row = (y, bg, a, b, icon, hot) => { P.shape(poly(94, y - 36, 306, y - 38, 307, y + 34, 93, y + 36), bg, { ink: 3, shade: [0, 4], dark: 0.2 }); icon(y); P.letters(a, 150, y - 2, 27, hot ? 'red' : 'ink', { align: 'left', weight: 900 }); P.letters(b, 150, y + 22, 18, 'ink', { align: 'left' }); if (hot) P.letters('5 days ago', 300, y - 4, 17, 'ink', { align: 'right' }); };
       const R = [['JUNO', '17 missed calls', y => P.at(122, y, 0.2, 0, () => { P.oval(0, 0, 98, 98, 'gold', { ink: 12 }); juno(P, 0, 66, 1.05, { eyes: 1, body: false }); }), 1], ['WEATHER', 'it’s outside. look up', y => { P.oval(122, y - 2, 13, 13, 'gold', { ink: 2.6 }); }], ['SHOPPING', 'eggs. more eggs', y => P.shape([122, y - 18, 135, y + 2, 122, y + 14, 109, y + 2], 'white', { ink: 2.6 })], ['BATTERY', 'hungry again', y => { P.shape(poly(108, y - 10, 134, y - 10, 134, y + 10, 108, y + 10), 'red', { ink: 2.6 }); P.shape(poly(134, y - 5, 139, y - 5, 139, y + 5, 134, y + 5), 'red', { ink: 2 }); }]];
       const ord = o.row === 2 ? [2, 1, 0, 3] : [0, 1, 2, 3]; ord.forEach((n, i) => row([316, 415, 500, 580][i], n ? C.t('cream', -0.08) : 'cream', R[n][0], R[n][1], R[n][2], R[n][3])); P.letters('slide to keep scrolling', 200, 690, 20, C.t('cream', -0.25));
     },

@@ -42,7 +42,7 @@ export default {
   // Nobody's on it. Somebody pressed the bell.
   'bus-empty': {
     bg(P, o) { saloon(P); P.wash('navy', 0.25); },
-    live(P, t, v, o) { const C = P.C, on = (t * 0.45) % 1 < 0.55; win(P, 26, 206, 350, 166, t); rail(P, t); P.shape(poly(128, 134, 272, 132, 272, 164, 128, 166), 'ink', { ink: 3 }); if (on) P.letters('STOPPING', 200, 159, 25, 'red', { neat: true }); else P.letters('STOPPING', 200, 159, 25, C.t('red', -0.75), { neat: true }); shadow(P, 288, 636, 0.62, { t, wake: 0.35 + 0.35 * S(t * 0.8), solid: 0.36, wave: 0 }); P.flat('40,900! 130,640 270,640 380,900!', C.t('gold', 0.4), 0.1 + 0.05 * S(t * 3)); },
+    live(P, t, v, o) { const C = P.C, on = (t * 0.45) % 1 < 0.55; win(P, 26, 206, 350, 166, t); rail(P, t); P.shape(poly(128, 134, 272, 132, 272, 164, 128, 166), 'ink', { ink: 3 }); if (on) P.letters('STOPPING', 200, 159, 25, 'red', { neat: true }); else P.letters('STOPPING', 200, 159, 25, C.t('red', -0.5), { neat: true }); shadow(P, 288, 636, 0.62, { t, wake: 0.35 + 0.35 * S(t * 0.8), solid: 0.36, wave: 0 }); P.flat('40,900! 130,640 270,640 380,900!', C.t('gold', 0.4), 0.1 + 0.05 * S(t * 3)); },
     fg(P, o) { seat(P, 58, 860, 1.3, 210); seat(P, 214, 900, 1.3, 200); seat(P, 372, 860, 1.3, 210); const C = P.C; P.limb('142,900 142,120', [10, 10], 'gold', { ink: 3 }); P.shape(poly(128, 470, 156, 470, 156, 512, 128, 512), 'red', { shade: 4 }); P.letters('STOP', 142, 497, 14, 'cream', { neat: true }); },
   },
 };

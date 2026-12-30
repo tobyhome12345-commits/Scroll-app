@@ -4,7 +4,7 @@
 import { lerp, rnd, seg, ease, out, back, clamp01, poly, W, H, TAU, sketch } from './ink.js';
 import { shadow, mo, pell, nana, dez, soup } from './cast.js';
 import { cloud } from './props.js';
-import { phoneBack } from './scenes/found.js';
+import { theirs } from './quirks.js';
 const S = Math.sin, DARK = '#15131f';
 const word = (P, v, k, y, size, o = {}) => { const L = (v.word || '').split('\n'); P.letters(v.word || '', 200, y - (L.length - 1) * size * 0.42, size, o.color || 'cream', Object.assign({ write: k, edge: 9, lead: 0.92, weight: 900 }, o)); };
 
@@ -33,7 +33,7 @@ export const styles = {
     draw(P, t, k, v, o, St) {
       const C = P.C; if (k < 0.12) { St.whole(P, t, {}); P.wash('white', seg(k, 0.02, 0.12)); return; } P.fill(C.t('sage', 0.4)); P.oval(330, 290, 46, 46, 'gold', { ink: 0 }); cloud(P, 90, 300, 0.8); P.flat('-10,500 120,470 280,486 410,460 410,900 -10,900', C.t('teal', 0.25)); P.stroke('-10,500 120,470 280,486 410,460', 3.6);
       [[72, 520, 0.62, pell, { mood: 'proud' }], [200, 526, 0.72, nana, { mood: 'smile' }], [330, 520, 0.66, dez, { mood: 'grin' }]].forEach(([x, y, s, f, p], i) => P.at(x, y - Math.abs(S(t * 3 + i)) * 9 + (1 - back(seg(k, 0.14 + i * 0.08, 0.28 + i * 0.08))) * 320, 1, 0, () => f(P, 0, 0, s, Object.assign({ t: t + i }, p)))); P.shape(poly(-10, 588, 410, 582, 410, 900, -10, 906), 'wood', { ink: 4 }); for (const y of [640, 700, 770]) P.stroke([-10, y, 410, y - 5], 2.4, C.t('wood', -0.25));
-      for (let i = 0; i < 3; i++) { const q = seg(k, 0.36 + i * 0.08, 0.44 + i * 0.08); if (q > 0) P.at(78 + i * 122, lerp(200, 652, q * q), 1, (i - 1) * 0.14 + (1 - q) * 1.6, () => { P.dark([-30, -46, 36, -46, 38, 56, -28, 58], 0.35); phoneBack(P, 0, 0, 0.44, 0, { lemon: false }); }); } const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'PUT IT\nDOWN.', 200, 160, 108, 'cream', { write: w, edge: 15, weight: 900, lead: 0.88 });
+      for (let i = 0; i < 3; i++) { const q = seg(k, 0.36 + i * 0.08, 0.44 + i * 0.08); if (q > 0) P.at(78 + i * 122, lerp(200, 652, q * q), 1, (i - 1) * 0.14 + (1 - q) * 1.6, () => { P.dark([-30, -46, 36, -46, 38, 56, -28, 58], 0.35); P.at(0, 0, 1.1, 0, () => theirs(P)); }); } const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'PUT IT\nDOWN.', 200, 160, 108, 'cream', { write: w, edge: 15, weight: 900, lead: 0.88 });
     },
   },
   // It peels itself off the wall and walks up to you.
