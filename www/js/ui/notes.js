@@ -20,7 +20,8 @@ export class Notes {
     P.append(know);
     // The ones that got away for good.
     const lost = F.keys.filter(b => F.state[b.id].result === 'missed' && !F.found[b.id]); if (lost.length) { const u = el('ul', 'know gap'); P.append(el('h3', '', 'What I missed')); for (const b of lost) u.append(el('li', '', b.clue)); P.append(u); }
-    const u = el('ul', 'know small'); P.append(el('h3', '', 'About me and Juno')); for (const s of [...L.about.me, ...L.about.juno]) u.append(el('li', '', s)); P.append(u, el('button', 'shut', 'Back')); R.classList.add('on'); P.scrollTop = 0; sound.page(1); haptics.tick(0.4);
+    const list = (h, l) => { const u = el('ul', 'know small'); for (const s of l) u.append(el('li', '', s)); P.append(el('h3', '', h), u); };
+    list('About the feed', L.about.feed.filter(x => x[0] <= a).slice(-3).reverse().map(x => x[1])); list('About me and Juno', [...L.about.me, ...L.about.juno]); P.append( el('button', 'shut', 'Back')); R.classList.add('on'); P.scrollTop = 0; sound.page(1); haptics.tick(0.4);
   }
   close() { if (!this.open) return; this.root.classList.remove('on'); sound.page(0); if (this.onClose) this.onClose(); }
 }

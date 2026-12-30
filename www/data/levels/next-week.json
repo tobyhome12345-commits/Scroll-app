@@ -878,7 +878,7 @@
   "freeze": {
    "type": "freeze",
    "post": "freeze",
-   "fact": "The feed only knows I’m here when I touch the screen.",
+   "fact": "The feed can’t see me! It only feels me touch the screen. And it HATES being alone.",
    "time": 3.6,
    "tip": "It’s looking for you. Take your finger off and keep still.",
    "lines": [
@@ -2250,6 +2250,32 @@
    "She’s scared of gulls.",
    "She always says bye twice.",
    "Our handshake: high, low, too slow!"
+  ],
+  "feed": [
+   [
+    0,
+    "It’s ever so friendly."
+   ],
+   [
+    1,
+    "It wants me to keep scrolling. For ever, if it can."
+   ],
+   [
+    2,
+    "It gets upset when I stop."
+   ],
+   [
+    3,
+    "It doesn’t want me to listen to the shadow."
+   ],
+   [
+    4,
+    "It pretends to be Juno, so I won’t leave."
+   ],
+   [
+    4,
+    "It’s lonely. It can’t bear it when anybody goes."
+   ]
   ]
  },
  "finale": {

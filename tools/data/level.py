@@ -54,7 +54,7 @@ enc('hidden', 'steer', 'hidden', 'The feed was hiding this one. It doesn’t wan
     names=dict(shadow='shadows', cat='cats', bread='bread', bus='rides'),
     topics=dict(shadow=['s-fan', 's-sea', 's-loaf', 's-nana'], cat=['x-nap', 'q-cat'], bread=['x-loaf', 'q-bread'], bus=['q-bus', 'x-boat']),
     tip='The feed’s hiding a post about shadows. Tap the heart if there’s a shadow in it. Skip the rest!', tip2='It shows you more of whatever you like.')
-enc('freeze', 'freeze', 'freeze', 'The feed only knows I’m here when I touch the screen.', time=3.6,
+enc('freeze', 'freeze', 'freeze', 'The feed can’t see me! It only feels me touch the screen. And it HATES being alone.', time=3.6,
     tip='It’s looking for you. Take your finger off and keep still.', lines=['hello?', 'are you there?', 'i can’t feel you…', 'hello???', 'oh.'], caught=['THERE YOU ARE!', 'I FELT THAT!', 'GOTCHA!'])
 enc('flour', 'behind', 'flour', 'The shadow only meant to scroll for a minute. It never stopped.', time=4,
     tip='Somebody’s been writing in the flour. Move Mr Pell’s things out of the way.', hint1='Drag the bread, the cloth and the bag aside.', ask='That’s the shadow’s writing. Hold it!',
@@ -203,7 +203,8 @@ LOST = {'any': 'it got away. it’ll be back', 'lost it': 'you lost it. it’ll 
 L = dict(id='next-week', kind='story', lost=LOST, prod=PROD, title='Next Week', maxTries=3, retryGap=2, threads=dict(shadow=dict(name='THE SHADOW', why='shadows'), juno=dict(name='JUNO', why='juno')),
     acts=ACTS, encounters=E, bridges=['b-comment', 'b-behind', 'b-freeze'], extras=['x-loaf', 'x-lantern', 'x-gerald', 'x-boat', 'x-queue', 'x-nap', 'x-tug', 'x-park', 'x-knot', 'x-umbrella'], junk=['mo-junk-1', 'mo-junk-2', 'mo-junk-3'], bait='mo-bait', mo=MO,
     first='A BIG CLUE! There are 8. Find them all!',
-    about=dict(me=['Only Juno calls me Lemon.', 'One of my hoodie strings is longer.', 'Juno put a lemon sticker on my phone.'], juno=['She’s scared of gulls.', 'She always says bye twice.', 'Our handshake: high, low, too slow!']),
+    about=dict(me=['Only Juno calls me Lemon.', 'One of my hoodie strings is longer.', 'Juno put a lemon sticker on my phone.'], juno=['She’s scared of gulls.', 'She always says bye twice.', 'Our handshake: high, low, too slow!'],
+        feed=[[0, 'It’s ever so friendly.'], [1, 'It wants me to keep scrolling. For ever, if it can.'], [2, 'It gets upset when I stop.'], [3, 'It doesn’t want me to listen to the shadow.'], [4, 'It pretends to be Juno, so I won’t leave.'], [4, 'It’s lonely. It can’t bear it when anybody goes.']]),
     finale=dict(post='last', calm=3.4, begTime=10, again=['today.', 'today. again.', 'today. still.', 'today. hi.', 'today. it’s always today.'],
         storm=[dict(time=3.6, distraction='loading', text=['loading everything', 'everything!', 'EVERYTHING']), dict(time=3.6, distraction=['hands', 'notice'], texts=[['i’ve got you!', 'i’ve got you!', 'hey!'], ['DON’T GO', 'stay', 'DON’T GO!!', 'YES!']]), dict(time=4, distraction=['rewind', 'loading'], texts=[['remember this?', 'back! back!', 'remember?'], ['more', 'more', 'more']]), dict(time=4, distraction=['sleepy', 'hands'], texts=[['shhh', 'stay here', 'stay'], ['stay!', 'stay!', 'hey!']]), dict(time=60, distraction=['cute', 'notice', 'hands'], texts=[None, ['DON’T LET GO', 'never', 'NEVER!', 'YES!'], ['mine!', 'mine!', 'mine!']])],
         beg=['wait.', 'you let go.', 'nobody lets go.', 'i have puppies!', 'i have JUNO!', 'i can BE juno', 'one more. just one', '…please?', 'oh.', 'ok.'], back=['THERE you are!', 'i KNEW it!', 'don’t do that again!', 'hold on tight!']),

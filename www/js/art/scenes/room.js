@@ -151,7 +151,7 @@ export default {
       back(P, 38, 596, 1.12, 'pell', t); back(P, 94, 594, 0.88, 'nana', t); back(P, 144, 596, 0.94, 'ros', t); back(P, 198, 596, 0.98, 'juno', t); back(P, 256, 596, 1.0, 'you', t); back(P, 312, 594, 1.08, 'dez', t); back(P, 364, 596, 1.0, 'marg', t); soupBack(P, 228, 640, 0.5, t); pigeon(P, 330, 652, 0.72, { t, hat: true });
       for (let i = 0; i < 3; i++) { const x = (t * 13 + i * 150) % 480 - 40, y = 200 + i * 30 + S(t + i) * 8, w = S(t * 5 + i * 2) * 8; P.stroke([x - 17, y - w, x - 6, y - 5, x, y, x + 6, y - 5, x + 17, y - w], 3); }
     },
-    fg(P, o) { P.at(80, 706, 0.8, -0.5, () => { P.dark(poly(-20, -44, 30, -46, 32, 56, -18, 58), 0.3); phone(P, 0, 0, 1, { down: true }); }); },
+    fg(P, o) { P.at(138, 716, 0.8, -0.5, () => { P.dark(poly(-20, -44, 30, -46, 32, 56, -18, 58), 0.3); phone(P, 0, 0, 1, { down: true }); }); },
   },
   // Only for beating Death Wish. It has run out of ideas.
   'end-death': {
