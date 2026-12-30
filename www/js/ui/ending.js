@@ -34,7 +34,7 @@ export class Ending {
     if (this.n >= L.length) { this.who = faces(this.def.who); this.root.append(this.who); this.root.classList.add('after'); setTimeout(() => this.who && this.who.classList.add('on'), 60); this.p.textContent = this.sum(); } const s = this.n < L.length ? L[this.n] : this.sum();
     setTimeout(() => { this.p.textContent = s; this.p.append(el('i', { textContent: last ? 'the end' : this.n ? 'tap' : 'you can touch it now. tap' })); if (last && this.who && this.mode) this.p.append(badge(this.mode)); this.p.classList.add('on'); }, this.n ? 260 : 0);
   }
-  sum() { const w = this.def.who, n = w.you + w.shadow + w.juno; return n > 2 ? 'Everybody got out.' : w.juno ? 'The me who kept scrolling is still in there. There’s a way to save everybody…' : 'Juno is still in there. There’s a way to save everybody…'; }
+  sum() { const w = this.def.who, n = w.you + w.shadow + w.juno; return n > 2 ? 'Everybody got out.' : w.juno ? 'The shadow’s still in there. There’s a way to save everybody…' : 'Juno is still in there. There’s a way to save everybody…'; }
   frame(dt) { this.t += dt; const u = this.t - this.s0; Object.assign(this.scene.v, this.pic.v, { k: this.pic.v ? u : Math.min(1, u / 9) }, this.pic.v && this.pic.v.done ? { doneT: u } : null); this.scene.v.grip = null; this.scene.frame(dt); if (this.n < 0 && this.t > this.at) this.next(); }
   end() { this.scene.end(); this.who = null; this.root.className = 'native'; this.root.innerHTML = ''; }
 }
@@ -42,10 +42,10 @@ export class Ending {
 // The big clues. The ones that got away stay blank, with a hint.
 export function showRecap(F, posts, progress, kind, { mode = 'easy', death } = {}, go) {
   hideEnd(); const L0 = F.level, found = progress.found, best = progress.best || {}, E = $('#end'), keys = F.keys, miss = keys.filter(b => !found[b.id]), p = el('p');
-  E.classList.toggle('tight', miss.length > 1 && miss.length < 5);
+  E.classList.toggle('tight', miss.length > 1);
   E.append(badge(mode, death ? ', BEATEN' : '')); E.append(el('h2', { textContent: miss.length ? `${keys.length - miss.length} of ${keys.length} secret clues` : 'You saved everybody!' }));
   if (miss.length) p.append('That was one ending. Find ', el('b', { textContent: 'every secret clue' }), ' and you can save everybody.'); else p.textContent = 'You found every secret clue, and everybody’s outside. Go and join them.'; E.append(p);
-  if (miss.length) { const ul = el('ul', { className: 'clues' }); for (const b of miss) ul.append(el('li', {}, b.clue)); E.append(ul); }
+  if (miss.length) { const ul = el('ul', { className: 'clues' }); const few = miss.length > 4 ? 3 : miss.length; for (const b of miss.slice(0, few)) ul.append(el('li', {}, b.clue)); if (few < miss.length) ul.append(el('li', { className: 'more' }, `…and ${miss.length - few} more`)); E.append(ul); }
   for (const t in L0.threads) { E.append(el('h3', { textContent: L0.threads[t].name })); const row = el('div', { className: 'snaps' }); for (const b of keys.filter(b => b.thread === t)) { const ph = el('div', { className: 'ph' }), s = el('div', { className: 'snap' + (found[b.id] ? '' : ' miss') }, ph); if (found[b.id]) { ph.append(snapshot(Object.assign({ style: b.style }, posts[b.post].art), 88, 195, { r: 1, word: b.word && words(b.word, F.born) })); s.append(el('b', { textContent: b.name })); if (MODES[best[b.id]] && MODES[best[b.id]].id !== mode) s.append(el('i', { className: 'on ' + MODES[best[b.id]].id, textContent: MODES[best[b.id]].name })); } row.append(s); } E.append(row); }
   if (!miss.length) { const ph = el('div', { className: 'ph' }, snapshot({ scene: L0.endings.true.scene }, 330, 733, { k: 1 })); E.append(el('div', { className: 'postcard' }, ph, el('p', { textContent: '(one picture. nobody posted it.)' })));
     // Some of the notes only turn up in a different game.

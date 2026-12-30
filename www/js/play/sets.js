@@ -79,6 +79,7 @@ export class Shake extends Play {
 export const JUNOS = Array.from({ length: 9 }, (_, i) => [72 + (i % 3) * 128, 262 + Math.floor(i / 3) * 158]);
 export class Gulls extends Play {
   get high() { return true; }   // (its shouts go above the wall, not over it)
+  get low() { return this.g[1] < 350; }   // (and what to do gets out of the way of the top row)
   constructor(...a) { super(...a); this.rounds = [1, 2, 2, 3][this.level]; this.round = 0; this.g = [200, 660]; this.to = [200, 660]; this.fallen = []; this.scare = 0; this.over = -1; this.on = 0; this.deal(); this.p = 'find'; this.s = 0; }
   deal() { let n; if (this.round === this.rounds - 1) n = 4; else do n = Math.floor(this.rng.next() * 9); while (n === this.real || n === 7 || n === 4); this.real = n; this.fallen = []; this.shuf = 1; }
   get locked() { return true; }

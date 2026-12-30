@@ -30,6 +30,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 23 | Easy, second game, misses nearly everything · Hard, gets some wrong, likes the shadow | 9 | 9 | 7 | 9 | 8 | 9 | 9 | 8 |
 | 24 | Medium, gets some wrong, likes the shadow · Death Wish, second game, likes Juno, small phone | 8 | 8 | 7 | 7 | 8 | 9 | 9 | 8 |
 | 25 | Easy, gets everything right, small phone · Hard, second game, gets some wrong · Medium, first game, likes Juno | 8 | 9 | 7 | 8 | 8 | 9 | 9 | 8 |
+| 26 | Medium, gets nearly everything wrong, first game · Hard, third game, gets some wrong, likes the shadow | 8 | 8 | 7 | 9 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -559,3 +560,27 @@ disagreed about whose clue was missing.
 **Also fixed:** in Act 3 the notebook puts the answer on top once you've got it;
 "scroll down" and "pull the posts DOWN" meant opposite things, so now it's push UP
 and pull DOWN; the first secret clue says what they're for; the 15 on the cake.
+
+## Round 26
+
+Medium played by somebody hopeless (one clue out of eight, 86 posts) and Hard (third
+game, some wrong). Then story tester 14, who was given the hopeless one on purpose.
+
+**Story tester 14.** All five questions right, from the worst game anybody could
+have: six fresh testers in a row. Marks: clarity 6, variety 7, pacing 6, art 9,
+wanting to keep playing 7.
+
+**Why those scores.** Story 8: the big answers can't be missed any more, but the
+lost-shadow ending needed two reads. Variety 8 and pacing 7: get everything wrong
+and you meet most puzzles twice. Fairness 9: nothing stuck, nothing blamed wrongly.
+
+**The 5 weakest, all fixed**
+1. **You could still flick straight past "watch this!"** The shadow holds the feed still for the four seconds it takes.
+2. **The ending where the shadow's left behind was muddling** ("shadows EVERYWHERE in there", "the me who kept scrolling"). It's the same trick as Juno's now, and says so: a hundred FAKE shadows stick their hands out too.
+3. **A hopeless player never heard the words "secret clue" till Act 4.** When a big one comes back, its label says so: "a SECRET CLUE! try again".
+4. **Seven missing clues filled the whole page, like homework.** It shows three, then "…and 4 more", so you can see the pictures you're trying to fill in.
+5. **Mrs Okafor was the feed's fake in Act 1 and an honest neighbour in Act 3.** The fake's somebody else now.
+
+**Also fixed:** the notebook says "I FOUND OUT!" once a question's been answered;
+the instructions get out of the way of the gull on the top row; "Bzzz" isn't
+something you say.

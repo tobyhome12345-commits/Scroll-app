@@ -11,14 +11,14 @@ export class Notes {
   get open() { return this.root.classList.contains('on'); }
   // F: the story so far.  e: the post you're on.
   show(F, e) {
-    const R = this.root, L = F.level, n = F.day(e), a = e.act || 0, S = s => words(s, F.born, n), P = el('div', 'paper'); R.textContent = ''; R.append(P);
+    const R = this.root, L = F.level, n = F.day(e), a = e.act || 0, S = s => words(s, F.born, n), P = el('div', 'paper'), last = F.answers(a).slice(-1)[0], solved = !!last && F.notes.includes(last); R.textContent = ''; R.append(P);
     P.append(el('h2', '', 'My notes'), el('div', 'dates', el('p', '', el('small', '', 'Today is'), el('b', '', long(dateOf(n, F.born)))), el('p', 'red', el('small', '', 'Every post is from'), el('b', '', long(dateOf(7, F.born))))));
-    P.append(el('div', 'ask', el('small', '', e.kind === 'finale' ? 'WHAT TO DO' : 'WHAT I NEED TO FIND OUT'), el('b', '', e.kind === 'finale' ? 'Hands off the screen. Count to ten.' : L.acts[a].question)));
+    P.append(el('div', 'ask', el('small', '', e.kind === 'finale' ? 'WHAT TO DO' : solved ? 'I FOUND OUT!' : 'WHAT I NEED TO FIND OUT'), el('b', '', e.kind === 'finale' ? 'Hands off the screen. Count to ten.' : L.acts[a].question)));
     // Newest first, the answers to each act's question in red.
     const know = el('ul', 'know'), seen = F.notes.slice(); P.append(el('h3', '', 'What I know')); if (!seen.length) know.append(el('li', '', 'I found a phone on the pier. There’s an app open on it.'));
     let act = null; for (const id of seen.reverse()) { const b = L.encounters[id], k = F.actOf(id); if (k !== act && k !== undefined) { act = k; know.append(el('li', 'part', L.acts[k].question)); } know.append(el('li', b.must ? 'big' : '', S(F.fact(id)))); }
     // (While you're still wondering about Juno, what you know about her goes first. Once you've got the answer, that does.)
-    const puzzled = a === 3 && !F.notes.includes(F.answers(3).slice(-1)[0]);
+    const puzzled = a === 3 && !solved;
     const list = (h, l) => { const u = el('ul', 'know small'); for (const s of l) u.append(el('li', '', s)); P.append(el('h3', '', h), u); }, us = () => list('About me and Juno', [...L.about.me, ...L.about.juno]);
     P.append(know); if (puzzled) { us(); P.append(P.querySelector('h3'), know); }
     // The ones that got away for good.

@@ -19,7 +19,7 @@ const STEPS = [
   { id: 'sticker', say: ['Here. A lemon for a Lemon.'], tip: 'Drag the sticker on to your phone', drag: { from: [264, 490], to: [140, 662] }, after: ['Now nobody can nick it.'] },
   { id: 'shake', say: ['Handshake! HIGH…'], tip: 'Tap her hand', clap: [['high', [326, 342]], ['low', [292, 588]]], after: ['Too slow! I ALWAYS get you.'] },
   { id: 'bye', say: ['Got to go! Next {day}? Ten past four!', 'Bye!', '…Bye again!'], after: [] },
-  { id: 'phone', say: [], me: ['Bzzz. Bzzz.', 'Somebody’s left their phone on the bench.', 'Not mine. Mine’s in my pocket.'], tip: 'Pick it up', tap: [214, 600, 110], after: [] },
+  { id: 'phone', say: [], me: ['What’s that buzzing?', 'Somebody’s left their phone on the bench.', 'Not mine. Mine’s in my pocket.'], tip: 'Pick it up', tap: [214, 600, 110], after: [] },
 ];
 
 export class Intro {

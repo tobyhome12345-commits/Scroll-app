@@ -150,7 +150,7 @@ export class Story {
     if (b.type === 'steer') { at.steer = { id, got: 0, n: 0 }; return this.steering(); }
     return this.secret(id);
   }
-  secret(id) { const b = this.level.encounters[id], st = this.state[id], f = b.posts2 || [b.post]; return { id: f[st.tries % f.length], kind: 'secret', enc: id, type: b.type, live: true, v: st.turn, act: this.at.act, ...(st.tries ? { back: 1 } : {}), ...(st.told ? { told: 1 } : {}) }; }
+  secret(id) { const b = this.level.encounters[id], st = this.state[id], f = b.posts2 || [b.post]; return { id: f[st.tries % f.length], kind: 'secret', enc: id, type: b.type, live: true, v: st.turn, act: this.at.act, ...(st.tries ? { back: b.key ? 2 : 1 } : {}), ...(st.told ? { told: 1 } : {}) }; }
   // A chase: a run of ordinary posts, then the one it ends on.
   running() { const at = this.at, r = at.run, b = this.level.encounters[r.id]; if (r.k < b.through.length) { const k = r.k++; return { id: b.through[k], kind: 'run', enc: r.id, k, act: at.act }; } at.run = null; return this.secret(r.id); }
   // Training the feed: ordinary posts about this and that, until it gives in.
