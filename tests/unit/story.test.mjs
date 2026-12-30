@@ -18,6 +18,10 @@ test('the finale is always reached, and nobody is kept for ever', () => { let ma
 test('every act answers its question before it ends, however badly it goes', () => {
   for (const p of PATHS) { const seen = new Set(); let act = 0; walk(p, (F, e) => { if (e.kind === 'secret' && e.revealed) seen.add(e.enc); if (e.kind === 'card' && e.act > act || e.kind === 'finale') { const must = level.acts[act].slots.filter(s => typeof s === 'string' && s[0] === '!' && E[s.slice(1)].must).map(s => s.slice(1)); for (const m of must) assert.ok(F.notes.includes(m), `${JSON.stringify(p)}: act ${act} ended without ${m}`); act = e.act; } }); }
 });
+test('scroll past something the story needs, and it comes back once and shows you', () => {
+  const need = Object.values(E).filter(b => b.show).map(b => b.id); assert.deepEqual(need, ['bench', 'pairs', 'cans']);
+  for (const mode of MODES) { const F = tell({ mode }), told = {}; live(F, { fall: false, win: (id, tries, e) => { if (e && e.told) told[id] = (told[id] || 0) + 1; return !!(e && e.told) || !!E[id].must; }, how: () => 'walked' }); for (const id of need) { assert.ok(F.notes.includes(id), mode + ' never learned ' + id); assert.equal(told[id], 1); } }
+});
 test('holding on through a pull is at most a third of the encounters', () => { for (const p of PATHS.filter(p => p.skill === 1)) { const n = {}; walk(p, (F, e) => { if (e.kind === 'secret') n[e.type] = (n[e.type] || 0) + 1; }); const all = Object.values(n).reduce((a, b) => a + b); assert.ok(n.hold / all <= 1 / 3, JSON.stringify(n)); assert.ok(Object.keys(n).length >= 11, JSON.stringify(n)); } });
 test('every kind comes back at least once, with a twist', () => { for (const t of ['rewind', 'behind', 'comment', 'compare', 'chase', 'freeze', 'message', 'steer']) { const l = Object.values(E).filter(b => b.type === t && !b.id?.startsWith('b-')); assert.ok(l.length >= 2 && l.some(b => b.twist), t); } });
 test('clues from an earlier game count, until everybody has been saved once', () => {

@@ -7,6 +7,7 @@
 //   down/move/up(f)  a finger. Return true from down() to keep that finger;
 //                    otherwise the feed scrolls with it as usual
 //   look(v)          tell the picture what's going on (v.paint = draw on top)
+//   show(dt)         you scrolled past it once, and the story needs it: do it for them, bit by bit
 //   holds(x, y, el)  may you press and hold here?   judge(x, y, el)  …and was that it?
 import { cfg, rank } from '../config.js';
 import { Rng } from '../core/rng.js';
@@ -30,6 +31,7 @@ export class Play {
   again() {}
   frame() {}
   look() {}
+  show() {}
   down() { return false; }
   move() {}
   up() {}
@@ -39,10 +41,12 @@ export class Play {
   get busy() { return false; }       // true = redraw the picture often
   // Where a finger is on the picture (400 wide), and back again.
   at(f) { return this.G.spotAt(f.x, f.y); }
-  tick(dt) { this.t += dt; if (!this.done && this.here) this.stuck += dt; this.frame(dt); }
+  tick(dt) { this.t += dt; if (!this.done && this.here) this.stuck += dt; this.frame(dt);
+    // Watch this! (But if you want a go yourself, it's yours.)
+    if (this.e.told && !this.done && this.here) { if (this.G.touch.lead) this.mine = 5; else if (this.mine > 0) this.mine -= dt; else this.show(dt); } }
   // Say what to do the first time, on every difficulty. After that only easy gets nudged.
   tip() {
-    const e = this.enc, P = cfg.play; if (this.done) return ''; if (e.hint2 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintTwo) return e.hint2; if (e.hint1 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintOne) return e.hint1;
+    const e = this.enc, P = cfg.play; if (this.done) return ''; if (this.e.told && !(this.mine > 0)) return e.show; if (e.hint2 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintTwo) return e.hint2; if (e.hint1 && (this.easy || this.isNew && this.level < 2) && this.stuck > P.hintOne) return e.hint1;
     // Second go at it: somebody who needs a hand gets the better hint straight away.
     if (this.tries && !this.got && e.hint1 && this.level < 2) return e.hint1;
     return !this.got && (this.isNew || this.easy || this.stuck < 6) ? e.tip || '' : '';

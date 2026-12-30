@@ -89,7 +89,7 @@ export class Story {
     if (e.kind !== 'secret' || e.live || e.revealed || this.gone(e) && !e.walked) return false; const st = this.state[e.enc];
     this.redecideAfter(here); e.live = true; e.lost = false; e.walked = false;
     this.entries.forEach(o => { if (o !== e && o.enc === e.enc && o.kind === 'secret' && o.live) { o.live = false; o.lost = true; } });
-    if (st.result === 'revealed') { e.practice = true; return true; } if (e.walkTry) { st.tries = Math.max(0, st.tries - 1); st.walks = Math.max(0, (st.walks || 0) - 1); e.walkTry = false; }
+    if (st.result === 'revealed') { e.practice = true; return true; } if (e.walkTry) { st.tries = Math.max(0, st.tries - 1); st.walks = Math.max(0, (st.walks || 0) - 1); e.walkTry = false; } if (!e.told) st.told = 0;
     this.at.wait = this.at.wait.filter(w => w.id !== e.enc); if (st.result === 'missed') st.result = null; return true;
   }
 
@@ -150,7 +150,7 @@ export class Story {
     if (b.type === 'steer') { at.steer = { id, got: 0, n: 0 }; return this.steering(); }
     return this.secret(id);
   }
-  secret(id) { const b = this.level.encounters[id], st = this.state[id], f = b.posts2 || [b.post]; return { id: f[st.tries % f.length], kind: 'secret', enc: id, type: b.type, live: true, v: st.turn, act: this.at.act, ...(st.tries ? { back: 1 } : {}) }; }
+  secret(id) { const b = this.level.encounters[id], st = this.state[id], f = b.posts2 || [b.post]; return { id: f[st.tries % f.length], kind: 'secret', enc: id, type: b.type, live: true, v: st.turn, act: this.at.act, ...(st.tries ? { back: 1 } : {}), ...(st.told ? { told: 1 } : {}) }; }
   // A chase: a run of ordinary posts, then the one it ends on.
   running() { const at = this.at, r = at.run, b = this.level.encounters[r.id]; if (r.k < b.through.length) { const k = r.k++; return { id: b.through[k], kind: 'run', enc: r.id, k, act: at.act }; } at.run = null; return this.secret(r.id); }
   // Training the feed: ordinary posts about this and that, until it gives in.
@@ -196,7 +196,9 @@ export class Story {
     if (!e.live) return; this.redecideAfter(here); e.live = false; e.lost = true; if (e.practice) return; const st = this.state[e.enc]; e.walked = how === 'walked'; st.turn++; st.tries++; e.walkTry = e.walked; this.stats.slips++; if (e.walked) st.walks = (st.walks || 0) + 1;
     if (this.enc(e).must || this.level.bridges.includes(e.enc)) { if (this.enc(e).must) this.at.wait.unshift({ id: e.enc, n: 1 }); return; }
     // Try and lose: three goes at the big ones. Just scroll past it: it asks once more, then leaves you alone.
-    if (st.tries >= this.goes(e.enc) || st.walks >= 2) st.result = 'missed'; else this.at.wait.push({ id: e.enc, n: this.level.retryGap - (e.walked ? 1 : 0) });   // (you'd already gone two posts by then)
+    // (The story can't do without a few of these. They come back once more and SHOW you.)
+    if (this.enc(e).show && !st.told) { st.told = 1; this.at.wait.push({ id: e.enc, n: this.level.retryGap - (e.walked ? 1 : 0) }); return; }
+    if (e.told || st.tries >= this.goes(e.enc) || st.walks >= 2) st.result = 'missed'; else this.at.wait.push({ id: e.enc, n: this.level.retryGap - (e.walked ? 1 : 0) });   // (you'd already gone two posts by then)
   }
   // Arriving at post i: what have you walked away from? Normally that's anything two posts back. Right before
   // an act's big moment (or its end) it's the last one, so it comes back first and never treads on the ending.
@@ -214,7 +216,7 @@ export class Story {
   // (what you've written down stays written down).
   restartAct(here) {
     const a = this.entries[here].act || 0; let i = here; while (i > 0 && !(this.entries[i].kind === 'card' && this.entries[i].act === a)) i--; this.falls++;
-    for (const s of this.slots(a).flatMap(s => typeof s === 'string' ? [s] : Object.values(s))) if (s[0] === '!') { const st = this.state[s.slice(1)]; st.result = null; st.tries = 0; st.walks = 0; st.turn++; }
+    for (const s of this.slots(a).flatMap(s => typeof s === 'string' ? [s] : Object.values(s))) if (s[0] === '!') { const st = this.state[s.slice(1)]; st.result = null; st.tries = 0; st.walks = 0; st.told = 0; st.turn++; }
     delete this.orders[a]; const type = this.entries.slice(0, i).reverse().find(e => e.kind === 'secret'); this.count -= this.entries.length - i; this.entries.length = i; this.at = { act: a, slot: -1, wait: [], type: type ? type.type : null, extra: this.at.extra, loop: 0, junk: 0, run: null, steer: null }; this.fresh(); return i;
   }
 

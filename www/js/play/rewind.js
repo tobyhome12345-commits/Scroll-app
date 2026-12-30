@@ -34,6 +34,11 @@ export class Rewind extends Play {
     this.still = -99; this.k = 0; if (this.right) { this.got = true; return this.win(this.at(this.f)); }
     const o = this.odd.find(o => gap(this.u, o.when) < o.wide), f = this.f; this.got0 = true; this.slip(f.x, f.y, o ? o.say : null);
   }
+  // It winds itself, slower and slower, and stops where you should have.
+  show(dt) {
+    const d = (this.when - this.u + 1.5) % 1 - 0.5; if (this.t < 0.9) return; this.moved = 0.5; if (Math.abs(d) > 0.004) { this.wind(Math.sign(d) * Math.min(Math.abs(d), dt * Math.max(0.05, Math.min(0.24, Math.abs(d) * 1.1)))); return; }
+    this.rest = (this.rest || 0) + dt; if (this.rest > 1) { this.got = true; this.win([200, 420]); }
+  }
   // The ring that closes while you keep still.
   get ring() { return this.f && this.k > 0 ? { x: this.f.x, y: this.f.y, k: this.k } : null; }
   look(v) { v.u = this.u; v.v0 = this.when; v.touch = !!this.f; v.paint = (P, t) => this.bar(P, t); }

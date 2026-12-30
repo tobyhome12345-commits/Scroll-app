@@ -1,6 +1,6 @@
 // The page between acts: your phone on your quilt, seen from above. The same
 // spot, four times, while the date on the screen creeps towards today.
-import { rnd, poly, lerp } from '../ink.js';
+import { rnd, poly, lerp, clamp01 } from '../ink.js';
 import { soup, shadow, hand } from '../cast.js';
 import { steam } from '../props.js';
 const S = Math.sin;
@@ -35,8 +35,8 @@ function holding(P, n, t, dk) {
   P.dark([300, 420, 440, 420, 440, 500, 330, 470], 0.3); P.limb([450, 520, 400, 462, 340, 418], [78, 64, 48], n > 2 ? D : C.t('navy', 0.1), n > 2 ? ln : { shade: 9, ink: 4 });
   if (n < 3) draw(sk); else draw(D); if (n === 2) { const e = X - 16; P.clip([200, 300, true, e + 6, 300, true, e, 350, false, e + 14, 372, false, e - 2, 396, false, e + 12, 420, false, e - 4, 446, false, e + 6, 500, true, 200, 500, true].reduce((r, q, i, a) => (i % 3 === 0 && r.push([a[i], a[i + 1], a[i + 2]]), r), []), () => draw(D)); }
 }
-// The days you didn't notice.
-function pages(P, t, gone) { const C = P.C; (gone || []).forEach((g, i) => { const [d, n, m] = g.split(' '), u = (t / 8 + 0.12 + i * 0.5) % 1, x = -50 + u * 520, y = 60 + i * 60 + u * 250 + S(t * 1.9 + i * 2) * 26; P.at(x, y, 0.94, S(t * 1.4 + i) * 0.5 + 0.2, () => { P.dark(poly(-28, -34, 40, -36, 42, 48, -26, 50), 0.3); P.shape(poly(-36, -44, 36, -46, 38, 40, -34, 42), 'cream', { ink: 3.4, shade: 4 }); P.shape(poly(-36, -44, 36, -46, 36, -24, -36, -22), C.t('teal', -0.05), { ink: 2.6 }); P.letters(d, 0, -28, 17, 'cream', { neat: true }); P.letters(n, 0, 16, 44, 'ink', { weight: 900, neat: true }); P.letters(m, 0, 35, 16, C.t('red', -0.05), { neat: true }); P.stroke([-26, 26, 28, -14], 5, 'red', { flat: true }); }); }); }
+// The days you didn't notice. (They blow over the top of the phone and down the side, never across the date.)
+function pages(P, t, gone) { const C = P.C; (gone || []).forEach((g, i) => { const [d, n, m] = g.split(' '), u = (t / 8 + 0.12 + i * 0.5) % 1, w = clamp01((u - 0.68) / 0.32), x = -50 + clamp01(u / 0.68) * 400 + w * 110, y = 92 + S(t * 1.9 + i * 2) * 9 + w * w * 320; P.at(x, y, 0.94, S(t * 1.4 + i) * 0.5 + 0.2, () => { P.dark(poly(-28, -34, 40, -36, 42, 48, -26, 50), 0.3); P.shape(poly(-36, -44, 36, -46, 38, 40, -34, 42), 'cream', { ink: 3.4, shade: 4 }); P.shape(poly(-36, -44, 36, -46, 36, -24, -36, -22), C.t('teal', -0.05), { ink: 2.6 }); P.letters(d, 0, -28, 17, 'cream', { neat: true }); P.letters(n, 0, 16, 44, 'ink', { weight: 900, neat: true }); P.letters(m, 0, 35, 16, C.t('red', -0.05), { neat: true }); P.stroke([-26, 26, 28, -14], 5, 'red', { flat: true }); }); }); }
 
 export default {
   // n: 1 cosy, 2 everything twice, 3 somebody's standing over you, 4 hands off

@@ -51,6 +51,11 @@ export class Compare extends Play {
     if (this.enc.put) { const to = this.fin ? 1.4 : this.axis === 'put' && this.f ? this.put : 0; this.lay = (this.lay || 0) + (to - (this.lay || 0)) * Math.min(1, dt * (this.fin ? 12 : 22)); }
     if (this.fin) { this.fin -= dt; if (this.fin <= 0) { this.fin = 0; if (this.n + 1 < this.pairs.length) { this.n++; this.lay = this.put = 0; this.load(); sound.page(this.n); this.G.toast(`${this.pairs.length - this.n} to go`); } else { this.close(); this.win(this.spot); } } }
   }
+  // Before… after… and back, to see how it was done.
+  show(dt) {
+    if (this.fin || this.got) return; const s = this.sh = (this.sh || 0) + dt, turn = (to, k) => { if (this.shot !== k) { this.shot = k; this.side = to; this.to = to; this.flicks++; this.write(); sound.swipe(0.6, 1); } };
+    if (s > 5.2) this.laid(); else if (s > 3.6) turn(0, 'b'); else if (s > 1.5) turn(1, 'a');
+  }
   laid() { const p = this.pair; this.got = true; this.spot = [p.spots[0][0], p.spots[0][1] + 110]; this.fin = 0.9; this.G.toast(p.why, 1500); sound.land(); sound.slap(); haptics.thud(0.8, 40); }
   close() { this.x = this.to = 0; this.side = 0; this.place(); this.dots.style.display = 'none'; }
   holds(x, y, t) { return !this.done && !this.fin && this.flicks > 0 && Math.abs(this.x - Math.round(this.x)) < 0.05; }
@@ -58,7 +63,7 @@ export class Compare extends Play {
     const p = this.pair, fl = this.side && p.b.flip ? 400 - x : x; if (this.enc.put && hit(p.spots, fl, y)) return { say: this.side ? 'yes! it’s gone! flick back, and put it down for them' : 'that’s it! now drag it DOWN, on to the table', free: true }; if (hit(this.side ? p.spotsB || p.spots : p.spots, fl, y)) { this.got = true; this.spot = [x, y]; this.fin = 0.55; if (p.why) this.G.toast(p.why, 1500); return { ok: true }; }
     const o = (p.odd || []).find(o => hit([o.at], fl, y)); return o ? { say: o.say, free: o.free } : {};
   }
-  tip() { if (this.flicks && !this.got && this.isNew && this.stuck < cfg.play.hintOne) return this.enc.tip2 || this.enc.tip; return super.tip(); }
+  tip() { if (this.flicks && !this.e.told && !this.got && this.isNew && this.stuck < cfg.play.hintOne) return this.enc.tip2 || this.enc.tip; return super.tip(); }
   look(v) { v.side = 0; const who = this.enc.put && this.pair && this.pair.a.held; if (who) v.paint = (P, t, _, St) => this.hand(St, who); }
   // The phone gets its own sheet, in front of the table.
   hand(St, who) {

@@ -54,11 +54,11 @@ const chip = (P, x, y, a = 0, s = 1) => P.at(x, y, s, a, () => P.shape(poly(-9, 
 const chips = (P, x, y, s = 1) => P.at(x, y, s, 0, () => { const C = P.C; P.at(12, -44, 1, 0.3, () => { P.limb('0,20 0,-14', [5, 5], 'wood', { ink: 2.2 }); P.shape(poly(-6, -14, -6, -30, -2, -18, 2, -18, 6, -30, 6, -14), 'wood', { ink: 2.2 }); }); P.shape(poly(-34, -40, 34, -42, 26, 34, -24, 34), 'white', { ink: 3.4, shade: 6 }); P.shape(poly(-31, -20, 31, -21, 29, -4, -28, -3), 'red', { ink: 0 }); P.letters('CHIPS', 0, 14, 19, 'ink', { weight: 900 }); });
 const mine = (P, t) => { const C = P.C; P.limb([-30, 960, 40, 830, 92, 724], [92, 82, 66], C.t('navy', 0.06), { shade: 11, ink: 4.4 }); P.limb([80, 752, 104, 706], [72, 66], C.t('navy', 0.18), { ink: 4, shade: 6, cut: 2 }); };
 
-// The little photo with the white edge: her, waving, and the gull. `hole` is what the feed left of it.
+// The little photo with the white edge: her, waving, and the gull. `hole` is what the feed left of it. (Bad scissors: it forgot her arm.)
 export function byLemon(P, t, hole) {
   const C = P.C, d = poly(-106, -152, 106, -154, 107, 100, -105, 102); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => {
     P.flat(poly(-120, -30, 120, -32, 120, 120, -120, 120), C.t('teal', 0.12)); for (const y of [-8, 34]) P.shape(poly(-120, y, 120, y - 2, 120, y + 11, -120, y + 13), C.t('brown', 0.22), { ink: 2.6 }); P.shape(poly(-92, -44, -68, -45, -66, 110, -94, 110), C.t('brown', 0.12), { ink: 3 }); gull(P, -80, -44, 0.6, 0.4);
-    const wave = () => { sleeve(P, 62, 58, 104, 44, 98, -20); hand(P, 98, -38, -1.4, C.skinJ, 'open', 1.5); }; if (hole) hole(16, 46, 0.8); else juno(P, 16, 46, 0.8, { t, eyes: 1, mood: 'grin', tilt: 0.05, look: [0, 1.5], armsFront: wave });
+    const wave = () => { sleeve(P, 62, 58, 104, 44, 98, -20); hand(P, 98, -38, -1.4, C.skinJ, 'open', 1.5); }; if (hole) { hole(16, 46, 0.8); wave(); } else juno(P, 16, 46, 0.8, { t, eyes: 1, mood: 'grin', tilt: 0.05, look: [0, 1.5], armsFront: wave });
   }); P.shape(d, null, { ink: 3 });
 }
 

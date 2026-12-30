@@ -413,6 +413,7 @@
    "type": "rewind",
    "post": "bench",
    "fact": "The shadow got out for ONE second, and left me this phone. It’s from next week!",
+   "show": "Look! The shadow’s winding this one FOR you. Watch the bench…",
    "loop": 6.5,
    "when": [
     0.56
@@ -713,7 +714,7 @@
   "photo": {
    "type": "hold",
    "post": "photo",
-   "fact": "“L” is me: L for Lemon! I took this photo of Juno. How did the feed get it?",
+   "fact": "“L” is me: L for Lemon! I took this photo of Juno. So why’s it on THIS phone?",
    "name": "my photo",
    "key": 1,
    "thread": "shadow",
@@ -774,7 +775,7 @@
    ],
    "time": 4,
    "word": "HI\nLEMON!",
-   "tip": "It’s running away from the feed! Stay close to it. Scroll down!",
+   "tip": "The shadow’s running away from the feed! Push the posts UP to keep up with it.",
    "tip2": "Not too slow, not too fast.",
    "alts": [
     {
@@ -1100,7 +1101,7 @@
   "kitchens": {
    "type": "compare",
    "post": "kitchens",
-   "fact": "It can’t be sunny AND raining! She’s not in either kitchen. She’s cut out of MY photo.",
+   "fact": "She never moved! The FEED made these, badly. It cut her out of MY photo. It forgot an arm!",
    "name": "two kitchens",
    "key": 1,
    "thread": "juno",
@@ -1383,7 +1384,7 @@
   "chat": {
    "type": "message",
    "post": "chat",
-   "fact": "The real Juno calls me Lemon. This is the FEED, pretending! So where’s the REAL one?",
+   "fact": "The real Juno calls me Lemon. This is the FEED! I rang the REAL Juno. No answer…",
    "known": {
     "id": "upstreet",
     "fact": "The real Juno calls me Lemon. This one’s just the FEED, pretending to be her!"
@@ -1704,10 +1705,10 @@
   "nobody": {
    "type": "comment",
    "post": "nobody",
-   "fact": "The feed had Nana Bo, Mr Pell and Dez too. And they all got OUT! But HOW?",
+   "fact": "The feed got Nana Bo, Mr Pell and Dez once, too. But they got OUT! So there IS a way.",
    "known": {
     "id": "pairs",
-    "fact": "The feed had Nana Bo, Mr Pell and Dez too. And they ALL got out!"
+    "fact": "The feed got Nana Bo, Mr Pell and Dez once, too. And they ALL got out!"
    },
    "twist": "real",
    "time": 3.8,
@@ -1807,6 +1808,7 @@
    "type": "compare",
    "post": "pairs",
    "fact": "They all got out the same way. They put the phone down, and LEFT it down.",
+   "show": "How did they get out? Just watch. What happens to the phone?",
    "style": "putdown",
    "twist": "quick",
    "put": 1,
@@ -1926,7 +1928,8 @@
   "cans": {
    "type": "message",
    "post": "cans",
-   "fact": "The REAL Juno! The feed’s holding us both. If it lets go of me, it lets go of her.",
+   "fact": "The REAL Juno! The feed hugs everybody at ONCE. If it lets go of me, it lets go of her.",
+   "show": "It’s the REAL Juno! She’s putting her words right. Read what she says…",
    "name": "two tin cans",
    "twist": "cans",
    "time": 4.8,
@@ -2315,7 +2318,7 @@
    "outside": "outside? it’s much nicer in here."
   }
  },
- "first": "A SECRET CLUE! There are 8. Find them all!",
+ "first": "A SECRET CLUE! Find all 8, and you can save EVERYBODY!",
  "about": {
   "me": [
    "Only Juno calls me Lemon.",
