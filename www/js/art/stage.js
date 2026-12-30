@@ -25,7 +25,7 @@ export class Stage {
     this.art = art || {}; this.wrong = wrong; this.def = scenes[this.art.scene]; if (!this.def) throw new Error('no scene ' + this.art.scene); this.ready = false; this.under = null; this.memo = {}; this.done = 0; this.raw = true;
     this.style = !this.def.reveal && styles[this.art.style]; this.jobs = ['bg', 'fg']; if (this.def.under || this.style && this.style.under) this.jobs.push('under');
   }
-  ink(c, h) { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const P = new Ink(g, this.wrong); this.f = fit(g, c.width, h || c.height, this.art); if (this.art.flip) { g.translate(W, 0); g.scale(-1, 1); P.flip = -1; } return P; }
+  ink(c, h) { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const P = new Ink(g, this.wrong); this.f = fit(g, c.width, h || c.height, this.art); P.top = -this.f.dy / this.f.k; P.low = (this.h - this.f.dy) / this.f.k; if (this.art.flip) { g.translate(W, 0); g.scale(-1, 1); P.flip = -1; } return P; }
   // One sheet, for up to `ms`. Returns true when it's finished.
   bake(what, ms = Infinity) {
     const o = this.art, D = this.def, done = this.done, first = !done; let k = -1;

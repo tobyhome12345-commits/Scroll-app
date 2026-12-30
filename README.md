@@ -10,11 +10,11 @@ You find a phone on a bench by the sea. It's got one app on it, and the app's al
 
 Whose phone is it? What's that shadow doing in the pictures? What's up with your friend Juno? And why does the app get so *upset* whenever you stop scrolling?
 
-A short opening, a tutorial, then one full level: **Next Week**. Four acts, four big questions, eight big clues, three endings, about 20 minutes. Play it again and it changes: different order, different details, different comments.
+A short opening, a tutorial, then one full level: **Next Week**. Four acts, four big questions, eight big clues, three endings, about 20 minutes. Play it again and it changes: different order, different details, different comments. And your room on the title screen remembers who you saved, and who you didn't.
 
 ### Things you'll do
 
-Hold on while the feed tries to pull you away. Wind a video back to the moment that's wrong. Peel things off to see what's under them. Work out which comment the feed wrote. Flick between two photos and catch the lie. Chase a shadow down a street, one post at a time. Keep *very* still. Ask your best friend a question only they'd know. Like and skip things on purpose, to make the feed show you what it's hiding. And at the end of each act, something you haven't done before.
+Hold on while the feed tries to pull you away. Wind a video back to the moment that's wrong. Peel things off to see what's under them. Work out which comment the feed wrote. Flick between two photos and catch the lie. Chase a shadow down a street, one post at a time. Keep *very* still. Ask your best friend a question only they'd know. Prod people (they're ticklish). Like and skip things on purpose, to make the feed show you what it's hiding. And at the end of each act, something you haven't done before.
 
 ### Pick how much it messes with you
 
@@ -36,6 +36,7 @@ Fully offline. No ads, no accounts, no tracking, no internet permission.
 - **Swipe** like any feed. Looking and reading are always safe.
 - When there's something to do, a note at the top says what. It folds away once you've read it, and comes back if you stop for a bit.
 - **The red book** at the top: your notes. The question you're trying to answer, and everything you know so far.
+- **Tap anybody** in a picture. They'll have something to say about it.
 - What you **like** and where you **stop** changes whose story you see more of.
 - Scroll past something you don't fancy and it asks once more, then leaves you alone.
 - **Chapters** on the title screen: go back to any act you've reached, or just for the clues you missed. It saves as you go.

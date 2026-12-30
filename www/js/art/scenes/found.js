@@ -123,7 +123,7 @@ export default {
     fg() {},
     // (only the photo has one) It's a photo. Somebody was standing there to take it.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.04, 0.34)), a = lerp(0, -0.05, z), sc = lerp(1, 0.63, z), g = P.g; P.fill(C.t('brown', 0.2)); for (let i = 0; i < 8; i++) P.stroke([-10, 40 + i * 120, 410, 30 + i * 120], 3, 'ink', { flat: true }); g.save(); g.translate(200, lerp(444, 442, z)); g.rotate(a); g.scale(sc, sc); g.translate(-200, -lerp(444, 400, z)); P.dark(poly(-20, 60, 440, 56, 446, 850, -14, 856), 0.4); P.shape(poly(-34, 46, 434, 44, 436, 838, -32, 842), 'white', { ink: 5, shade: 8 }); P.clip(poly(-8, 74, 408, 72, 409, 730, -8, 732), () => { St.pic(P, 'bg'); snapped(P, 1, {}, Object.assign({}, o, { maker: [200, 640, 1, 0.62] })); }); P.shape(poly(-8, 74, 408, 72, 409, 730, -8, 732), null, { ink: 4 }); P.letters('ME, by L.', 200, 800, 56, 'ink', { tilt: -0.02 });
+      const C = P.C, z = ease(seg(k, 0.04, 0.34)), a = lerp(0, -0.05, z), sh = Math.min(1, (P.top || 0) / 38), sc = lerp(1, 0.63 - 0.07 * sh, z), g = P.g; P.fill(C.t('brown', 0.2)); for (let i = 0; i < 8; i++) P.stroke([-10, 40 + i * 120, 410, 30 + i * 120], 3, 'ink', { flat: true }); g.save(); g.translate(200, lerp(444, 442 - 22 * sh, z)); g.rotate(a); g.scale(sc, sc); g.translate(-200, -lerp(444, 400, z)); P.dark(poly(-20, 60, 440, 56, 446, 850, -14, 856), 0.4); P.shape(poly(-34, 46, 434, 44, 436, 838, -32, 842), 'white', { ink: 5, shade: 8 }); P.clip(poly(-8, 74, 408, 72, 409, 730, -8, 732), () => { St.pic(P, 'bg'); snapped(P, 1, {}, Object.assign({}, o, { maker: [200, 640, 1, 0.62] })); }); P.shape(poly(-8, 74, 408, 72, 409, 730, -8, 732), null, { ink: 4 }); P.letters('ME, by L.', 200, 800, 56, 'ink', { tilt: -0.02 });
       const c = seg(k, 0.36, 0.56); if (c > 0) { const pts = []; for (let i = 0; i <= 16 * c; i++) { const q = i / 16 * TAU * 1.04 - 1; pts.push(200 + Math.cos(q) * 128, 650 + S(q) * 78); } if (pts.length > 4) P.stroke(pts, 11, 'red', { flat: true }); } g.restore();
       const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'I TOOK\nTHIS!', 200, 172, 104, 'cream', { by: 'me', write: w, edge: 15, weight: 900, lead: 0.88 });
     },
@@ -168,7 +168,7 @@ export default {
     },
     fg() {},
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.04, 0.4)), g = P.g; g.save(); g.translate(200, 444); g.scale(1 + z * 0.3, 1 + z * 0.3); g.translate(-200 + z * 2, -lerp(444, 520, z)); St.pic(P, 'bg'); shadow(P, lerp(128, 116, z), 716, 1.12, { t, solid: 0.92, wake: 1, lean: 0.1 * (1 - z), multiply: false, wave: seg(k, 0.5, 0.6) }); lying(P); g.restore();
+      const C = P.C, z = ease(seg(k, 0.04, 0.4)), g = P.g; g.save(); g.translate(200, 444); g.scale(1 + z * 0.3, 1 + z * 0.3); g.translate(-200 + z * 2, -lerp(444, 520 - (P.top || 0), z)); St.pic(P, 'bg'); shadow(P, lerp(128, 116, z), 716, 1.12, { t, solid: 0.92, wake: 1, lean: 0.1 * (1 - z), multiply: false, wave: seg(k, 0.5, 0.6) }); lying(P); g.restore();
       P.letters('FOR YOU', 214, 190, 104, 'cream', { by: 'shadow', write: seg(k, 0.6, 0.86), edge: 14, weight: 900 }); const q = seg(k, 0.84, 0.94); if (q > 0) { P.stroke([318, 214, 356, 280, 330, lerp(290, 456, q)], 8, 'red', { flat: true }); if (q === 1) P.stroke([308, 436, 329, 462, 356, 442], 8, 'red', { flat: true }); }
     },
   },
