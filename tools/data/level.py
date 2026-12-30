@@ -83,7 +83,7 @@ enc('kitchens', 'compare', 'kitchens', 'Sun AND rain? She was never there! The f
         medium=[dict(a=K(), b=K(odd='chimney'), capA='4:10. so cosy!!', capB='4:10. cosy!! so!!', spots=[[196, 240, 74]], why='a new chimney! but Juno hasn’t moved a bit', odd=[dict(at=[62, 246, 56], say='same time in both. so what’s different?', free=1)])],
         hard=[dict(a=K(), b=K(odd='plaster'), capA='4:10. so cosy!!', capB='4:10. so cosy!!', spots=[[206, 420, 66]], why='her plaster swapped sides')],
         death=[dict(a=K(), b=K(odd='gerald'), capA='4:10. so cosy!!', capB='4:10. so cosy!!', spots=[[300, 316, 62]], why='Gerald’s lost his face')])])
-enc('chat', 'message', 'chat', 'This Juno doesn’t know she calls me Lemon. It’s the feed, pretending!', name='“friend”', key=1, thread='juno', time=4.2, clue='Act 3. Ask her something only Juno knows.',
+enc('chat', 'message', 'chat', 'She doesn’t know she calls me Lemon! It’s the feed, pretending. So where’s the REAL Juno?', name='“friend”', key=1, thread='juno', time=4.2, clue='Act 3. Ask her something only Juno knows.',
     tip='Is that really Juno? Ask things only she would know. Don’t tell her the answers!', hint1='Your Notes say what you know about Juno.',
     hello=['hi friend!! it’s me, juno!! why did you stop scrolling??', 'heyyy it’s juno!! don’t go anywhere!!'], bust='…', bye='ok bye!! keep scrolling!!',
     asks=[dict(ask='What do you call me?', leak='You call me Lemon, right?', dull='How are you?', lie='haha i call you FRIEND of course!!', why='the real Juno calls me Lemon!', thanks='yes!! LEMON!! that’s what i call you!!', chat='so good!! i’m always so good!!'),
@@ -108,7 +108,7 @@ enc('gulls', 'gulls', 'gulls', 'When I didn’t answer, Juno opened the feed to 
     tip='One of these is the REAL Juno! What’s she scared of? Drag the gull over them.', tip2='She flinched! Hold the gull right there.', tip3='Juno always says bye twice. Hold the real one.')
 
 # ── ACT 4: HOW DO I GET OUT? ────────────────────────────
-enc('nobody', 'comment', 'nobody', 'People DO get out! It had Nana Bo, Mr Pell and Dez once, and they all got away.', twist='real', time=3.8, top=17,
+enc('nobody', 'comment', 'nobody', 'People DO get out! It had Nana Bo, Mr Pell and Dez once, and they all got away. But HOW?', twist='real', time=3.8, top=17,
     tip='The feed wrote all of these… except ONE! Drag the real one out through the hole.', hint1='Who’s talking about being outside? Drag that one to the hole.',
     sets=[dict(
         one=dict(easy=['nana.bo', 'I got out, dear. I’m in the garden. love Nana Bo'], medium=['nana.bo', 'It isn’t true, dears. I’m in my garden. love Nana Bo'], hard=['nana.bo', 'I put mine down, dear. Lovely out. love Nana Bo'], death=['nana.bo', 'Not everybody, dear. love Nana Bo']),

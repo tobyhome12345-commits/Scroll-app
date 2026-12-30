@@ -160,7 +160,7 @@ export default {
     // The name fills itself in as far as it dares.
     reveal(P, t, k, v, o, St) {
       const C = P.C, z = ease(seg(k, 0.06, 0.4)), g = P.g, s = lerp(1, 1.6, z); g.save(); g.translate(200, 444); g.scale(s, s); g.translate(-200, -lerp(444, 494, z)); St.whole(P, t, {}); if (k > 0.24) { const c = seg(k, 0.24, 0.62); P.at(200, 492, 1, 0.01, () => P.stroke([-116, -6, -70, -30, 50, -32, 118, -8, 74, 11, -50, 15, -118, 0, -98, -18].slice(0, 2 * Math.max(2, Math.ceil(c * 8))), 7, 'red', { flat: true })); } g.restore();
-      const w = seg(k, 0.66, 0.9); if (w > 0) { P.letters('WHOSE IS IT?', 200, 690, 62, 'cream', { write: w, edge: 11, weight: 900 }); }
+      const w = seg(k, 0.66, 0.9); if (w > 0) { P.letters('WHOSE IS IT?', 200, 664, 60, 'cream', { write: w, edge: 11, weight: 900 }); }
       // …and there's the paw that tore it off, still holding the bit with the name on.
       const m = 1 - back(seg(k, 0.4, 0.58)); if (m < 1) { P.at(330 + m * 190, 356, 1, -0.16 + S(t * 2.4) * 0.05, () => { P.dark(poly(-34, -8, 38, -12, 40, 18, -30, 20), 0.3); P.shape('-42,-10 -26,-17 -8,-9 10,-17 30,-10 46,-13 42,14 20,9 4,17 -16,10 -36,15', 'cream', { ink: 3, shade: 4 }); P.stroke([-28, 2, -18, -5, -9, 5, 0, -4, 10, 3], 3, 'ink', { flat: true }); }); furry(P, [450 + m * 190, 300, 408 + m * 190, 322, 378 + m * 190, 346], [36, 32, 26], C.t('gold', 0.2), { ink: 3.4, shade: 5, tufts: 5 }); P.at(372 + m * 190, 350, 1, 0, () => { P.oval(0, 0, 21, 19, C.t('gold', 0.24), { ink: 3.4, shade: 4 }); for (const q of [-1, 0, 1]) P.dot(-13, q * 9, 4, C.t('red', 0.25)); }); }
     },
