@@ -23,6 +23,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 16 | Medium, wins everything · Death Wish, third game, likes Juno, misses a third | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
 | 17 | Easy, likes the shadow, wins everything, small tall phone · Hard, second game, misses nearly everything | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
 | 18 | Medium, gets some wrong, likes Juno, reads the notebook · Death Wish, wins everything, frees everybody | 8 | 8 | 7 | 8 | 8 | 9 | 9 | 8 |
+| 19 | Hard, gets some wrong, likes the shadow · Easy, second game, gets some wrong, likes Juno | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -399,3 +400,20 @@ which is why my own runs hadn't shown it.
 it), a lost picture keeps its caption, the note under the feed doesn't show its
 secret early, "SHE'S IN HERE" doesn't cover the phone, and there's one quiet post
 less in Act 2.
+
+## Round 19
+
+Hard (first game) and Easy (second game), both getting about a third wrong,
+because that's where round 18's problems were. No errors; both got to an ending.
+
+**Why those scores.** Story goes up to 9: the neighbours, the phone's journey and
+who makes the mistakes are now all said out loud, and each one twice. (Round 20's
+tester decides whether that sticks.) Pacing goes back up to 8: the Hard game was
+76 posts with a third wrong, and Act 2 took 90 seconds instead of 130.
+
+**The 5 weakest, all fixed**
+1. **"Which of these is the feed?" with a boat in it, twice in one game.** When two of a kind have to be kept apart, the game now picks whichever kind of puzzle you haven't done for longest.
+2. **The before-and-after photos all said the same thing.** Nana Bo tells you about each of them now ("And Dez. He's fixed a toaster.").
+3. **The heart sat on "TOOLS (HAUNTED)".** Best joke in the picture! It's higher up.
+4. **"HI, LEMON!" half covered the bus stop sign.** The sign's lower.
+5. **The difficulty badge on the last page was stuck on a poster.** It's on the note now, and the note's short enough not to bump into the pictures.

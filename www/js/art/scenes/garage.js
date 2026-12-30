@@ -35,7 +35,7 @@ export default {
       const hx = dx + 78 + k * -14, hy = 614 + k * 2; if (!slack) { P.limb([hx - 40, hy + 18, hx, hy, 236, 602 + S(t * 14) * 2, 294, 580], [15, 13, 12, 15], 'red', { shade: 3 }); for (const f of [0.3, 0.5, 0.7]) P.stroke([lerp(hx, 294, f) - 3, lerp(hy, 580, f) - 6, lerp(hx, 294, f) + 3, lerp(hy, 580, f) + 7], 3.4, 'cream'); } else { P.limb([hx - 40, hy + 18, hx, hy, hx + 26, hy + 26 - k * 40, hx + 44, hy + 40 - k * 70], [15, 13, 12, 18], 'red', { shade: 3 }); }
       hand(P, hx - 36, hy + 16, 0.2, C.skinD, 'hold', 1.1); hand(P, hx - 4, hy + 2, 0.1, C.skinD, 'hold', 1.1); bulb(P, t, o);
     },
-    fg(P, o) { const C = P.C; P.shape('-14,712 60,700 160,706 150,1000! -14,1000!', C.t('ink', 0.1), { ink: 4 }); P.shape('-20,700 6,676 58,672 92,690 96,712 40,722 -14,720', C.t('ink', 0.16), { ink: 4 }); P.oval(38, 696, 26, 10, C.t('ink', -0.2), { ink: 2 }); P.shape('296,720! 420,712! 420,1000! 300,1000!', 'red', { shade: 10, ink: 4 }); P.limb('316,720 330,694 388,692 402,714', [9, 9, 9], C.t('ink', 0.12), { ink: 3 }); P.letters('TOOLS\n(HAUNTED)', 351, 762, 22, 'cream', { tilt: -0.02 }); },
+    fg(P, o) { const C = P.C; P.shape('-14,712 60,700 160,706 150,1000! -14,1000!', C.t('ink', 0.1), { ink: 4 }); P.shape('-20,700 6,676 58,672 92,690 96,712 40,722 -14,720', C.t('ink', 0.16), { ink: 4 }); P.oval(38, 696, 26, 10, C.t('ink', -0.2), { ink: 2 }); P.shape('296,720! 420,712! 420,1000! 300,1000!', 'red', { shade: 10, ink: 4 }); P.limb('316,720 330,694 388,692 402,714', [9, 9, 9], C.t('ink', 0.12), { ink: 3 }); P.letters('TOOLS\n(HAUNTED)', 351, 740, 20, 'cream', { tilt: -0.02, lead: 0.95 }); },
   },
   'garage-toaster': {
     bg(P, o) { room(P, o); },
