@@ -5,6 +5,7 @@ import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { Play, clamp } from './base.js';
 import { cover } from '../art/covers.js';
+import { HANDS } from '../art/scenes/feed.js';
 const S = Math.sin, near = (x, y, a, b, r) => Math.hypot(x - a, y - b) < r;
 
 // ── Act 1: the back of the phone, in the mirror ──────────
@@ -38,12 +39,13 @@ export class Mirror extends Play {
 
 // ── Act 2: a handshake in the dark ───────────────────────
 // Its hands go where Juno's went. Copy them. When the torch comes round: hands off.
-const SPOT = { high: [214, 300], low: [214, 580], slow: [214, 330], palm: [200, 430] };
+const SPOT = HANDS;
 export class Shake extends Play {
   constructor(...a) { super(...a); const light = ['light'], s = [['high', 'low', 'light', 'high', 'low', 'slow'], ['high', 'low', 'light', 'high', 'low', 'slow', 'light'], ['high', 'low', 'light', 'low', 'high', 'low', 'slow', 'light', 'high', 'low', 'slow'], ['high', 'low', 'light', 'low', 'high', 'slow', 'light', 'high', 'low', 'high', 'low', 'slow', 'light']][this.level]; this.plan = [...s, 'palm']; this.n = -1; this.p = 'wait'; this.s = 0; this.k = 0; this.grip = 0; this.torch = 0; this.shown = null; this.beat = cfg.play.beat / this.R.run * (1 + this.help) * [1.7, 1.1, 0.95, 0.85][this.level]; }
   get locked() { return true; }
   get busy() { return true; }
   get step() { return this.plan[this.n]; }
+  get spot() { return SPOT[this.step]; }
   go(p) { this.p = p; this.s = 0; }
   nextStep() { this.n++; this.hit = 0; if (this.step === 'light') { this.go('dark'); sound.creakOnce(); return; } this.go('come'); sound.whisk(0.4); }
   down(f) {

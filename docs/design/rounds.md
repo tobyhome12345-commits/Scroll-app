@@ -24,6 +24,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 17 | Easy, likes the shadow, wins everything, small tall phone · Hard, second game, misses nearly everything | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
 | 18 | Medium, gets some wrong, likes Juno, reads the notebook · Death Wish, wins everything, frees everybody | 8 | 8 | 7 | 8 | 8 | 9 | 9 | 8 |
 | 19 | Hard, gets some wrong, likes the shadow · Easy, second game, gets some wrong, likes Juno | 9 | 8 | 8 | 8 | 8 | 9 | 9 | 8 |
+| 20 | Medium, gets some wrong, likes the shadow · Hard, third game, small phone, misses nearly everything | 8 | 8 | 7 | 8 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -417,3 +418,27 @@ tester decides whether that sticks.) Pacing goes back up to 8: the Hard game was
 3. **The heart sat on "TOOLS (HAUNTED)".** Best joke in the picture! It's higher up.
 4. **"HI, LEMON!" half covered the bus stop sign.** The sign's lower.
 5. **The difficulty badge on the last page was stuck on a poster.** It's on the note now, and the note's short enough not to bump into the pictures.
+
+## Round 20
+
+Medium (first game, a third wrong) and Hard (third game, short phone, nearly
+everything wrong). No errors; both got to an ending. Then story tester 10.
+
+**Story tester 10.** All five questions right, so that's two fresh testers in a
+row. But the clarity mark was 7 out of 10, and the endings were top of the
+muddled list. So story goes back down to 8: right answers aren't the same as easy.
+
+**Why those scores.** Pacing drops to 7 because Act 2 went on after the tester had
+already guessed the answer. Everything else is where it was.
+
+**The 5 weakest, all fixed**
+1. **The endings argued with the clue before them.** One said the feed lets go of everybody, the next said "I only had time to grab one". Now the feed lets go of everybody, two hands come out, and one slips away because you missed its clues.
+2. **"Fake moon!" when the thing you found was a cat with two tails.** Each version now rings the thing that was wrong and says what it was.
+3. **Act 2 dragged.** One quiet post and one puzzle moved to Act 3.
+4. **The two kitchens didn't say what they proved.** They do now: she's in neither, she's cut out of your photo.
+5. **The shadow says STOP SCROLLING, then wants you to scroll after it.** The tips say why: it's running from the feed, then it's off to find Juno.
+
+**Also fixed:** the handshake looked like a facepalm; the shadow's pointing arm had
+no hand; Juno's note gave away "nine seconds" early; the feed's checking game used
+the same big words twice; my arms were in a knot in two endings; Juno's 17 calls
+now say when they stopped.

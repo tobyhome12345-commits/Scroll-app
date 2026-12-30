@@ -191,13 +191,6 @@
        "!freeze"
       ],
       [
-       "knot",
-       {
-        "shadow": "!flour",
-        "juno": "!pancakes"
-       }
-      ],
-      [
        "nightbus",
        "!machine"
       ]
@@ -231,6 +224,11 @@
    "slots": [
     "umbrella",
     "!kitchens",
+    "knot",
+    {
+     "shadow": "!flour",
+     "juno": "!pancakes"
+    },
     {
      "mix": [
       [
@@ -539,7 +537,7 @@
   "calls": {
    "type": "behind",
    "post": "calls",
-   "fact": "Juno rang this phone 17 times! So she KNOWS whose it is.",
+   "fact": "Juno rang this phone 17 times! So she KNOWS whose it is. On {left}, she stopped.",
    "name": "17 calls",
    "key": 1,
    "thread": "juno",
@@ -769,7 +767,7 @@
    ],
    "time": 4,
    "word": "HI,\nLEMON!",
-   "tip": "The shadow wants you to follow it. Scroll down with it!",
+   "tip": "It’s running away from the feed! Stay close to it. Scroll down!",
    "tip2": "Not too slow, not too fast.",
    "alts": [
     {
@@ -785,11 +783,11 @@
    "type": "hold",
    "post": "moons",
    "fact": "The shadow puts the mistakes in! It wants me to stop and look.",
-   "name": "two moons",
+   "name": "on purpose",
    "key": 1,
    "thread": "shadow",
    "time": 4.2,
-   "clue": "Act 2. A clear night with too much moon in it.",
+   "clue": "Act 2. A clear night. Something in it can’t be true.",
    "tip": "Something in this picture can’t be true. Hold it.",
    "hint1": "Count the moons.",
    "fight": {
@@ -913,7 +911,7 @@
   "flour": {
    "type": "behind",
    "post": "flour",
-   "fact": "The shadow only meant to scroll for a minute. It never stopped.",
+   "fact": "The shadow wrote that. Next week, I say “one minute”… and I never stop.",
    "time": 4,
    "tip": "Somebody’s been writing in the flour. Move Mr Pell’s things out of the way.",
    "hint1": "Drag the bread, the cloth and the bag aside.",
@@ -1095,7 +1093,7 @@
   "kitchens": {
    "type": "compare",
    "post": "kitchens",
-   "fact": "Sun AND rain? The shadow’s helping again! This Juno’s just cut out of MY photo.",
+   "fact": "It can’t be sunny AND raining! She’s not in either kitchen. She’s cut out of MY photo.",
    "name": "two kitchens",
    "key": 1,
    "thread": "juno",
@@ -1501,7 +1499,7 @@
    ],
    "time": 4.6,
    "word": "SHE’S IN\nHERE",
-   "tip": "The shadow’s going back UP the feed! Pull the posts down. Don’t let the feed catch you!",
+   "tip": "The shadow’s off to find Juno! Pull the posts DOWN. Don’t let the feed catch you!",
    "tip2": "Faster than the fluffy one. Not faster than the shadow.",
    "alts": [
     {
@@ -1774,7 +1772,7 @@
     "PSST!"
    ],
    "note": [
-    "*9 SECS!",
+    "*LEMON!",
     "x Juno"
    ],
    "tip": "Juno left you a note! Watch where it goes…",
@@ -2146,6 +2144,7 @@
    "type": "freeze",
    "post": "b-freeze",
    "fact": "It can’t feel me if I don’t touch it.",
+   "word": "STILL CAN’T\nFEEL ME!",
    "time": 2.6,
    "tip": "Finger off. Keep still.",
    "lines": [
@@ -2476,10 +2475,10 @@
     }
    ],
    "lines": [
-    "I let go. The shadow counted to ten. Two hands came out of the phone. I only had time to grab one.",
+    "I let go. The shadow counted to ten… and the feed let go of EVERYBODY! Two hands came out of the phone.",
     "It was the shadow’s. It stepped out, stretched, and was just… me again.",
     "I’m out, and the shadow’s out. I’ll never be stuck in there next week.",
-    "But Juno’s still inside. The feed’s still posting as her."
+    "But Juno’s hand slipped away. I’d missed too many of her clues to find it in time. She’s still in there."
    ],
    "who": {
     "you": 1,
@@ -2504,10 +2503,10 @@
     }
    ],
    "lines": [
-    "I let go. The shadow counted to ten. Two hands came out of the phone. I only had time to grab one.",
+    "I let go. The shadow counted to ten… and the feed let go of EVERYBODY! Two hands came out of the phone.",
     "It was Juno’s! “Took you long enough, Lemon,” she said. Then she hugged me. Twice.",
     "I’m out, and the real Juno’s out. No more fake ones.",
-    "But the shadow’s still inside. It saved us both, and I couldn’t save it."
+    "But the shadow’s hand slipped away. I’d missed too many of its clues to find it in time."
    ],
    "who": {
     "you": 1,
@@ -2537,7 +2536,7 @@
     "end-true"
    ],
    "lines": [
-    "I let go. The shadow counted to ten. Two hands came out of the phone. I grabbed BOTH.",
+    "I let go. The shadow counted to ten… and the feed let go of EVERYBODY! Two hands came out of the phone. I grabbed BOTH.",
     "The shadow climbed out, stretched, and turned back into me. Just one of me again.",
     "Then out climbed Juno. The REAL one. “Took you long enough, Lemon.”",
     "At ten past four we were on the pier, like we said. High. Low. Too slow!",
