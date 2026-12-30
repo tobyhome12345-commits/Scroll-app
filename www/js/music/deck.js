@@ -10,6 +10,12 @@ const N2 = Math.log(2) / 1200, clamp = (x, a, b) => x < a ? a : x > b ? b : x;
 export const LAYERS = ['calm', 'sus', 'panic', 'reveal', 'beg'];
 const EASE = { calm: 0.5, sus: 0.9, panic: 0.05, reveal: 0.08, beg: 0.2 };          // seconds a layer takes to arrive
 
+// Where the band plugs in: a little glue so nothing pokes out. (The test recordings go through it too.)
+export function bus(ctx, out) {
+  const glue = ctx.createDynamicsCompressor(), g = ctx.createGain(); glue.threshold.value = -20; glue.knee.value = 14; glue.ratio.value = 2.6; glue.attack.value = 0.004; glue.release.value = 0.17; g.gain.value = 0.72; glue.connect(g); g.connect(out); return { in: glue, out: g };
+}
+// The very last thing before the speaker. It only wakes up if music and effects shout at the same moment.
+export function safety(ctx) { const s = ctx.createDynamicsCompressor(); s.threshold.value = -3; s.knee.value = 0; s.ratio.value = 20; s.attack.value = 0.001; s.release.value = 0.09; const g = ctx.createGain(); g.gain.value = 0.82; s.connect(g); g.connect(ctx.destination); return s; }
 export class Deck {
   // piece: from data/music. pack: { buf, idx, room } from audio/. out: where it goes.
   constructor(ctx, out, piece, pack, { act = 0, grow = 0, flags = {}, level = 1, from = 0, seed = 1 } = {}) {
@@ -42,7 +48,7 @@ export class Deck {
       while (this.jobs.length && this.jobs[0].at <= this.beat + 1e-6) this.jobs.shift().fn(this.t);
       if (this.rateTo) { const r = this.rateTo, k = clamp((this.t - r.t0) / (r.t1 - r.t0), 0, 1); this.rate = r.a + (r.b - r.a) * k; if (k >= 1) this.rateTo = null; }
       let db = Math.min((until - this.t) / this.spb, this.rateTo ? 0.0625 : 0.5); if (this.jobs.length) db = Math.min(db, Math.max(1e-4, this.jobs[0].at - this.beat));
-      for (const l of LAYERS) if (this.live[l]) db = Math.min(db, this.room(l)); this.lay2(db); const spb = this.spb; this.t += db * spb; this.beat += db; for (const l in this.pos) if (this.live[l] || l === 'calm') this.pos[l] += db;
+      for (const l of LAYERS) if (this.live[l]) db = Math.min(db, this.room(l)); this.lay2(db); const spb = this.spb; this.t += db * spb; this.beat += db; for (const l in this.pos) if (this.live[l] || l === 'calm') this.pos[l] += db; if (!this.live.calm && this.pos.calm >= this.p.len) this.pos.calm -= this.p.len;
       for (const l of LAYERS) if (this.live[l]) this.wrap(l);
     }
     if (this.voices.length > 40) { const now = this.c.currentTime; this.voices = this.voices.filter(v => v.end > now); }
@@ -87,7 +93,7 @@ export class Deck {
   keep(s, end) { this.voices.push({ s, end }); this.most = Math.max(this.most || 0, this.voices.length); }
 
   // ── what's going on ──
-  fade(l, v, at, secs) { const L = this.lay[l]; L.on = v; v *= (this.p.lev || {})[l] || 1; for (const p of [L.dry.gain, L.wet.gain]) { if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(at); else p.cancelScheduledValues(at); p.setTargetAtTime(v, at, Math.max(0.004, secs / 3)); } }
+  fade(l, v, at, secs) { const L = this.lay[l]; L.on = v; const V = this.p.lev || {}; v *= V[l === 'reveal' ? 'r-' + this.which : l] || V[l] || 1; for (const p of [L.dry.gain, L.wet.gain]) { if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(at); else p.cancelScheduledValues(at); p.setTargetAtTime(v, at, Math.max(0.004, secs / 3)); } }
   // calm, sus, panic (kind), reveal (which), beg, rest (nothing at all)
   go(state, { kind = this.kind, which = 'shadow', at = 'now', from, then } = {}) {
     const f = t => {
@@ -105,7 +111,7 @@ export class Deck {
   // Like a thumb on a record: down it goes, then it thinks better of it.
   sag(depth = 0.3, secs = 1.1) { this.on('beat', t => { this.tempo(1 - depth, secs * 0.6, t); this.pitch(1200 * Math.log2(1 - depth), secs * 0.6, t); this.on(Math.max(1, Math.round(secs / this.spb)), u => { this.tempo(1, 0.35, u); this.pitch(0, 0.35, u); }, 'sag2'); }, 'sag'); }
   // Say that bar again. And again.
-  again(times = 1, beats) { if (this.state !== 'calm') return; this.on('bar', () => { const x = this.pos.calm, B = this.p.bars, i = B.findIndex(b => b > x + 1e-6), end = i < 0 ? this.p.len : B[i], L = beats || end - x; let n = 0; const back = () => { if (this.state !== 'calm' || n++ >= times) return; this.pos.calm = x; for (const q of this.parts) q.i = 0; this.on(L, back, 'again'); }; this.on(L, back, 'again'); }, 'again0'); }
+  again(times = 1, beats) { const airy = () => this.state === 'calm' || this.state === 'sus'; if (!airy()) return; this.on('bar', () => { const x = this.pos.calm, B = this.p.bars, i = B.findIndex(b => b > x + 1e-6), end = i < 0 ? this.p.len : B[i], L = beats || end - x; let n = 0; const back = () => { if (!airy() || n++ >= times) return; this.pos.calm = x; for (const q of this.parts) q.i = 0; this.on(L, back, 'again'); }; this.on(L, back, 'again'); }, 'again0'); }
   // From the top! (When somebody tries to leave.)
   restart(at = 'beat') { this.on(at, () => { this.pos.calm = 0; for (const q of this.parts) q.i = 0; }, 'top'); }
   setPeel(k) { this.peel = k; }

@@ -1,18 +1,62 @@
 {
  "box-death": {
-  "trim": 1.738,
+  "trim": 2.065,
   "lev": {
-   "panic": 0.871,
-   "reveal": 1.561,
-   "beg": 1.035
+   "panic": 0.922,
+   "r-shadow": 1.143,
+   "r-juno": 1.751,
+   "r-feed": 1.359,
+   "beg": 0.944
   }
  },
  "box-easy": {
-  "trim": 3.055,
+  "trim": 3.388,
+  "lev": {
+   "panic": 1.135,
+   "r-shadow": 0.916,
+   "r-juno": 1.572,
+   "r-feed": 0.694,
+   "beg": 0.708
+  }
+ },
+ "box-medium": {
+  "trim": 2.239,
   "lev": {
    "panic": 0.881,
-   "reveal": 1.027,
-   "beg": 0.804
+   "r-shadow": 0.923,
+   "r-juno": 1.161,
+   "r-feed": 0.944,
+   "beg": 0.891
   }
+ },
+ "box-hard": {
+  "trim": 2.018,
+  "lev": {
+   "panic": 1.023,
+   "r-shadow": 1.0,
+   "r-juno": 1.334,
+   "r-feed": 1.072,
+   "beg": 0.923
+  }
+ },
+ "box-title": {
+  "trim": 2.265,
+  "lev": {}
+ },
+ "box-act": {
+  "trim": 2.317,
+  "lev": {}
+ },
+ "box-true": {
+  "trim": 1.66,
+  "lev": {}
+ },
+ "box-shadow": {
+  "trim": 2.344,
+  "lev": {}
+ },
+ "box-juno": {
+  "trim": 2.371,
+  "lev": {}
  }
 }

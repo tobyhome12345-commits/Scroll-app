@@ -27,7 +27,7 @@ export class Intro {
     this.done = done; this.born = Date.now(); const R = this.root = $('#cut'); R.innerHTML = ''; R.className = 'native on pier'; this.scene = new Scene(R, { scene: 'pier' }); this.v = this.scene.v = { step: 'chip', k: 0, say: 0, born: this.born };
     this.bub = el('div', 'speech'); this.tipE = el('div', 'dothis'); this.skip = el('button', 'quiet skip', 'Skip'); R.append(this.bub, this.tipE, this.skip); this.skip.onclick = e => { e.stopPropagation(); sound.tap(); this.end1(); };
     this.i = -1; this.t = 0; this.log = []; const at = e => { const s = this.scene.stage, k = s.w / R.clientWidth; return [(fx(e.clientX) * k - s.f.dx) / s.f.k, (fy(e.clientY) * k - s.f.dy) / s.f.k]; };
-    R.onpointerdown = e => { if (e.target === this.skip) return; sound.unlock(); this.down(at(e)); }; R.onpointermove = e => { if (this.held) this.move(at(e)); }; R.onpointerup = R.onpointercancel = () => this.up(); this.next(); sound.play('sea', 0);
+    R.onpointerdown = e => { if (e.target === this.skip) return; sound.unlock(); this.down(at(e)); }; R.onpointermove = e => { if (this.held) this.move(at(e)); }; R.onpointerup = R.onpointercancel = () => this.up(); this.next(); sound.play('sea'); music.go('title', { grow: 0, n: 'pier' });
   }
   get step() { return STEPS[this.i]; }
   next() { this.i++; if (this.i >= STEPS.length) return this.end1(); const s = this.step; Object.assign(this.v, { step: s.id, k: 0, hit: 0, done: 0 }); this.t = 0; this.did = 0; this.lines = [...(s.say || []).map(l => [l, 'juno']), ...(s.me || []).map(l => [l, 'me'])]; this.ready = false; this.fin = false; this.talk(); if (s.id === 'phone') sound.buzz(); }

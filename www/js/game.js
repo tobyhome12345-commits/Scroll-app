@@ -14,6 +14,7 @@ import { Calendar, Pop } from './ui/hud.js';
 import { makePlay } from './play/index.js';
 import { makeView } from './ui/distractview.js';
 import { logo } from './ui/skins.js';
+import { music } from './music/index.js';
 import { sound } from './audio.js';
 import { haptics } from './haptics.js';
 import { save } from './save.js';
@@ -30,7 +31,7 @@ export class Game {
     this.rng = new Rng((Date.now() & 0xffff) + 1); this.time = 0; this.last = 0; this.paused = false; this.scale = null; this.slow = 0; this.log = []; this.ended = true;
     this.scroller = new Scroller({ canGo: i => i >= 0 && !this.ended && this.feed.ensure(i), target: (i, from) => this.onTarget(i, from), land: i => this.onLand(i), pass: i => { this.feed.ensure(i); this.arrived = i; this.since = 0; sound.pass(); }, dragStart: () => { this.idle = 0; } });
     const on = {
-      tension: () => { this.beatIn = 0.1; }, warn: () => { sound.hush1(); haptics.stop(); }, panic: back => this.onPanic(back), distraction: list => this.onDistraction(list),
+      tension: () => { this.beatIn = 0.1; }, warn: () => { sound.hush1(); haptics.stop(); music.found(); }, panic: back => this.onPanic(back), distraction: list => this.onDistraction(list),
       survived: () => this.onSurvived(), revealed: () => this.onRevealed(), lost: (how, v) => this.onLost(how, v), reset: () => { this.releaseFeed(); }, beg: on => this.onBeg(on), over: () => this.onOver(), lull: s => this.onLull(s), fade: () => { this.say('fine.', 2); sound.land(); },
     };
     this.watch = new Stay(on); this.finale = new Finale(on); this.stay = this.watch;
@@ -45,7 +46,7 @@ export class Game {
   start(level, feed, index = 0) {
     this.level = level; this.feed = feed; this.ended = false; this.arrived = null; this.idle = 0; this.taps = null; this.said = 0; this.mine = this.also = null; this.unplay(); this.hint(''); this.mo.hide(); this.told = {}; this.moAt = 6; this.stuckFor = 0; this.since = 0; this.overT = 0; this.name('more.'); this.hold = null; this.haul = null; this.scroller.locked = false;
     this.calmDown(); this.touch.clear(); this.unview(); this.empty(); this.today.clear(); this.badge(false);
-    feed.ensure(index); this.scroller.jump(index); this.scroller.locked = false; this.layout(); const c = this.cardFor(index); c.stage.finish(); this.shown(c); this.onLand(index);
+    feed.ensure(index); this.scroller.jump(index); this.scroller.locked = false; music.begin(feed.mode, (feed.born || 1) % 65521 + feed.run * 17, this.feed.entries[index].act || 0, this.known()); this.layout(); const c = this.cardFor(index); c.stage.finish(); this.shown(c); this.onLand(index);
   }
   empty() { for (const c of this.cards) { c.drop(); c.move(this.H * 2); } }
   calmDown() { this.watch.clear(); this.finale.clear(); this.stay = this.watch; this.begEl.style.opacity = '0'; this.begEl.textContent = ''; }
@@ -56,7 +57,7 @@ export class Game {
     if (this.paused) return; this.paused = true; this.letGo(); this.touch.clear(); this.scroller.grab = null;
     if (!this.ended) { this.hold = null; if (this.scroller.mode === 'drag') this.scroller.go(this.scroller.index); this.calmly(); this.store(); } haptics.stop(); sound.sleep();
   }
-  resume() { if (!this.paused) return; this.paused = false; this.last = 0; sound.wake(); }
+  resume() { if (!this.paused) return; this.paused = false; this.last = 0; }
   calmly() { if (this.haul) return; const s = this.stay; if (s.opts && s.opts.hunt && (s.state === 'tension' || s.state === 'warn')) this.scroller.locked = false; s.interrupt(); }
   // Settings open: panics take a breather.
   // The play's finger has gone, whether it lifted or not.
@@ -154,9 +155,9 @@ export class Game {
     el.classList.toggle('on', n > 0);
   }
   // Out of strikes. The feed drags you through some rubbish of its own.
-  drift() { const e = this.entry, i = this.scroller.index; this.note('drift', e.id); this.unplay(); this.feed.drag(e, i); this.redraw(e); this.haul = { t: -0.75, left: cfg.search.drift }; this.scroller.locked = true; this.shout('OUT OF STRIKES', 1.6); }
+  drift() { music.lost(); const e = this.entry, i = this.scroller.index; this.note('drift', e.id); this.unplay(); this.feed.drag(e, i); this.redraw(e); this.haul = { t: -0.75, left: cfg.search.drift }; this.scroller.locked = true; this.shout('OUT OF STRIKES', 1.6); }
   // Death wish. Right back to the start of the act.
-  fall() { const e = this.entry, i = this.scroller.index; this.note('fall', e.id); this.unplay(); if (e.live) this.feed.lose(e, i); this.haul = { t: -0.75, down: true, from: this.scroller.pos }; this.shout('BACK TO THE START', 2.2); }
+  fall() { music.lost(true); const e = this.entry, i = this.scroller.index; this.note('fall', e.id); this.unplay(); if (e.live) this.feed.lose(e, i); this.haul = { t: -0.75, down: true, from: this.scroller.pos }; this.shout('BACK TO THE START', 2.2); }
   updateHaul(dt) {
     const H = this.haul, sc = this.scroller; if (this.shoutT && this.time > this.shoutT) { this.shoutT = 0; this.begEl.style.opacity = '0'; } if ((this.stackN = (this.stackN || 0) + 1) % 5 === 0) this.stack(); if (!H) return; H.t += dt;
     if (H.down) {
@@ -178,11 +179,14 @@ export class Game {
     if (this.play && this.play.away) this.play.away(this.since, i - from); this.unplay(); this.calmDown(); this.unview(); this.toastEl.classList.remove('on'); this.hint(''); this.darkV = 0; this.arrived = i; this.since = 0; this.idle = 0; this.feed.stats.posts++; this.feed.ensure(i);
     // Walked properly away from a secret without solving it? Another one's on its way (but you can still turn round).
     for (const e of this.feed.leftBehind(i)) { this.note('missed', e.id); this.feed.lose(e, i, this.haul ? 'dragged' : 'walked'); this.redraw(e); }
-    this.music();
+    this.music(i);
   }
-  music() { const e = this.entry; sound.play(this.post(e).mood, this.wrongOf(e), e.act || 0); }
+  // The band hears which act it is and how much you've found in it. Never what's on the post.
+  music(i) { const e = this.entry, a = e.act || 0; sound.play(this.post(e).mood, this.wrongOf(e)); music.know(this.known()); if (e.kind === 'card') music.card(a); else music.post(i, a, this.feed.entries.filter(x => (x.act || 0) === a && x.revealed).length, this.wrongOf(e)); }
+  // warm: you know who the shadow is. fake: you know what the feed's Juno is.
+  known() { const F = this.feed, got = a => F.keys.some(b => F.actOf(b.id) === a && F.found[b.id]), a = this.entry.act || 0; return { warm: a > 2 && got(2), fake: a > 3 && got(3) }; }
   onLand(i) {
-    if (this.arrived !== i || this.arrived === null) { this.arrived = i; this.since = 0; } this.music(); sound.land(); haptics.tick(cfg.buzz.snapTick);
+    if (this.arrived !== i || this.arrived === null) { this.arrived = i; this.since = 0; } this.music(i); sound.land(); haptics.tick(cfg.buzz.snapTick);
     if (this.play && this.play.landed) return this.play.landed(i);
     if (this.stay.entry !== this.entry) this.arrive(); this.store();
   }
@@ -201,7 +205,7 @@ export class Game {
   // Which kind of encounter is on this card, if any? (Made early, so it's all there as the post slides in.)
   wants(e) { return e.kind === 'secret' ? e.live && e.type !== 'chase' : e.kind === 'run' ? e.k === 0 && !e.over : e.kind === 'steer' && !e.over; }
   equip(c) { if (c.play) { c.play.end(); c.play = null; } const e = c.entry; if (this.wants(e)) c.play = makePlay(this, e, this.feed.enc(e), c); }
-  unplay() { const p = this.play; this.play = null; this.mine = this.also = null; if (p) { if (p.wasLocked) this.scroller.locked = false; if (p.stop) p.stop(); } }
+  unplay() { const p = this.play; this.play = null; this.mine = this.also = null; if (p) { if (p.wasLocked) this.scroller.locked = false; if (p.stop) p.stop(); if (p.mus && music.state === 'panic') music.to('calm', { at: 'bar' }); p.mus = null; } }
   // The feed's own logo reacts. It's the closest thing it has to a face.
   name(w, hot) { this.markW = w; logo(this.mark, w, hot, this.feed && !this.ended && this.entry ? this.wrongOf(this.entry) : 0); }
   say(word, secs = 1.6) { this.said = this.time + secs; this.name(word, true); }
@@ -233,13 +237,14 @@ export class Game {
 
   // ── tension → panic → reveal ────────────────────────
   onPanic(back) {
+    music.panic(this.stay.def ? 'storm' : 'tug');
     const sc = this.scroller; sc.locked = false; this.hold = null; sc.grab = null; sc.mode = 'held'; sc.snap = null; sc.pos = sc.index; this.note('panic', this.entry.id); this.waves = -1; this.cardFor(sc.index).el.classList.add('tense');
     if (this.stay.def) { const loop = this.entry.loop + (this.begs || 0); if (back) { const B = this.level.finale.back; this.shout(B[(this.stay.begs - 1) % B.length], 1.5); sound.angry(); } else if (loop >= 2) this.hintAt = 2.2; this.say(back ? 'mine!' : 'stay!', 1.6); } else this.say('swipe.', 1.2);
     sound.yank(1); haptics.thud(0.9, 60);
   }
   onDistraction(list) {
     this.unview(); const c = this.cardFor(this.scroller.index); if (this.stay.opts.lies && !this.stay.def) this.say(LIES[Math.floor(this.rng.next() * LIES.length)], 3);
-    for (const d of list) { if (d.name === 'cute' && !this.stay.def) this.feed.bait(this.scroller.index); this.note('distraction:' + d.name, this.entry.id); sound.enter(d.name); d.calm = this.calm; this.views.push(makeView(d, c, this.peek, this.over)); }
+    if (!this.stay.def && list.length) music.twist(list[list.length - 1].name); for (const d of list) { if (d.name === 'cute' && !this.stay.def) this.feed.bait(this.scroller.index); this.note('distraction:' + d.name, this.entry.id); sound.enter(d.name); d.calm = this.calm; this.views.push(makeView(d, c, this.peek, this.over)); }
     if (list.some(d => d.name === 'notice' || d.name === 'rewind')) for (const v of this.views) v.quiet = true; // one sign at a time
   }
   unview() { for (const v of this.views) v.end(); this.views = []; }
@@ -252,7 +257,7 @@ export class Game {
     const sc = this.scroller, i = sc.index, n = this.feed.entries[i + 1], c = this.cardFor(i), b = this.enc(e); if (n) n.glimpsed = false; // nobody will believe you saw it
     this.note('survived', e.enc); this.slamT = 0; this.gripAt = grip; this.unplay(); if (c.play) { const p = c.play; c.play = null; setTimeout(() => p.end(), 380); } this.hint(''); this.toastEl.classList.remove('on');
     this.feed.reveal(e, i); this.releaseFeed(); sc.locked = true; c.tear.style.opacity = '0'; setTimeout(() => c.clearTears(), 260); c.el.classList.add('busy'); c.next = 0;
-    save.learn([b.twist || b.type]); this.say('no', 1.2); const len = this.stay.opts.time || cfg.reveal.time; sound.reveal(b.style || b.id, len); haptics.story(b.style || b.id, len, cfg.buzz.reveal); this.store(); if (b.key) save.find(b.id, e.mode);
+    save.learn([b.twist || b.type]); this.say('no', 1.2); const len = this.stay.opts.time || cfg.reveal.time; music.turned(); sound.reveal(b.style || b.id, len); haptics.story(b.style || b.id, len, cfg.buzz.reveal); this.store(); if (b.key) save.find(b.id, e.mode);
   }
   onRevealed() {
     const e = this.entry, b = this.enc(e), c = this.cardFor(this.scroller.index), F = this.feed; c.el.classList.add('true'); c.el.classList.remove('busy', 'tense'); c.write(1); c.stampIt(); this.scroller.locked = false; haptics.thud(cfg.buzz.reveal * 0.6, 60); sound.scribble(); this.idle = 0; this.note('revealed', e.enc);
@@ -260,11 +265,13 @@ export class Game {
   }
   // It got away (not a tug of war: those end in onLost).
   flunk(e, how) {
+    music.lost();
     const F = this.feed, sc = this.scroller, i = sc.index; this.note('flunk:' + how, e.enc); if (!F.safe(e) && e.mode === 'death') { if (sc.mode === 'free') { F.quit(e, i); sc.unroll(i); this.haul = { t: -0.75, down: true, from: sc.pos }; this.unplay(); sc.locked = true; this.shout('BACK TO THE START', 2.2); return; } return this.fall(); }
     this.say('yum.', 1.8); sound.lose(1); this.toast(this.level.lost[how] || this.level.lost.any, 2400); if (e.kind === 'run' || e.type === 'chase') { F.quit(e, i); this.unplay(); sc.unroll(i); return; }
     this.unplay(); F.lose(e, i, how); F.ensure(i + 1); sc.locked = false; sc.go(i + 1, 1.2); this.redraw(e);
   }
   onLost(how, v) {
+    music.lost();
     const e = this.entry, sc = this.scroller, i = sc.index, way = this.stay.way || 1, c = this.cardFor(i); this.note('lost:' + how, e.id); c.el.classList.remove('tense'); c.clearTears();
     this.say(this.stay.def ? 'again.' : how === 'swiped' ? 'good.' : way < 0 ? 'back!' : 'yum.', 1.8); if (this.stay.def) this.begs = (this.begs || 0);
     if (!this.stay.def) this.feed.tried(tricksIn(this.stay.plan), false); this.unplay(); this.feed.lose(e, i); this.feed.ensure(i + 1); sc.grab = null; sc.mode = 'idle'; sound.lose(way); haptics.send([40, 60, 90], [.9, 0, .5]); if (e.mode === 'death' && !this.feed.safe(e) && !this.stay.def && !e.practice) { this.fall(); sc.locked = true; this.haul.t = -0.05; this.redraw(e); return; } sc.go(i + (i > 0 ? way : 1), Math.max(1.2, v) * way); this.redraw(e);
@@ -272,12 +279,13 @@ export class Game {
   releaseFeed() { const sc = this.scroller; if (sc.mode === 'held') { sc.mode = 'idle'; if (Math.abs(sc.offset) > 0.0005) { sc.go(sc.index, 0); sc.landed = true; } else sc.pos = sc.index; } sc.regrab(this.touch.lead); this.peek.style.display = 'none'; const c = this.cardFor(sc.index); if (!this.stay.gripping) c.el.classList.remove('tense'); if (!c.entry.revealed) c.clearTears(); }
 
   // ── the last post ────────────────────────────────────
-  onBeg(on) { this.begLine = -1; if (on) { this.begs = (this.begs || 0) + 1; this.say('...', 11); sound.begin(); haptics.stop(); } else { this.begEl.style.opacity = '0'; sound.begOff(); } }
-  onOver() { this.note('let go', this.entry.id); this.feed.won = true; this.scroller.locked = true; this.overT = 0.001; this.name(''); this.said = 0; sound.letGo(); haptics.thud(0.5, 200); }
+  onBeg(on) { music.beg(on); this.begLine = -1; if (on) { this.begs = (this.begs || 0) + 1; this.say('...', 11); sound.begin(); haptics.stop(); } else { this.begEl.style.opacity = '0'; sound.begOff(); } }
+  onOver() { this.note('let go', this.entry.id); this.feed.won = true; this.scroller.locked = true; this.overT = 0.001; this.name(''); this.said = 0; sound.letGo(); music.over(this.hooks.over()); haptics.thud(0.5, 200); }
   shout(s, secs, you) { this.begEl.className = you ? 'you' : this.play && this.play.enc && this.play.enc.type === 'freeze' && !this.play.enc.twist ? 'fur' : ''; text(this.begEl, s); this.begEl.style.opacity = '1'; this.shoutT = this.time + secs; this.stack(); }
   begging(dt) {
     const s = this.stay, F = this.level.finale; if (!s.def) return;
     if (s.state === 'beg') {
+      music.peel(s.beg);
       const n = Math.min(F.beg.length - 1, Math.floor(s.beg * F.beg.length)), k = 1 - s.beg; if (n !== this.begLine) { this.begLine = n; this.shout(F.beg[n], 99); this.begEl.classList.toggle('aside', n < 3); sound.plead(n, F.beg.length); haptics.send([40, 60, 40], [.7 * k + .1, 0, .5 * k + .08]); }
       const c = Math.floor(s.beg * 10); if (c !== this.fingers) { this.fingers = c; if (c) { sound.finger(c); haptics.tick(0.35 + c * 0.05); } }
       this.begEl.style.transform = `scale(${(1.12 - 0.5 * s.beg + Math.sin(this.time * 9) * 0.015 * k).toFixed(3)}) rotate(${(Math.sin(this.time * 2) * 2 * k).toFixed(2)}deg)`;

@@ -114,7 +114,7 @@ def near(pcs, prev, lo, hi, n):
         v = sorted(v)
         if len(set(v)) < len(v) or any(b - a < 2 for a, b in zip(v, v[1:])) and len(v) > 3 and v[1] - v[0] < 2: continue
         gap = sum(max(0, 3 - (b - a)) for a, b in zip(v, v[1:])) * 0.8 + max(0, v[-1] - v[0] - 16)
-        gap += sum({1: 9, 13: 12, 25: 5}.get(b - a, 0) for i, a in enumerate(v) for b in v[i + 1:])          # (a major seventh sings, a semitone just rubs)
+        gap += sum({1: 40, 13: 34, 25: 8}.get(b - a, 0) for i, a in enumerate(v) for b in v[i + 1:])          # (a major seventh sings, a semitone just rubs)
         cost = gap + (sum(abs(a - b) for a, b in zip(v, prev)) if prev and len(prev) == len(v) else abs(sum(v) / len(v) - (lo + hi) / 2) * 1.5)
         if best is None or cost < best[0]: best = (cost, v)
     return list(best[1]) if best else sorted((lo + ((p - lo) % 12)) for p in want)

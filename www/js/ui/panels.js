@@ -4,28 +4,37 @@ import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { save } from '../save.js';
 import { ModeSlider } from './slider.js';
+import { StylePicker, Volume } from './tunes.js';
+import { music } from '../music/index.js';
+import { ears } from '../ears.js';
 
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 
 export class Settings {
   // app: {game, title(), startOver(), playing}
-  constructor(root, app) { this.root = root; this.app = app; const s = save.settings(); haptics.on = s.buzz; sound.setOn(s.sound); app.game.setCalm(s.calm); root.addEventListener('click', e => { if (e.target === root) this.close(); }); }
+  constructor(root, app) { this.root = root; this.app = app; const s = save.settings(); haptics.on = s.buzz; music.style = s.style; music.vol = s.tuneVol; music.on = s.music; music.mode = s.mode; sound.set(s.fxVol); app.game.setCalm(s.calm); root.addEventListener('click', e => { if (e.target === root) this.close(); }); }
   get open() { return this.root.classList.contains('on'); }
   sheet(...kids) { this.root.textContent = ''; const s = el('div', { className: 'sheet0' }, ...kids); this.root.append(s); this.app.game.breathe(); this.root.classList.add('on'); }
+  sw(name, on, set) { const sw = el('div', { className: 'sw' + (on ? ' on' : '') }); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', on); sw.setAttribute('aria-label', name); sw.onclick = e => { e.preventDefault(); on = !on; sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on); const v = save.settings(); set(v, on); save.setSettings(v); sound.tap(); haptics.tick(0.4); }; return sw; }
   opt(name, note, on, set) {
-    const sw = el('div', { className: 'sw' + (on ? ' on' : '') }); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', on); sw.setAttribute('aria-label', name); const l = el('div', {}, name); if (note) l.append(el('small', { textContent: note }));
-    const r = el('div', { className: 'opt' }, l, sw); r.onclick = () => { on = !on; sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on); const v = save.settings(); set(v, on); save.setSettings(v); sound.tap(); haptics.tick(0.4); }; return r;
+    const sw = this.sw(name, on, set); const l = el('div', {}, name); if (note) l.append(el('small', { textContent: note }));
+    const r = el('div', { className: 'opt' }, l, sw); r.onclick = e => { if (e.target !== sw) sw.click(); }; return r;
   }
   button(t, fn, cls = '') { return el('button', { textContent: t, className: cls, onclick: () => { sound.tap(); haptics.tick(0.4); fn(); } }); }
   show() {
     const s = save.settings(), A = this.app, k = [el('h2', { textContent: 'Settings' }),
-      el('div', { className: 'pair' }, this.opt('Sound', '', s.sound, (v, on) => { v.sound = on; sound.setOn(on); }), this.opt('Buzz', '', s.buzz, (v, on) => { v.buzz = on; haptics.on = on; if (!on) haptics.stop(); })),
-      this.opt('Reduced flashing', 'No flicker, shaking or scrambled text', s.calm, (v, on) => { v.calm = on; A.game.setCalm(on); }), el('div', { className: 'opt' }, el('div', {}, 'Difficulty', el('small', { textContent: A.playing ? 'Change it whenever. It starts with the next post.' : 'Change it whenever you like.' }))), this.slider()], back = this.button(A.playing ? 'Back' : 'Done', () => this.close());
+      ...this.volumes(s), el('div', { className: 'pair' }, this.opt('Buzz', '', s.buzz, (v, on) => { v.buzz = on; haptics.on = on; if (!on) haptics.stop(); }), this.opt('Less flashing', '', s.calm, (v, on) => { v.calm = on; A.game.setCalm(on); })),
+      el('h3', { className: 'sub', textContent: 'Music style' }), this.picker(), el('h3', { className: 'sub', textContent: 'Difficulty' }, A.playing ? el('small', { textContent: 'starts with the next post' }) : ''), this.slider()], back = this.button(A.playing ? 'Back' : 'Done', () => this.close());
     k.push(A.playing ? el('div', { className: 'pair' }, back, this.button('Title', () => { this.close(true); A.leave(); }, 'quiet')) : back); this.sheet(...k);
   }
-  slider() { return new ModeSlider(this.app.mode, m => this.app.setMode(m), { calm: save.settings().calm }).el; }
+  slider() { return new ModeSlider(this.app.mode, m => { this.app.setMode(m); music.mode = this.app.playing ? music.mode : m; if (this.tunes) this.tunes.again(); }, { calm: save.settings().calm }).el; }
+  picker() { return (this.tunes = new StylePicker(() => this.app.mode)).el; }
+  volumes(s) {
+    const keep = k => x => { const v = save.settings(); v[k] = x; save.setSettings(v); };
+    return [new Volume('Music', s.tuneVol, x => { ears.want(); music.vol = x; music.level(0.03); if (!x !== !music.deck) music.sync(); if (this.tunes) this.tunes.show(); }, keep('tuneVol'), this.sw('Music on', s.music, (v, on) => { v.music = on; save.setSettings(v); music.on = on; if (on) ears.want(); music.sync(); if (this.tunes) this.tunes.show(); })).el, new Volume('Effects', s.fxVol, x => sound.set(x), x => { keep('fxVol')(x); sound.like(true); }).el];
+  }
   // Just the slider, and a way in. Shown before the tutorial and before a level.
-  choose(title, go) { this.sheet(el('h2', { textContent: title }), this.slider(), this.button('Start', () => { this.close(); go(); }, 'hot'), this.button('Back', () => this.close(), 'quiet')); }
+  choose(title, go) { this.sheet(el('h2', { textContent: title }), this.slider(), el('h3', { className: 'sub', textContent: 'Music style' }), this.picker(), this.button('Start', () => { this.close(); go(); }, 'hot'), this.button('Back', () => this.close(), 'quiet')); }
   tell(title, note) { this.sheet(el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.button('Nice', () => this.close(), 'hot')); }
   // Pick any part you've already reached.
   chapters(list) {
@@ -33,7 +42,7 @@ export class Settings {
     k.push(this.button('Back', () => this.close(), 'quiet')); this.sheet(...k);
   }
   ask(title, note, yes, fn) { this.sheet(el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.button(yes, () => { this.close(); fn(); }, 'hot'), this.button('No, go back', () => this.close(), 'quiet')); }
-  close(leaving) { if (!this.open) return; this.root.classList.remove('on'); if (!leaving) this.app.settled(); }
+  close(leaving) { if (!this.open) return; this.root.classList.remove('on'); music.endPreview(); this.tunes = null; ears.unhush(); if (!leaving) this.app.settled(); }
 }
 
 export class Debug {
