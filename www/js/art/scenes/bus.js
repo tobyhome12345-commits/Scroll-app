@@ -62,7 +62,7 @@ export default {
       const still = i => { S_.pic(P, 'under'); if (i > 0) P.wash('ink', 0.1 * i); who(i); rainStill(P, i); };
       S_.pic(P, 'bg'); shadow(P, 206, 512, 0.62, { t, wake: 1, solid: 0.8, color: C.t('navy', -0.5) }); rainStill(P, 0);
       if (k > 0.02) { a1 < 1 ? P.clip(swept(L, A), () => still(0)) : still(0); } if (k > 0.3) { a2 < 1 ? P.clip(swept(A, R), () => still(1)) : still(1); } if (k > 0.56) { a3 < 1 ? P.clip(swept(L, A), () => still(2)) : still(2); }
-      if (k > 0.76) { const w = seg(k, 0.78, 0.96); P.flat('14,110 200,96 386,110 396,330 372,356 200,318 30,356 4,300', C.t('sage', 0.3), 0.16 * w); P.letters(v.word || 'FOLLOW\nME', 200, 178, 96, 'cream', { write: w, edge: 14, weight: 900, lead: 0.86 }); }
+      if (k > 0.76) { const w = seg(k, 0.78, 0.96); P.flat('14,110 200,96 386,110 396,330 372,356 200,318 30,356 4,300', C.t('sage', 0.3), 0.16 * w); P.letters(v.word || 'FOLLOW\nME', 200, 178, 96, 'cream', { by: 'shadow', write: w, edge: 14, weight: 900, lead: 0.86 }); }
       if (k < 0.8) wiper(P, A); S_.pic(P, 'fg');
     },
   },

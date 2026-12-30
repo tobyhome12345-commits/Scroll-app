@@ -7,8 +7,8 @@
      "spots": [
       [
        262,
-       430,
-       118
+       462,
+       112
       ]
      ],
      "why": "that’s not Nana Bo’s shadow"
@@ -58,7 +58,7 @@
        112
       ]
      ],
-     "why": "a shadow! somebody’s standing there"
+     "why": "that’s the shadow of whoever TOOK it!"
     },
     {
      "art": {
@@ -81,7 +81,7 @@
        112
       ]
      ],
-     "why": "a shadow! somebody’s standing there"
+     "why": "that’s the shadow of whoever TOOK it!"
     }
    ],
    "medium": [
@@ -106,7 +106,7 @@
        81
       ]
      ],
-     "why": "a shadow! somebody’s standing there"
+     "why": "that’s the shadow of whoever TOOK it!"
     },
     {
      "art": {
@@ -129,7 +129,7 @@
        78
       ]
      ],
-     "why": "a shadow! somebody’s standing there",
+     "why": "that’s the shadow of whoever TOOK it!",
      "caption": "best day ever!! again!!"
     }
    ],
@@ -155,7 +155,7 @@
        56
       ]
      ],
-     "why": "a shadow! somebody’s standing there"
+     "why": "that’s the shadow of whoever TOOK it!"
     },
     {
      "art": {
@@ -178,7 +178,7 @@
        58
       ]
      ],
-     "why": "a shadow! somebody’s standing there",
+     "why": "that’s the shadow of whoever TOOK it!",
      "caption": "best day ever!! again!!"
     }
    ],
@@ -204,7 +204,7 @@
        40
       ]
      ],
-     "why": "a shadow! somebody’s standing there",
+     "why": "that’s the shadow of whoever TOOK it!",
      "comments": [
       [
        "juno.and.co",
@@ -237,7 +237,7 @@
        40
       ]
      ],
-     "why": "a shadow! somebody’s standing there",
+     "why": "that’s the shadow of whoever TOOK it!",
      "caption": "best day ever!! again!!",
      "comments": [
       [
@@ -395,7 +395,7 @@
      "spots": [
       [
        292,
-       176,
+       216,
        66
       ],
       [
@@ -546,17 +546,16 @@
    "easy": [
     {
      "art": {
-      "fair": 0
+      "odd": "stand"
      },
      "spots": [
       [
        268,
-       350,
-       110,
-       210
+       440,
+       92
       ]
      ],
-     "why": "her reflection’s facing the wrong way!"
+     "why": "who’s got a wooden stand up their back?"
     }
    ]
   }

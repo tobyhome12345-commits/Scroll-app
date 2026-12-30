@@ -23,7 +23,7 @@ export default {
       const C = P.C, op = back(seg(k, 0.16, 0.34)), jig = k < 0.16 ? S(t * 55) * 5 : 0; St.pic(P, 'bg'); P.light('60,214! 340,210! 420,700! -20,700!', 0.1 * op, 'white');
       if (op > 0) { P.clip(poly(58, 208, 342, 208, 344, 672, 56, 672), () => { shadow(P, 200, 760, 1.42, { t, wake: seg(k, 0.4, 0.5), solid: 1, multiply: false, color: C.t('navy', -0.2), up: 0 }); }); }
       P.at(jig, 0, 1, 0, () => doors(P, t, op, 0)); const n = 9; for (let i = 0; i < n; i++) { const q = seg(k, 0.2 + i * 0.03, 0.44 + i * 0.03); if (q <= 0) continue; const x0 = 200, x1 = [74, 328, 200, 60, 346, 140, 268, 96, 312][i], y1 = [650, 660, 716, 762, 772, 800, 806, 730, 726][i], y = lerp(420, y1, q * q) - S(q * Math.PI) * 170; P.at(lerp(x0, x1, q), y, 1, (1 - q) * 5 + (rnd(i) - 0.5) * 0.7, () => snap(P, i, t, 0.8)); }
-      const w = seg(k, 0.62, 0.9); if (w > 0) P.letters(v.word || 'IT HIDES\nME.', 200, 172, 96, 'cream', { write: w, edge: 14, weight: 900, lead: 0.88 });
+      const w = seg(k, 0.62, 0.9); if (w > 0) P.letters(v.word || 'IT HIDES\nME.', 200, 172, 96, 'cream', { by: 'shadow', write: w, edge: 14, weight: 900, lead: 0.88 });
     },
   },
   // It's looking for you. It can't see very well.
@@ -42,7 +42,7 @@ export default {
       const C = P.C, z = ease(seg(k, 0.06, 0.4)); wall(P, C.t('navy', 0.06), C.t('navy', 0)); P.flat(poly(-10, 620, 410, 616, 410, 900, -10, 900), C.t('navy', -0.25)); P.light('200,90 330,330 360,640 200,700 40,640 70,330', 0.14, C.t('gold', 0.5));
       P.at(200, lerp(860, 636, z), 1, 0, () => { mo(P, 0, 0, lerp(3.4, 1.55, z), { t, mood: k > 0.4 ? 'sad' : 'happy', look: [S(t * 1.6) * 7, 2], armL: 0, armR: 0, hands: true, eyes: k > 0.5 && S(t * 1.1) > 0.7 ? 0 : 1 }); });
       const p = ease(seg(k, 0.44, 0.6)); if (p > 0) for (const [x, on] of [[106, 1], [294, 0]]) P.at(x, 738 + (1 - p) * 200, 1, on ? -0.05 : 0.05, () => { phone(P, 0, 0, 1.25, { screen: on ? C.t('red', 0.2) : C.t('navy', 0.25), draw: () => mo(P, 0, 34, 0.24, { t, want: on ? 0.8 : 0, mood: on ? 'happy' : 'sad', armL: on, armR: on }) }); if (on) { hand(P, 34, 40, -2.3, C.skinP, 'point', 1.5); } });
-      const w = seg(k, 0.62, 0.9); if (w > 0) P.letters(v.word || 'NO TOUCH?\nIT’S LOST.', 200, 184, 78, 'cream', { write: w, edge: 13, weight: 900, lead: 0.9 });
+      const w = seg(k, 0.62, 0.9); if (w > 0) P.letters(v.word || 'NO TOUCH?\nIT’S LOST.', 200, 184, 78, 'cream', { by: 'me', write: w, edge: 13, weight: 900, lead: 0.9 });
     },
   },
   // Dark, except when it isn't.
@@ -66,7 +66,7 @@ export default {
       P.fill(C.t('pink', 0.2)); P.flat(poly(-10, -10, 200, -10, 200, 900, -10, 900), C.t('navy', -0.3)); const go = ease(seg(k, 0.46, 0.62)), had = go > 0; you(P, 100, 620, 1, t, { dark: 1, up: seg(k, 0.26, 0.34), empty: had }); you(P, 300, 620, 1, t, { up: seg(k, 0.26, 0.34) * (go < 1 ? 0.4 : 1), empty: go < 1 }); P.shape(poly(194, -20, 206, -20, 204, 900, 196, 900), 'cream', { ink: 3.4 });
       if (had && go < 1) phoneBack(P, lerp(58, 258, go), 646 - S(go * Math.PI) * 120, 0.42 + 0.2 * S(go * Math.PI), -0.1 + S(go * Math.PI) * 0.5, { noShade: true });
       P.letters('NEXT WEEK', 100, 380, 33, 'cream', { write: seg(k, 0.38, 0.48), edge: 8 }); P.letters('TODAY', 300, 380, 33, 'cream', { write: seg(k, 0.44, 0.52), edge: 8 });
-      if (k < 0.3) P.light('0,0! 400,0! 400,900! 0,900!', 0.9 * (1 - seg(k, 0.12, 0.3)), 'white'); const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'IT’S ME.', 200, 180, 118, 'cream', { write: w, edge: 16, weight: 900 });
+      if (k < 0.3) P.light('0,0! 400,0! 400,900! 0,900!', 0.9 * (1 - seg(k, 0.12, 0.3)), 'white'); const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'IT’S ME.', 200, 180, 118, 'cream', { by: 'shadow', write: w, edge: 16, weight: 900 });
     },
   },
 };

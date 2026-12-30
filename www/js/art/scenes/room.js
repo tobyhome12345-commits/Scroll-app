@@ -65,7 +65,7 @@ export default {
     reveal(P, t, k, v, o, St) {
       const C = P.C, col = '#121019', z = ease(seg(k, 0.06, 0.34)), off = ease(seg(k, 0.74, 0.88)); St.pic(P, 'bg'); P.wash('ink', 0.45 * z); if (z < 0.5) you(P, 196, 640, t); shadow(P, lerp(300, 200, z), lerp(560, 1196, z), lerp(1.06, 2.5, z), { t, wake: 1, solid: 0.96, multiply: false, color: col }); P.g.save(); P.g.globalAlpha *= 1 - z; St.pic(P, 'fg'); P.g.restore();
       const G = v.grip || [200, 480], p = seg(k, 0.36, 0.42); if (p > 0) { const palm = (x, y, sd, press, w) => { const s = lerp(1.78, 1.2, press), c = C.t('navy', -0.28), O = { ink: 3, line: C.t('sage', -0.25), shade: 0 }; P.at(x, y, [sd * s, s], 0.04 * sd, () => { P.limb([-52, 440, -16, 150, 0, 44], [64, 42, 36], c, O); P.shape('-28,46 -32,8 -20,-12 14,-14 30,6 26,44 0,58', c, O); for (const [a, b, X, Y] of [[-19, 4, -36, -62], [-6, 0, -11, -86], [9, 0, 15, -84], [22, 6, 41, -62]]) P.limb([a, b, (a + X) / 2, (b + Y) / 2 + 2, X, Y], [15, 12, 13], c, O); P.limb([-22, 34, -50, 10, -60, -10], [16, 12, 12], c, O); P.oval(-1, 22, 25, 27, c, { ink: 0 }); if (press > 0.4) { P.g.save(); P.g.globalAlpha *= (press - 0.4) * 1.1; P.oval(0, 24, 22, 24, 'sage', { ink: 0 }); for (const [a, b] of [[-36, -60], [-11, -84], [15, -82], [41, -60], [-59, -8]]) P.oval(a, b, 6, 7, 'sage', { ink: 0 }); P.g.restore(); } }); const q = seg(k, 0.88, 0.97); if (q > 0) P.letters(w, x - sd * 1, y + 52, w === 'OFF' ? 46 : 36, 'cream', { write: q, tilt: 0.04 * sd }); }; const pr = p * (1 - off); palm(lerp(G[0], 302, off), lerp(G[1], 566, off), 1, pr, P.flip < 0 ? 'HANDS' : 'OFF'); if (off > 0) palm(98, 566 + (1 - off) * 330, -1, 0, P.flip < 0 ? 'OFF' : 'HANDS'); if (off > 0.05 && off < 1) P.pen(P.line([G[0] - 40, G[1], G[0], G[1] - 50, G[0] + 40, G[1], G[0], G[1] + 50], true), 3 * (1 - off), C.sage); }
-      P.letters(v.word || 'COUNT\nTO TEN.', 200, 176, 104, 'cream', { write: seg(k, 0.44, 0.7), edge: 15, weight: 900, lead: 0.88 });
+      P.letters(v.word || 'COUNT\nTO TEN.', 200, 176, 104, 'cream', { by: 'shadow', write: seg(k, 0.44, 0.7), edge: 15, weight: 900, lead: 0.88 });
     },
   },
   'soup-window': {
@@ -101,7 +101,7 @@ export default {
     reveal(P, t, k, v, o, St) {
       const C = P.C, op = ease(seg(k, 0.06, 0.46)), g = P.g; garden(P, t); const who = [[78, 640, () => pell(P, 0, 0, 0.72, { t, mood: 'proud' })], [322, 630, () => dez(P, 0, 0, 0.72, { t, mood: 'grin' })], [200, 690, () => nana(P, 0, 0, 0.98, { t, mood: 'smile' })]]; who.forEach(([x, y, f], i) => P.at(x, y + (1 - pop(seg(k, 0.3 + i * 0.07, 0.46 + i * 0.07))) * 300 - Math.abs(S(t * 3 + i)) * 7, 1, 0, f));
       if (op < 1) { const X = lerp(0, -470, op); g.save(); g.translate(X, 0); g.rotate(-op * 0.12); P.clip([[-20, -20, true], [440, -20, true], [420, 204, true], ...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 920, true], [-20, 920, true]], () => St.pic(P, 'bg')); mo(P, 158, 700, 1.62, { t, mood: 'sad', bald: 0.3, armL: 1, armR: 1, hands: true, look: [8, 0] }); g.restore(); }
-      const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'THEY\nGOT OUT!', 200, 172, 108, 'cream', { write: w, edge: 15, weight: 900, lead: 0.88 });
+      const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'THEY\nGOT OUT!', 200, 172, 108, 'cream', { by: 'me', write: w, edge: 15, weight: 900, lead: 0.88 });
     },
   },
   // The last post. It has you in its arms.

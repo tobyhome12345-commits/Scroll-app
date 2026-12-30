@@ -634,7 +634,7 @@
  },
  "letter": {
   "user": "mrs_okafor",
-  "caption": "Posting a note to Juno. She went out looking for her friend on Friday and hasn’t come back.",
+  "caption": "Juno’s neighbour here. She went to look for her friend on Friday, and she’s not back.",
   "tags": [
    "juno",
    "town"
@@ -656,13 +656,13 @@
   ],
   "again": [
    {
-    "caption": "Second note to Juno. She went out on Friday to find her friend. Nobody’s seen either of them."
+    "caption": "Juno’s neighbour again. She went to find her friend. Nobody’s seen either of them."
    }
   ]
  },
  "asleep": {
   "user": "nana.bo",
-  "caption": "zzz (his foot is on the button) zzz",
+  "caption": "Fell asleep scrolling again. zzz (his foot’s on the button) zzz",
   "tags": [
    "nana",
    "cat"
@@ -684,7 +684,7 @@
   ],
   "again": [
    {
-    "caption": "zzz (his foot is STILL on the button) zzz"
+    "caption": "Asleep scrolling. AGAIN. zzz (his foot’s still on the button)"
    }
   ]
  },
@@ -883,7 +883,7 @@
  },
  "friend": {
   "user": "more.",
-  "caption": "you’re still here!! i KNEW you’d stay!! don’t read the notes!!",
+  "caption": "you’re still here!! it’s SO quiet when everybody goes. you’ll stay, won’t you??",
   "tags": [
    "mo"
   ],
@@ -905,7 +905,7 @@
   ],
   "again": [
    {
-    "caption": "still here!! best friends!! don’t read the notes!!"
+    "caption": "still here!! i don’t like it when it’s quiet. don’t go, ok??"
    }
   ]
  },
@@ -1203,8 +1203,8 @@
    "flip": 1,
    "at": [
     262,
-    470,
-    0.86
+    506,
+    0.8
    ]
   },
   "tags": [
@@ -1249,21 +1249,22 @@
   ]
  },
  "found": {
-  "user": "last.bus.47",
-  "caption": "Somebody left this phone on my bus. It won’t stop buzzing. Whose is it?",
+  "user": "harbour.diary",
+  "caption": "Somebody left this phone on the pier. It won’t stop buzzing. Whose is it?",
   "art": {
    "scene": "bus-lost",
    "phone": 1
   },
   "tags": [
-   "town"
+   "town",
+   "outside"
   ],
   "likes": 3120,
-  "mood": "night",
+  "mood": "sea",
   "comments": []
  },
  "calls": {
-  "user": "last.bus.47",
+  "user": "harbour.diary",
   "caption": "Still buzzing. I wish somebody would answer it.",
   "art": {
    "scene": "calls"
@@ -1945,23 +1946,23 @@
  },
  "j-2": {
   "user": "juno.and.co",
-  "caption": "gerald says stay!!",
+  "caption": "it’s my birthday!! again!! stay for cake!!",
   "tags": [
    "juno",
-   "cosy"
+   "food"
   ],
   "likes": 41410,
   "art": {
-   "scene": "gerald"
+   "scene": "juno-birthday"
   },
   "mood": "juno",
   "comments": [],
   "again": [
    {
-    "caption": "gerald says you skipped him!! he’s crying!!"
+    "caption": "you skipped my birthday!! have some cake!!"
    },
    {
-    "caption": "gerald says ONE more!!"
+    "caption": "birthday number NINE this week!! stay!!"
    }
   ]
  },

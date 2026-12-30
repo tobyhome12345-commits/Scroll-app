@@ -50,7 +50,7 @@ export default {
       const C = P.C, off = seg(k, 0.12, 0.44), up = ease(seg(k, 0.22, 0.42)); St.pic(P, 'bg'); P.wash('ink', 0.3 * up); P.at(190, lerp(900, 612, up), 1, 0, () => { mo(P, 0, 0, 1.9, { t, mood: k > 0.46 ? 'sad' : 'happy', look: [S(t * 2) * 5, 5], armL: 1, armR: 0.2, hands: true }); });
       if (off < 1) { const q = off * off; P.at(190 + S(off * 5) * 40, 470 + q * 620, 1, off * 1.6, () => cutout(P, 0, 0, 1.24, { stick: false, turn: Math.cos(off * 7), back: 'JUNO\nNo. 412' })); }
       if (k > 0.42) { const q = back(seg(k, 0.42, 0.52)); P.at(84, 380, 0.74 * q, -0.24 + S(t * 2) * 0.03, () => { P.limb([0, 80, 0, 230], [13, 13], C.t('brown', 0.3), { ink: 3 }); cutout(P, 0, 60, 1, { stick: false, mood: 'grin' }); }); }
-      const w = seg(k, 0.56, 0.86); if (w > 0) P.letters(v.word || 'NOT\nJUNO.', 214, 180, 124, 'cream', { write: w, edge: 16, weight: 900, lead: 0.86 });
+      const w = seg(k, 0.56, 0.86); if (w > 0) P.letters(v.word || 'NOT\nJUNO.', 214, 180, 124, 'cream', { by: 'me', write: w, edge: 16, weight: 900, lead: 0.86 });
     },
   },
   // Your door. Somebody's put posters up.
@@ -82,7 +82,7 @@ export default {
       P.at(200, lerp(420, 470, z), lerp(0.8, 1, z), S(t * 24) * 0.006, () => { P.shape(poly(-140, -210, 140, -212, 142, 236, -140, 238), 'gold', { ink: 5, shade: 9 }); const d = poly(-120, -190, 120, -192, 121, 214, -120, 216); P.shape(d, C.t('navy', 0.12), { ink: 4 }); P.clip(d, () => { juno(P, 0, 70, 1.42, { t, mood: k > 0.4 ? 'sad' : 'o', eyes: 1, look: [0, 1], armsFront: br => { for (const s of [-1, 1]) { P.limb([s * 66, 62, s * 92, 66, s * 58, 14], [38, 34, 30], 'gold', { ink: 3.4, shade: 6 }); P.at(s * 54, 0, [s, 1], 0, () => hand(P, 0, 0, -1.45, C.skinJ, 'open', 1.3, { spread: 1.3 })); } } }); P.light(poly(-120, -190, -30, -190, -90, 214, -120, 214), 0.2, 'white'); P.light(poly(20, -190, 60, -190, 0, 214, -40, 214), 0.12, 'white'); });
         // the feed's got hold of the frame
         for (const s of [-1, 1]) P.at(s * 142, 60, [s, 1], 0, () => { P.limb([190, 60, 80, 20, 8, 0], [60, 54, 48], C.t('gold', -0.1), { ink: 4, shade: 7 }); for (let i = 0; i < 3; i++) P.oval(-8, -20 + i * 20, 17, 12, C.t('gold', -0.04), { ink: 3 }); }); });
-      const w = seg(k, 0.54, 0.84); if (w > 0) P.letters(v.word || 'IT GOT\nME TOO!', 200, 168, 100, 'cream', { write: w, edge: 15, weight: 900, lead: 0.86 });
+      const w = seg(k, 0.54, 0.84); if (w > 0) P.letters(v.word || 'IT GOT\nME TOO!', 200, 168, 100, 'cream', { by: 'juno', write: w, edge: 15, weight: 900, lead: 0.86 });
     },
   },
   // "there's only one me!! ignore the other one!!"
@@ -99,7 +99,7 @@ export default {
       const C = P.C, z = ease(seg(k, 0.06, 0.34)), sq = 0.5 + 0.5 * S(t * 3); St.pic(P, 'bg'); P.wash('navy', 0.5 * z); P.light('200,60 360,330 330,700 200,760 70,700 40,330', 0.12, C.t('gold', 0.5));
       juno(P, 200, 480, lerp(1.06, 1.5, z), { t, mood: k > 0.4 ? 'sad' : 'grin', eyes: 1, look: [0, 2], body: '-78,190 -76,104 -68,52 -46,24 -16,12 0,26 18,12 48,24 68,54 76,106 78,190' }); const g = ease(seg(k, 0.26, 0.5)); if (g > 0) for (let i = 0; i < 3; i++) for (const s of [-1, 1]) { const y = 566 + i * 58, X = lerp(430, 34 - sq * 8, g); P.limb([200 + s * 330, y + 50, 200 + s * 150, y + 8, 200 + s * X, y], [54, 50, 42], C.t('gold', i % 2 ? -0.16 : -0.06), { ink: 4, shade: 7 }); P.at(200 + s * X, y, [s, 1], 0, () => { P.oval(0, 0, 27, 24, C.t('gold', -0.02), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-18, j * 12, 5, C.t('red', 0.25)); }); }
       const p = seg(k, 0.4, 0.5); if (p > 0) for (const [x, y] of [[92, 330], [318, 300]]) P.at(x, y, back(p), 0, () => { for (let r = 1; r < 5; r++) P.oval(0, 0, r * 8, r * 10, null, { ink: 3, line: 'cream' }); });
-      const w = seg(k, 0.54, 0.84); if (w > 0) P.letters(v.word || 'STOP\nTOUCHING!', 200, 166, 92, 'cream', { write: w, edge: 14, weight: 900, lead: 0.88 });
+      const w = seg(k, 0.54, 0.84); if (w > 0) P.letters(v.word || 'STOP\nTOUCHING!', 200, 166, 92, 'cream', { by: 'juno', write: w, edge: 14, weight: 900, lead: 0.88 });
     },
   },
   // How everybody ended up. o.who, o.out. Seen from about y=150 to y=690.

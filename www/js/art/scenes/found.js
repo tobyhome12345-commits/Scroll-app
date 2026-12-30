@@ -124,7 +124,7 @@ export default {
     reveal(P, t, k, v, o, St) {
       const C = P.C, z = ease(seg(k, 0.04, 0.34)), a = lerp(0, -0.05, z), sc = lerp(1, 0.63, z), g = P.g; P.fill(C.t('brown', 0.2)); for (let i = 0; i < 8; i++) P.stroke([-10, 40 + i * 120, 410, 30 + i * 120], 3, 'ink', { flat: true }); g.save(); g.translate(200, lerp(444, 442, z)); g.rotate(a); g.scale(sc, sc); g.translate(-200, -lerp(444, 400, z)); P.dark(poly(-20, 60, 440, 56, 446, 850, -14, 856), 0.4); P.shape(poly(-34, 46, 434, 44, 436, 838, -32, 842), 'white', { ink: 5, shade: 8 }); P.clip(poly(-8, 74, 408, 72, 409, 730, -8, 732), () => { St.pic(P, 'bg'); snapped(P, 1, {}, Object.assign({}, o, { maker: [200, 640, 1, 0.62] })); }); P.shape(poly(-8, 74, 408, 72, 409, 730, -8, 732), null, { ink: 4 }); P.letters('ME, by L.', 200, 800, 56, 'ink', { tilt: -0.02 });
       const c = seg(k, 0.36, 0.56); if (c > 0) { const pts = []; for (let i = 0; i <= 16 * c; i++) { const q = i / 16 * TAU * 1.04 - 1; pts.push(200 + Math.cos(q) * 128, 650 + S(q) * 78); } if (pts.length > 4) P.stroke(pts, 11, 'red', { flat: true }); } g.restore();
-      const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'I TOOK\nTHIS!', 200, 172, 104, 'cream', { write: w, edge: 15, weight: 900, lead: 0.88 });
+      const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'I TOOK\nTHIS!', 200, 172, 104, 'cream', { by: 'me', write: w, edge: 15, weight: 900, lead: 0.88 });
     },
   },
   // Real Juno would be under the table by now.
@@ -168,7 +168,7 @@ export default {
     fg() {},
     reveal(P, t, k, v, o, St) {
       const C = P.C, z = ease(seg(k, 0.04, 0.4)), g = P.g; g.save(); g.translate(200, 444); g.scale(1 + z * 0.3, 1 + z * 0.3); g.translate(-200 + z * 2, -lerp(444, 520, z)); St.pic(P, 'bg'); shadow(P, lerp(128, 116, z), 716, 1.12, { t, solid: 0.92, wake: 1, lean: 0.1 * (1 - z), multiply: false, wave: seg(k, 0.5, 0.6) }); P.at(236, 584, [1, 0.62], 0.1, () => phoneBack(P, 0, 0, 0.48, 1.4, { lemon: false, hush: 1 })); g.restore();
-      P.letters('FOR YOU', 214, 190, 104, 'cream', { write: seg(k, 0.6, 0.86), edge: 14, weight: 900 }); const q = seg(k, 0.84, 0.94); if (q > 0) { P.stroke([318, 214, 356, 280, 330, lerp(290, 456, q)], 8, 'red', { flat: true }); if (q === 1) P.stroke([308, 436, 329, 462, 356, 442], 8, 'red', { flat: true }); }
+      P.letters('FOR YOU', 214, 190, 104, 'cream', { by: 'shadow', write: seg(k, 0.6, 0.86), edge: 14, weight: 900 }); const q = seg(k, 0.84, 0.94); if (q > 0) { P.stroke([318, 214, 356, 280, 330, lerp(290, 456, q)], 8, 'red', { flat: true }); if (q === 1) P.stroke([308, 436, 329, 462, 356, 442], 8, 'red', { flat: true }); }
     },
   },
   // Somebody else's phone, close up. It won't stop.
@@ -209,7 +209,7 @@ export default {
     reveal(P, t, k, v, o, St) {
       const C = P.C, z = ease(seg(k, 0.02, 0.34)), g = P.g, s = lerp(1, 1.8, z); g.save(); g.translate(200, 420); g.scale(s, s); g.translate(-200, -lerp(420, 380, z)); St.pic(P, 'bg'); St.def.live(P, t, {}, o, St); g.restore();
       if (k > 0.3) { const q = seg(k, 0.3, 0.4); P.wash('ink', 0.12 * q); const pic = ease(seg(k, 0.32, 0.46)); P.at(lerp(-240, 104, pic), 640, 1, -0.09, () => { P.shape(poly(-92, -104, 92, -106, 94, 116, -90, 118), 'white', { ink: 4, shade: 6 }); const d = poly(-78, -90, 78, -92, 78, 66, -78, 68); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => { P.flat(poly(-80, 20, 80, 18, 80, 90, -80, 90), C.t('teal', 0.1)); juno(P, 8, 34, 0.86, { eyes: 1, t: 1, mood: 'grin', armsFront: () => lemon(P, 48, 14, 0.52, 0.1) }); }); P.letters('a lemon for a Lemon', 0, 100, 21, 'ink'); }); }
-      const w = seg(k, 0.5, 0.74); if (w > 0) P.letters('IT’S\nMINE.', 200, 196, 132, 'cream', { write: w, edge: 16, weight: 900, lead: 0.86 });
+      const w = seg(k, 0.5, 0.74); if (w > 0) P.letters('IT’S\nMINE.', 200, 196, 132, 'cream', { by: 'me', write: w, edge: 16, weight: 900, lead: 0.86 });
     },
   },
 };

@@ -10,6 +10,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 3 | Medium, misses nearly everything · Easy, misses a third | 8 | 9 | 7 | 7 | 7 | 9 | 7 | 8 |
 | 4 | Medium, wins everything · Easy, second game, small screen | 8 | 9 | 8 | 7 | 8 | 9 | 7 | 8 |
 | 5 | Hard, likes the shadow · Death Wish, likes Juno | 8 | 8 | 8 | 8 | 8 | 9 | 7 | 8 |
+| 6 | Easy, likes the shadow · Hard, third game, likes Juno | 7 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
 
 ## Round 1
 
@@ -108,3 +109,29 @@ talked made the same little pop, and the music didn't care what you were doing
 3. "The shadow isn't scary", said the note, under a picture of it slamming both hands on the windscreen. Now it breathes on the glass and draws a smiley.
 4. Words on top of words: on the wall of Junos, on the fake photos, and in the last few seconds.
 5. Two hands showed you how to swipe at once on the act cards. One's enough.
+
+## Round 6
+
+**Why those scores.** Tester 3 got all five questions right, like the two before
+them, but gave the story 6 out of 10 and was very fair about it: the phone's
+journey didn't add up, and Act 3 proved the same thing too many times. So story
+and pacing go *down* a point (7 and 7). Everyone having a voice helps (sound 8).
+All 12 endings (3 endings on 4 difficulties) were played by themselves, with
+real touches, from the last post to the title screen. All fine.
+
+**Story tester 3:** whose phone ✔ · the shadow ✔ · Juno ✔ · the feed ✔ · how to
+escape ✔. Clarity 6, "I felt clever" at "Bye again!", would have started
+skimming in the middle of Act 3.
+
+**The 5 weakest, all fixed**
+1. **How did Juno get in, and what does letting go do?** Now: she rang, she knocked, and when you didn't answer she *opened the feed to look for you* and it grabbed her. She let go for nine seconds, and it grabbed her again. And Act 4 says what "out" means: your hands have gone dark, you can't put it down, and tomorrow it pulls you in.
+2. **Where has this phone been?** A bench, a noticeboard and… a bus? The bus is gone. It's lost on the pier, sits in the pier's lost property hut, and gets left on the pier's bench. The intro says "Not mine. Mine's in my pocket.", so when it turns out to be yours, there are two. And a recap never tells you something you haven't found yet.
+3. **Who's talking?** Big words were sometimes the shadow, sometimes you, sometimes Juno, all looking the same. Each one now wears a little sticker: THE SHADOW, ME or JUNO.
+4. **Too much proof.** Act 3 is one encounter shorter (the mirror one now turns up on your second game instead). Act 4's clues are in order, each more exact than the last.
+5. **The tips covered the clue.** The box sat on the shadow's head and on one of the two moons. Pictures moved down, and tips now stay long enough to read twice, then get out of the way. Stop for a bit and they come back.
+
+**Also:** the wrong-thing-to-press on Easy in the mirror is a wooden stand up her
+back, not "facing the wrong way". Every fake Juno post has Juno in it (one was a
+plant). Something you missed says "have another go!". The first big clue says
+there are eight. The three phones they put down look like phones. The feed says
+why it's like this: it's so quiet when everybody goes.

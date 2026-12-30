@@ -37,7 +37,8 @@ export class Story {
   day(e) { return e.kind === 'finale' ? 7 : this.level.acts[e.act || 0].today; }
   // The first chapter's only practice: nothing costs a strike.
   safe(e) { return (e.act || 0) === 0 && e.kind !== 'finale' || !!(e.enc && this.level.encounters[e.enc].safe); }
-  recap(a) { return this.level.acts[a].recap; }
+  // (A line can depend on what you've really seen, so it never gives away something that's still to come.)
+  recap(a) { return this.level.acts[a].recap.map(l => l.got ? (this.notes.includes(l.got) ? l.yes : l.no) : l); }
   // Which act does this one belong to?
   actOf(id) { if (!this.home) { this.home = {}; this.level.acts.forEach((a, i) => { const go = s => { if (typeof s === 'string') { if (s[0] === '!') this.home[s.slice(1)] = i; } else (s.mix ? s.mix.flat() : Object.values(s)).forEach(go); }; a.slots.forEach(go); }); } return this.home[id]; }
   // The question you're trying to answer right now.
@@ -125,7 +126,7 @@ export class Story {
       if (!after) { const k = at.wait.findIndex(w => w.n <= 0 && this.type(w.id) !== at.type); if (k >= 0) return this.meet(at.wait.splice(k, 1)[0].id); }
       let s = slots[at.slot], why;
       if (s === undefined) { if (at.wait.length) return this.settle(after); at.act = this.nextAct(at.act); at.slot = -1; continue; }
-      if (typeof s !== 'string') { const t = this.lean(); if (this.algo.score(t) >= 1) why = this.level.threads[t].why; s = s[t]; }
+      if (typeof s !== 'string') { const t = this.lean(); if (this.algo.score(t) >= 1) why = this.level.threads[t].why; if (s.again && this.run % 2) { s = s.again; why = null; } else s = s[t]; }
       if (s[0] !== '!') { at.slot++; at.wait.forEach(w => w.n--); const e = { id: s, kind: 'normal', act: at.act }; if (why) e.why = why; return e; }
       const id = s.slice(1), b = E[id]; if (this.state[id].result && !b.must) { at.slot++; continue; }
       if (b.must && at.wait.length) return this.settle(after);              // loose ends first
@@ -144,7 +145,7 @@ export class Story {
     if (b.type === 'steer') { at.steer = { id, got: 0, n: 0 }; return this.steering(); }
     return this.secret(id);
   }
-  secret(id) { const b = this.level.encounters[id], st = this.state[id], f = b.posts2 || [b.post]; return { id: f[st.tries % f.length], kind: 'secret', enc: id, type: b.type, live: true, v: st.turn, act: this.at.act }; }
+  secret(id) { const b = this.level.encounters[id], st = this.state[id], f = b.posts2 || [b.post]; return { id: f[st.tries % f.length], kind: 'secret', enc: id, type: b.type, live: true, v: st.turn, act: this.at.act, ...(st.tries ? { back: 1 } : {}) }; }
   // A chase: a run of ordinary posts, then the one it ends on.
   running() { const at = this.at, r = at.run, b = this.level.encounters[r.id]; if (r.k < b.through.length) { const k = r.k++; return { id: b.through[k], kind: 'run', enc: r.id, k, act: at.act }; } at.run = null; return this.secret(r.id); }
   // Training the feed: ordinary posts about this and that, until it gives in.

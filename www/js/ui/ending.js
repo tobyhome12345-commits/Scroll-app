@@ -16,7 +16,7 @@ const badge = (mode, extra = '') => el('div', { className: 'badge ' + mode, text
 
 // Who got out? A picture of each, so there's no doubt about it.
 const WHO = [['you', 'YOU'], ['shadow', 'THE SHADOW'], ['juno', 'JUNO']];
-const faces = who => { const row = el('div', { className: 'who' }); for (const [k, name] of WHO) { const c = snapshot({ scene: 'portrait', who: k, out: who[k] }, 112, 249), ph = el('div', { className: 'ph' }, c); row.append(el('div', { className: 'one' + (who[k] ? ' out' : '') }, ph, el('b', { textContent: name }), el('i', { textContent: who[k] ? 'OUT!' : 'STILL IN THERE' }))); } return row; };
+const faces = who => { const row = el('div', { className: 'who' }); for (const [k, name] of WHO) { const c = snapshot({ scene: 'portrait', who: k, out: who[k] }, 112, 249), ph = el('div', { className: 'ph' }, c); row.append(el('div', { className: 'one' + (who[k] ? ' out' : '') }, ph, el('b', { textContent: name }), el('i', { textContent: who[k] ? k === 'shadow' ? 'ME AGAIN!' : 'OUT!' : 'STILL IN THERE' }))); } return row; };
 
 // A picture: just its name, or everything about it. (v = how far along it is.)
 const art = p => { const { v, ...a } = typeof p === 'string' ? { scene: p } : p; return a; };

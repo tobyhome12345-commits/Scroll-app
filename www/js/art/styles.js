@@ -32,8 +32,8 @@ export const styles = {
   putdown: {
     draw(P, t, k, v, o, St) {
       const C = P.C; if (k < 0.12) { St.whole(P, t, {}); P.wash('white', seg(k, 0.02, 0.12)); return; } P.fill(C.t('sage', 0.4)); P.oval(330, 290, 46, 46, 'gold', { ink: 0 }); cloud(P, 90, 300, 0.8); P.flat('-10,500 120,470 280,486 410,460 410,900 -10,900', C.t('teal', 0.25)); P.stroke('-10,500 120,470 280,486 410,460', 3.6);
-      [[72, 590, 0.62, pell, { mood: 'proud' }], [200, 596, 0.72, nana, { mood: 'smile' }], [330, 590, 0.66, dez, { mood: 'grin' }]].forEach(([x, y, s, f, p], i) => P.at(x, y - Math.abs(S(t * 3 + i)) * 9 + (1 - back(seg(k, 0.14 + i * 0.08, 0.28 + i * 0.08))) * 320, 1, 0, () => f(P, 0, 0, s, Object.assign({ t: t + i }, p)))); P.shape(poly(-10, 660, 410, 654, 410, 690, -10, 696), 'wood', { ink: 4, shade: [0, 6] }); P.flat(poly(-10, 696, 410, 690, 410, 900, -10, 900), C.t('wood', -0.18));
-      for (let i = 0; i < 3; i++) { const q = seg(k, 0.36 + i * 0.08, 0.44 + i * 0.08); if (q > 0) P.at(72 + i * 128, lerp(300, 664, q * q), [1, 0.5], (i - 1) * 0.16, () => phoneBack(P, 0, 0, 0.56, 1.5, { lemon: false })); } const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'PUT IT\nDOWN.', 200, 160, 108, 'cream', { write: w, edge: 15, weight: 900, lead: 0.88 });
+      [[72, 520, 0.62, pell, { mood: 'proud' }], [200, 526, 0.72, nana, { mood: 'smile' }], [330, 520, 0.66, dez, { mood: 'grin' }]].forEach(([x, y, s, f, p], i) => P.at(x, y - Math.abs(S(t * 3 + i)) * 9 + (1 - back(seg(k, 0.14 + i * 0.08, 0.28 + i * 0.08))) * 320, 1, 0, () => f(P, 0, 0, s, Object.assign({ t: t + i }, p)))); P.shape(poly(-10, 588, 410, 582, 410, 900, -10, 906), 'wood', { ink: 4 }); for (const y of [640, 700, 770]) P.stroke([-10, y, 410, y - 5], 2.4, C.t('wood', -0.25));
+      for (let i = 0; i < 3; i++) { const q = seg(k, 0.36 + i * 0.08, 0.44 + i * 0.08); if (q > 0) P.at(78 + i * 122, lerp(200, 652, q * q), 1, (i - 1) * 0.14 + (1 - q) * 1.6, () => { P.dark([-30, -46, 36, -46, 38, 56, -28, 58], 0.35); phoneBack(P, 0, 0, 0.44, 0, { lemon: false }); }); } const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'PUT IT\nDOWN.', 200, 160, 108, 'cream', { write: w, edge: 15, weight: 900, lead: 0.88 });
     },
   },
   // It peels itself off the wall and walks up to you.
@@ -42,7 +42,7 @@ export const styles = {
       const C = P.C, [x, y, s] = o.at || [200, 600, 0.9], a = ease(seg(k, 0.08, 0.3)), b = ease(seg(k, 0.36, 0.74)), hop = Math.abs(S(b * Math.PI * 2)) * 14; St.whole(P, t, { hide: 1 }); P.wash('ink', 0.55 * seg(k, 0.1, 0.6));
       const X = lerp(x, 200, b), Y = lerp(y, 1010, b) - hop, z = lerp(s, 2.1, b); if (b < 0.4) P.flat([x - 60 * s, y - 4, x, y - 14, x + 60 * s, y - 4, x, y + 8], 'white', 0.5 * (1 - b * 2.5) * a); // the gap it leaves
       P.at(X, Y, [lerp(1, 0.86 + 0.14 * Math.cos(a * 9), Math.min(a, 1 - b)), 1], S(a * 6) * 0.04 * (1 - b), () => shadow(P, 0, 0, z, { t, wake: 1, solid: lerp(0.75, 0.97, a), multiply: a < 0.2, color: DARK, up: seg(k, 0.3, 0.5) * (1 - seg(k, 0.6, 0.8)) }));
-      word(P, v, seg(k, 0.76, 0.95), 640, 170);
+      word(P, v, seg(k, 0.76, 0.95), 640, 170, { by: 'shadow' });
     },
   },
   // The colour runs down the page and off the bottom.

@@ -103,8 +103,12 @@
    "mood": "needy",
    "kicker": "ACT 2",
    "recap": [
-    "It’s MY phone, from next week.",
-    "The shadow left it on the bench for me.",
+    "It’s MY phone, from next week. Now there are two of them!",
+    {
+     "got": "bench",
+     "yes": "The shadow left it on the bench for me.",
+     "no": "Somebody left it on the bench for me."
+    },
     "I’ve been scrolling for two whole days!"
    ],
    "art": {
@@ -157,8 +161,8 @@
    "mood": "needy",
    "kicker": "ACT 3",
    "recap": [
-    "The shadow is me, next week. The feed pulled me in.",
-    "It sent my phone back a week, to warn me.",
+    "The shadow is me, next week, stuck inside the feed.",
+    "Shadow-me sent my phone back, to warn me.",
     "I still can’t stop. And Juno sounds… odd."
    ],
    "art": {
@@ -175,18 +179,16 @@
        "!chat"
       ],
       [
-       "asleep",
-       "!singer"
-      ],
-      [
        "letter",
        {
         "shadow": "!prints",
-        "juno": "!drawer"
+        "juno": "!drawer",
+        "again": "!singer"
        }
       ]
      ]
     },
+    "asleep",
     "!door",
     "!upstreet",
     "empty",
@@ -205,9 +207,9 @@
    "mood": "desperate",
    "kicker": "ACT 4",
    "recap": [
-    "The Juno in the posts is a fake.",
-    "The real one’s stuck in the feed.",
-    "And I’m turning into the shadow. {day} is TOMORROW!"
+    "The Juno in the posts is a fake. The real one’s stuck in the feed.",
+    "My hands have gone dark. I can’t put the phone down!",
+    "{day} is TOMORROW. That’s when it pulls me in."
    ],
    "art": {
     "scene": "act-quilt",
@@ -220,10 +222,10 @@
      "mix": [
       [
        "onegone",
-       "!sticker"
+       "!pairs"
       ],
       [
-       "!pairs"
+       "!sticker"
       ],
       [
        "soupdoor",
@@ -263,7 +265,7 @@
   "board": {
    "type": "behind",
    "post": "board",
-   "fact": "Somebody lost this phone. The feed tore their name off!",
+   "fact": "Next week, somebody loses this phone. The feed tore their name off!",
    "simple": 1,
    "time": 3.2,
    "tip": "Something’s been covered up. Drag the sticker off.",
@@ -462,11 +464,11 @@
    ],
    "alts": [
     {
-     "caption": "This phone’s still on my bus. It’s been ringing all day. Anyone?",
+     "caption": "This phone’s still in my box. It’s been ringing all day. Anyone?",
      "flip": 1
     },
     {
-     "caption": "It’s ringing again. My passengers have started humming along."
+     "caption": "It’s ringing again. The gulls have started humming along."
     }
    ]
   },
@@ -677,7 +679,7 @@
    "fact": "It’s MY phone. That’s the lemon sticker Juno gave me!",
    "must": 1,
    "time": 5,
-   "tip": "I never looked on the BACK! The feed’s stuck things all over it. Peel them off, fast!",
+   "tip": "I’ve turned the phone over! Peel off all this stuff, fast!",
    "tip2": "A LEMON! Press it and don’t let go!",
    "alts": [
     {
@@ -699,7 +701,7 @@
    ],
    "time": 4,
    "word": "FOLLOW\nME",
-   "tip": "The shadow’s tied a string to your thumb. Follow it! Scroll down with it.",
+   "tip": "The shadow wants you to follow it. Scroll down with it!",
    "tip2": "Not too slow, not too fast.",
    "alts": [
     {
@@ -714,7 +716,7 @@
   "moons": {
    "type": "hold",
    "post": "moons",
-   "fact": "The shadow puts mistakes in the posts on purpose, so I’ll stop and look.",
+   "fact": "The shadow puts the mistakes in! It wants me to stop and look.",
    "key": 1,
    "thread": "shadow",
    "time": 4.2,
@@ -768,7 +770,7 @@
   "hidden": {
    "type": "steer",
    "post": "hidden",
-   "fact": "The feed hides posts with the shadow in. It doesn’t want us to talk!",
+   "fact": "The feed was hiding this one. It doesn’t want me and the shadow to talk!",
    "time": 4,
    "want": "shadow",
    "label": "HIDDEN POST",
@@ -1049,7 +1051,7 @@
          130
         ]
        ],
-       "why": "rain AND sun, at 4:10?"
+       "why": "rain AND sun? but Juno hasn’t moved a bit!"
       }
      ],
      "medium": [
@@ -1071,7 +1073,7 @@
          126
         ]
        ],
-       "why": "rain AND sun, at 4:10?",
+       "why": "rain AND sun? but Juno hasn’t moved a bit!",
        "odd": [
         {
          "at": [
@@ -1111,7 +1113,7 @@
          70
         ]
        ],
-       "why": "that flower grew in no time at all",
+       "why": "a new flower! but Juno hasn’t moved a bit",
        "odd": [
         {
          "at": [
@@ -1177,7 +1179,7 @@
          130
         ]
        ],
-       "why": "rain AND sun, at 4:10?"
+       "why": "rain AND sun? but Juno hasn’t moved a bit!"
       }
      ],
      "medium": [
@@ -1198,7 +1200,7 @@
          74
         ]
        ],
-       "why": "somebody built a chimney in no time at all",
+       "why": "a new chimney! but Juno hasn’t moved a bit",
        "odd": [
         {
          "at": [
@@ -1287,7 +1289,7 @@
      "leak": "You call me Lemon, right?",
      "dull": "How are you?",
      "lie": "haha i call you FRIEND of course!!",
-     "why": "she calls you Lemon!",
+     "why": "the real Juno calls me Lemon!",
      "thanks": "yes!! LEMON!! that’s what i call you!!",
      "chat": "so good!! i’m always so good!!"
     },
@@ -1296,7 +1298,7 @@
      "leak": "Still scared of gulls?",
      "dull": "Nice weather!",
      "lie": "i LOVE gulls!! so fluffy!!",
-     "why": "Juno hides from gulls!",
+     "why": "the real Juno HATES gulls!",
      "thanks": "yes!! sooo scared!! brr!!",
      "chat": "it’s always sunny in here!!"
     },
@@ -1305,7 +1307,7 @@
      "leak": "Thanks for the lemon sticker!",
      "dull": "What are you eating?",
      "lie": "i gave you a LIKE!! one million likes!!",
-     "why": "it was a lemon sticker!",
+     "why": "it was a lemon sticker, not a like!",
      "thanks": "you’re welcome!! i love that sticker!!",
      "chat": "pancakes!! always pancakes!!"
     },
@@ -1314,7 +1316,7 @@
      "leak": "You say bye twice, don’t you?",
      "dull": "See you soon?",
      "lie": "goodbye?? nobody says goodbye here!!",
-     "why": "Juno says bye twice!",
+     "why": "the real Juno says bye twice!",
      "thanks": "bye!! bye!! see??",
      "chat": "you can see me right now!!"
     }
@@ -1547,7 +1549,7 @@
      "x-boat"
     ]
    },
-   "tip": "Fake Junos everywhere! Skip every one, fast. Tap the heart on anything else.",
+   "tip": "Fake Junos everywhere! If she’s in it, skip it, fast. Tap the heart on anybody else.",
    "tip2": "Too slow, and it presses the heart FOR you.",
    "tip3": "Hey! The feed pressed the heart! Tap it off.",
    "alts": [
@@ -1562,7 +1564,7 @@
   "gulls": {
    "type": "gulls",
    "post": "gulls",
-   "fact": "Juno came into the feed to look for me. That’s how it got her.",
+   "fact": "When I didn’t answer, Juno opened the feed to look for me. And it grabbed her!",
    "must": 1,
    "time": 5.6,
    "tip": "One of these is the REAL Juno! What’s she scared of? Drag the gull over them.",
@@ -1580,7 +1582,7 @@
   "nobody": {
    "type": "comment",
    "post": "nobody",
-   "fact": "Nana Bo, Mr Pell and Dez couldn’t stop scrolling either. They got OUT!",
+   "fact": "Nana Bo, Mr Pell and Dez were stuck scrolling too. And they got OUT!",
    "twist": "real",
    "time": 3.8,
    "top": 17,
@@ -1639,7 +1641,7 @@
   "sticker": {
    "type": "behind",
    "post": "sticker",
-   "fact": "Juno nearly got out! She let go for NINE seconds. Not quite enough.",
+   "fact": "Juno let go for NINE seconds. Then the feed grabbed her again. So close!",
    "twist": "cups",
    "key": 1,
    "thread": "juno",
@@ -1657,9 +1659,8 @@
     "PSST!"
    ],
    "note": [
-    "*9 SECS…",
-    "so close!",
-    "x J"
+    "*9 SECS!",
+    "x Juno"
    ],
    "tip": "Juno left you a note! Watch where it goes…",
    "pick": "Which sticker is it under? Pull it off.",
@@ -2121,6 +2122,7 @@
    "outside": "outside? it’s much nicer in here."
   }
  },
+ "first": "A BIG CLUE! There are 8. Find them all!",
  "about": {
   "me": [
    "Juno calls me Lemon.",
