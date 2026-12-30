@@ -1,0 +1,12 @@
+// The two pictures in the README, taken again from the real game. Nothing in them gives anything away.
+//   node tests/play/readme.mjs <out>
+import { open, sleep, attempt } from './robot.mjs'; import { goTo } from './one.mjs'; import fs from 'node:fs';
+const out = process.argv[2] || 'tests/out/readme'; fs.mkdirSync(out, { recursive: true }); const size = { w: 412, h: 915, dpr: 1.5 }, sh = (R, n) => R.shot(`${out}/${n}`);
+{ const R = await open({ ...size, title: true, settings: { mode: 'easy' } }); await sleep(2600); await sh(R, 'a-title');
+  const tap = async t => { const p = await R.page.evaluate(t => { const e = [...document.querySelectorAll('button')].filter(b => b.offsetWidth && b.textContent.trim() === t).pop(); if (!e) return null; const b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, t); if (p) await R.tap(...R.local(p)); return !!p; };
+  await tap('Start'); await sleep(900); for (const [i, m] of ['easy', 'medium', 'hard', 'death'].entries()) { const b = await R.page.evaluate(() => { const c = [...document.querySelectorAll('.slider canvas, canvas.slider, .modes canvas')].find(c => c.offsetWidth), b = c.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; }), [x, y] = R.local(b.slice(0, 2)), w = b[2] / R.frame.k, h = b[3] / R.frame.k; await R.tap(x + w * (0.12 + 0.253 * i), y + h * 0.8); await sleep(1500); console.log(m, await R.peek(() => app.mode)); await sh(R, 'mode-' + i); }
+  await R.close(); }
+{ const R = await open({ ...size, title: true, settings: { mode: 'medium' } }); await R.page.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Start').click()); await sleep(900); await R.page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetWidth && b.textContent.trim() === 'Start').pop().click()); await sleep(3600); await sh(R, 'b-pier'); await R.close(); }
+for (const [id, act, n, wait] of [['date', 0, 'c-date', 1800], ['found', 1, 'd-found', 7500], ['street', 2, 'f-street', 1500]]) { const R = await open({ ...size, opts: { act }, settings: { mode: 'medium' } }); await goTo(R, id, 0); await sleep(wait); await sh(R, n); await R.close(); }
+{ const R = await open({ ...size, opts: { act: 0 }, settings: { mode: 'hard' } }); await goTo(R, 'nana', 0); await sleep(900); let k = 0; await attempt(R, 'Hold', { during: async () => { if (++k === 14) await sh(R, 'e-pull'); } }); await R.close(); }
+process.exit(0);

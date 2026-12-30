@@ -4,7 +4,7 @@
 
 Open that link on an Android phone (7.0 or newer), tap the file, and allow installs from your browser if it asks. New versions install right over the old one.
 
-![Title screen, a baker who loves bread, a hoodie at a bus stop, the feed fighting back, and a paper Juno](docs/screenshots/play.png)
+![Title screen, Juno and a gull on the pier, a baker whose bread is dated next week, a lost phone nobody can agree about, and a shadow running off down the street](docs/screenshots/play.png)
 
 You find a phone on a bench by the sea. It's got one app on it, and the app's already open. Every single post is from **next week**.
 

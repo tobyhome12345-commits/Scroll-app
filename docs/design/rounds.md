@@ -31,6 +31,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 24 | Medium, gets some wrong, likes the shadow · Death Wish, second game, likes Juno, small phone | 8 | 8 | 7 | 7 | 8 | 9 | 9 | 8 |
 | 25 | Easy, gets everything right, small phone · Hard, second game, gets some wrong · Medium, first game, likes Juno | 8 | 9 | 7 | 8 | 8 | 9 | 9 | 8 |
 | 26 | Medium, gets nearly everything wrong, first game · Hard, third game, gets some wrong, likes the shadow | 8 | 8 | 7 | 9 | 8 | 9 | 9 | 8 |
+| 27 | Easy, gets some wrong, first game, likes the shadow, tiny phone · Medium, third game, likes Juno, big phone | 9 | 9 | 8 | 9 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -584,3 +585,19 @@ and you meet most puzzles twice. Fairness 9: nothing stuck, nothing blamed wrong
 **Also fixed:** the notebook says "I FOUND OUT!" once a question's been answered;
 the instructions get out of the way of the gull on the top row; "Bzzz" isn't
 something you say.
+
+## Round 27
+
+Easy on a tiny phone (360×640, 76 posts, 36 puzzles, 6 of 8 clues) and Medium as a
+third game on a big one (430×932, 63 posts, 26 puzzles, all 8). No errors, no dead ends.
+
+**Why those scores.** Story 9: six fresh testers in a row, and both notebooks tell
+the whole thing on their own. Variety 9: two very different games, never two of a
+kind in a row. Pacing 8: somebody who gets a lot wrong still plays 13 more posts
+than somebody who doesn't. Touch 8: measured, not felt. No robot can tell you how
+it feels in a hand, so it stays an 8. Wanting to keep playing 8: testers say 7 or 8.
+
+**Only tiny things left, all fixed**
+1. **"a SECRET CLUE! try again" ran off the edge of a tiny phone.** It says "a SECRET CLUE!".
+2. **So did "you can't resist shadows" and "more shadows. happy?"** on the narrowest ones. Shorter now, and measured on six sizes.
+3. **The pictures in the README were from two versions ago.** `tests/play/readme.mjs` takes new ones, with nothing given away.
