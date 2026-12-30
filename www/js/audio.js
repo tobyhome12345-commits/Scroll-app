@@ -85,6 +85,14 @@ class Sound {
   // A right guess: one low, certain knock. A wrong one: two flat ones and a scribble.
   found() { music.found(); this.fxAt(t => { this.note(110, t, 0.5, 'triangle', 0.85, null, 82); this.wood(t, 0.7, 260); this.hiss(t, 0.05, 900, 0.5); }); }
   nope() { this.fxAt(t => { this.wood(t, 0.7, 190); this.wood(t + 0.09, 0.6, 160); this.hiss(t + 0.02, 0.07, 1900, 0.5); this.hiss(t + 0.12, 0.09, 1500, 0.5); this.note(155, t, 0.2, 'triangle', 0.35, null, 116); }); }
+  // A paper tab running along its slot, and stopping.
+  slide(on) { this.fxAt(t => { this.hiss(t, 0.09, on ? 1500 : 2600, 0.2, null, 1.6, on ? 3000 : 1300); this.wood(t + 0.08, 0.42, on ? 560 : 380); }, 2); }
+  // Everything getting put away (or pulled back out).
+  shuffle(neat) { this.fxAt(t => { for (let i = 0; i < 4; i++) { const n = neat ? i : 3 - i; this.paper(t + i * 0.08, 0.05, 0.2, neat); this.wood(t + 0.04 + i * 0.08, 0.3, 280 + n * 70); } }); }
+  // Folded card, opening. A bee. And everything going quiet.
+  unfold() { this.fxAt(t => { for (let i = 0; i < 3; i++) { this.paper(t + i * 0.075, 0.05, 0.14 + i * 0.05); this.wood(t + i * 0.075, 0.16, 300 + i * 60); } }); }
+  bee() { this.fxAt(t => { for (let i = 0; i < 9; i++) this.note(196 + (i % 2) * 14, t + i * 0.05, 0.055, 'sawtooth', 0.1); }); }
+  hushed() { this.fxAt(t => { this.hiss(t, 0.7, 1800, 0.16, null, 1.2, 300, 0.2); [74, 69, 62].forEach((n, i) => this.box(K(n), t + i * 0.16, 0.13)); }); }
   tap() { this.fxAt(t => this.wood(t, 0.5, 440), 2.4); }
   comment() { this.fxAt(t => { this.note(660 + R() * 80, t, 0.06, 'sine', 0.12, null, 880); this.hiss(t, 0.02, 4200, 0.08); }, 6); }
   like(on) { this.fxAt(t => { this.note(on ? 520 : 420, t, 0.1, 'triangle', 0.34, null, on ? 940 : 250); if (on) this.box(1174, t + 0.07, 0.2); }); }

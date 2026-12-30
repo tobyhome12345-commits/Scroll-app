@@ -10,11 +10,17 @@ const pic = (w, h, k, fn) => `url(${sheet(w, h, k, fn).toDataURL('image/png')})`
 // A wobbly paper box that stretches (used as a border-image: 24px corners).
 const box = (fill, line = 'ink', shade = 5, ink = 4.2) => pic(96, 96, 3, P => { P.amp = 1.1; P.shape([[5, 6, true], [30, 4], [62, 5], [90, 4, true], [92, 34], [90, 64], [91, 90, true], [60, 92], [30, 90], [5, 91, true], [4, 60], [6, 30]], fill, { shade: [0, shade], ink, line }); });
 
+// A button: the same box, cut from card so thick you can see its edge along the bottom.
+const btn = (fill, core) => pic(96, 96, 3, P => { const C = P.C; P.amp = 1.1; const d = b => [[5, 5, true], [30, 3], [62, 4], [90, 3, true], [92, 34], [90, 60], [91, b, true], [60, b + 1.4], [30, b - 0.6], [5, b + 0.6, true], [4, 60], [6, 30]]; P.shape(d(91), core || C.t(C[fill] || fill, -0.36), { ink: 4.2 }); P.shape(d(80), fill, { ink: 3.2, lit: 3 }); });
+
 export function drawHeart(P, full, line = 'ink') { P.shape('0,34 -30,6 -34,-14 -20,-28 -4,-22 1,-12 8,-24 24,-28 35,-12 30,8', full ? 'red' : 'white', { ink: 5, shade: full ? 5 : 4, line, dark: 0.22 }); if (full) P.stroke('-22,-14 -17,-19 -11,-19', 4, 'pink', { flat: true }); }
 
 export function skins() {
   const R = document.documentElement.style, set = (n, v) => R.setProperty('--' + n, v), C = new Ink(document.createElement('canvas').getContext('2d')).C;
   set('box', box('cream')); set('box-red', box('red')); set('box-gold', box('gold')); set('box-teal', box('teal')); set('box-ink', box('ink', C.t('cream', -0.1), 0, 2.6)); set('box-dim', box(C.t('navy', -0.2), 'ink', 4)); set('box-stone', box(C.t('cream', -0.16)));
+  // The back of the settings card: somebody's been doodling on it.
+  set('back', pic(150, 130, 2, P => { const c = C.t('teal', 0.24); P.stroke([14, 24, 22, 14, 30, 26, 38, 14, 46, 24], 4, c, { flat: true }); P.stroke([92, 34, 92, 12, 106, 8, 106, 28], 4, c, { flat: true }); P.oval(87, 35, 5, 4, c, { ink: 0 }); P.oval(101, 30, 5, 4, c, { ink: 0 }); P.at(36, 80, 1, 0.2, () => { P.stroke([-14, 0, 14, 0], 4, c, { flat: true }); P.stroke([-8, -12, 8, 12], 4, c, { flat: true }); P.stroke([8, -12, -8, 12], 4, c, { flat: true }); }); P.oval(110, 92, 15, 14, 'teal', { ink: 4, line: c }); P.dot(105, 90, 2.4, c); P.dot(115, 90, 2.4, c); P.stroke([104, 97, 110, 101, 116, 97], 3, c, { flat: true }); }));
+  set('btn-gold', btn('gold')); set('btn-red', btn('red')); set('btn-stone', btn(C.t('cream', -0.16))); set('btn-teal', btn('teal'));
   set('heart', pic(84, 84, 3, P => P.at(42, 41, 1, -0.05, () => drawHeart(P, false)))); set('heart-on', pic(84, 84, 3, P => P.at(42, 41, 1, -0.05, () => drawHeart(P, true))));
   set('dots', pic(54, 50, 3, P => { for (const [x, y, r] of [[11, 26, 5.4], [27, 24, 5.8], [43, 26, 5.2]]) P.oval(x, y, r, r * 1.05, 'cream', { ink: 3.4 }); }));
   // Strikes: paper counters, and the feed's scribble through them.

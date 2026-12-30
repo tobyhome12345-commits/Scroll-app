@@ -4,45 +4,83 @@ import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { save } from '../save.js';
 import { ModeSlider } from './slider.js';
-import { StylePicker, Volume } from './tunes.js';
+import { StylePicker } from './tunes.js';
+import { Ears, MusicSwitch, BuzzSwitch, CalmSwitch, TidySwitch, Peephole } from './toybox.js';
+import { el } from './toy.js';
+import { unfold, turn, putAway, rattle, backing } from './motion.js';
+import { card, sheetPts, tape, pencil } from '../art/paper.js';
 import { music } from '../music/index.js';
 import { ears } from '../ears.js';
 
-const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+// The sheet everything's stuck to: neat card on a scrap of something brighter.
+// (Tidy menus: one clean card, and nothing else.)
+const sheetArt = (kind, neat) => (P, w, h) => {
+  const col = { set: 'teal', ask: 'red', chap: 'gold', tell: 'gold' }[kind] || 'teal'; if (neat) { card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 6, lift: 8, ink: 3.6, core: P.C.t(col, -0.1) }); return; }
+  P.at(w / 2, h / 2, 1, 0.018, () => card(P, sheetPts(-w / 2 + 2, -h / 2 + 4, w - 4, h - 2, { seed: 4 }), P.C.t(col, -0.04), { t: 5, lift: 12, ink: 3.4 }));
+  card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 5, lift: 5, ink: 3.6 }); pencil(P, [14, 62, w * 0.55, 60, w - 14, 62], 1.4, 0.3); pencil(P, [w - 22, 14, w - 23, h * 0.5, w - 22, h - 14], 1.2, 0.2); tape(P, 26, 6, 66, -0.42, { h: 20 }); tape(P, w - 28, 8, 62, 0.5, { h: 20, color: P.C.t('red', 0.35) });
+};
+// With tidy menus on, Settings is a folder with three dividers, one toy to a page.
+const TABS = [['Sound', 'gold'], ['Switches', 'pink'], ['Difficulty', 'teal']];
+const tabArt = (i, on) => (P, w, h) => card(P, [[3, h + 8, true], [6, 10], [15, 2], [w - 14, 1], [w - 5, 10], [w - 2, h + 8, true]], on ? 'cream' : TABS[i][1], { t: 3, lift: 4, ink: 3.4 });
 
 export class Settings {
   // app: {game, title(), startOver(), playing}
-  constructor(root, app) { this.root = root; this.app = app; const s = save.settings(); haptics.on = s.buzz; music.style = s.style; music.vol = s.tuneVol; music.on = s.music; music.mode = s.mode; sound.set(s.fxVol); app.game.setCalm(s.calm); root.addEventListener('click', e => { if (e.target === root) this.close(); }); }
-  get open() { return this.root.classList.contains('on'); }
-  sheet(...kids) { this.root.textContent = ''; const s = el('div', { className: 'sheet0' }, ...kids); this.root.append(s); this.app.game.breathe(); this.root.classList.add('on'); }
-  sw(name, on, set) { const sw = el('div', { className: 'sw' + (on ? ' on' : '') }); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', on); sw.setAttribute('aria-label', name); sw.onclick = e => { e.preventDefault(); on = !on; sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on); const v = save.settings(); set(v, on); save.setSettings(v); sound.tap(); haptics.tick(0.4); }; return sw; }
-  opt(name, note, on, set) {
-    const sw = this.sw(name, on, set); const l = el('div', {}, name); if (note) l.append(el('small', { textContent: note }));
-    const r = el('div', { className: 'opt' }, l, sw); r.onclick = e => { if (e.target !== sw) sw.click(); }; return r;
+  constructor(root, app) { this.root = root; this.app = app; const s = save.settings(); haptics.on = s.buzz; music.style = s.style; music.vol = s.tuneVol; music.on = s.music; music.mode = s.mode; sound.set(s.fxVol); this.calm(s.calm); this.tidy(s.tidy); root.addEventListener('click', e => { if (e.target === root || e.target.classList.contains('hinge')) this.close(); }); }
+  get open() { return this.root.classList.contains('on') && !this.root.classList.contains('bye'); }
+  // Everything that moves for fun stops here.
+  calm(on) { document.body.classList.toggle('calm', on); this.app.game.setCalm(on); for (const t of this.toys || []) { t.calm = on; t.drawn = false; } if (this.tunes) this.tunes.calm(on); }
+  // Fewer things on every page, and nothing lying about. The stylesheet and the drawings both look at this.
+  tidy(on) { document.body.classList.toggle('tidy', on); }
+  get neat() { return document.body.classList.contains('tidy'); }
+  sheet(kind, ...kids) {
+    clearTimeout(this.going); this.root.textContent = ''; this.root.className = 'native on ' + kind; const foot = kids.pop(), s = el('div', { className: 'sheet0' }, el('div', { className: 'in' }, ...kids), foot), h = el('div', { className: 'hinge' }, s); this.root.append(h); backing(s, sheetArt(kind, this.neat)); this.app.game.breathe(); this.hinge = h; if (this.quietly) return turn(s.querySelector('.in')); unfold(h); sound.unfold();
   }
+  toy(t) { t.calm = save.settings().calm; (this.toys = this.toys || []).push(t); t.start(); return t; }
   button(t, fn, cls = '') { return el('button', { textContent: t, className: cls, onclick: () => { sound.tap(); haptics.tick(0.4); fn(); } }); }
+  foot(...b) { return el('div', { className: 'foot0' }, ...b); }
+  keep(fn) { const v = save.settings(); fn(v); save.setSettings(v); }
   show() {
-    const s = save.settings(), A = this.app, k = [el('h2', { textContent: 'Settings' }),
-      ...this.volumes(s), el('div', { className: 'pair' }, this.opt('Buzz', '', s.buzz, (v, on) => { v.buzz = on; haptics.on = on; if (!on) haptics.stop(); }), this.opt('Less flashing', '', s.calm, (v, on) => { v.calm = on; A.game.setCalm(on); })),
-      el('h3', { className: 'sub', textContent: 'Music style' }), this.picker(), el('h3', { className: 'sub', textContent: 'Difficulty' }, A.playing ? el('small', { textContent: 'starts with the next post' }) : ''), this.slider()], back = this.button(A.playing ? 'Back' : 'Done', () => this.close());
-    k.push(A.playing ? el('div', { className: 'pair' }, back, this.button('Title', () => { this.close(true); A.leave(); }, 'quiet')) : back); this.sheet(...k);
+    this.toys = []; const s = save.settings(), A = this.app, back = this.button(A.playing ? 'Back to it' : 'Done', () => this.close());
+    if (this.neat) return this.folder(s, back, A.playing);
+    // (It's always there when you've stopped playing. On the title screen it's only there sometimes.)
+    const top = el('div', { className: 'top0' }, el('h2', { textContent: A.playing ? 'Paused' : 'Settings' })); if (A.playing || (this.seen = (this.seen || 0) + 1) % 3 === 0) top.append(this.toy(new Peephole()).box);
+    this.sheet('set', top, this.ears().box, this.switches(s), this.picker(), this.slider(), ...(A.playing ? [el('p', { className: 'aside', textContent: 'A new difficulty starts with the next post.' })] : []),
+      A.playing ? this.foot(back, this.button('Title', () => { this.close(true); A.leave(); }, 'quiet')) : this.foot(back));
   }
-  slider() { return new ModeSlider(this.app.mode, m => { this.app.setMode(m); music.mode = this.app.playing ? music.mode : m; if (this.tunes) this.tunes.again(); }, { calm: save.settings().calm }).el; }
-  picker() { return (this.tunes = new StylePicker(() => this.app.mode)).el; }
-  volumes(s) {
-    const keep = k => x => { const v = save.settings(); v[k] = x; save.setSettings(v); };
-    return [new Volume('Music', s.tuneVol, x => { ears.want(); music.vol = x; music.level(0.03); if (!x !== !music.deck) music.sync(); if (this.tunes) this.tunes.show(); }, keep('tuneVol'), this.sw('Music on', s.music, (v, on) => { v.music = on; save.setSettings(v); music.on = on; if (on) ears.want(); music.sync(); if (this.tunes) this.tunes.show(); })).el, new Volume('Effects', s.fxVol, x => sound.set(x), x => { keep('fxVol')(x); sound.like(true); }).el];
+  folder(s, back, playing, tab = this.tab || 0, still) {
+    this.tab = tab; const page = [() => [this.ears().box, this.picker()], () => [this.switches(s)], () => [this.slider(), ...(playing ? [el('p', { className: 'aside', textContent: 'A new difficulty starts with the next post.' })] : [])]][tab](); if (tab) this.earsT = this.tunes = null;
+    this.sheet('set', el('div', { className: 'page0' }, ...page), playing ? this.foot(back, this.button('Title', () => { this.close(true); this.app.leave(); }, 'quiet')) : this.foot(back));
+    const row = el('div', { className: 'tabs0' }); row.setAttribute('role', 'tablist'); TABS.forEach(([name], i) => { const b = el('button', { className: 'tab0' + (i === tab ? ' on' : ''), textContent: name, onclick: () => { if (i === this.tab) return; sound.page(i); haptics.tick(0.35); this.quietly = true; this.toys = []; this.folder(save.settings(), back, playing, i); this.quietly = false; } }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === tab); row.append(b); requestAnimationFrame(() => backing(b, tabArt(i, i === tab))); });
+    this.hinge.firstElementChild.prepend(row);
+  }
+  slider() { const t = this.toy(new ModeSlider(this.app.mode, m => { this.app.setMode(m); music.mode = this.app.playing ? music.mode : m; if (this.tunes) this.tunes.again(); }, { calm: save.settings().calm })); return t.el; }
+  picker() { return (this.tunes = new StylePicker(() => this.app.mode, save.settings().calm)).el; }
+  ears() {
+    const get = () => { const s = save.settings(); return { music: s.tuneVol, fx: s.fxVol, on: s.music }; };
+    return this.earsT = this.toy(new Ears(get, (which, x, done) => {
+      if (which === 'music') { ears.want(); music.vol = x; music.level(0.03); if (!x !== !music.deck) music.sync(); if (this.tunes) this.tunes.show(this.tunes.b.some(b => b.live)); } else sound.set(x);
+      if (done) { this.keep(v => { v[which === 'music' ? 'tuneVol' : 'fxVol'] = x; }); if (which === 'fx') sound.like(true); }
+    }));
+  }
+  switches(s) {
+    const A = this.app, row = el('div', { className: 'three' }), add = (T, name, on, set) => row.append(el('div', { className: 'one0' }, this.toy(new T(name, on, set)).box, el('span', { textContent: name.replace(' ', '\n') })));
+    add(MusicSwitch, 'Music', s.music, on => { this.keep(v => { v.music = on; }); music.on = on; if (on) ears.want(); music.sync(); if (this.tunes) this.tunes.show(); if (this.earsT) this.earsT.refresh(); });
+    add(BuzzSwitch, 'Buzz', s.buzz, on => { this.keep(v => { v.buzz = on; }); haptics.on = on; if (!on) return haptics.stop(); haptics.send([60, 40, 60, 40, 90], [.8, 0, .7, 0, .9]); sound.bee(); rattle(this.hinge, 6, 9); });
+    add(CalmSwitch, 'Less flashing', s.calm, on => { this.keep(v => { v.calm = on; }); if (on) sound.hushed(); this.calm(on); });
+    add(TidySwitch, 'Tidy menus', s.tidy, on => { this.keep(v => { v.tidy = on; }); sound.shuffle(on); this.tab = 1; clearTimeout(this.sorting); this.sorting = setTimeout(() => { if (!this.open) return; this.tidy(on); this.show(); }, 420); }); return row;
   }
   // Just the slider, and a way in. Shown before the tutorial and before a level.
-  choose(title, go) { this.sheet(el('h2', { textContent: title }), this.slider(), el('h3', { className: 'sub', textContent: 'Music style' }), this.picker(), this.button('Start', () => { this.close(); go(); }, 'hot'), this.button('Back', () => this.close(), 'quiet')); }
-  tell(title, note) { this.sheet(el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.button('Nice', () => this.close(), 'hot')); }
+  choose(title, go) { this.toys = []; this.sheet('ask', el('h2', { textContent: title }), this.slider(), this.picker(), this.foot(this.button('Back', () => this.close(), 'quiet'), this.button('Start', () => { this.close(); go(); }, 'hot'))); }
+  tell(title, note) { this.sheet('tell', el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.foot(this.button('Nice', () => this.close(), 'hot'))); }
   // Pick any part you've already reached.
   chapters(list) {
     const k = [el('h2', { textContent: 'Chapters' })]; for (const c of list) { const b = this.button('', () => { this.close(); c.go(); }, c.locked ? 'quiet chap' : 'chap'); b.append(el('span', { textContent: c.locked ? '???' : c.name }), el('i', { textContent: c.locked ? '' : c.note || '' })); b.disabled = !!c.locked; k.push(b); }
-    k.push(this.button('Back', () => this.close(), 'quiet')); this.sheet(...k);
+    this.sheet('chap', ...k, this.foot(this.button('Back', () => this.close(), 'quiet')));
   }
-  ask(title, note, yes, fn) { this.sheet(el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.button(yes, () => { this.close(); fn(); }, 'hot'), this.button('No, go back', () => this.close(), 'quiet')); }
-  close(leaving) { if (!this.open) return; this.root.classList.remove('on'); music.endPreview(); this.tunes = null; ears.unhush(); if (!leaving) this.app.settled(); }
+  ask(title, note, yes, fn) { this.sheet('tell', el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.foot(this.button('No, go back', () => this.close(), 'quiet'), this.button(yes, () => { this.close(); fn(); }, 'hot'))); }
+  close(leaving) {
+    if (!this.open) return; const R = this.root; clearTimeout(this.sorting); this.tidy(save.settings().tidy); this.tab = 0; R.classList.add('bye'); putAway(this.hinge); this.going = setTimeout(() => { R.className = 'native'; R.textContent = ''; }, 190); sound.page(0); music.endPreview(); this.tunes = null; this.toys = []; ears.unhush(); if (!leaving) this.app.settled();
+  }
 }
 
 export class Debug {
