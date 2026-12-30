@@ -21,6 +21,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 14 | Easy, wins everything · Medium, third game, short phone, misses a third | 8 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
 | 15 | Hard, likes Juno, misses a third · Medium, second game, likes the shadow, wins everything | 8 | 9 | 8 | 7 | 8 | 9 | 8 | 8 |
 | 16 | Medium, wins everything · Death Wish, third game, likes Juno, misses a third | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
+| 17 | Easy, likes the shadow, wins everything, small tall phone · Hard, second game, misses nearly everything | 8 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -357,3 +358,19 @@ of string · the switchboard's calmer · the note under the feed sticks out more
 the phones in "NO TOUCH?" aren't behind the caption · no raindrop turns LEMON
 into LEMÓN · no bus posters behind the padlocks · the sign in the dark isn't
 behind the tip · the dead phone in the last picture isn't behind the words.
+
+## Round 17
+
+Easy (first game, small tall phone, freed the shadow) and Hard (second game,
+walked past nearly everything, freed Juno). No errors. Even somebody who misses
+19 out of 24 still gets every act's answer and a proper ending.
+
+**Why those scores.** Same as last time: these are fixes to small things, so no
+score goes up. It's round 18's job to say whether they add up to anything.
+
+**The 5 weakest, all fixed**
+1. **Act 3 drags in the middle.** On Medium you had to train the feed three times over before it gave the hidden post up. It's two now (Hard and Death Wish still want three).
+2. **Some clues answered a question and then just sat there.** They ask the next one now: "She's the feed, pretending. So where's the REAL Juno?" and "Nana Bo, Mr Pell and Dez all did. But HOW?"
+3. **On small tall phones, "WHOSE IS IT?" was half behind the date**, and so was what Juno wrote on her photo. Both moved up.
+4. **Lonely words.** "that's the shadow of whoever TOOK / it!" Pop-ups and captions share their words out between the lines now.
+5. **The count to ten was tucked behind "i have puppies!"** The shadow stands lower.

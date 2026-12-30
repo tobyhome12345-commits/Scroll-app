@@ -1369,7 +1369,7 @@
   "chat": {
    "type": "message",
    "post": "chat",
-   "fact": "She doesn’t know she calls me Lemon! It’s the feed, pretending. So where’s the REAL Juno?",
+   "fact": "She never calls me Lemon! She’s the feed, pretending. So where’s the REAL Juno?",
    "name": "“friend”",
    "key": 1,
    "thread": "juno",
@@ -1682,7 +1682,7 @@
   "nobody": {
    "type": "comment",
    "post": "nobody",
-   "fact": "People DO get out! It had Nana Bo, Mr Pell and Dez once, and they all got away. But HOW?",
+   "fact": "People DO get out! Nana Bo, Mr Pell and Dez all did. But HOW?",
    "twist": "real",
    "time": 3.8,
    "top": 17,
