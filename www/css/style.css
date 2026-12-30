@@ -12,9 +12,12 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 #feed, #end, #cut, #title, #veil { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 
 /* ── posts ───────────────────────────── */
-.card { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; will-change: transform; background: var(--ink); contain: strict; --c1: 0deg; --c2: 0deg; --c3: 0deg; }
+.card { position: absolute; top: 0; left: 0; width: 100%; height: 100%; will-change: transform; background: var(--ink); contain: size layout style; transform-origin: 50% 40%; --c1: 0deg; --c2: 0deg; --c3: 0deg; }
 .pic, .pic canvas, .tear { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-.pic .fg { height: 110%; }
+.pic .fg { height: 110%; } .pic, .slot { overflow: hidden; }
+/* the cut edge of the card, and its shadow on the next one in the pile */
+.lip { position: absolute; left: 0; right: 0; top: 100%; height: 11vw; max-height: 48px; margin-top: -1px; background: var(--lip) 50% 0 / 100% 100% no-repeat; pointer-events: none; }
+#feed { overflow: hidden; isolation: isolate; } #edge { position: absolute; inset: 0; pointer-events: none; } .edge { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .chomp { position: absolute; left: 0; top: 0; }
 .tear { pointer-events: none; transition: opacity .22s; }
 .foot { position: absolute; left: 12px; right: 12px; bottom: calc(14px + var(--bottom)); transition: opacity .3s; }
 .row { display: flex; align-items: flex-end; }
@@ -50,7 +53,9 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 .act h1 { font-size: min(70px, 15vw); }
 .act .so { margin-top: 10px; } .act p { border: 13px solid transparent; border-image: var(--box) 72 fill / 13px; font-weight: 700; font-size: 18.5px; line-height: 1.24; padding: 0 3px 1px; margin-top: -5px; animation: sayIn .4s calc(.35s + var(--i) * .5s) backwards cubic-bezier(.2,1.3,.4,1); }
 .burst { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; pointer-events: none; background: var(--heart-on) center / contain no-repeat; animation: burst .75s ease-out forwards; }
-@keyframes burst { 0% { transform: scale(.2) rotate(-16deg); opacity: 0; } 25% { transform: scale(1.2) rotate(-6deg); opacity: 1; } 45% { transform: scale(1) rotate(-8deg); opacity: 1; } 100% { transform: scale(1.1) translateY(-46px) rotate(-8deg); opacity: 0; } }
+.burst { background-image: var(--stamp); }
+/* thump: a rubber stamp. Then it lifts off like a sticker. */
+@keyframes burst { 0% { transform: scale(2) rotate(4deg); opacity: 0; } 9% { transform: scale(1.5) rotate(2deg); opacity: .8; } 16% { transform: scale(.88) rotate(-8deg); opacity: 1; } 26% { transform: scale(1.04) rotate(-8deg); } 34%, 72% { transform: scale(1) rotate(-8deg); opacity: 1; } 100% { transform: translate(14px, -50px) rotate(16deg) scale(.96, .5); opacity: 0; } }
 .boop { position: absolute; width: 160px; height: 60px; margin: -30px 0 0 -80px; white-space: nowrap; pointer-events: none; font: 900 32px/60px Londrina; color: var(--cream); text-align: center; text-shadow: 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink); animation: burst .8s ease-out forwards; }
 
 /* ── tension ─────────────────────────── */
@@ -239,3 +244,29 @@ button.quiet { border-image-source: var(--btn-stone); } button.hot { border-imag
 
 #cut .pic.in { animation: fadeIn .6s backwards; } @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 .card .foot { transition: opacity .25s; } .chased .card .foot { opacity: 0; }
+
+/* ── whose paper is it? ── */
+.label { position: relative; }
+.by .label::before { content: ''; position: absolute; right: -8px; top: -37px; width: 73px; height: 40px; background: var(--lt) center / contain no-repeat; pointer-events: none; }
+.by-pell { --lt: var(--lt-pell); } .by-pell .label { border-image-source: var(--lb-pell); --fill: var(--lf-pell); }
+.by-dez { --lt: var(--lt-dez); } .by-dez .label { border-image-source: var(--lb-dez); --fill: var(--lf-dez); }
+.by-nana { --lt: var(--lt-nana); } .by-nana .label { border-image-source: var(--lb-nana); --fill: var(--lf-nana); }
+.by-soup { --lt: var(--lt-soup); } .by-soup .label { border-image-source: var(--lb-soup); --fill: var(--lf-soup); }
+.by-harbour { --lt: var(--lt-harbour); } .by-harbour .label { border-image-source: var(--lb-harbour); --fill: var(--lf-harbour); }
+.by-juno { --lt: var(--lt-juno); } .by-juno .label { border-image-source: var(--lb-juno); --fill: var(--lf-juno); }
+.by-more { --lt: var(--lt-more); } .by-more .label { border-image-source: var(--lb-more); --fill: var(--lf-more); }
+.by-bus { --lt: var(--lt-bus); } .by-bus .label { border-image-source: var(--lb-bus); --fill: var(--lf-bus); }
+.by-flat { --lt: var(--lt-flat); } .by-flat .label { border-image-source: var(--lb-flat); --fill: var(--lf-flat); }
+.by-owl { --lt: var(--lt-owl); } .by-owl .label { border-image-source: var(--lb-owl); --fill: var(--lf-owl); }
+.by-post { --lt: var(--lt-post); } .by-post .label { border-image-source: var(--lb-post); --fill: var(--lf-post); }
+.by-coo { --lt: var(--lt-coo); } .by-coo .label { border-image-source: var(--lb-coo); --fill: var(--lf-coo); }
+.by-wash { --lt: var(--lt-wash); } .by-wash .label { border-image-source: var(--lb-wash); --fill: var(--lf-wash); }
+.by-dez .label, .by-pell .label, .by-harbour .label, .by-nana .label, .by-bus .label, .by-flat .label, .by-wash .label { border-image-repeat: round; }
+.by .label .user { color: #b2371a; } .by-harbour .label { padding-top: 3px; padding-bottom: 3px; }
+.card.true.by .label::before { display: none; }
+/* comments are scraps, stuck on with whatever was about */
+.say { position: relative; border-image: var(--scrap0) 54 fill / 11px; --fill: var(--scrapf0); }
+.say:nth-child(3n + 2) { border-image-source: var(--scrap1); --fill: var(--scrapf1); } .say:nth-child(3n) { border-image-source: var(--scrap2); --fill: var(--scrapf2); }
+.say:not(.big)::after { content: ''; position: absolute; left: -17px; top: -16px; width: 36px; height: 16px; background: var(--sticky) center / contain no-repeat; transform: rotate(-32deg); }
+.said .say { animation: none; }
+.snips { position: absolute; right: -52px; bottom: -28px; width: 170px; height: 260px; pointer-events: none; }

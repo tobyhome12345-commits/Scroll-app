@@ -2,6 +2,8 @@
 // posts, once, at start-up, and handed to the stylesheet as pictures.
 import { Ink, poly, rnd, TAU } from '../art/ink.js';
 import { hand } from '../art/cast.js';
+import { lipArt } from './frame.js';
+import { scraps } from './papers.js';
 
 const S = Math.sin;
 export function sheet(w, h, k, fn) { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); fn(new Ink(g, 0), g); return c; }
@@ -13,7 +15,13 @@ const box = (fill, line = 'ink', shade = 5, ink = 4.2) => pic(96, 96, 3, P => { 
 // A button: the same box, cut from card so thick you can see its edge along the bottom.
 const btn = (fill, core) => pic(96, 96, 3, P => { const C = P.C; P.amp = 1.1; const d = b => [[5, 5, true], [30, 3], [62, 4], [90, 3, true], [92, 34], [90, 60], [91, b, true], [60, b + 1.4], [30, b - 0.6], [5, b + 0.6, true], [4, 60], [6, 30]]; P.shape(d(91), core || C.t(C[fill] || fill, -0.36), { ink: 4.2 }); P.shape(d(80), fill, { ink: 3.2, lit: 3 }); });
 
-export function drawHeart(P, full, line = 'ink') { P.shape('0,34 -30,6 -34,-14 -20,-28 -4,-22 1,-12 8,-24 24,-28 35,-12 30,8', full ? 'red' : 'white', { ink: 5, shade: full ? 5 : 4, line, dark: 0.22 }); if (full) P.stroke('-22,-14 -17,-19 -11,-19', 4, 'pink', { flat: true }); }
+// Cut out of folded card: one half catches the light, and you can see how thick it is.
+export function drawHeart(P, full, line = 'ink') {
+  const C = P.C, c = full ? 'red' : 'white', d = '0,34 -30,6 -34,-14 -20,-28 -4,-22 1,-12 8,-24 24,-28 35,-12 30,8'; P.at(0.6, 4.6, 1, 0, () => P.shape(d, C.t(c, full ? -0.42 : -0.3), { ink: 4.4, line })); P.shape(d, c, { ink: 4.2, line });
+  P.clip(d, () => { P.flat('1,-40 60,-40 60,60 0,60', C.t(c, full ? -0.2 : -0.11)); P.flat('1,-14 -5,40 -14,40 -4,0', 'white', full ? 0.2 : 0.7); }); P.stroke('1,-11 -1,8 0,29', 2, C.t(c, -0.42), { flat: true }); P.stroke('-23,-13 -19,-18 -13,-19', 4, full ? 'pink' : C.t('white', 0), { flat: true }); P.pen(P.line(d.trim().split(/\s+/).map(q => q.split(',').map(Number)), true), 4.2, line);
+}
+// The same heart, off a rubber stamp: a bit patchy, a bit crooked.
+function stampHeart(P) { const C = P.C, d = '0,34 -30,6 -34,-14 -20,-28 -4,-22 1,-12 8,-24 24,-28 35,-12 30,8', D = k => d.split(' ').map(q => { const [x, y] = q.split(',').map(Number); return [x * k, y * k]; }); P.at(3, 3, 1, 0, () => P.flat(D(1.04), C.t('teal', 0.1), 0.6)); P.flat(D(1.04), 'white'); P.flat(D(0.97), 'red'); P.clip(D(0.97), () => { for (let i = 0; i < 26; i++) P.dot(-36 + rnd(i) * 72, -30 + rnd(i * 2.3) * 64, 0.8 + rnd(i * 5) * 2, 'white'); }); P.pen(P.line(D(0.74), true), 3, 'white'); }
 
 export function skins() {
   const R = document.documentElement.style, set = (n, v) => R.setProperty('--' + n, v), C = new Ink(document.createElement('canvas').getContext('2d')).C;
@@ -22,6 +30,7 @@ export function skins() {
   set('back', pic(150, 130, 2, P => { const c = C.t('teal', 0.24); P.stroke([14, 24, 22, 14, 30, 26, 38, 14, 46, 24], 4, c, { flat: true }); P.stroke([92, 34, 92, 12, 106, 8, 106, 28], 4, c, { flat: true }); P.oval(87, 35, 5, 4, c, { ink: 0 }); P.oval(101, 30, 5, 4, c, { ink: 0 }); P.at(36, 80, 1, 0.2, () => { P.stroke([-14, 0, 14, 0], 4, c, { flat: true }); P.stroke([-8, -12, 8, 12], 4, c, { flat: true }); P.stroke([8, -12, -8, 12], 4, c, { flat: true }); }); P.oval(110, 92, 15, 14, 'teal', { ink: 4, line: c }); P.dot(105, 90, 2.4, c); P.dot(115, 90, 2.4, c); P.stroke([104, 97, 110, 101, 116, 97], 3, c, { flat: true }); }));
   set('btn-gold', btn('gold')); set('btn-red', btn('red')); set('btn-stone', btn(C.t('cream', -0.16))); set('btn-teal', btn('teal'));
   set('heart', pic(84, 84, 3, P => P.at(42, 41, 1, -0.05, () => drawHeart(P, false)))); set('heart-on', pic(84, 84, 3, P => P.at(42, 41, 1, -0.05, () => drawHeart(P, true))));
+  set('stamp', pic(84, 84, 3, P => P.at(42, 42, 1, -0.1, () => stampHeart(P)))); scraps(set);
   set('dots', pic(54, 50, 3, P => { for (const [x, y, r] of [[11, 26, 5.4], [27, 24, 5.8], [43, 26, 5.2]]) P.oval(x, y, r, r * 1.05, 'cream', { ink: 3.4 }); }));
   // Strikes: paper counters, and the feed's scribble through them.
   const scrib = (P, r, w) => { P.stroke([-r, -r * 0.9, -r * 0.1, 0, r * 0.95, r], w, 'red', { flat: true }); P.stroke([r * 0.9, -r, 0, r * 0.1, -r * 0.9, r * 0.95], w, 'red', { flat: true }); };
@@ -46,6 +55,7 @@ export function skins() {
     P.g.scale(0.5, 0.5); P.fill(C.t('pink', 0.36)); for (let r = 0; r < 10; r++) for (let c = 0; c < 6; c++) P.at(c * 78 + (r % 2) * 39 - 14, r * 66 + 20, 0.5, 0, () => P.shape(poly(0, -24, 24, 2, 10, 2, 10, 22, -10, 22, -10, 2, -24, 2), C.t('pink', 0.24), { ink: 0 }));
     P.light('200,40! 420,640! -20,640!', 0.3, 'white'); P.shape('-20,592! 420,586! 420,900! -20,900!', C.t('red', 0.12), { ink: 4.4 }); for (let i = -3; i < 9; i++) P.stroke([200 + (i - 2.5) * 44, 590, 200 + (i - 2.5) * 120, 890], 2.4, C.t('red', -0.2)); P.shape('-20,574! 420,568! 420,590! -20,596!', C.t('cream', -0.05), { ink: 3.6 }); P.dark('60,632 200,612 340,630 330,662 200,674 70,660', 0.22);
   }));
+  set('lip', pic(400, 44, 2, P => { P.at(0, 1, 1, 0, () => lipArt(P, 400)); }));
   set('paper', pic(200, 200, 1, P => { P.fill('cream'); P.brush(null, C.t('cream', -0.06), { n: 22, len: 80, w: 10, alpha: 0.6, seed: 3, box: [0, 0, 200, 200] }); }));
 }
 

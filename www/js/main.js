@@ -4,6 +4,7 @@ import { loadTweaks } from './config.js';
 import { Game } from './game.js';
 import { Story } from './core/story.js';
 import { inherit } from './core/posts.js';
+import { warm } from './ui/papers.js';
 import { save } from './save.js';
 import { sound } from './audio.js';
 import { music } from './music/index.js';
@@ -89,6 +90,6 @@ async function boot() {
   const app = new App(posts, levels), game = app.game; ears.app = app; app.home(news); ears.start();
   const hidden = () => { if (document.hidden) game.pause(); else if (game.paused) { game.resume(); ears.start(); } }; document.addEventListener('visibilitychange', hidden); window.addEventListener('pagehide', () => game.pause()); window.addEventListener('pageshow', hidden);
   window.addEventListener('pointerdown', () => { if (!app.settings.open) ears.unhush(); sound.unlock(); }, true); window.onAndroidBack = () => app.back(); window.addEventListener('resize', () => { app.title.fit(); for (const x of [app.cut && app.cut.scene, app.intro && app.intro.scene]) if (x) x.fit(); });
-  const loop = now => { requestAnimationFrame(loop); app.frame(now); }; requestAnimationFrame(loop); window.game = game; window.app = app; window.ready = true;
+  const loop = now => { requestAnimationFrame(loop); app.frame(now); }; requestAnimationFrame(loop); window.game = game; window.app = app; warm(); window.ready = true;
 }
 boot();

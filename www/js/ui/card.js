@@ -3,6 +3,8 @@
 import { Stage } from '../art/stage.js';
 import { Ink } from '../art/ink.js';
 import { tears } from './skins.js';
+import { paperFor } from './papers.js';
+import { snips } from './snips.js';
 import { cfg } from '../config.js';
 
 export const nice = n => n < 1000 ? String(n) : n < 100000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : n < 999500 ? Math.round(n / 1000) + 'k' : (n / 1e6).toFixed(1).replace('.0', '') + 'm';
@@ -19,7 +21,7 @@ export const words = (s, born, n = 0) => s && s.replace(/\{left\}/g, long(LEFT, 
 export class Card {
   constructor(root) {
     const el = this.el = document.createElement('div'); el.className = 'card';
-    el.innerHTML = `<div class="pic"><canvas class="bg"></canvas><canvas class="live"></canvas><canvas class="fg"></canvas></div><canvas class="tear"></canvas><div class="dark"></div><div class="act"><b class="n"></b><div class="so"></div><h1></h1></div><div class="foot"><div class="talk"></div><div class="tags"><span class="date"><b></b><i></i></span><span class="why"></span></div><div class="row"><div class="label"><div class="user"></div><div class="cap"></div></div><div class="like" data-tap="like"><div class="btn"></div><div class="n"></div></div></div></div><div class="slot"></div>`;
+    el.innerHTML = `<div class="pic"><canvas class="bg"></canvas><canvas class="live"></canvas><canvas class="fg"></canvas></div><canvas class="tear"></canvas><div class="dark"></div><div class="act"><b class="n"></b><div class="so"></div><h1></h1></div><div class="foot"><div class="talk"></div><div class="tags"><span class="date"><b></b><i></i></span><span class="why"></span></div><div class="row"><div class="label"><div class="user"></div><div class="cap"></div></div><div class="like" data-tap="like"><div class="btn"></div><div class="n"></div></div></div></div><div class="slot"></div><i class="lip"></i>`;
     root.appendChild(el); const q = s => el.querySelector(s);
     this.bg = q('.bg'); this.live = q('.live'); this.fg = q('.fg'); this.tear = q('.tear'); this.user = q('.user'); this.cap = q('.cap'); this.n = q('.like .n'); this.why = q('.why'); this.date = q('.date'); this.slot = q('.slot'); this.dark = q('.dark'); this.talk = q('.talk'); this.act = q('.act'); this.foot = q('.foot');
     this.stage = new Stage(this.bg, this.live, this.fg); this.play = null; this.index = -1; this.darkO = 0; this.entry = null; this.y = null; this.next = 0; this.t = 0; this.said = 0; this.torn = 0; this.hush = 0;
@@ -35,7 +37,7 @@ export class Card {
   bind(entry, post, o = {}) {
     this.entry = entry; this.post = post; this.t = Math.random() * 2 + 0.5; this.dirty = true; this.art = o.art || post.art; this.wrong = o.wrong || 0; this.calm = !!o.calm; this.o = o;
     this.stage.set(this.art, this.wrong); this.fgY = null; this.clearTears();
-    this.el.className = 'card' + (entry.liked ? ' liked' : '') + (entry.revealed ? ' true' : '') + (entry.kind === 'card' ? ' chapter' : '') + (entry.kind === 'finale' ? ' last' : '');
+    this.el.className = 'card' + (entry.liked ? ' liked' : '') + (entry.revealed ? ' true' : '') + (entry.kind === 'card' ? ' chapter' : '') + (entry.kind === 'finale' ? ' last' : ''); const who = entry.kind !== 'card' && paperFor(post.user); if (who) this.el.classList.add('by', 'by-' + who);
     this.slot.textContent = ''; this.talk.textContent = ''; this.said = 0; this.sayAt = 1.1; this.hush = 0; this.foot.style.opacity = '';
     const tilt = this.wrong; let h = 0; for (const c of entry.id) h = (h * 31 + c.charCodeAt(0)) % 997; const r = k => ((h * (k * 37 + 11)) % 100) / 50 - 1;
     this.el.style.setProperty('--c1', (r(1) * (0.5 + 3.4 * tilt)).toFixed(2) + 'deg'); this.el.style.setProperty('--c2', (r(2) * (3 + 15 * tilt)).toFixed(2) + 'deg'); this.el.style.setProperty('--c3', (r(3) * (1 + 9 * tilt)).toFixed(2) + 'deg');
@@ -54,6 +56,8 @@ export class Card {
     const mine = !!(e.revealed && this.truth && e.enc !== 'date'); this.date.classList.toggle('mine', mine); if (mine) { b.textContent = stamp(this.o.day, this.o.born)[0]; i.textContent = 'today'; return; }
     b.textContent = stamp(LAST, this.o.born)[0]; i.textContent = stamp(this.o.day, this.o.born)[1];
   }
+  // Snip! A paper heart, and the bits that came off it. (Changed your mind? It comes apart.)
+  heart(on) { snips(this.el.querySelector('.like'), on, this.calm); }
   count() { this.n.textContent = nice(this.post.likes + (this.entry.liked ? 1 : 0)); }
   // k: 0 = what the feed says, 1 = the truth, between = scrambled
   write(k, seed = 0) { const a = this.text, b = this.truth || a; if (this.calm) k = k < 0.5 ? 0 : 1; this.user.textContent = mix(a.user, b.user, k, seed); this.cap.textContent = mix(a.caption, b.caption, k, seed + 9); }
@@ -69,7 +73,9 @@ export class Card {
     this.sayAt = 1.9 + t.length * 0.05; return 1;
   }
   dim(v) { v = v < 0.004 ? 0 : v; if (Math.abs(v - this.darkO) > 0.003 || v === 0 && this.darkO) { this.darkO = v; this.dark.style.opacity = v.toFixed(3); } }
-  move(y) { if (y === this.y) return; this.y = y; this.el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`; const f = -Math.max(-1, Math.min(1, y / this.h)) * this.h * 0.075 * cfg.look.slideLook; const d = f - this.h * 0.0; if (d !== this.fgY) { this.fgY = d; this.fg.style.transform = d ? `translate3d(0,${(-d).toFixed(1)}px,0)` : ''; } }
+  // It's a pile of cards. The top one goes wherever your finger goes, and the
+  // next one down is already lying there. d: how many cards down the pile (0 is the top).
+  move(y, d = y / this.h) { if (y === this.y) return; this.y = y; const u = Math.max(0, Math.min(1, d)), off = Math.abs(d) > 1.2; if (this.z !== this.index) { this.z = this.index; this.el.style.zIndex = 9000 - this.index; } this.el.style.transform = off ? `translate3d(0,${y.toFixed(2)}px,0)` : d > 0.0004 ? `translate3d(0,${(y * 0.045).toFixed(2)}px,0) scale(${(1 - 0.05 * u).toFixed(4)})` : `translate3d(0,${y.toFixed(2)}px,0)`; const f = -Math.max(-1, Math.min(1, y / this.h)) * this.h * 0.075 * cfg.look.slideLook; if (f !== this.fgY) { this.fgY = f; this.fg.style.transform = f ? `translate3d(0,${(-f).toFixed(1)}px,0)` : ''; } }
   rip(k) { const n = Math.round(k * 22) / 22; if (n === this.torn) return; this.torn = n; const c = this.tear, s = 1.25, w = Math.round(this.w * s), h = Math.round(this.h * s); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); if (!n) return; g.setTransform(w / 400, 0, 0, h / 888, 0, 0); c.style.opacity = '1'; tears(new Ink(g, 0), n); }
   clearTears() { if (!this.torn) return; this.torn = 0; const c = this.tear; c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); }
   paint(v) { v.calm = this.calm; if (this.entry.revealed && v.r === undefined) v.r = 1; this.stage.paint(this.t, v); this.dirty = false; }
