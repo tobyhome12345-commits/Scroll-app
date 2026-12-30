@@ -1,4 +1,5 @@
 // Things that turn up again and again. Origin is usually bottom middle.
+import { jelly } from './prod.js';
 import { lerp, rnd, TAU, clamp01 } from './ink.js';
 const S = Math.sin;
 
@@ -19,7 +20,7 @@ export function mug(P, x, y, s = 1, o = {}) {
   const C = P.C; P.at(x, y, [o.flip ? -s : s, s], o.a || 0, () => { P.limb('17,-32 32,-34 33,-14 16,-11', [6, 7, 6], o.color || 'red', { ink: 2.6, cut: true }); P.shape('-20,-44! 20,-44! 17,-3 0,1 -17,-3', o.color || 'red', { shade: 6, lit: 3 }); P.shape('-20,-44 0,-49 20,-44 0,-39', C.t('brown', -0.4), { ink: 2.6 }); if (o.chip !== false) P.shape('9,-47 14,-39 18,-46', o.back || C.cream, { ink: 1.8 }); if (o.mark) P.letters(o.mark, 0, -16, 16, 'cream', { neat: true }); });
 }
 // Gerald. droop 0..1
-export function gerald(P, x, y, s = 1, o = {}) {
+function _gerald(P, x, y, s = 1, o = {}) {
   const C = P.C, t = o.t || 0, d = o.droop || 0; P.at(x, y, s, 0, () => {
     const leaf = (a, l, c) => { const w = S(t * 1.1 + a * 3) * 0.05; P.at(0, -34, 1, a + w + d * (a > 0 ? 0.9 : -0.9), () => { P.shape([0, 2, -11, -l * 0.35, -9, -l * 0.7, 0, -l, 10, -l * 0.68, 11, -l * 0.33], c, { shade: 4, ink: 2.6 }); P.stroke([0, 0, 1, -l * 0.5, 0, -l * 0.86], 1.6); }); };
     leaf(-1.15, 44, 'teal'); leaf(1.1, 46, 'teal'); leaf(-0.62, 60, C.t('teal', -0.12)); leaf(0.58, 58, C.t('teal', -0.12)); leaf(-0.05, 70, 'teal'); leaf(-0.35, 40, C.t('teal', 0.18)); leaf(0.3, 42, C.t('teal', 0.18));
@@ -56,3 +57,4 @@ export function roofs(P, y, o = {}) {
     if (o.win) for (let a = 0; a < 2; a++) for (let b = 0; b < 3; b++) if (rnd(s + i * 9 + a * 3 + b) < (o.lit || 0.5)) { const X = x + w * (0.2 + a * 0.36), Y = top + 12 * k + b * 24 * k; P.flat(`${X},${Y}! ${X + 9 * k},${Y}! ${X + 9 * k},${Y + 13 * k}! ${X},${Y + 13 * k}!`, o.win, 0.95); }
     x += w + (rnd(s + i * 4) * 6 - 2) * k; i++; }
 }
+export const gerald = jelly('gerald', _gerald, -44, 62);

@@ -1,5 +1,6 @@
 // The people (and cat) of the feed. Same faces every time, whatever they're doing.
 // Every figure is drawn around its own origin; see each one for where that is.
+import { jelly } from './prod.js';
 import { lerp, clamp01, rnd, poly, TAU } from './ink.js';
 
 export const blink = (t, seed = 0) => { const p = (t + seed * 1.7) % (3.4 + rnd(seed) * 1.6); return p < 0.16 ? 0.12 : 1; };
@@ -31,7 +32,7 @@ export function hand(P, x, y, a, skin, kind = 'open', s = 1, o = {}) {
 
 // ── Juno. Origin: base of the neck. Faces right. ─────────
 // p: t, look, mood (smile, grin, flat, sad, o), tilt, body (false = head only), coat, longer (hair, years later), noPlaster, plaster side
-export function juno(P, x, y, s, p = {}) {
+function _juno(P, x, y, s, p = {}) {
   const t = p.t || 0, C = P.C, skin = C.skinJ, br = S(t * 1.5) * 1.3, op = p.eyes === undefined ? blink(t, 3) : p.eyes, tilt = (p.tilt || 0) + S(t * 0.8) * 0.012, m = p.mood || 'smile', L = p.look || [1.2, 0];
   P.at(x, y, s, 0, () => {
     const head = fn => P.at(0, -8 + br, 1, tilt, fn);
@@ -67,7 +68,7 @@ export function juno(P, x, y, s, p = {}) {
 }
 
 // ── Mr Pell. Origin: middle of his (large) chest. ────────
-export function pell(P, x, y, s, p = {}) {
+function _pell(P, x, y, s, p = {}) {
   const t = p.t || 0, C = P.C, skin = C.skinP, br = S(t * 1.3) * 2, op = p.eyes === undefined ? blink(t, 5) : p.eyes, m = p.mood || 'proud';
   P.at(x, y, s, 0, () => {
     P.shape([-104, 190, -118, 90, -104 - br, 4, -62, -52, -22, -72, 24, -72, 64, -52, 104 + br, 4, 118, 90, 104, 190], 'red', { shade: 16, dark: 0.32, ink: 4 });
@@ -91,7 +92,7 @@ export function pell(P, x, y, s, p = {}) {
 }
 
 // ── Soup. Origin: where he sits. pose: sit, loaf ─────────
-export function soup(P, x, y, s, p = {}) {
+function _soup(P, x, y, s, p = {}) {
   const t = p.t || 0, C = P.C, op = p.eyes === undefined ? blink(t, 8) : p.eyes, br = S(t * 1.6) * 1.5, L = p.look || [0, 0], sw = S(t * 1.9), pose = p.pose || 'sit';
   const patch = 'red', face = () => {
     P.shape('-40,-26 -47,-62! -36,-66 -14,-44', 'cream', { shade: 4 }); P.shape('-37,-34 -41,-55 -23,-43', C.t('pink', 0), { ink: 1.4 });
@@ -116,7 +117,7 @@ export function soup(P, x, y, s, p = {}) {
 
 // ── The shadow. Origin: between its feet. ────────────────
 // p: t, wake 0..1 (eyes), wave 0..1 (one arm lifts), solid 0..1, up (both hands), phone
-export function shadow(P, x, y, s, p = {}) {
+function _shadow(P, x, y, s, p = {}) {
   const t = p.t || 0, g = P.g, C = P.C, wk = p.wake || 0, w = p.wave || 0, u = p.up || 0, solid = p.solid === undefined ? 0.62 : p.solid, ink = p.color || '#1b1a2c', st = p.stretch || 1;
   const sway = S(t * 0.7) * 2.5, wv = p.still ? 0 : S(t * 5.2) * w;
   // Drawn solid on its own sheet first, so overlapping limbs don't show through.
@@ -145,7 +146,7 @@ export function walker(P, x, y, s, p = {}) {
 let sh0 = null; function sheet() { if (!sh0) { sh0 = document.createElement('canvas'); sh0.width = 360 * 1.6; sh0.height = 460 * 1.6; } return sh0; }
 
 // ── Nana Bo. Origin: base of the neck. ───────────────────
-export function nana(P, x, y, s, p = {}) {
+function _nana(P, x, y, s, p = {}) {
   const t = p.t || 0, C = P.C, skin = C.skinN, br = S(t * 1.4) * 1.2, op = p.eyes === undefined ? blink(t, 6) : p.eyes, m = p.mood || 'smile', L = p.look || [0, 0];
   P.at(x, y, s, 0, () => {
     if (p.body !== false) { P.shape('-92,170 -90,104 -76,52 -48,24 0,12 48,24 76,52 90,104 92,170', 'teal', { shade: 14, lit: 5, ink: 3.8 }); P.stroke('0,24 -2,100 2,170', 2.6); for (const yy of [64, 100, 136]) P.oval(9, yy, 5, 5, 'gold', { ink: 2 }); for (const k of [-58, -30, 34, 60]) P.stroke([k, 60, k * 1.12, 110, k * 1.14, 164], 1.8, C.t('teal', -0.35)); }
@@ -175,7 +176,7 @@ function dezLegs(P, kind, t) {
   if (kind === 'sit') { boot(176, 214, -1.05 + S(t * 9) * 0.03, 1); leg(22, 164, 98, 164, 152, 194); cuff(152, 195, -1.2); }
   if (kind === 'sit2') { boot(74, 212, 0.05, 1); leg(-12, 170, 62, 138, 66, 186); cuff(66, 190, 0.06); }
 }
-export function dez(P, x, y, s, p = {}) {
+function _dez(P, x, y, s, p = {}) {
   const t = p.t || 0, C = P.C, skin = C.skinD, br = S(t * 1.6) * 1.2, op = p.eyes === undefined ? blink(t, 4) : p.eyes, m = p.mood || 'grin', L = p.look || [0.6, 0];
   P.at(x, y, s, 0, () => {
     if (p.body !== false) {
@@ -201,7 +202,7 @@ export function dez(P, x, y, s, p = {}) {
 }
 
 // ── Marguerite, last bus of the night. Origin: base of the neck. ──
-export function marguerite(P, x, y, s, p = {}) {
+function _marguerite(P, x, y, s, p = {}) {
   const t = p.t || 0, C = P.C, skin = C.skinM, br = S(t * 1.2) * 1.2, op = p.eyes === undefined ? blink(t, 9) : p.eyes, m = p.mood || 'dry', L = p.look || [0, 0];
   P.at(x, y, s, 0, () => {
     P.shape('-46,-26 -62,-60 -58,-92 -30,-108 30,-108 58,-92 62,-60 46,-24', C.t('brown', -0.5), { ink: 2.6 });
@@ -221,7 +222,7 @@ export function marguerite(P, x, y, s, p = {}) {
 
 // ── Mo, face of the feed. Origin: bottom middle. ─────────
 // want 0..1: how badly it needs you. Fur stands up, smile gains teeth, pupils swell.
-export function mo(P, x, y, s, p = {}) {
+function _mo(P, x, y, s, p = {}) {
   const t = p.t || 0, C = P.C, g = P.g, k = p.want || 0, mood = p.mood || 'happy', sq = S(t * 3.4) * 0.03 * (p.still ? 0 : 1), shrink = p.bald || 0;
   P.at(x, y, [s * (1 + sq), s * (1 - sq)], p.tilt || 0, () => {
     const cy = -78, n = 22, pts = []; for (let i = 0; i < n; i++) { const a = i / n * TAU - TAU / 4, w = 1 + 0.05 * S(a * 3 + t * 2), R = 72 * w, tuft = (15 + 5 * rnd(i) + 11 * k + S(t * 2.4 + i * 1.9) * 2.5) * (1 - shrink); const da = TAU / n; pts.push([Math.cos(a) * R * 1.04, cy + S(a) * R, true], [Math.cos(a + da * 0.62) * (R + tuft) * 1.04, cy + S(a + da * 0.62) * (R + tuft), true]); }
@@ -241,14 +242,14 @@ export function mo(P, x, y, s, p = {}) {
 }
 
 // ── Pigeons. One of them has a hat. ──────────────────────
-export function pigeon(P, x, y, s, p = {}) {
+function _pigeon(P, x, y, s, p = {}) {
   const t = p.t || 0, C = P.C, n = p.still ? 0 : Math.max(0, S(t * 3.3 + x)) * 5, c = p.color || C.t('stone', 0.12);
   P.at(x, y, [s * (p.flip ? -1 : 1), s], p.a || 0, () => { P.stroke('-4,-6 -6,2 -12,3', 3, 'red', { flat: true }); P.stroke('8,-6 8,2 2,3', 3, 'red', { flat: true }); P.shape('-22,-10 -26,-30 -12,-44 12,-42 32,-24 52,-8 24,-4 0,-4', c, { shade: 6 }); P.stroke('0,-30 20,-26 38,-12', 2.4); P.stroke('4,-22 18,-18 28,-11', 1.8); P.at(-2 - n, n * 0.6, 1, 0, () => { P.shape('-20,-34 -26,-54 -16,-68 0,-68 8,-54 6,-34', C.t('stone', -0.14), { shade: 5 }); P.flat('-22,-40 4,-42 4,-36 -20,-34', 'teal', 0.8); P.shape('-24,-57 -38,-51 -23,-47', 'gold', { ink: 2.4 }); P.dot(-12, -57, 4, 'gold'); P.dot(-12, -57, 2.1, 'ink'); if (p.hat) { P.shape('-20,-68 -19,-82 5,-83 6,-68', p.hat === true ? 'red' : p.hat, { shade: 3, ink: 2.6 }); P.stroke('-27,-67 -8,-65 14,-68', 4); } }); });
 }
 
 // ── A gull. Has facts. ───────────────────────────────────
 // o: fly (0..1: wings out), look (-1 or 1: which way), cross (frown), hop
-export function seagull(P, x, y, s, t, o = {}) {
+function aGull(P, x, y, s, t, o = {}) {
   const C = P.C, b = S(t * 1.5) * 1.2, turn = o.look || ((t % 7) > 5.2 ? -1 : 1), fl = o.fly || 0; P.at(x, y, s, 0, () => {
     if (fl) { const f = S(t * 17); P.shape([-10, -84, -30, -110 - f * 44, -78, -128 - f * 78, -118, -112 - f * 92, -70, -96 - f * 40, 24, -62], C.t('stone', 0.3), { shade: 6, ink: 2.8 }); for (const k of [-24, -10]) P.limb([k, -46, k - 16, -34], [5.4, 5], 'gold', { ink: 2 }); }
     else
@@ -272,3 +273,7 @@ export function runner(P, x, y, s, o = {}) {
     arm(ph + Math.PI, w > 0.05);
   });
 }
+
+// ── Prod them, and they jump (see prod.js) ───────────────
+export const pell = jelly('pell', _pell, 20, 130), soup = jelly('soup', _soup, 14, 82), shadow = jelly('shadow', _shadow, -190, 160), nana = jelly('nana', _nana, 20, 112), dez = jelly('dez', _dez, 10, 120), marguerite = jelly('marguerite', _marguerite, 10, 112), juno = jelly('juno', _juno, 10, 112);
+export const mo = jelly('mo', _mo, -78, 100), pigeon = jelly('pigeon', _pigeon, -30, 44), seagull = jelly('gull', aGull, -76, 66);

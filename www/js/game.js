@@ -100,7 +100,12 @@ export class Game {
     else { this.taps = { t: now, x: f.x, y: f.y }; this.boop(f); }
   }
   // Prod the picture and somebody says something.
-  boop(f) { const w = this.feed.post(this.entry).boop; if (!w || !this.stay.still) return; const n = this.boops = (this.boops || 0) + 1; this.pop('boop', f.x, f.y - 26, w[n % w.length]); sound.boop(this.entry.id, n); haptics.tick(0.3); }
+  boop(f) { const c = this.cardFor(this.scroller.index); if (!this.stay.still || !c || c.entry.revealed) return; const k = c.stage.w / this.W; c.prod = { x: f.x * k, y: f.y * k, t: 0, who: null }; c.next = 0; }
+  // Each of them says their own things, in their own voice.
+  prodded(c, dt) {
+    const p = c.prod; p.t += dt; if (p.t > 0.85) { c.prod = null; return; } if (!p.who || p.said) return; p.said = true; const k = c.stage.w / this.W, w = this.level.prod[p.who], n = this.boops = (this.boops || 0) + 1; if (!w) return;
+    this.pop('boop', Math.max(84, Math.min(this.W - 84, p.x / k)), Math.max(110, p.y / k - 58), w[n % w.length]); sound.prod(p.who, n); haptics.tick(p.who === 'juno' ? 0.5 : 0.3);
+  }
   like(on) {
     const e = this.entry, c = this.cardFor(this.scroller.index); if (e.liked === on) return;
     e.liked = on; const tags = this.feed.post(e).tags; on ? this.feed.algo.liked(tags) : this.feed.algo.unliked(tags); this.feed.stats.likes += on ? 1 : -1;
@@ -273,7 +278,7 @@ export class Game {
   begging(dt) {
     const s = this.stay, F = this.level.finale; if (!s.def) return;
     if (s.state === 'beg') {
-      const n = Math.min(F.beg.length - 1, Math.floor(s.beg * F.beg.length)), k = 1 - s.beg; if (n !== this.begLine) { this.begLine = n; this.shout(F.beg[n], 99); sound.plead(n, F.beg.length); haptics.send([40, 60, 40], [.7 * k + .1, 0, .5 * k + .08]); }
+      const n = Math.min(F.beg.length - 1, Math.floor(s.beg * F.beg.length)), k = 1 - s.beg; if (n !== this.begLine) { this.begLine = n; this.shout(F.beg[n], 99); this.begEl.classList.toggle('aside', n < 3); sound.plead(n, F.beg.length); haptics.send([40, 60, 40], [.7 * k + .1, 0, .5 * k + .08]); }
       this.begEl.style.transform = `scale(${(1.12 - 0.5 * s.beg + Math.sin(this.time * 9) * 0.015 * k).toFixed(3)}) rotate(${(Math.sin(this.time * 2) * 2 * k).toFixed(2)}deg)`;
     } else if (s.state === 'panic') { if (this.hintAt && s.t > this.hintAt) { this.hintAt = 0; this.shout('LET GO', 3.4, true); this.begEl.style.transform = ''; sound.chalk(); } if (this.shoutT && this.time > this.shoutT) { this.shoutT = 0; this.begEl.style.opacity = '0'; } }
     else if (s.state === 'over') { this.overT += dt; this.begEl.style.opacity = clamp01(1.6 - this.overT).toFixed(2); if (this.overT > 3.4) this.finish(); }
@@ -345,6 +350,7 @@ export class Game {
     const now = this.cards.find(c => c.entry && c.stage.jobs.length && !c.stage.ready && seen(c)); if (now) { now.stage.work(cfg.look.bite * 2); if (now.stage.ready) { now.stage.paint(now.t, this.look(now)); now.dirty = false; } this.shown(now); }
     for (const c of this.cards) {
       if (!c.entry || !c.stage.ready) continue; const vis = Math.abs(c.y) < this.H - 0.5, cur = c.index === sc.index, T = cur && c.entry.live ? st.tension : 0;
+      if (c.prod) this.prodded(c, dt);
       if (vis) { c.t += dt * (1 - 0.7 * T); c.next -= dt; if (cur && !sc.moving) { if (c.chat(dt, !this.play && !this.hintS && (st.still || st.state === 'tension'))) { sound.comment(); }  } }
       const need = c.dirty ? (vis ? 1e6 : -Infinity) : vis && c.next <= 0 ? -c.next : -Infinity; if (need > late) { late = need; best = c; }
     }
@@ -355,13 +361,13 @@ export class Game {
     }
     // While the feed is moving, moving it smoothly comes first.
     if (!best || (sc.moving && !best.dirty && (this.weak || best.index !== sc.index))) return;
-    const every = st.state === 'turn' && best.index === sc.index ? 1 / (this.weak ? 14 : 24) : best.play && best.play === this.play && best.play.busy ? 1 / (this.weak ? 18 : cfg.play.fps) : slow; best.next = Math.max(best.next + every, every * 0.4); best.paint(this.look(best));
+    const every = (st.state === 'turn' || best.prod) && best.index === sc.index ? 1 / (this.weak ? 14 : 24) : best.play && best.play === this.play && best.play.busy ? 1 / (this.weak ? 18 : cfg.play.fps) : slow; best.next = Math.max(best.next + every, every * 0.4); best.paint(this.look(best));
   }
   // What the picture needs to know about right now.
   look(c) {
     const st = this.stay, e = c.entry, v = {}, cur = st.entry === e;
     if (cur && e.live) { v.wake = st.state === 'panic' || st.state === 'warn' ? 1 : st.tension; v.reach = st.gripping ? clamp01(0.4 + Math.abs(st.fight.y) * 2) : 0; }
-    if (c.play && !e.revealed) c.play.look(v);
+    if (c.prod) v.prod = c.prod; if (c.play && !e.revealed) c.play.look(v);
     if (e.revealed) { v.word = this.fill(this.enc(e).word || ''); v.today = stamp(this.feed.day(e), this.feed.born)[0]; v.then = stamp(7, this.feed.born)[0]; v.grip = this.gripAt; v.wake = 1; v.r = cur && st.state === 'turn' ? Math.max(0.0001, st.r) : 1; }
     if (e.kind === 'finale') { const help = (e.loop || 0) + (this.begs || 0); v.want = cur ? st.want : 0.35; v.small = cur ? st.small : 0; v.up = help > 0 ? 1 : 0; v.wave = help ? 0 : 0.6; v.mood = cur && st.state === 'beg' ? (st.beg > 0.62 ? 'cry' : st.beg > 0.1 ? 'sad' : 'happy') : cur && st.state === 'over' ? 'sad' : 'happy'; if (st.state === 'beg') v.want *= 0.4; const f = this.touch.lead; v.look = f ? [(f.x / this.W - 0.5) * 12, (f.y / this.H - 0.6) * 12] : [Math.sin(this.time) * 4, 0]; }
     return v;

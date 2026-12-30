@@ -37,7 +37,9 @@ class App {
 
   // ── title ────────────────────────────────────────────
   home(note) {
-    const p = save.progress(), old = this.saved(), k = Object.keys(p.found).length, all = p.endings.true, been = Object.keys(p.endings).length || p.acts[ID] > 0, art = { scene: 'room', time: all ? 'dawn' : k > 3 ? 'late' : 'night', title: 1, who: k && !all ? 1 : 0 }, L = [];
+    const p = save.progress(), old = this.saved(), k = Object.keys(p.found).length, all = p.endings.true, been = Object.keys(p.endings).length || p.acts[ID] > 0, end = all ? 'true' : p.endings.juno && p.endings.shadow ? p.last : p.endings.juno ? 'juno' : p.endings.shadow ? 'shadow' : null, L = [];
+    // Your room, as you left it. Whoever you got out is here. Whoever you didn't is knocking on the glass.
+    const art = { scene: 'room', time: all ? 'dawn' : end ? 'dusk' : k > 3 ? 'late' : 'night', title: 1, who: k && !end ? 1 : 0, mate: all || end === 'juno' ? 1 : 0, stuck: all ? 0 : end === 'juno' ? 'shadow' : end === 'shadow' ? 'juno' : 0 };
     if (old) L.push(['Continue', () => this.title.dive(() => this.resume(old))]); L.push([old || been ? 'Start again' : 'Start', () => this.ask('How hard?', () => this.play()), old ? 'quiet' : '']);
     if (been) L.push(['Chapters', () => this.chapters(), 'quiet']); this.title.show(art, L, [['Settings', () => this.settings.show(), 'quiet']]); sound.play('title', 0);
     if (note) this.settings.tell('The story’s been rebuilt!', 'It’s got a proper beginning now, and lots of new things to do. So it starts from the first page. Your endings and settings are still here.');
@@ -65,7 +67,7 @@ class App {
 
   // ── the end ──────────────────────────────────────────
   ended(kind) {
-    const F = this.game.feed, mode = F.played, keys = F.keys; save.setGame(null); const p = save.edit(p => { p.endings[kind] = true; if (kind === 'true') p.beaten[mode] = true; p.scores = F.algo.scores; p.notes = [...new Set([...(p.notes || []), ...F.notes.slice(F.prior || 0)])]; }), death = kind === 'true' && mode === 'death' && keys.every(b => p.best[b.id] >= 3), E = this.level.endings; if (death) save.edit(p => { p.deathwish = true; });
+    const F = this.game.feed, mode = F.played, keys = F.keys; save.setGame(null); const p = save.edit(p => { p.endings[kind] = true; p.last = kind; if (kind === 'true') p.beaten[mode] = true; p.scores = F.algo.scores; p.notes = [...new Set([...(p.notes || []), ...F.notes.slice(F.prior || 0)])]; }), death = kind === 'true' && mode === 'death' && keys.every(b => p.best[b.id] >= 3), E = this.level.endings; if (death) save.edit(p => { p.deathwish = true; });
     const recap = d => this.fade(() => this.recap(F, kind, mode, d)); this.fade(() => { this.game.empty(); sound.play(kind === 'true' ? 'dawn' : 'quiet', 0); this.show(E[kind], mode, F.born, () => death ? this.fade(() => { sound.play('quiet', 0); this.show(E.death, mode, F.born, () => recap(true)); }) : recap()); });
   }
   show(def, mode, born, then) { this.clear(); this.cut = new Ending(def, then, mode, born); }

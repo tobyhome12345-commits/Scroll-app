@@ -41,7 +41,9 @@ function cut(P, o = {}) {
   const C = P.C, ink = P.sub(P.g), made = {}, once = (k, fn) => made[k] = made[k] || fn(), on = g => { const I = ink.sub(g); g.setTransform(2, 0, 0, 2, 260, 340); return I; };
   c = {
     get art() { return once('art', () => mk(g => who === 'me' ? fakeMe(on(g)) : (who === 'dez' ? dez : who === 'nana' ? nana : juno)(on(g), 0, 0, 1, { t: 0.4, eyes: 1, mood }))); },
-    get fat() { return once('fat', () => mk(g => { for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; g.drawImage(c.art, Math.cos(a) * 13 * rimW, S(a) * 13 * rimW); } })); },
+    // Six copies of six copies: a round white rim for two thirds of the work, in two goes.
+    get half() { return once('half', () => mk(g => { for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; g.drawImage(c.art, Math.cos(a) * 6.9 * rimW, S(a) * 6.9 * rimW); } })); },
+    get fat() { return once('fat', () => mk(g => { for (let i = 0; i < 6; i++) { const a = (i + 0.5) / 6 * TAU; g.drawImage(c.half, Math.cos(a) * 6.9 * rimW, S(a) * 6.9 * rimW); } })); },
     get edge() { return once('edge', () => tint(c.fat, C.ink)); },
     get front() { return once('front', () => mk(g => { g.drawImage(tint(c.fat, C.white), 0, 0); g.drawImage(c.art, 0, 0); })); },
     get back() { return once('back', () => mk(g => { g.drawImage(tint(c.fat, mix(C.brown, C.gold, 0.55)), 0, 0); g.globalCompositeOperation = 'source-atop'; const I = on(g); for (let k = -160; k < 190; k += 8) I.stroke([-130, k, 0, k + 1, 130, k], 1.5, C.t('brown', 0.12), { flat: true }); g.setTransform(1, 0, 0, 1, 0, 0); })); },
@@ -54,7 +56,7 @@ export function cutout(P, x, y, s, o = {}) {
     if (w < 0) { const f = P.flip; P.flip = -(f || 1); P.shape(poly(-9, 60, 9, 60, 26, 210, 6, 210), P.C.t('brown', 0.2), { ink: 3 }); P.shape(poly(-34, 48, 34, 46, 34, 64, -34, 66), P.C.t('sage', 0.5), { ink: 2 }); const T = (o.back || 'JUNO').split('\n'), y0 = o.backY === undefined ? -60 : o.backY, bw = Math.max(...T.map(l => l.length)) * 13 + 22; P.shape(poly(-bw / 2, y0 - 26, bw / 2, y0 - 28, bw / 2, y0 + T.length * 27 - 14, -bw / 2, y0 + T.length * 27 - 12), 'cream', { ink: 2.6 }); P.letters(T.join('\n'), 0, y0, 26, 'red', { lead: 1.04 }); P.flip = f; } g.restore(); });
 }
 // Get these ready early, a part at a time. 'juno', or 'juno:grin' for a mood.
-export const warm = (P, ...who) => who.forEach(w => { const [n, mood] = w.split(':'), c = cut(P, { who: n, mood }); for (const k of ['art', 'fat', 'edge', 'front', 'back']) P.step(() => c[k]); });
+export const warm = (P, ...who) => who.forEach(w => { const [n, mood] = w.split(':'), c = cut(P, { who: n, mood }); for (const k of ['art', 'half', 'fat', 'edge', 'front', 'back']) P.step(() => c[k]); });
 function counter(P, y = 668) { const C = P.C; P.shape(`-14,${y}! 414,${y + 8}! 414,${y + 44}! -14,${y + 36}!`, 'cream', { shade: [0, 10], ink: 4 }); P.shape(`-14,${y + 34}! 414,${y + 42}! 414,1000! -14,1000!`, C.t('red', -0.06), { ink: 4 }); P.flat(`-14,${y + 36}! 414,${y + 44}! 414,${y + 62}! -14,${y + 54}!`, 'ink', 0.3); }
 const K = {
   'juno-kitchen': {

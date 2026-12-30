@@ -68,6 +68,12 @@ export class Ink {
     const g = this.g, sx = Array.isArray(s) ? s[0] : s, sy = Array.isArray(s) ? s[1] : s, was = this.scale; g.save(); g.translate(x, y); if (a) g.rotate(a); g.scale(sx, sy); this.scale = was * Math.abs(sy); this.flip = (this.flip || 1) * (sx < 0 ? -1 : 1);
     fn(); g.restore(); this.scale = was; if (sx < 0) this.flip *= -1;
   }
+  // Somebody's prodding the picture (canvas pixels). Is this them? Middle x, y and
+  // size r, in whatever space we're drawing in. Gives back how long ago, or -1.
+  prodded(who, x, y, r) {
+    const p = this.prod; if (!p || p.t > 0.8) return -1; const m = this.g.getTransform(), X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f; if (Math.hypot(p.x - X, p.y - Y) > r * Math.hypot(m.a, m.b)) return -1;
+    p.who = who; return p.t;
+  }
   line(d, closed) {
     const ps = points(d), q = flatten(ps, closed, 6 / Math.min(1.5, this.scale)), a = this.amp / this.scale, s = this.boil * 2.4;
     for (let i = 0; i < q.length; i += 2) { const x = q[i], y = q[i + 1]; q[i] += a * (Math.sin(y * 0.083 + s) * 0.55 + Math.sin(y * 0.031 + x * 0.047 + s * 1.7) * 0.6); q[i + 1] += a * (Math.sin(x * 0.079 + s * 1.3 + 2) * 0.55 + Math.sin(x * 0.029 - y * 0.051 + s) * 0.6); }
@@ -152,12 +158,12 @@ export class Ink {
   letters(text, x, y, size, color = 'cream', o = {}) {
     // Big words never run off the sides.
     if (o.edge >= 8 && !o.align && x > 150 && x < 250) { const g = this.g; g.save(); g.font = `${o.weight || 400} ${size}px ${o.font || '"Londrina Solid"'}`; const m = Math.max(...text.split('\n').map(l => g.measureText(l).width + (o.track || 0) * l.length)), room = 2 * Math.min(x, 400 - x) - 34; g.restore(); if (m > room) size *= room / m; }
-    const g = this.g, w = o.write === undefined ? 1 : o.write, lines = text.split('\n'), lh = size * (o.lead || 0.98), total = text.replace(/\n/g, '').length; let n = 0; if (o.by && x > 50 && y > 50) y = Math.max(y, 100 + size * 0.74 + (o.edge || 0) / 2);   // (room for the sticker that says who)
+    const g = this.g, w = o.write === undefined ? 1 : o.write, lines = text.split('\n'), lh = size * (o.lead || 0.98), total = text.replace(/\n/g, '').length; let n = 0; if (o.by && x > 50 && y > 50) y = Math.max(y, 107 + size * 0.74 + (o.edge || 0) / 2);   // (room for the sticker that says who)
     g.save(); g.textBaseline = 'alphabetic'; g.font = `${o.weight || 400} ${size}px ${o.font || '"Londrina Solid"'}`; g.fillStyle = this.C[color] || color; if (o.alpha !== undefined) g.globalAlpha *= o.alpha; if (this.flip < 0 !== !!o.mirror) { g.translate(x, 0); g.scale(-1, 1); g.translate(-x, 0); }
     lines.forEach((l, i) => { const tw = g.measureText(l).width + (o.track || 0) * l.length; let cx = o.align === 'left' ? x : o.align === 'right' ? x - tw : x - tw / 2; for (const ch of l) { const cw = g.measureText(ch).width + (o.track || 0), a = clamp01(w * total * 1.0001 - n); n++; if (a > 0) { const j = o.neat ? 0 : rnd(n * 3.1 + this.boil * 5) - 0.5; g.save(); g.translate(cx + cw / 2, y + i * lh + (o.neat ? 0 : (rnd(n * 7.7) - 0.5) * size * 0.05)); g.rotate(j * 0.07 + (o.tilt || 0)); g.globalAlpha *= a; if (o.edge) { g.lineWidth = o.edge; g.strokeStyle = this.C[o.line] || this.C.ink; g.lineJoin = 'round'; g.strokeText(ch, -cw / 2 + (o.track || 0) / 2, 0); } g.fillText(ch, -cw / 2 + (o.track || 0) / 2, 0); g.restore(); } cx += cw; } });
     g.restore();
     // Who says so? (A sticker over the first line.)
-    if (o.by && w > 0.04) { const [name, bg, fg] = { shadow: ['THE SHADOW', 'ink', 'cream'], me: ['ME', 'teal', 'cream'], juno: ['JUNO', 'gold', 'ink'] }[o.by]; g.save(); g.font = `${o.weight || 400} ${size}px "Londrina Solid"`; const tw = g.measureText(lines[0]).width; g.font = '900 25px "Londrina Solid"'; const bw = g.measureText(name).width + 24; g.restore(); const page = x > 50 && y > 50; this.at(page ? Math.max(86, Math.min(320, x - tw / 2 + bw * 0.4)) : x - tw / 2 + bw * 0.4, y - size * 0.74 - (o.edge || 0) / 2 - 12, clamp01(w * 9), -0.06, () => { this.dark([-bw / 2 + 3, -14, bw / 2 + 4, -14, bw / 2 + 4, 21, -bw / 2 + 3, 21].map((v, i, a) => v), 0.4); this.shape([[-bw / 2, -17, true], [bw / 2, -18, true], [bw / 2 + 2, 16, true], [-bw / 2 - 1, 17, true]], bg, { ink: 3, line: o.by === 'shadow' ? this.C.cream : undefined }); this.letters(name, 0, 9, 25, fg, { weight: 900 }); }); }
+    if (o.by && w > 0.04) { const [name, bg, fg] = { shadow: ['THE SHADOW', 'ink', 'cream'], me: ['ME', 'teal', 'cream'], juno: ['JUNO', 'gold', 'ink'] }[o.by]; g.save(); g.font = `${o.weight || 400} ${size}px "Londrina Solid"`; const tw = g.measureText(lines[0]).width; g.font = '900 25px "Londrina Solid"'; const bw = g.measureText(name).width + 24; g.restore(); const page = x > 50 && y > 50; this.at(page ? Math.max(86, Math.min(320, x - tw / 2 + bw * 0.4)) : x - tw / 2 + bw * 0.4, y - size * 0.74 - (o.edge || 0) / 2 - 19, clamp01(w * 9), -0.06, () => { this.dark([-bw / 2 + 3, -14, bw / 2 + 4, -14, bw / 2 + 4, 21, -bw / 2 + 3, 21].map((v, i, a) => v), 0.4); this.shape([[-bw / 2, -17, true], [bw / 2, -18, true], [bw / 2 + 2, 16, true], [-bw / 2 - 1, 17, true]], bg, { ink: 3, line: o.by === 'shadow' ? this.C.cream : undefined }); this.letters(name, 0, 9, 25, fg, { weight: 900 }); }); }
   }
   text(t, x, y, size, color, o = {}) { this.letters(t, x, y, size, color, Object.assign({ neat: true, font: '"Shantell Sans"', weight: 700 }, o)); }
 

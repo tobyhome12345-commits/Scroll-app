@@ -45,10 +45,10 @@ export class Stage {
   paint(t, v = {}) {
     this.raw = false; while (!this.ready) this.work(); if (v.r > 0 && this.jobs.length) this.finish();
     const g = this.live.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, this.w, this.h);
-    const P = this.ink(this.live), D = this.def; P.boil = v.still || v.calm ? 0 : Math.floor(t * 5) % 3; P.K = this.f.k;
+    const P = this.ink(this.live), D = this.def; P.boil = v.still || v.calm ? 0 : Math.floor(t * 5) % 3; P.K = this.f.k; P.prod = v.prod;
     const reveal = v.r > 0 && (D.reveal || this.style && this.style.draw); this.fg.style.visibility = reveal ? 'hidden' : '';
     if (reveal) (D.reveal ? D : this.style)[D.reveal ? 'reveal' : 'draw'](P, t, v.r, v, this.art, this); else { if (D.live) D.live(P, t, v, this.art, this); this.quirk('live', P, this.art, t); }
-    if (v.paint) v.paint(P, t, v, this);   // whatever an encounter puts on top
+    P.prod = null; if (v.paint) v.paint(P, t, v, this);   // whatever an encounter puts on top
   }
   // Everything as it normally looks, in one go.
   whole(P, t, v = {}) { this.pic(P, 'bg'); if (this.def.live) this.def.live(P, t, v, this.art, this); this.pic(P, 'fg'); }

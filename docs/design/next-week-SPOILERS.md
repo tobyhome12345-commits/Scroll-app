@@ -165,6 +165,17 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Power cut | quiet | everyone's outside | | lovely |
 | **SET PIECE: today** | everything at once, then nothing at all | | **I let go.** | enormous, then silent |
 
+### Prodding people
+
+Tap anybody in a quiet post and they squash and answer back. Every Juno in the
+feed wobbles stiffly and goes "tok.": she's cardboard, from the very first one.
+The real Juno, on the pier, giggles. Nobody ever points this out.
+
+### Your room remembers
+
+After an ending, the title screen shows who's out (sitting on your bed) and
+who's still in (knocking on the inside of the phone).
+
 ### How often each kind turns up
 
 | Kind | Where | First time | Twist |

@@ -8,6 +8,65 @@
   "caught": "the feed caught you! try again soon",
   "bored": "the feed got bored. it’ll be back"
  },
+ "prod": {
+  "soup": [
+   "prrt?",
+   "mrow.",
+   "one more.",
+   "MROW."
+  ],
+  "mo": [
+   "hee!",
+   "again!",
+   "tickles!",
+   "hee hee!"
+  ],
+  "pell": [
+   "Oi!",
+   "Floury!",
+   "Ho ho!"
+  ],
+  "nana": [
+   "Ooh!",
+   "Cheeky!",
+   "Hello, love!"
+  ],
+  "dez": [
+   "Boop!",
+   "Ha!",
+   "Gerroff!"
+  ],
+  "marguerite": [
+   "Hmph.",
+   "Tickets.",
+   "Sit down."
+  ],
+  "pigeon": [
+   "coo?",
+   "COO.",
+   "crumbs?"
+  ],
+  "gull": [
+   "MINE.",
+   "CHIP?",
+   "SQUAWK!"
+  ],
+  "gerald": [
+   "rustle.",
+   "…",
+   "rustle?"
+  ],
+  "shadow": [
+   "shh!",
+   "shhh.",
+   "SHH!"
+  ],
+  "juno": [
+   "tok.",
+   "tok tok.",
+   "tok?"
+  ]
+ },
  "title": "Next Week",
  "maxTries": 3,
  "retryGap": 2,

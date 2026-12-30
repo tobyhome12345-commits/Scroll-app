@@ -50,7 +50,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 .act .so { margin-top: 10px; } .act p { border: 13px solid transparent; border-image: var(--box) 72 fill / 13px; font-weight: 700; font-size: 18.5px; line-height: 1.24; padding: 0 3px 1px; margin-top: -5px; animation: sayIn .4s calc(.35s + var(--i) * .5s) backwards cubic-bezier(.2,1.3,.4,1); }
 .burst { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; pointer-events: none; background: var(--heart-on) center / contain no-repeat; animation: burst .75s ease-out forwards; }
 @keyframes burst { 0% { transform: scale(.2) rotate(-16deg); opacity: 0; } 25% { transform: scale(1.2) rotate(-6deg); opacity: 1; } 45% { transform: scale(1) rotate(-8deg); opacity: 1; } 100% { transform: scale(1.1) translateY(-46px) rotate(-8deg); opacity: 0; } }
-.boop { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; pointer-events: none; font: 900 24px/60px Londrina; color: var(--cream); text-align: center; text-shadow: 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink); animation: burst .7s ease-out forwards; }
+.boop { position: absolute; width: 160px; height: 60px; margin: -30px 0 0 -80px; white-space: nowrap; pointer-events: none; font: 900 32px/60px Londrina; color: var(--cream); text-align: center; text-shadow: 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink); animation: burst .8s ease-out forwards; }
 
 /* ── tension ─────────────────────────── */
 #feed .dark { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; will-change: opacity; background: var(--edge) center / 100% 100% no-repeat; }
@@ -151,6 +151,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 .rewind, .sleepy { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 #peek { position: absolute; left: 50%; top: 0; width: 100%; margin-left: -40%; pointer-events: none; display: none; will-change: transform; }
 #beg { position: absolute; left: 20px; right: 20px; top: 17%; text-align: center; font: 900 60px/.95 Londrina; color: var(--gold); pointer-events: none; opacity: 0; text-shadow: 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 4px 0 var(--ink), 0 -4px 0 var(--ink), 3px 3px 0 var(--ink), -3px 3px 0 var(--ink), 3px -3px 0 var(--ink), -3px -3px 0 var(--ink), 0 8px 0 var(--ink); }
+#beg.aside { right: 122px; text-wrap: balance; }   /* (the shadow's standing there) */
 #beg.you { color: var(--cream); }
 
 /* ── paper buttons ───────────────────── */

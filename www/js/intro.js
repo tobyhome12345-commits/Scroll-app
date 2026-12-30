@@ -40,14 +40,16 @@ export class Intro {
     const s = this.step; if (!s || this.over) return; if (!this.ready) { if (this.speaking > 0 && this.speaking < 90) this.speaking = Math.min(this.speaking, 0.12); return; } const near = (q, r) => Math.hypot(p[0] - q[0], p[1] - q[1]) < r;
     if (s.tap && near(s.tap, s.tap[2] + 26)) { this.did++; this.v.hit = 1; haptics.tick(0.6); if (s.id === 'chip') sound.crunch(); else if (s.id === 'snap') sound.snap(); else if (s.id === 'gull') sound.gull(); else sound.pick(); if (this.did >= (s.times || 1)) this.finish(); return; }
     if (s.drag && near(s.drag.from, 90)) { this.held = true; this.v.at = p; sound.stick(0); haptics.tick(0.4); return; }
-    if (s.clap) { const [, q] = s.clap[this.did]; if (near(q, 100)) { this.did++; this.v.clap = this.did; this.v.hit = 1; sound.highfive(this.did === 1); haptics.thud(0.9, 40); if (this.did === 1) { this.tip(''); this.ready = false; this.lines = [['…LOW…', 'juno']]; this.talk(); } else this.finish(); } }
+    if (s.clap) { const [, q] = s.clap[this.did]; if (near(q, 100)) { this.did++; this.v.clap = this.did; this.v.hit = 1; sound.highfive(this.did === 1); haptics.thud(0.9, 40); if (this.did === 1) { this.tip(''); this.ready = false; this.lines = [['…LOW…', 'juno']]; this.talk(); } else this.finish(); return; } }
+    // Prod the real Juno and she giggles. Remember that.
+    const f = this.scene.stage.f; this.v.prod = { x: p[0] * f.k + f.dx, y: p[1] * f.k + f.dy, t: 0, who: null, real: true };
   }
   move(p) { this.v.at = p; }
   up() { if (!this.held) return; this.held = false; const s = this.step, p = this.v.at; if (s.drag && Math.hypot(p[0] - s.drag.to[0], p[1] - s.drag.to[1]) < 96) { this.v.at = null; this.v.stuck = 1; sound.stick(1); haptics.thud(0.7, 40); this.finish(); } else { this.v.at = null; sound.boing(); } }
   frame(dt) {
-    if (this.over) return this.scene.frame(dt, 15); this.t += dt; const v = this.v; v.k = this.t; v.hit = Math.max(0, (v.hit || 0) - dt * 2.4); if (v.done) v.doneT += dt; if (this.wait > 0) { this.wait -= dt; if (this.wait <= 0) this.talk(); } else if (this.speaking > 0) { this.speaking -= dt; if (this.speaking <= 0) { this.v.say = 0; this.talk(); } }
+    if (this.over) return this.scene.frame(dt, 15); this.t += dt; const v = this.v; if (v.prod) { const q = v.prod; q.t += dt; if (q.who === 'juno' && !q.said) { q.said = true; const s = ['Oi! Hee hee!', 'Stop it! Ha ha!', 'That TICKLES!'][this.prods = ((this.prods || 0) + 1) % 3]; this.bub.textContent = s; sound.voice('juno', s); haptics.tick(0.4); } if (q.t > 0.85) v.prod = null; } v.k = this.t; v.hit = Math.max(0, (v.hit || 0) - dt * 2.4); if (v.done) v.doneT += dt; if (this.wait > 0) { this.wait -= dt; if (this.wait <= 0) this.talk(); } else if (this.speaking > 0) { this.speaking -= dt; if (this.speaking <= 0) { this.v.say = 0; this.talk(); } }
     if (this.ready && this.step.id === 'phone' && Math.floor(this.t / 1.4) !== this.bz) { this.bz = Math.floor(this.t / 1.4); sound.buzz(); haptics.send([200, 120, 200], [.5, 0, .5]); }
-    if (!this.can && !this.lines.length && !this.speaking && !this.fin && !this.ready) this.finish(); this.scene.frame(dt, this.held ? 30 : 15);
+    if (!this.can && !this.lines.length && !this.speaking && !this.fin && !this.ready) this.finish(); this.scene.frame(dt, this.held || v.prod ? 30 : 15);
   }
   end1() { if (this.over) return; this.over = true; this.done(); }
   end() { this.scene.end(); this.root.onpointerdown = this.root.onpointermove = this.root.onpointerup = this.root.onpointercancel = null; this.root.className = 'native'; this.root.innerHTML = ''; }

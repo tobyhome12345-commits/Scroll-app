@@ -115,7 +115,21 @@ class Sound {
   tap() { this.fxAt(t => this.wood(t, 0.5, 440), 2.4); }
   comment() { this.fxAt(t => { this.note(660 + R() * 80, t, 0.06, 'sine', 0.12, null, 880); this.hiss(t, 0.02, 4200, 0.08); }, 6); }
   like(on) { this.fxAt(t => { this.note(on ? 520 : 420, t, 0.1, 'triangle', 0.34, null, on ? 940 : 250); if (on) this.box(1174, t + 0.07, 0.2); }); }
-  boop(id, n) { this.fxAt(t => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 97; const f = N(62 + [0, 3, 5, 7, 10, 12][(h + n) % 6]); this.thumb(f, t, 0.2); this.hiss(t, 0.03, 1200, 0.1, null, 2); }); }
+  // Somebody's been prodded. Everyone squeaks their own way. The Juno in the feed is cardboard: tok.
+  prod(who, n) { this.fxAt(t => {
+    const N1 = (f, d, l, v, to, w = 'triangle') => this.note(f, t + d, l, w, v, null, to), W1 = (d, f, v) => this.wood(t + d, v, f), up = 1 + (n % 3) * 0.09; if (who !== 'juno' && who !== 'shadow') this.hiss(t, 0.03, 1200, 0.12, null, 2);
+    ({
+      soup: () => { for (let i = 0; i < 5; i++) N1(430 * up, i * 0.03, 0.028, 0.16, 520 * up); N1(560 * up, 0.16, 0.2, 0.2, 800 * up); },
+      mo: () => { N1(700 * up, 0, 0.08, 0.26, 1300); N1(980 * up, 0.1, 0.1, 0.2, 1700); },
+      pell: () => { N1(150 * up, 0, 0.13, 0.34, 215); N1(140 * up, 0.17, 0.15, 0.3, 190); },
+      nana: () => { N1(410 * up, 0, 0.26, 0.24, 640); N1(820 * up, 0.02, 0.2, 0.06, 1280, 'sine'); },
+      dez: () => { N1(230 * up, 0, 0.07, 0.3, 480); N1(460 * up, 0.1, 0.09, 0.22, 330); },
+      marguerite: () => { N1(205 * up, 0, 0.24, 0.26, 150); this.hiss(t + 0.02, 0.16, 500, 0.14, null, 1.5, 260); },
+      pigeon: () => { for (let i = 0; i < 8; i++) N1((350 + (i % 2) * 28) * up, i * 0.035, 0.04, 0.2, 0, 'sine'); },
+      gull: () => { N1(1050 * up, 0, 0.2, 0.13, 690, 'sawtooth'); },
+      gerald: () => { for (let i = 0; i < 6; i++) this.hiss(t + i * 0.05, 0.06, 2700 + R() * 1300, 0.2, null, 1.6); },
+      shadow: () => { this.hiss(t, 0.34, 3600, 0.26, null, 1.6, 2500, 0.3); },
+      juno: () => { W1(0, 640, 0.5); if (n % 3 === 1) W1(0.13, 600, 0.4); this.hiss(t, 0.05, 900, 0.16, null, 3); } }[who] || (() => this.thumb(N(62), t, 0.2)))(); }, 3); }
   heart(k) { this.fxAt(t => { for (const [d, f, v] of [[0, 62, 1], [0.13, 54, 0.7]]) { this.note(f, t + d, 0.18, 'sine', 0.6 * k * v, this.dread, 34); this.note(f * 4, t + d, 0.07, 'triangle', 0.3 * k * v, this.dread, f * 2); this.hiss(t + d, 0.045, 320, 0.3 * k * v, this.dread, 1.2, 140); } }); }
   hush1() { this.fxAt(t => this.hiss(t, 0.55, 400, 0.12, this.dread, 2, 3400, 0.85)); }
   yank(k) { this.fxAt(t => { this.note(330, t, 0.2, 'sawtooth', 0.3 * k, null, 130); this.hiss(t, 0.18, 1100, 0.7 * k, null, 2, 360); }); }

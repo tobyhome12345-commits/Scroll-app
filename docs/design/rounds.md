@@ -12,7 +12,8 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 5 | Hard, likes the shadow · Death Wish, likes Juno | 8 | 8 | 8 | 8 | 8 | 9 | 7 | 8 |
 | 6 | Easy, likes the shadow · Hard, third game, likes Juno | 7 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
 | 7 | Medium, likes Juno · Easy, small old phone, skips everything · Hard, skips everything | 8 | 8 | 8 | 7 | 8 | 9 | 8 | 8 |
-| 8 | 8 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
+| 8 | Medium, likes the shadow · Death Wish, fourth game, likes Juno | 8 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
+| 9 | Easy, second game, misses a third · Death Wish, third game, misses a third | 8 | 8 | 8 | 8 | 8 | 9 | 8 | 8 |
 
 ## Round 1
 
@@ -185,3 +186,20 @@ Juno, holding a full box. The missed calls say how long ago they were. The three
 phones look like *their* phones. The sticker that says who's talking never covers
 the letters. The shadow turns back into you while you're reading about it. The
 clue page says what each clue was.
+
+## Round 9
+
+Two sloppy players, both coming back for more: Easy (second game, likes Juno)
+and Death Wish (third game). One saved Juno, one saved the shadow. No errors.
+I read every word they saw, in order, from the title screen to the clue page.
+
+**Why those scores.** Pacing is back to 8 now every Act 4 clue does its own job.
+The rest is good, but not *great*: a third of the posts have nothing to do in
+them but look (touch, variety, keep playing: 8).
+
+**The 5 weakest, all fixed**
+1. **Quiet posts just sat there.** Now you can prod anybody. They squash, scrunch up their eyes and tell you off, each in their own voice. Nana Bo: "Cheeky!". The gull: "MINE.". And the Juno in the feed only wobbles and goes **"tok."**, because she's cardboard. The real one, on the pier, giggles. So your finger can work out Act 3 before you do. New check: `prod.mjs`.
+2. **Nobody noticed which ending you got.** Now your room remembers. If you saved Juno, she's sitting there on the title screen. If you left somebody behind, they're in the phone on your bed, knocking on the glass. "LEMON? STILL IN HERE!"
+3. **Words on top of words, again.** The "who's talking" sticker still nibbled the tops of the letters, the washing machine's clock hid behind THAT'S MY HOODIE!, and in the last post "you let go." was written across the shadow. All moved.
+4. **A hiccup the first time a cardboard Juno was drawn.** Making her white edge took one long go. Now it's two short ones (66 ms down to 32, on a phone four times slower than this computer).
+5. **Prodding on the pier did nothing.** It's the first minute, and everybody pokes things. She laughs now.

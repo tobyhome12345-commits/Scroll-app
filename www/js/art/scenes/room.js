@@ -40,6 +40,18 @@ function garden(P, t, o = {}) {
 
 function curtains(P, t) { const sw = S(t * 1.1) * 14; P.shape([[10, 140, true], [48, 140, true], [60 + sw * 0.4, 250, false], [52 + sw, 372, false], [14 + sw * 0.8, 392, true]], 'cream', { shade: 6 }); P.shape([[190, 140, true], [154, 140, true], [160 + sw * 0.4, 250, false], [186 + sw, 372, false], [214 + sw * 0.8, 388, true]], 'cream', { shade: 6 }); P.limb('0,140 202,138', [6, 6], 'brown', { ink: 2.4 }); }
 
+// The phone on your bed, with somebody still in it.
+const GLASS = [214, 566, 1.75, 0.1];
+function knocking(P, t, who) {
+  const C = P.C, n = t % 3.4, k = n < 1.1 ? Math.max(0, S(n * 17)) : 0; P.shape('-20,-44! 20,-44! 20,44! -20,44!', C.t('gold', 0.5), { ink: 0 }); P.clip('-20,-44! 20,-44! 20,44! -20,44!', () => {
+    if (who === 'juno') { juno(P, 0, 17, 0.27, { t, mood: n < 1.1 ? 'o' : 'sad', eyes: 1, look: [0, 0] }); hand(P, 14, 12 - k * 2, 0, C.skinJ, 'open', 0.26 + k * 0.03); } else { shadow(P, 0, 96, 0.36, { t, wake: 1, solid: 1, multiply: false, color: C.t('navy', -0.5), up: 0.2 }); hand(P, 14, 12 - k * 2, 0, C.t('navy', -0.5), 'open', 0.28 + k * 0.03); }
+  });
+}
+function glass(P, o) {
+  const C = P.C; P.at(...GLASS, () => { P.dark(poly(-22, -40, 32, -44, 34, 58, -18, 60), 0.4); phone(P, 0, 0, 1, { screen: C.t('gold', 0.5) }); P.g.save(); P.g.globalCompositeOperation = 'destination-out'; P.flat('-19,-43! 19,-43! 19,43! -19,43!', 'ink'); P.g.restore(); P.stroke([-14, -36, -8, -40], 2, 'cream', { flat: true }); });
+  const J = o.stuck === 'juno', T = J ? 'LEMON?\nSTILL IN HERE!' : 'STILL\nIN HERE'; P.at(J ? 312 : 316, 462, 1, 0.04, () => { P.shape(J ? poly(-72, -30, 72, -33, 70, 28, -28, 30, -50, 52, -48, 30, -74, 28) : poly(-46, -30, 46, -33, 44, 28, -14, 30, -40, 52, -32, 30, -48, 28), 'white', { ink: 3, shade: 4 }); P.letters(T, 0, -6, 23, J ? 'red' : 'ink', { weight: 900, lead: 1 }); });
+}
+
 export default {
   room: {
     bg(P, o) { yourRoom(P, o); },
@@ -47,8 +59,11 @@ export default {
       const C = P.C; if (o.time === 'late') P.clip(poly(34, 160, 166, 160, 166, 346, 34, 346), () => rain(P, t, { n: 24, box: [30, 156, 140, 190], len: 18, speed: 1.6, a: 0.7 })); const sw = S(t * 0.9) * (o.time === 'dawn' ? 12 : 4), c = C.t(o.time === 'dawn' ? 'cream' : 'teal', o.time === 'dawn' ? 0 : -0.35); P.shape([[10, 140, true], [48, 140, true], [54 + sw * 0.3, 250, false], [36 + sw, 380, false], [4 + sw * 0.6, 392, true]], c, { shade: 6 }); P.shape([[190, 140, true], [154, 140, true], [150 + sw * 0.3, 250, false], [168 + sw, 380, false], [196 + sw * 0.6, 390, true]], c, { shade: 6 }); P.limb('0,140 188,138', [6, 6], 'brown', { ink: 2.4 });
       if (o.phone !== false && o.time !== 'dawn') { const f = 0.75 + 0.25 * S(t * 2.2); P.g.save(); P.g.globalAlpha *= 0.34 * f; P.g.translate(0, -(o.up || 0)); P.flat('120,700 60,420 200,340 340,420 290,700', C.t('gold', 0.5), 0.5); P.g.restore(); }
       if (o.who) shadow(P, 116, 600, 0.98, { t, wake: v.wake || 0, wave: v.reach || 0, solid: (o.solid || 0.35) + 0.5 * (v.wake || 0), color: C.t('navy', -0.6), up: v.up || 0 });
+      // Whoever you got out.
+      if (o.mate) { const w = Math.max(0, S(t * 0.7)) > 0.8 ? 1 : 0; juno(P, 92, 556, 0.92, { t, mood: w ? 'grin' : 'smile', look: [3, 1] }); if (o.time === 'dawn') soup(P, 318, 584, 0.8, { t, pose: 'loaf', eyes: 0 }); }
+      if (o.stuck) P.at(...GLASS, () => knocking(P, t, o.stuck));
     },
-    fg(P, o) { const C = P.C, d = o.time === 'dawn', up = o.title ? -78 : -(o.up || 0); if (up) { P.g.save(); P.g.translate(0, up); bed(P, { dark: d ? 0.05 : -0.3 }); P.shape(poly(-30, 850, 430, 850, 430, 990, -30, 990), C.t('red', d ? 0.05 : -0.3), { ink: 0 }); P.g.restore(); } else bed(P, { dark: d ? 0.05 : -0.3 }); if (o.phone !== false) P.at(204, 690 + up, 1.25, 0.16, () => { P.dark(poly(-24, -40, 34, -44, 36, 58, -20, 60), 0.4); phone(P, 0, 0, 1, { down: d, screen: C.t('gold', 0.55), draw: () => { P.shape(poly(0, -26, 16, -6, 7, -6, 7, 14, -7, 14, -7, -6, -16, -6), 'red', { ink: 2.4 }); P.dot(-4, -2, 1.6, 'ink'); P.dot(4, -2, 1.6, 'ink'); } }); }); },
+    fg(P, o) { const C = P.C, d = o.time === 'dawn', up = o.title ? -78 : -(o.up || 0); if (up) { P.g.save(); P.g.translate(0, up); bed(P, { dark: d ? 0.05 : -0.3 }); P.shape(poly(-30, 850, 430, 850, 430, 990, -30, 990), C.t('red', d ? 0.05 : -0.3), { ink: 0 }); P.g.restore(); } else bed(P, { dark: d ? 0.05 : -0.3 }); if (o.stuck) return glass(P, o); if (o.phone !== false) P.at(204, 690 + up, 1.25, 0.16, () => { P.dark(poly(-24, -40, 34, -44, 36, 58, -20, 60), 0.4); phone(P, 0, 0, 1, { down: d, screen: C.t('gold', 0.55), draw: () => { P.shape(poly(0, -26, 16, -6, 7, -6, 7, 14, -7, 14, -7, -6, -16, -6), 'red', { ink: 2.4 }); P.dot(-4, -2, 1.6, 'ink'); P.dot(4, -2, 1.6, 'ink'); } }); }); },
   },
   // A4. It's your room. That's your bed. That's your hoodie.
   'your-room': {
