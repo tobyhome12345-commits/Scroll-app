@@ -47,7 +47,7 @@ const SPEC = {
   easy:   mode(0,      1,    0,    0,     0,    0,     0,   1.25,  0.8,  2.8,  5,    1.3,  2,    2),
   medium: mode(5,      1.12, 0.2,  0,     0,    0,     0,   0.85,  1,    2,    6.5,  0.95, 3,    3),
   hard:   mode(3,      1.22, 0.6,  1,     0,    1,     0,   0.55,  1.16, 1.4,  8,    0.7,  3,    4),
-  death:  mode(1,      1.45, 1,    1,     1,    2,     1,   0.4,   1.28, 1,    9.5,  0.55, 4,    4),
+  death:  mode(1,      1.45, 1,    1,     1,    2,     1,   0.4,   1.28, 1,    9.5,  0.55, 3,    4),
   // Finding the wrong detail (every mode except easy).
   search: {
     ringAfter:      [0.24, 0.1, 1, 0.02, 'Seconds a finger rests before the ring starts to close'],

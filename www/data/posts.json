@@ -1476,7 +1476,8 @@
     128,
     660,
     1.06
-   ]
+   ],
+   "plain": 1
   },
   "tags": [
    "food",
@@ -1573,7 +1574,8 @@
   ],
   "likes": 12033,
   "art": {
-   "scene": "bakery"
+   "scene": "bakery",
+   "plain": 1
   },
   "mood": "bounce",
   "comments": [

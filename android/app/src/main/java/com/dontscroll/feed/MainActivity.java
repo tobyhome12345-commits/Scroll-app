@@ -1,6 +1,7 @@
 package com.dontscroll.feed;
 
 import android.content.Intent;
+import android.graphics.Rect;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -18,6 +19,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.WebViewListener;
+import java.util.Arrays;
 import java.util.Locale;
 
 public class MainActivity extends BridgeActivity {
@@ -50,6 +52,17 @@ public class MainActivity extends BridgeActivity {
         web.setHapticFeedbackEnabled(false);
         web.setLongClickable(false);
         web.setOnLongClickListener(v -> true);
+
+        // Winding, flicking and dragging often start at the very edge of the
+        // glass. Down the middle, that belongs to the game. The top third still
+        // goes Back, like everywhere else.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            web.addOnLayoutChangeListener((v, l, t, r, b, a1, a2, a3, a4) -> {
+                int w = r - l, h = b - t, e = Math.round(40 * getResources().getDisplayMetrics().density);
+                v.setSystemGestureExclusionRects(Arrays.asList(
+                    new Rect(0, h * 32 / 100, e, h * 90 / 100), new Rect(w - e, h * 32 / 100, w, h * 90 / 100)));
+            });
+        }
 
         // Tell the page how much room the cutout and gesture bar need.
         ViewCompat.setOnApplyWindowInsetsListener(getWindow().getDecorView(), (v, insets) -> {

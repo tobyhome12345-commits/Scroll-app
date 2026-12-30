@@ -17,6 +17,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 10 | Hard, wins everything · Medium, second game, short phone, misses a third | 8 | 8 | 7 | 6 | 8 | 8 | 8 | 8 |
 | 11 | Easy, likes Juno, wins everything · Death Wish, third game, likes the shadow | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
 | 12 | Medium, wins everything · Hard, second game, short phone, misses three quarters | 8 | 9 | 8 | 8 | 8 | 8 | 8 | 8 |
+| 13 | Easy, second game, short phone, misses a third · Death Wish, likes Juno, wins everything | 8 | 9 | 8 | 8 | 8 | 9 | 8 | 8 |
 
 ## Round 1
 
@@ -263,3 +264,19 @@ land, but small facts around them were loose. Art stays at 8: see number 3.
 
 Also: from Act 3 the shadow's three notes get a warm answer in the music, and in
 Act 4 you can just about hear Juno's real tune, far away.
+
+## Round 13
+
+Easy (second game, freed the shadow) and Death Wish (first game, saved
+everybody). No errors, nothing got stuck.
+
+**Why those scores.** Art goes back up to 9: the broken ending picture, the
+see-through shadow and the three different photos are gone, and tester 6 gave it
+a 9 *before* that. Everything else is good but still has rough edges.
+
+**The 5 weakest, all fixed**
+1. **Dragging from the edge of the screen could make the phone go Back.** Winding, flicking and dragging-aside often start right at the edge, and that's where Android listens for "back". The middle of the screen belongs to the game now. The top third still goes Back, like everywhere else. (Only a real phone can say how it feels.)
+2. **Messages piled up on top of each other in the comment puzzles.** The tip, the "wrong one!" message and the comments were fighting for the same bit of screen. The tip goes under the comments if there's room and above them if there isn't, and a message takes the tip's place.
+3. **"What the feed is hiding" dragged on in Death Wish.** Four locks could mean nine posts in a row. It's three now.
+4. **Signs behind signs.** The bakery's sign, the laundrette's sign and "SHE MOVED! FIND HER!" were all half hidden behind something else. Gone, gone, and shorter.
+5. **The shadow went see-through while it turned back into you.** You could see the desk through both of you. It stays solid now, and the titles sit above the posters on short phones.
