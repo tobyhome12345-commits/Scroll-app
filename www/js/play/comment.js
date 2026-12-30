@@ -12,7 +12,7 @@ export class Comment extends Play {
   }
   begin() { const B = this.box = this.add(el('div', 'said')); B.classList.toggle('many', this.lines.length > 4); if (this.enc.top) B.style.top = this.enc.top + '%'; }
   frame(dt) {
-    if (this.done || !this.box) return; if (this.n < this.lines.length && (this.wait -= dt) <= 0) { const L = this.lines[this.n++], d = L.el = el('div', 'say big'), b = el('b', '', L.u); d.append(b, ' ' + L.t); d.dataset.c = this.n - 1; d.style.setProperty('--r', (((this.n * 37) % 5) - 2) * 0.35 + 'deg'); this.box.append(d); sound.comment(); this.wait = 0.55 + L.t.length * 0.012; }
+    if (this.done || !this.box) return; if (this.n < this.lines.length && (this.wait -= dt) <= 0) { const L = this.lines[this.n++], d = L.el = el('div', 'say big'), b = el('b', '', L.u); d.append(b, ' ' + L.t); d.dataset.c = this.n - 1; d.style.setProperty('--r', (((this.n * 37) % 5) - 2) * 0.35 + 'deg'); this.box.append(d); sound.voice(L.u, L.t); this.wait = 0.55 + L.t.length * 0.012; }
     if (this.fin) { this.fin -= dt; if (this.fin <= 0) { this.box.classList.add('gone'); this.win([200, 420]); } }
   }
   line(t) { const d = t && t.closest && t.closest('.say.big'); return d && this.lines[+d.dataset.c]; }

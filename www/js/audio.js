@@ -30,7 +30,7 @@ const MOODS = {
 };
 
 class Sound {
-  constructor() { this.on = true; this.ctx = null; this.tension = 0; this.pull = 0; this.mood = null; this.wrong = 0; this.step = 0; this.at = 0; this.duck = 1; this.up = 1; }
+  constructor() { this.on = true; this.ctx = null; this.tension = 0; this.pull = 0; this.mood = null; this.wrong = 0; this.step = 0; this.at = 0; this.duck = 1; this.up = 1; this.run = 0; this.still = 0; }
 
   // Browsers only allow sound after a touch.
   unlock() { if (!this.ctx) this.build(); if (this.ctx && this.ctx.state === 'suspended' && this.on && !document.hidden) this.ctx.resume().catch(() => {}); }
@@ -62,17 +62,18 @@ class Sound {
   play(mood, wrong = 0) { this.mood = MOODS[mood] || null; this.moodName = mood; this.wrong = wrong; }
   frame(dt) {
     if (!this.ready) return; const c = this.ctx, now = c.currentTime, T = this.tension, P = this.pull, M = this.mood, set = (p, v, k) => p.setTargetAtTime(v, now, k);
-    this.duck += (1 - this.duck) * Math.min(1, dt * 0.45); set(this.master.gain, cfg.sound.master, 0.05); set(this.music.gain, cfg.sound.music * (1 - 0.6 * T) * this.duck, 0.1); this.fx.gain.value = cfg.sound.effects; this.dread.gain.value = cfg.sound.tension;
+    this.duck += (1 - this.duck) * Math.min(1, dt * 0.45); set(this.master.gain, cfg.sound.master, 0.05); set(this.music.gain, cfg.sound.music * (1 - 0.6 * T) * this.duck * (1 - 0.94 * this.still), this.still ? 0.35 : 0.1); this.fx.gain.value = cfg.sound.effects; this.dread.gain.value = cfg.sound.tension;
     set(this.musicLow.frequency, 9000 * Math.pow(0.035, T), 0.08); set(this.drone.gain, 0.13 * Math.pow(T, 1.3) + 0.05 * P, 0.09); set(this.droneLp.frequency, 430 + 760 * T + 620 * P, 0.06); set(this.dr[1].frequency, 222.4 + 9 * T + P * 7, 0.1); set(this.dr[2].frequency, 329.6 + 17 * T, 0.1);
     set(this.creak.gain, P > 0.02 ? 0.05 + 0.3 * P * P : 0, 0.04); set(this.creakBp.frequency, 220 + 620 * P, 0.04); set(this.creakOsc.frequency, 26 + 46 * P, 0.05);
     const w = 0.5 + 0.5 * Math.sin(now * 0.75), B = M || {}, m = cfg.sound.music * this.duck; set(this.beds.sea.gain, (B.sea || 0) * (0.05 + 0.13 * w * w) * m, 0.4); set(this.beds.sea.f.frequency, 380 + 520 * w, 0.3); set(this.beds.rain.gain, (B.rain || 0) * 0.05 * m, 0.5); set(this.beds.hum.gain, (B.hum || 0) * 0.055 * m, 0.6);
     if (!M) return; if (this.at < now - 0.3) this.at = now + 0.03;
-    while (this.at < now + 0.18) { this.beat(M, T); this.at += 60 / M.bpm / 4 * (1 + T * 0.7) * (1 + this.wrong * 0.2); this.step++; }
+    while (this.at < now + 0.18) { this.beat(M, T); this.at += 60 / (this.run ? Math.max(M.bpm, 104) : M.bpm) / 4 * (1 + T * 0.7) * (1 + this.wrong * (this.run ? 0 : 0.2)); this.step++; }
   }
   beat(M, T) {
     const s = this.step % 16, bar = this.step >> 4, ch = (M.sad || this.wrong > 0.45 ? SAD : CHORDS)[bar % 4], W = this.wrong, at = this.at, drop = -T * 3.2, off = () => (R() - 0.5) * W * 0.7, out = this.music;
     if (s === 0 && M.pad) for (const n of [ch[1], ch[2], ch[3]]) this.pad(N((n < 60 ? n + 12 : n) + drop + off() * 0.6), at, 16 * 60 / M.bpm / 4 * 1.25, 0.034 * M.pad);
     const b = M.b[s]; if (b !== '-') { this.note(N(ch[0] + drop), at, M.oom ? 0.2 : 0.6, 'triangle', M.oom ? 0.15 : 0.1, out); this.note(N(ch[0] + 12 + drop), at, M.oom ? 0.14 : 0.45, 'triangle', 0.11, out); }
+    if (this.run) { if (s % 2 === 0) this.hiss(at, 0.035, 5200, s % 4 ? 0.05 : 0.1, out, 1.2); if (s % 4 === 0) { this.note(N(ch[0] + 12), at, 0.13, 'triangle', 0.17, out); this.note(s % 8 ? 330 : 247, at, 0.06, 'triangle', 0.14, out, 170); } if (s % 8 === 6) this.note(N(ch[2] + 12), at, 0.12, 'triangle', 0.1, out); }
     // Now and then it forgets a note, or says one twice.
     let k = M.k[s]; if (W && R() < W * 0.35) k = R() < 0.5 ? '-' : M.k[(s + 15) % 16]; if (k !== '-' && k) this.thumb(N(ch[+k] + 12 + (M.up || 0) + drop + off()), at, 0.19, out);
     if (M.juno && s % 2 === 0 && bar % 2 === 0) { const i = s / 2, stuck = W > 0.1 && bar % 4 === 2 ? Math.min(i, 2) : i, n = JUNO[stuck]; if (n) this.box(N(n + drop + (W ? off() : 0)), at, 0.1, out); }
@@ -174,6 +175,20 @@ class Sound {
   buzz() { this.fxAt(t => { for (const d of [0, 0.32]) { for (let i = 0; i < 6; i++) this.note(150, t + d + i * 0.035, 0.03, 'sawtooth', 0.2); this.hiss(t + d, 0.22, 340, 0.3, null, 3); } }); }
   crunch() { this.fxAt(t => { for (let i = 0; i < 5; i++) this.hiss(t + i * 0.075, 0.05, 1900 + R() * 1200, 0.5, null, 1.4); }); }
   pick() { this.fxAt(t => { this.wood(t, 0.5, 240); this.note(440, t + 0.04, 0.22, 'triangle', 0.24, null, 660); }); }
+  // Everybody talks in their own way. Juno wanders about, a bit like her tune. The fake
+  // one says the same two notes, exactly as far apart, and can't help squeaking at the end.
+  voice(who, text = '', o = {}) {
+    this.fxAt(t => {
+      const c = this.ctx; let out = this.fx; if (o.pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = o.pan; p.connect(this.fx); out = p; } if (o.wait) t += o.wait;
+      const n = Math.max(2, Math.min(o.max || 9, Math.round(text.length / 4.2))), loud = /!/.test(text), ask = /\?\s*$/.test(text), W = this.wrong;
+      if (who === 'juno') { let x = t; for (let i = 0; i < n; i++) { const f = N(JUNO_ALL[(i + text.length) % 13] - 14) * (1 + (R() - 0.5) * 0.03), l = 0.07 + R() * 0.05; this.note(f, x, l, 'triangle', 0.24, out, f * (ask && i > n - 3 ? 1.22 : 0.94)); this.note(f * 2.02, x, l * 0.6, 'sine', 0.06, out); x += l + 0.012 + (R() < 0.2 ? 0.07 : 0); } }
+      else if (who === 'fake') { for (let i = 0; i < n; i++) { const f = N(i % 2 ? 60 : 63); this.note(f, t + i * 0.09, 0.07, 'triangle', 0.22, out, f); this.note(f * 3, t + i * 0.09, 0.05, 'square', 0.02, out); } if (!o.sly) { const e = t + n * 0.09 + 0.03; this.note(1250, e, 0.09, 'sine', 0.2, out, 1980); } }
+      else if (who === 'mo') { const g = 0.062 - 0.014 * W; for (let i = 0; i < n; i++) { const f = 560 * (1 + 0.28 * ((i * 5 + text.length) % 4) / 3) * (1 + (R() - 0.5) * W * 0.5), e = i === n - 1; this.note(f, t + i * g, g * 1.05, 'triangle', 0.24, out, f * (e ? (loud ? 1.9 : ask ? 1.5 : 0.7) : 1.12)); if (i % 2 === 0) this.note(f * 2, t + i * g, g * 0.8, 'sine', 0.1, out); } }
+      else { let h = 7; for (const q of who) h = (h * 31 + q.charCodeAt(0)) % 211; const b = 210 + h * 1.5, m = Math.min(4, n); for (let i = 0; i < m; i++) { const f = b * [1, 1.19, 0.94, 1.06][(i + h) % 4]; this.note(f, t + i * 0.075, 0.07, 'triangle', 0.2, out, f * 0.96); this.note(f * 2, t + i * 0.075, 0.04, 'sine', 0.07, out); } }
+    }, 1.7);
+  }
+  // Each big clue adds a note to a tune the feed never finishes. All eight, and it's finished.
+  clue(n, all) { this.fxAt(t => { for (let i = 0; i < n; i++) this.box(N(JUNO_ALL[i]), t + 0.5 + i * 0.17, i === n - 1 ? 0.24 : 0.13); if (n >= all) { [81, 84, 89].forEach((m, i) => this.box(N(m), t + 0.5 + (n + i) * 0.17, 0.2)); this.warm(t + 0.5 + n * 0.17, 0.05, [53, 57, 60, 65, 69]); } }); }
   mumble(n) { this.fxAt(t => { for (let i = 0; i < Math.min(9, 2 + n / 7); i++) this.note(430 + ((i * 7 + n) % 5) * 46, t + i * 0.085, 0.075, 'triangle', 0.15, null, 400 + ((i * 5 + n) % 4) * 60); }); }
   scribble() { this.fxAt(t => { for (let i = 0; i < 9; i++) this.hiss(t + i * 0.055, 0.045, i % 2 ? 3300 : 2500, 0.2, null, 4); this.box(N(74), t + 0.55, 0.13); this.box(N(81), t + 0.66, 0.12); }); }
   rip() { this.fxAt(t => { this.paper(t, 0.16, 0.36); this.wood(t + 0.12, 0.3, 380); }); }

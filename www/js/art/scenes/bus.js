@@ -58,7 +58,7 @@ export default {
     reveal(P, t, k, v, o, S_) {
       const C = P.C, g = P.g, a1 = seg(k, 0.02, 0.24), a2 = seg(k, 0.3, 0.5), a3 = seg(k, 0.56, 0.76); let A = L;
       if (k < 0.24) A = lerp(L, R, ease(a1)); else if (k < 0.3) A = R; else if (k < 0.5) A = lerp(R, L, ease(a2)); else if (k < 0.56) A = L; else if (k < 0.76) A = lerp(L, R, ease(a3)); else A = R;
-      const near = [[206, 512, 0.62], [204, 640, 1.18], [202, 1066, 2.25]], who = i => { const [x, y, s] = near[i]; shadow(P, x, y, s, { t: t, wake: 1, solid: 0.97, multiply: false, wave: i === 1 ? 1 : 0, color: '#16141f' }); if (i === 2) press(P, seg(k, 0.6, 0.72)); };
+      const near = [[206, 512, 0.62], [204, 640, 1.18], [122, 712, 1.1]], who = i => { const [x, y, s] = near[i]; shadow(P, x, y, s, { t: t, wake: 1, solid: 0.97, multiply: false, wave: i === 2 ? 1 : 0, color: '#16141f' }); if (i === 2) smiley(P, seg(k, 0.62, 0.8), t); };
       const still = i => { S_.pic(P, 'under'); if (i > 0) P.wash('ink', 0.1 * i); who(i); rainStill(P, i); };
       S_.pic(P, 'bg'); shadow(P, 206, 512, 0.62, { t, wake: 1, solid: 0.8, color: C.t('navy', -0.5) }); rainStill(P, 0);
       if (k > 0.02) { a1 < 1 ? P.clip(swept(L, A), () => still(0)) : still(0); } if (k > 0.3) { a2 < 1 ? P.clip(swept(A, R), () => still(1)) : still(1); } if (k > 0.56) { a3 < 1 ? P.clip(swept(L, A), () => still(2)) : still(2); }
@@ -67,8 +67,11 @@ export default {
     },
   },
 };
-// Two long hands, flat against the windscreen.
-function press(P, k) {
-  const c = '#16141f'; for (const s of [-1, 1]) P.at(200 + s * 142, 420 + (1 - k) * 60, [s, 1], 0.12, () => { P.limb([-60, 190, -20, 110, 0, 40], [44, 34, 30], c, { ink: 0 }); P.shape('-26,44 -30,8 -18,-10 14,-12 28,6 24,42 0,56', c, { ink: 0 }); for (const [x, y, X, Y] of [[-18, 0, -34, -58], [-6, -6, -10, -80], [8, -6, 14, -78], [20, 2, 38, -58]]) P.limb([x, y, (x + X) / 2, (y + Y) / 2 + 2, X, Y], [14, 11, 12], c, { ink: 0 }); P.limb([-22, 30, -46, 10, -56, -8], [14, 11, 11], c, { ink: 0 }); P.g.save(); P.g.globalAlpha *= 0.32; P.oval(0, 22, 20, 22, 'sage', { ink: 0 }); for (const [x, y] of [[-34, -56], [-10, -78], [14, -76], [38, -56], [-55, -6]]) P.oval(x, y, 5, 6, 'sage', { ink: 0 }); P.g.restore(); });
+// It breathes on the glass, and draws on it with one finger. (See? Not scary.)
+function smiley(P, k, t) {
+  const C = P.C, w = C.t('cream', 0.1), q = (a, b) => clamp01((k - a) / (b - a)); if (k <= 0) return; P.g.save(); P.g.globalAlpha *= Math.min(1, k * 5); P.light('206,380 232,316 300,296 368,320 388,390 376,520 330,566 262,560 214,500', 0.34, C.t('sage', 0.5)); P.g.restore();
+  const arc = (x, y, r, a, b, u, n = 18) => { const p = []; for (let i = 0; i <= n * u; i++) { const z = lerp(a, b, i / n); p.push(x + Math.cos(z) * r, y + S(z) * r * 1.04); } if (p.length > 3) { P.stroke(p, 15, C.t('navy', -0.35), { flat: true }); P.stroke(p, 9, w, { flat: true }); } };
+  const x = 298, y = 392; arc(x, y, 58, -1.6, 4.78, q(0, 0.4)); if (k > 0.42) for (const d of [-20, 20]) { P.dot(x + d, y - 14, 8.4, C.t('navy', -0.35)); P.dot(x + d, y - 14, 5.6, w); } arc(x, y - 2, 32, 0.35, 2.8, q(0.5, 0.7), 10);
+  const h = q(0.72, 0.9), j = S(t * 5) * 4; if (h > 0) for (const [W, c] of [[15, C.t('navy', -0.35)], [9, w]]) { P.stroke([250 + j, 512, lerp(250, 296, h) + j, 508, lerp(250, 346, h) + j, 512], W, c, { flat: true }); if (h === 1) P.stroke([326 + j, 490, true, 350 + j, 512, true, 328 + j, 536, true].reduce((r, v, i, l) => (i % 3 === 0 && r.push([l[i], l[i + 1], true]), r), []), W, c, { flat: true }); }
 }
 function rainStill(P, i) { rain(P, 0.37 + i * 0.1, { n: 46, box: [0, 30, 400, 610], len: 7, w: 3, slant: 0.02, a: 0.5 }); }

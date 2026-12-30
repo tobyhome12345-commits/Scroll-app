@@ -25,7 +25,7 @@ export class Pop {
   constructor(root) { this.root = root; this.left = 0; }
   get on() { return this.left > 0; }
   say(s, secs) {
-    this.hide(); const R = this.root; this.left = secs || 2.4 + s.length * 0.045; const w = el('div', 'face'); R.append(w, el('p', '', s)); this.sheet = new Sheet(w, 74, 74, { fps: 14, k: 2 }); this.sheet.u = 1; this.sheet.k = 2; const c = this.sheet.c; c.width = c.height = 148; c.style.width = c.style.height = '74px'; this.loud = /!/.test(s) ? 1 : 0; this.sad = /\?$|…$/.test(s) && !this.loud; R.classList.add('on'); sound.squeak(); haptics.tick(0.3);
+    this.hide(); const R = this.root; this.left = secs || 2.4 + s.length * 0.045; const w = el('div', 'face'); R.append(w, el('p', '', s)); this.sheet = new Sheet(w, 74, 74, { fps: 14, k: 2 }); this.sheet.u = 1; this.sheet.k = 2; const c = this.sheet.c; c.width = c.height = 148; c.style.width = c.style.height = '74px'; this.loud = /!/.test(s) ? 1 : 0; this.sad = /\?$|…$/.test(s) && !this.loud; R.classList.add('on'); sound.voice('mo', s); haptics.tick(0.3);
   }
   frame(dt) { if (this.left <= 0) return; this.left -= dt; if (this.left <= 0) return this.hide(true); this.sheet.draw(dt, (P, t) => { P.fill('pink'); mo(P, 37, 74 + Math.sin(t * (this.loud ? 9 : 3)) * 2, 0.36, { t, mood: this.sad ? 'sad' : 'happy', talk: this.left > 0.9 ? 1 : 0, noArms: true }); }); }
   hide(soft) { this.left = 0; const R = this.root; R.classList.remove('on'); if (this.sheet) { this.sheet.end(); this.sheet = null; } if (!soft) R.textContent = ''; else setTimeout(() => { if (!this.left) R.textContent = ''; }, 300); }

@@ -9,6 +9,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 2 | Hard, likes the shadow · Death Wish, likes nothing | 7 | 8 | 7 | 8 | 8 | 8 | 7 | 8 |
 | 3 | Medium, misses nearly everything · Easy, misses a third | 8 | 9 | 7 | 7 | 7 | 9 | 7 | 8 |
 | 4 | Medium, wins everything · Easy, second game, small screen | 8 | 9 | 8 | 7 | 8 | 9 | 7 | 8 |
+| 5 | Hard, likes the shadow · Death Wish, likes Juno | 8 | 8 | 8 | 8 | 8 | 9 | 7 | 8 |
 
 ## Round 1
 
@@ -91,3 +92,19 @@ escape ✔. Clarity 7.5, "best character: the feed". What muddled them is below.
 giving away "ten" three times over: Juno's note just says "Do one more than me!".
 "KNOCKING!!" and "NO, HERE!" fit on their paper. The clue in the mirror is about
 the cardboard now, not about somebody else.
+
+## Round 5
+
+Two mixed runs, start to finish, with real touches: Hard (following the shadow)
+and Death Wish (following Juno). Both got everybody out, no errors.
+
+**Why those scores.** Nothing was *wrong* with the sound, but everyone who
+talked made the same little pop, and the music didn't care what you were doing
+(sound 7). "Steer the feed" played the same way both times (variety 8).
+
+**The 5 weakest, all fixed**
+1. Everybody sounded the same. Now every character has a voice. Juno's wanders up and down like her tune. The fake one says the same two notes over and over, and can't help squeaking when it lies: a clue you can *hear* (never the only one). The chase has its own beat, the music drops to just a heartbeat while the feed is looking for you, and each big clue adds one more note to a tune the feed never finishes. Find all eight, and it's finished.
+2. The second "steer the feed" was the first one again. Now the feed cheats: hang about on a fake Juno and a paw sneaks in and presses the heart for you. Tap it back off!
+3. "The shadow isn't scary", said the note, under a picture of it slamming both hands on the windscreen. Now it breathes on the glass and draws a smiley.
+4. Words on top of words: on the wall of Junos, on the fake photos, and in the last few seconds.
+5. Two hands showed you how to swipe at once on the act cards. One's enough.

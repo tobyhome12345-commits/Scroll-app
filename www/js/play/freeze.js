@@ -14,13 +14,14 @@ export class Freeze extends Play {
     if (this.done) return false; if (this.off > 0.7) { this.caught = 1.6; this.off = 0; this.say = -1; this.got0 = true; sound.gotcha(); haptics.send([60, 40, 100], [1, 0, 0.8]); this.G.shout(this.enc.caught[(this.nth = (this.nth || 0) + 1) % this.enc.caught.length], 1.3); this.slip(f.x, f.y, 'it felt that'); return true; } return false;
   }
   frame(dt) {
-    if (!this.began || this.done) return; this.caught = Math.max(0, this.caught - dt); const on = !!this.G.touch.lead || this.G.scroller.moving || this.caught > 0.5; if (on) { this.off = Math.max(0, this.off - dt * 3); this.calm += (1 - this.calm) * Math.min(1, dt * 6); return; }
-    this.off += dt; this.calm += (0 - this.calm) * Math.min(1, dt * 1.4); const k = this.k = clamp((this.off - 0.7) / this.need, 0, 1), n = Math.min(this.lines.length - 1, Math.floor(k * this.lines.length)); if (this.off > 0.7 && n !== this.say) { this.say = n; this.G.shout(this.lines[n], 99); sound.plead(n + 2, this.lines.length + 3); }
+    if (!this.began || this.done) return; this.caught = Math.max(0, this.caught - dt); const on = !!this.G.touch.lead || this.G.scroller.moving || this.caught > 0.5; if (on) { sound.still = 0; this.off = Math.max(0, this.off - dt * 3); this.calm += (1 - this.calm) * Math.min(1, dt * 6); return; }
+    this.off += dt; if (this.off > 0.5) { sound.still = 1; if ((this.hb = (this.hb || 0) - dt) <= 0) { this.hb = 0.95; sound.heart(0.45); } } this.calm += (0 - this.calm) * Math.min(1, dt * 1.4); const k = this.k = clamp((this.off - 0.7) / this.need, 0, 1), n = Math.min(this.lines.length - 1, Math.floor(k * this.lines.length)); if (this.off > 0.7 && n !== this.say) { this.say = n; this.G.shout(this.lines[n], 99); sound.plead(n + 2, this.lines.length + 3); }
     if (k >= 1) { this.got = true; this.G.shout('', 0); this.win([200, 480]); }
   }
   tip() { return this.done ? '' : this.off > 0.7 ? '' : this.enc.tip; }
   look(v) { const k = this.k || 0, t = this.G.time; v.k = this.off > 0.7 ? k : 0; v.near = this.caught > 0 ? 1 : 0.35 + 0.5 * Math.sin(Math.min(1, this.off / 2)) - 0.55 * Math.max(0, (k - 0.7) / 0.3); v.lost = this.off > 0.7 ? 1 : 0; v.caught = this.caught > 0.3; v.eye = this.caught > 0 ? [0, 0] : [Math.sin(t * 1.3) * 13, Math.sin(t * 0.9 + 1) * 7]; }
-  end() { this.G.shout('', 0); super.end(); }
+  win(at) { sound.still = 0; super.win(at); }
+  end() { sound.still = 0; this.G.shout('', 0); super.end(); }
 }
 
 export class Creep extends Play {

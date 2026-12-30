@@ -1,0 +1,9 @@
+// The second "steer the feed": does the paw press the heart, and can you tap it off?   node tests/play/sneak.mjs [out]
+import { open, sleep } from './robot.mjs'; import { goTo } from './one.mjs'; import fs from 'node:fs';
+const out = process.argv[2] || 'tests/out/sneak'; fs.mkdirSync(out, { recursive: true });
+const R = await open({ dpr: +process.env.DPR || 1, opts: { act: 1 }, settings: { mode: 'medium' } }); await goTo(R, 'door'); let bad = 0; const ok = (w, c) => { console.log((c ? 'ok   ' : 'FAIL ') + w); if (!c) bad++; };
+const see = () => R.peek(() => ({ topic: game.entry.topic, kind: game.entry.kind, liked: !!game.entry.liked, got: game.feed.at.steer && game.feed.at.steer.got, k: game.play && game.play.reach, cheat: !!(game.play && game.play.cheat) }));
+let s = await see(); for (let i = 0; i < 8 && !(s.topic === 'juno' && s.got > 0); i++) { await R.swipe(600, 200); await sleep(900); s = await see(); }
+console.log(JSON.stringify(s)); const had = s.got; for (let i = 0; i < 30 && !s.cheat; i++) { await sleep(150); s = await see(); if (i === 6) await R.shot(out + '/1coming'); } await sleep(250); await R.shot(out + '/2pressed'); s = await see(); ok('the feed pressed it', s.liked && s.cheat); ok('that cost a lock', s.got === had - 1);
+const b = await R.peek(() => { const r = game.cardFor(game.scroller.index).el.querySelector('.like .btn').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); await R.tap(...b); await sleep(200); await R.shot(out + '/3slapped'); s = await see(); ok('tapped it off again', !s.liked && !s.cheat); ok('and got the lock back', s.got === had); await sleep(900); await R.shot(out + '/4after');
+ok('no errors', !R.errors.length); if (R.errors.length) console.log(R.errors.slice(0, 3)); await R.close(); process.exit(bad ? 1 : 0);

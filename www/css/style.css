@@ -26,7 +26,8 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 .tags .date { border-image: var(--box-red) 72 fill / 9px; color: var(--cream); font-family: Londrina; font-size: 17px !important; letter-spacing: .3px; transform: rotate(var(--c3)); }
 .date b { font-weight: 400; margin-right: 6px; } .date b:empty { display: none; } .date i { font-style: normal; }
 .tags .why { border-image: var(--box-gold) 72 fill / 9px; font-weight: 500; } .why b { font-weight: 700; } .tags .why.clue { font: 400 17px/15px Londrina; letter-spacing: .3px; animation: clueIn .5s .25s cubic-bezier(.2,1.6,.4,1) backwards; } @keyframes clueIn { from { transform: scale(0) rotate(-12deg); } to { transform: none; } }
-.like { flex: 0 0 66px; text-align: center; padding-bottom: 2px; }
+.sneak { position: absolute; left: -62px; top: -28px; width: 190px; height: 130px; pointer-events: none; }
+.like { position: relative; flex: 0 0 66px; text-align: center; padding-bottom: 2px; }
 .like .btn { width: 66px; height: 64px; background: var(--heart) center / 100% auto no-repeat; transform: rotate(var(--c2)); }
 .like .n { display: inline-block; font-family: Londrina; font-size: 18px; line-height: 1; color: var(--cream); text-shadow: 1.5px 0 0 var(--ink), -1.5px 0 0 var(--ink), 0 1.5px 0 var(--ink), 0 -1.5px 0 var(--ink), 1.2px 1.2px 0 var(--ink), -1.2px 1.2px 0 var(--ink), 1.2px -1.2px 0 var(--ink), -1.2px -1.2px 0 var(--ink), 0 3px 0 var(--ink); }
 .liked .like .btn { background-image: var(--heart-on); animation: pop .36s cubic-bezier(.2,1.6,.4,1); }

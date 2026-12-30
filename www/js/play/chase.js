@@ -21,7 +21,7 @@ export class Chase extends Play {
   get y() { return this.s - this.G.scroller.pos; }
   frame(dt) {
     if (this.done || !this.sheet) return; const G = this.G, sc = G.scroller, pos = sc.pos, y = this.y, R = this.R; this.show(dt);
-    if (this.state === 'wait') { const off = Math.abs(sc.pos - this.first) > 0.03; if (this.t > (off ? 0.5 : this.isNew || this.easy ? 5 : 2.2) && this.ready()) { this.state = 'run'; this.t0 = this.t; sound.steps(); } return; }
+    if (this.state === 'wait') { const off = Math.abs(sc.pos - this.first) > 0.03; if (this.t > (off ? 0.5 : this.isNew || this.easy ? 5 : 2.2) && this.ready()) { this.state = 'run'; this.t0 = this.t; sound.steps(); sound.run = 1; } return; }
     if (this.state === 'home') return;
     // Runs in legs: off it goes, stops to look back, off again a bit faster.
     const legs = this.goal - this.first, k = (this.s - this.at0) / legs, v = cfg.play.runSpeed * R.run * (1 + 0.35 * k) * (1 + 0.3 * S(this.t * 1.7)) * (1 - this.help * 0.5); if (this.pause > 0) this.pause -= dt; else { let d = v * dt; if (this.easy && y > 0.8) d *= Math.max(0, 1 - (y - 0.8) * 8); if (y < 0.22) d *= 1 + (0.22 - y) * 6; this.s += d; this.ph += d * 26; if (Math.floor(this.ph / 3.14) !== this.foot) { this.foot = Math.floor(this.ph / 3.14); sound.footstep(this.foot); } }
@@ -36,7 +36,7 @@ export class Chase extends Play {
   ready() { return !this.G.cards.some(c => c.entry && !c.stage.ready && c.index >= this.first); }
   // Home: the post it was running to.
   landed(i) { if (this.done || i !== this.goal) return; const e = this.G.feed.entries[i]; this.e = e; this.got = true; this.sheetOut(); this.done = true; setTimeout(() => { if (this.G.entry === e) this.G.won(e, [200, 480]); }, 260); }
-  sheetOut() { document.body.classList.remove('chased'); if (this.sheet) { this.sheet.end(); this.sheet = null; } }
+  sheetOut() { sound.run = 0; document.body.classList.remove('chased'); if (this.sheet) { this.sheet.end(); this.sheet = null; } }
   drop(how) { this.done = true; this.sheetOut(); sound.snapString(); haptics.send([30, 30, 90], [.6, 0, 1]); this.G.flunk(this.e, how); }
   down() { return false; }
   tip() { if (this.done || this.state === 'home') return ''; return this.state === 'wait' ? this.enc.tip : this.isNew && this.t - this.t0 < 3.5 ? this.enc.tip2 || '' : ''; }

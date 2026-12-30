@@ -203,7 +203,7 @@ export class Game {
   stack() {
     const on = this.toastEl.classList.contains('on'); if (!this.shoutT && !on) return; let y = 0;
     for (const el of [this.stripEl, this.mo.el, this.tipEl]) if (el && (el === this.stripEl ? el.childNodes.length : el.classList.contains('on') && !el.classList.contains('low'))) y = Math.max(y, el.offsetTop + el.offsetHeight);
-    if (this.shoutT) { const top = Math.max(this.H * (this.stay && this.stay.state === 'beg' ? 0.095 : 0.17), y + 12); this.begEl.style.top = top + 'px'; y = Math.max(y, top + this.begEl.offsetHeight); }
+    if (this.shoutT) { const top = Math.max(this.H * (this.stay && /beg|over/.test(this.stay.state) || this.play && this.play.high ? 0.095 : 0.17), y + 12); this.begEl.style.top = top + 'px'; y = Math.max(y, top + this.begEl.offsetHeight); }
     if (on) this.toastEl.style.top = y && !this.toastEl.classList.contains('low') ? y + 26 + 'px' : '';
   }
   toast(s, ms = 1700, low = 0) { text(this.toastEl, s); this.toastEl.classList.toggle('low', !!low); this.toastEl.classList.add('on'); this.stack(); clearTimeout(this.toastT); this.toastT = setTimeout(() => this.toastEl.classList.remove('on'), ms); }
@@ -249,7 +249,7 @@ export class Game {
   }
   onRevealed() {
     const e = this.entry, b = this.enc(e), c = this.cardFor(this.scroller.index), F = this.feed; c.el.classList.add('true'); c.el.classList.remove('busy', 'tense'); c.write(1); this.scroller.locked = false; haptics.thud(cfg.buzz.reveal * 0.6, 60); sound.scribble(); this.idle = 0; this.note('revealed', e.enc);
-    this.badge(true); if (b.key) { e.big = [Object.keys(F.found).length, F.keys.length]; c.clue(); } this.moAt = Math.min(this.moAt, this.time + 1.2); this.after = this.time + 2.4;
+    this.badge(true); if (b.key) { e.big = [Object.keys(F.found).length, F.keys.length]; c.clue(); sound.clue(...e.big); } this.moAt = Math.min(this.moAt, this.time + 1.2); this.after = this.time + 2.4;
   }
   // It got away (not a tug of war: those end in onLost).
   flunk(e, how) {
@@ -385,7 +385,7 @@ export class Game {
     } else if (this.ringOn) { this.ringOn = false; R.style.opacity = '0'; R.classList.remove('slip'); }
     // Ghost finger: shows a swipe, only when someone seems stuck.
     const e = this.entry, n = this.feed.stats.posts, early = e.kind === 'card' ? (e.act ? 6 : 2.4) : e.act ? 40 : n < 4 ? 4 : 12, show = !f && !this.play && !this.haul && e.kind !== 'finale' && this.idle > early && (st.still || st.state === 'revealed');
-    if (show) { const p = ((this.idle - early) % 1.7) / 1.7, k = p < 0.62 ? 1 - Math.pow(1 - p / 0.62, 2.4) : 1; this.ghost.style.opacity = (p < 0.1 ? p * 10 : p > 0.62 ? Math.max(0, 1 - (p - 0.62) * 5) : 1).toFixed(2); this.ghost.style.transform = `translate3d(${(this.W * 0.8).toFixed(1)}px,${(H * (0.62 - 0.3 * k)).toFixed(1)}px,0) rotate(${(-8 + k * 12).toFixed(1)}deg)`; this.ghostOn = true; } else if (this.ghostOn) { this.ghostOn = false; this.ghost.style.opacity = '0'; }
+    if (show) { const p = ((this.idle - early) % 1.7) / 1.7, k = p < 0.62 ? 1 - Math.pow(1 - p / 0.62, 2.4) : 1; this.ghost.style.opacity = (p < 0.1 ? p * 10 : p > 0.62 ? Math.max(0, 1 - (p - 0.62) * 5) : 1).toFixed(2); this.ghost.style.transform = `translate3d(${(this.W * (this.entry && this.entry.kind === 'card' ? 0.17 : 0.8)).toFixed(1)}px,${(H * (0.62 - 0.3 * k)).toFixed(1)}px,0) rotate(${(-8 + k * 12).toFixed(1)}deg)`; this.ghostOn = true; } else if (this.ghostOn) { this.ghostOn = false; this.ghost.style.opacity = '0'; }
     if (this.said && this.time > this.said) { this.said = 0; this.name('more.'); }
     if (this.markT === undefined || this.time > this.markT) { this.markT = this.time + 0.1; const j = this.calm ? 0 : st.state === 'turn' ? 7 : grip ? 2.5 : 0; this.markEl.style.transform = j ? `translate(${((Math.random() - 0.5) * j).toFixed(1)}px,${((Math.random() - 0.5) * j).toFixed(1)}px)` : ''; }
   }

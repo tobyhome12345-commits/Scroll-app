@@ -1548,7 +1548,8 @@
     ]
    },
    "tip": "Fake Junos everywhere! Skip every one, fast. Tap the heart on anything else.",
-   "tip2": "Don’t stop for Juno. That’s how it keeps you.",
+   "tip2": "Too slow, and it presses the heart FOR you.",
+   "tip3": "Hey! The feed pressed the heart! Tap it off.",
    "alts": [
     {
      "caption": "Knock knock knock. Nobody ever answers next door."
@@ -2095,6 +2096,16 @@
   "wrong": [
    "oh you like THAT? i’ve got LOADS of those!",
    "great taste! more of that!"
+  ],
+  "cheat": [
+   "i pressed it for you! you’re welcome!",
+   "you were going to like it. i could tell!",
+   "oops! my paw slipped!"
+  ],
+  "slapped": [
+   "ow!! i was HELPING!",
+   "hey! that was MY like!",
+   "ok, ok! paws off!"
   ],
   "skipped": [
    "you don’t want juno? everyone wants juno!",

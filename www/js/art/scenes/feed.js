@@ -83,6 +83,11 @@ function one(P, x, y, t, o) {
   const l = Math.min(1, o.lid); if (l > 0.02) { const Y0 = y - R * 1.2, Y1 = y - R * 1.1 + R * 2.2 * l; P.clip([[x - R - 6, y, false], [x, y - R * 1.12, false], [x + R + 6, y, false], [x, y + R * 1.12, false]], () => { P.shape([x - R - 20, Y0 - 20, x + R + 20, Y0 - 20, x + R + 20, Y1 - 8, x, Y1 + 10, x - R - 20, Y1 - 8], C.t('gold', -0.1), { ink: 6 }); }); }
   if (o.squint) P.stroke([x - 78, y - 118, x, y - 146, x + 78, y - 126 + (x > 0 ? -18 : 12)], 11);
 }
+// One paw, sneaking in from the side to press the heart for you. (190 x 130, heart in the middle at 95,60)
+export function sneak(P, t, k, on, sulk) {
+  if (k < 0.01) return; const C = P.C, x = lerp(240, on ? 104 : 116, k) + S(t * (sulk ? 40 : 9)) * (sulk ? 3 : 2 * (1 - on)), y = 74 + S(t * 5) * 2 * (1 - on), s = on ? 0.5 + 0.03 * S(t * 12) : 0.5;
+  P.limb([x + 130, y + 40, x + 66, y + 22, x + 8, y + 4], [44, 40, 34], C.t('gold', -0.08), { ink: 3.6, shade: 5 }); P.at(x, y, s, -1.2, () => { P.oval(0, 0, 50, 46, C.t('gold', -0.04), { ink: 6, shade: 6 }); P.shape('-24,18 -18,-4 0,-12 18,-4 24,18 0,30', C.t('red', 0.25), { ink: 4 }); for (const [i, j] of [[-34, -18], [-12, -36], [14, -36], [36, -16]]) P.oval(i, j, 11, 13, C.t('red', 0.25), { ink: 3.6 }); });
+}
 function paw(P, x, y, sd, s) { const C = P.C; P.limb([x + sd * 130, y + 260, x + sd * 50, y + 130, x, y + 20], [96, 88, 78], C.t('gold', -0.08), { ink: 5, shade: 9 }); P.at(x, y, [sd * s, s], 0, () => { P.oval(0, 0, 58, 54, C.t('gold', -0.04), { ink: 5, shade: 7 }); P.shape('-24,18 -18,-4 0,-12 18,-4 24,18 0,30', C.t('red', 0.25), { ink: 2.6 }); for (const [i, j] of [[-34, -18], [-12, -36], [14, -36], [36, -16]]) P.oval(i, j, 11, 13, C.t('red', 0.25), { ink: 2.4 }); }); }
 function burst(P, [x, y], k, C) { if (k > 1) return; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, r = 60 + k * 60; P.stroke([x + Math.cos(a) * r, y + S(a) * r, x + Math.cos(a) * (r + 34 * (1 - k)), y + S(a) * (r + 34 * (1 - k))], 8, 'gold', { flat: true }); } }
 // You: hood up, one string longer than the other, lemon on the phone.
