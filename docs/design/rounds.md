@@ -648,3 +648,21 @@ fresh testers who had only the screenshot and the notebook.
 
 **Not tested:** the fix on that exact phone. All the evidence says it works (the paint is
 the same kind it already draws), but only the phone can prove it.
+
+## The music (versions 0.6.0 to 0.10.0)
+
+Every track is checked by scripts, because whoever's writing this can't hear.
+`tools/music/check.py` listens for clipping, clicks, harsh highs, muddy bass and
+bad joins. `theory.py` finds notes that rub. `where.py` finds the main tune.
+`front.py` checks you can hear it. `roll.py` draws the notes, to look for boring bits.
+
+| Round | The weakest things | What changed |
+|---|---|---|
+| 1 | Act four sounded nearly the same as act one. Synth Hard went round in circles. Two title tunes were copies of the Music Box one. | Every track now starts simple and ends up frantic (at least 30% different, and there's a test for it). Synth Hard got a new section. Synth and Chiptune got their own title music. |
+| 2 | Chiptune Hard was too much like Chiptune Easy. All the true endings finished the same way. Big moments just arrived. | Chiptune Hard is a tango with a flat battery. Each style finishes the story its own way. The band stops dead before a big section. |
+| 3 | Act breaks were one tune in four costumes. The shadow got lost on small speakers. Synth's tunes were buried under the bass. | Act breaks rewritten per style. The shadow's doubled an octave up. Tunes turned up, bass turned down. Lo-fi's title rewritten. |
+| 4 | Chiptune Easy played its first section three times. Synth Easy and Medium had one long chord glued under everything. | A stop-time chorus, and the shadow in the last verse. The bass leads the chase in Chiptune Medium. Chopped-up chords in Synth. |
+| 5 | Synth Death Wish was all wall and no door. The shadow and Juno endings opened just like the true one. | The big pad waits for the floor to drop. In one ending the shadow finishes the feed's sentences. In the other, Juno interrupts. |
+| 6 | One harsh guitar and some loud ticking in Lo-fi. | Swapped and turned down. Nothing else came up that a player would notice, so that was the end. |
+
+**Not tested:** real phone speakers, real headphones, a real phone call, and human ears.

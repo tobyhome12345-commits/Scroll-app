@@ -26,6 +26,10 @@ def under(P, text, bar, style='soft', g=None, f=None, vel=1.0, layer='calm', bas
     if A.get('pad') and 'pad' in P.up: P.pad('pad', q, *O['pad'], vel=A['pad'] * vel, **k)
     if A.get('bass') and bass: P.bass('bass', q, A['bass'], base=O.get('base', 36), vel=.6 * vel, **k)
     return q
+def alone(P, bar, **k):
+    """The tune by itself. (In a music box nothing's ever quite by itself. Everywhere else, the band waits four bars.)"""
+    if P.O['style'] == 'box': under(P, P.H, bar, 'thin', **k)
+    else: under(P, ' | '.join(P.H.split(' | ')[4:]), bar + 4, 'thin', **k)
 def drums(P, bar, bars, which, g=None, f=None, **k):
     if which in P.O['beats']:
         for ch, pats, vel in P.O['beats'][which]: P.beat(ch, pats, bar, bars, vel=vel, g=g, f=f, **k)
@@ -65,7 +69,7 @@ HOME = 'Fmaj7 | C/E | Dm7 | G7sus4 | Fmaj7 | C | Dm7 | G7sus4 C'
 def true(O, name):
     """Everybody's out. The feed's tune, alone, and this time it gets home (8). Then the shadow's under it (8). Then Juno's on top, and all three turn out to have been one piece of music all along (16). Then the sun's up (8)."""
     P = desk(O, 'true', name); S = P.section('alone', 8); T = P.section('two', 8); A = P.section('three', 16); own = O.get('finale'); Z = P.section('after', 8, key=Key(P.key.tonic + 2) if own else None); J2 = tunes.juno
-    sing(P, 'lead', tunes.home, S, vel=.66, arch=.35, human=1.8); under(P, P.H, S, 'thin', vel=.85)
+    sing(P, 'lead', tunes.home, S, vel=.66, arch=.35, human=1.8); alone(P, S, vel=.85)
     sing(P, 'lead', tunes.home, T, vel=.70, arch=.3); sing(P, 'shad', tunes.shadow, T, up=-12, vel=.66); under(P, P.H, T, 'soft')
     for i in (0,) if own else (0, 8): sing(P, 'lead', tunes.home, A + i, vel=.72, arch=.25); sing(P, 'shad', tunes.shadow, A + i, up=-12, vel=.70); sing(P, 'june', J2, A + i, vel=.62); under(P, P.H, A + i, 'full')
     drums(P, T + 4, 4, 'soft')
@@ -76,16 +80,20 @@ def true(O, name):
 def shadow(O, name):
     """The shadow's out, and it has the best tune in the world now it's allowed to be warm. Juno's still in there: her tune starts, twice, and there's nobody to finish it."""
     P = desk(O, 'shadow', name); I = P.section('alone', 8); S = P.section('A', 8); A = P.section('B', 8); B = P.section('far away', 8); Z = P.section('C', 4)
-    sing(P, 'lead', tunes.home, I, vel=.62, arch=.35, human=1.8); under(P, P.H, I, 'thin', vel=.8)
+    if O['style'] == 'box': sing(P, 'lead', tunes.home, I, vel=.62, arch=.35, human=1.8); under(P, P.H, I, 'thin', vel=.8)
+    else:                                                       # the feed keeps losing its thread. Somebody finishes its sentences.
+        sing(P, 'lead', "3e 5e 6q. 5e 3q | -w | 2e 3e 5q. -q. | -w | 1e 2e 3q -h | -w | -h 3e 5e 6q | 5q -q -h", I, vel=.62, human=1.8); sing(P, 'shad', "-w | 6h 5h | -w | 5h 3h | -h 5h | 3h 2h | 6w | 5h 3h", I, vel=.62, human=1.5); under(P, 'Fmaj7 | C/E | Am7 | C/G G7sus4 | Fmaj7 | C/E', I + 2, 'thin', vel=.8)
     under(P, P.H, S, 'soft'); sing(P, 'shad', tunes.shadow, S, vel=.74); sing(P, 'soft', "-w | -h -q 1'q | 1'w | 5h 5h | -w | 1'h 3'h | 4'w | 4'h 3'h", S, vel=.42)
     if O.get('walk'): O['walk'](P, A)
     else: under(P, P.H, A, 'full'); sing(P, 'shad', tunes.shadow, A, vel=.76); sing(P, 'lead', tunes.home, A, up=12, vel=.60); drums(P, A, 7, 'soft')
-    under(P, 'Am7 | Fmaj7 | C/G | G7sus4 | Am7 | Fmaj7 | Dm7 | G7sus4', B, 'thin'); sing(P, 'june', "-w | 5'q 5q 6e 7e 1'e 2'e | 3'q 1'q -h | -w | -w | 4'q 4q 5e 6e 7e 1'e | 2'h. -q | -w", B, vel=.36, human=1.6); sing(P, 'shad', "6w | -w | -w | 5h 3h | 6w | -w | -w | 5h 2h", B, vel=.56)
+    under(P, 'Am7 | Fmaj7 | C/G | G7sus4 | Am7 | Fmaj7 | Dm7 | G7sus4' if O['style'] == 'box' else 'Am7 | Fmaj7 | C/G | G7sus4 C/G | Am7 | Am/F | Dm7 | G7sus4', B, 'thin'); sing(P, 'june', "-w | 5'q 5q 6e 7e 1'e 2'e | 3'q 1'q -h | -w | -w | 4'q 4q 5e 6e 7e 1'e | 2'h. -q | -w", B, vel=.36, human=1.6); sing(P, 'shad', "6w | -w | -w | 5h 3h | 6w | -w | -w | 5h 2h", B, vel=.56)
     under(P, 'Fmaj7 | Em7 | Dm7 G7 | Cadd9', Z, 'soft'); sing(P, 'shad', "6w | 5h 3h | 4h 2h | 1w", Z, vel=.62); sing(P, 'high', "-w | -w | -w | -h 5'q -q", Z, vel=.35); P.hook = P.B(S); return P
 def juno(O, name):
     """Juno's out and she won't stop running about. Under her the feed's tune has gone quiet and ordinary. And when she stops for breath, there's three notes going down, by themselves."""
     P = desk(O, 'juno', name); I = P.section('alone', 8); S = P.section('A', 8); A = P.section('B', 8); B = P.section('left behind', 8); Z = P.section('C', 4); j = 'C | Am7 | F | G | C/E | Am7 | Dm7 G7 | C'
-    sing(P, 'lead', tunes.home, I, vel=.62, arch=.35, human=1.8); under(P, P.H, I, 'thin', vel=.8)
+    if O['style'] == 'box': sing(P, 'lead', tunes.home, I, vel=.62, arch=.35, human=1.8); under(P, P.H, I, 'thin', vel=.8)
+    else:                                                       # the feed starts. Juno interrupts. Juno interrupts again. Juno's got it from here.
+        sing(P, 'lead', "3e 5e 6q. 5e 3q | 2e 3e 5q -h | 1e 2e 3q. 5e 6q | 5q -h. | 3e 5e 6q -h | -w | -w | -w", I, vel=.62, human=1.8); sing(P, 'june', "-w | -h 3'q 5q | -w | -q 5'q 5q -q | -h 5'q 5q | 5'q 5q 6e 7e 1'e 2'e | 4'q 4q 5e 6e 7e 1'e | 2'h. -q", I, vel=.60, human=1.4); under(P, 'Dm7 | G7sus4 | Am/F | C | Dm7 | G7', I + 2, 'thin', vel=.8)
     under(P, j, S, 'soft'); sing(P, 'june', tunes.juno, S, vel=.72); drums(P, S, 8, 'soft')
     if O.get('race'): O['race'](P, A)
     else: under(P, P.H, A, 'full'); sing(P, 'june', tunes.juno, A, vel=.74); sing(P, 'lead', tunes.home, A, vel=.58); drums(P, A, 7, 'full')
