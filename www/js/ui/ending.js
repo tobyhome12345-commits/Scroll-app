@@ -33,7 +33,7 @@ export class Ending {
     if (this.n >= L.length) { this.who = faces(this.def.who); this.root.append(this.who); this.root.classList.add('after'); setTimeout(() => this.who && this.who.classList.add('on'), 60); this.p.textContent = this.sum(); } const s = this.n < L.length ? L[this.n] : this.sum();
     setTimeout(() => { this.p.textContent = s; this.p.append(el('i', { textContent: last ? 'the end' : this.n ? 'tap' : 'you can touch it now. tap' })); if (last && this.who && this.mode) this.p.append(badge(this.mode)); this.p.classList.add('on'); }, this.n ? 260 : 0);
   }
-  sum() { const w = this.def.who, n = w.you + w.shadow + w.juno; return n > 2 ? 'Everybody got out.' : w.juno ? 'The shadow’s still in there. That’s the me who kept scrolling! There’s a way to save everybody…' : 'Juno is still in there. There’s a way to save everybody…'; }
+  sum() { const w = this.def.who, n = w.you + w.shadow + w.juno; return n > 2 ? 'Everybody got out.' : w.juno ? 'The me who kept scrolling is still in there. There’s a way to save everybody…' : 'Juno is still in there. There’s a way to save everybody…'; }
   frame(dt) { this.t += dt; const u = this.t - this.s0; Object.assign(this.scene.v, this.pic.v, { k: this.pic.v ? u : Math.min(1, u / 9) }, this.pic.v && this.pic.v.done ? { doneT: u } : null); this.scene.v.grip = null; this.scene.frame(dt); if (this.n < 0 && this.t > this.at) this.next(); }
   end() { this.scene.end(); this.who = null; this.root.className = 'native'; this.root.innerHTML = ''; }
 }

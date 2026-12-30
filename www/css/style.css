@@ -185,7 +185,7 @@ button.quiet { border-image-source: var(--box-stone); } button.hot { border-imag
 #end .clues { list-style: none; margin: 14px 0 0; } #end .clues li { border: 12px solid transparent; border-image: var(--box-ink) 72 fill / 12px; font-size: 16.5px; line-height: 1.3; margin-top: 5px; } #end .clues b { font: 400 18px/1 Londrina; color: var(--gold); margin-right: 5px; }
 /* The mode you finished on */
 .badge { display: inline-block; border: 10px solid transparent; border-image: var(--box-teal) 72 fill / 10px; font: 400 20px/20px Londrina; letter-spacing: .5px; color: var(--cream); padding: 0 5px; transform: rotate(-2deg); align-self: flex-start; } .badge.easy { border-image-source: var(--box-teal); } .badge.medium { border-image-source: var(--box-gold); color: var(--ink); } .badge.hard { border-image-source: var(--box-red); } .badge.death { border-image-source: var(--box-ink); color: var(--gold); }
-#end .badge { margin-bottom: 10px; } #cut .badge { position: absolute; left: -9px; bottom: -13px; font-size: 17px; line-height: 17px; white-space: nowrap; }
+#end .badge { margin-bottom: 10px; } #cut .badge { position: absolute; left: -9px; bottom: -18px; font-size: 17px; line-height: 17px; white-space: nowrap; }
 .snap b { display: block; text-align: center; font: 400 17px/1 Londrina; margin-top: 6px; color: var(--cream); } .snap .on { display: block; text-align: center; font: 400 13.5px/1 Londrina; margin-top: 5px; color: var(--cream); } .snap .on.death { color: var(--gold); }
 .btnrow { margin-top: 20px; }
 #end.on .btnrow.foot0 { position: sticky; bottom: calc(-28px - var(--bottom)); margin: 14px -22px calc(-28px - var(--bottom)); padding: 14px 22px calc(22px + var(--bottom)); background: linear-gradient(rgba(36,136,127,0), var(--teal) 22px); }
