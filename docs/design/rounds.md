@@ -452,10 +452,10 @@ one got the feed's own ending.
 
 **Why those scores.** Story goes back up to 9: the endings, the kitchens and the
 "what was wrong" posts all say what they mean, and every act card now shows the days
-left. Variety up to 9: Easy 27 encounters, Death Wish 31, never two of a kind
-together, and the second game had posts the first didn't. Pacing 8: eight and a half
-minutes of robot for 65 posts (a person takes about twice that), 75 with a third
-wrong. Touch stays 8, because a robot's finger isn't a finger.
+left. Variety up to 9: Easy 27 encounters, Death Wish 32 (counting second goes), never two of a
+kind together, and the second game had posts the first didn't. Pacing 8: 65 posts on Easy,
+75 on Death Wish, in 8 and 10 minutes of robot. (A person reads things and thinks,
+so it'll take them longer. How much longer needs a person.) Touch stays 8, because a robot's finger isn't a finger.
 
 **The 5 weakest, all fixed**
 1. **"Count to ten" could turn up with five posts still to go.** That's how you get out! Anything you missed now comes back *before* it. There's a test for that on every path.
