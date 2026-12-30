@@ -1,0 +1,18 @@
+{
+ "box-death": {
+  "trim": 1.738,
+  "lev": {
+   "panic": 0.871,
+   "reveal": 1.561,
+   "beg": 1.035
+  }
+ },
+ "box-easy": {
+  "trim": 3.055,
+  "lev": {
+   "panic": 0.881,
+   "reveal": 1.027,
+   "beg": 0.804
+  }
+ }
+}
