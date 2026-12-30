@@ -926,7 +926,8 @@
   "from": "t-loaf",
   "caption": "It's still meant to look like that.",
   "art": {
-   "flip": 1
+   "flip": 1,
+   "plain": 1
   },
   "comments": [
    [

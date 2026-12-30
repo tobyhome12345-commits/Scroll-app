@@ -90,13 +90,21 @@ export default {
       if (v.gull) { const [gx, gy] = v.gull; P.stroke([gx + 6, -20, gx + 4 + (v.gx || 0) * -1.5, gy * 0.4, gx, gy - 60], 3, 'cream', { flat: true }); P.at(gx, gy + 34, [(v.gx || 0) < -0.3 ? -1 : 1, 1], (v.gx || 0) * 0.02, () => seagull(P, 0, 0, 0.74, t, { fly: 1, look: 1 })); }
     },
     fg() {},
-    // The frames fall down. One doesn't. There's glass in it.
+    // The frames fall down. One doesn't. That's her, on Saturday night, looking for you on her phone. And something on it looks back.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.2, 0.48)); St.pic(P, 'bg'); P.wash('ink', 0.35 * z); for (let i = 0; i < 9; i++) if (i !== 4) { const [x, y] = AT[i], q = clamp01(seg(k, 0.02 + rnd(i) * 0.14, 0.3 + rnd(i) * 0.14)); if (q < 1) P.at(x, y + q * q * 760, 1, q * (rnd(i * 3) - 0.5) * 2.4, () => P.at(-x, -y, 1, 0, () => card(P, i, t, { real: -1, fallen: q > 0.05 ? [i] : [] }, C))); }
-      P.at(200, lerp(420, 470, z), lerp(0.8, 1, z), S(t * 24) * 0.006, () => { P.shape(poly(-140, -210, 140, -212, 142, 236, -140, 238), 'gold', { ink: 5, shade: 9 }); const d = poly(-120, -190, 120, -192, 121, 214, -120, 216); P.shape(d, C.t('navy', 0.12), { ink: 4 }); P.clip(d, () => { juno(P, 0, 70, 1.42, { t, mood: k > 0.4 ? 'sad' : 'o', eyes: 1, look: [0, 1], armsFront: br => { for (const s of [-1, 1]) { P.limb([s * 66, 62, s * 92, 66, s * 58, 14], [38, 34, 30], 'gold', { ink: 3.4, shade: 6 }); P.at(s * 54, 0, [s, 1], 0, () => hand(P, 0, 0, -1.45, C.skinJ, 'open', 1.3, { spread: 1.3 })); } } }); P.light(poly(-120, -190, -30, -190, -90, 214, -120, 214), 0.2, 'white'); P.light(poly(20, -190, 60, -190, 0, 214, -40, 214), 0.12, 'white'); });
-        // the feed's got hold of the frame
-        for (const s of [-1, 1]) P.at(s * 142, 60, [s, 1], 0, () => { P.limb([190, 60, 80, 20, 8, 0], [60, 54, 48], C.t('gold', -0.1), { ink: 4, shade: 7 }); for (let i = 0; i < 3; i++) P.oval(-8, -20 + i * 20, 17, 12, C.t('gold', -0.04), { ink: 3 }); }); });
-      const w = seg(k, 0.54, 0.84); if (w > 0) P.letters(v.word || 'IT GOT\nME TOO!', 200, 168, 100, 'cream', { by: 'juno', write: w, edge: 15, weight: 900, lead: 0.86 });
+      const C = P.C, z = ease(seg(k, 0.2, 0.44)), g = ease(seg(k, 0.47, 0.6)), sq = S(t * 3) * 3 * g; St.pic(P, 'bg'); P.wash('navy', 0.72 * z); for (let i = 0; i < 9; i++) if (i !== 4) { const [x, y] = AT[i], q = clamp01(seg(k, 0.02 + rnd(i) * 0.14, 0.3 + rnd(i) * 0.14)); if (q < 1) P.at(x, y + q * q * 760, 1, q * (rnd(i * 3) - 0.5) * 2.4, () => P.at(-x, -y, 1, 0, () => card(P, i, t, { real: -1, fallen: q > 0.05 ? [i] : [] }, C))); }
+      if (z < 0.2) P.at(0, 0, 1, 0, () => card(P, 4, t, { real: -1 }, C));
+      if (z > 0) {
+        P.light('200,236 344,300 366,470 300,620 200,664 100,620 34,470 56,300', 0.26 * z, C.t('gold', 0.7)); const jy = lerp(478, 484, z), sc = lerp(0.74, 1.3, z), py = lerp(960, 654, z), jit = g > 0 && g < 1 ? S(t * 50) * 3 : 0;
+        juno(P, 200 + jit, jy, sc, { t, mood: g > 0.1 ? 'o' : 'flat', eyes: 1, look: [0, g > 0.1 ? 1 : 4], tilt: g * -0.05 });
+        // it's peeping over the top of her phone
+        const up = back(seg(k, 0.44, 0.54)); if (up > 0) P.clip(poly(-10, 0, 410, 0, 410, py - 60, -10, py - 60), () => mo(P, 200, py + 78 - up * 86, 0.9, { t, noArms: 1, want: 0.35, look: [0, -6], eyes: 1 }));
+        P.at(200, py, 1.36, 0.03, () => { P.shape('-37,-48 -31,-54 31,-54 37,-48 37,60 31,66 -31,66 -37,60', 'red', { ink: 3.8, shade: 6, lit: 3 }); P.oval(-22, -38, 6, 6, 'ink', { ink: 2 }); P.shape('0,6 -15,-9 -14,-19 -5,-20 0,-13 5,-20 14,-19 15,-9', 'cream', { ink: 2.4 }); });
+        for (const s of [-1, 1]) { P.limb([200 + s * 104, 580 + (1 - z) * 300, 200 + s * 122, py + 50, 200 + s * 62, py + 30], [54, 50, 42], 'gold', { ink: 3.8, shade: 8 }); for (let i = 0; i < 4; i++) P.limb([200 + s * 58, py + 2 + i * 17, 200 + s * 30, py + i * 17], [17, 15], C.skinJ, { ink: 2.6 }); }
+        // GOT you.
+        if (g > 0) for (const s of [-1, 1]) { const hx = lerp(46, 92, g) - sq * 0.4, hy = lerp(560, 452, g) + (s > 0 ? 14 : 0); P.limb([200 + s * 34, py - 66, 200 + s * lerp(60, 172, g), lerp(570, 566, g), 200 + s * lerp(56, 178, g), lerp(560, 474, g), 200 + s * hx, hy], [36, 36, 34, 32], C.t('gold', 0.12), { ink: 4, shade: 7 }); P.at(200 + s * hx, hy, [s, 1], 0, () => { P.oval(-6, 0, 25, 22, C.t('gold', 0.16), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-22, j * 11, 4.6, C.t('red', 0.25)); }); }
+      }
+      const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'IT GOT\nME TOO!', 200, 168, 100, 'cream', { by: 'juno', write: w, edge: 15, weight: 900, lead: 0.86 });
     },
   },
   // "putting you through!! please hold!!" The real one, on two tin cans and a bit of string. Guess who's sat on it.

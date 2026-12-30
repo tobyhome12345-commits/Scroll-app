@@ -17,6 +17,7 @@ export class Chase extends Play {
   begin() {
     const G = this.G, sc = G.scroller; for (let i = this.first; i <= this.goal; i++) { G.feed.ensure(i); } this.sheet = new Sheet(G.over, 400, Math.ceil(this.H / this.W * 400), { fps: 40, k: Math.min(1.5, devicePixelRatio || 1) }); this.kids.push({ remove: () => this.sheetOut() }); sc.roll(this.first, this.goal, this.up ? -1 : 1); if (this.up) document.body.classList.add('chased'); G.note('chase', this.enc.id); sound.tug(); haptics.send([30, 60, 60], [.6, 0, .9]);
   }
+  again() { this.sweep(); this.begin(); }
   // Where it is on the glass, 0 (top) … 1 (bottom), measured the way you're going.
   get y() { return this.s - this.G.scroller.pos; }
   frame(dt) {

@@ -193,6 +193,9 @@ export class Story {
     // Try and lose: three goes at the big ones. Just scroll past it: it asks once more, then leaves you alone.
     if (st.tries >= this.goes(e.enc) || st.walks >= 2) st.result = 'missed'; else this.at.wait.push({ id: e.enc, n: this.level.retryGap });
   }
+  // Arriving at post i: what have you walked away from? Normally that's anything two posts back. Right before
+  // an act's big moment (or its end) it's the last one, so it comes back first and never treads on the ending.
+  leftBehind(i) { this.ensure(i + 1); const n = this.entries[i + 1], b = n.enc && this.enc(n), eve = n.kind === 'card' || n.kind === 'finale' || !!b && b.must && n.live; return this.entries.filter((e, k) => e.live && !e.practice && (i - k >= 2 || eve && i - k === 1)); }
   // Out of strikes: a few of the feed's own posts, then back to the story.
   drag(e, here) { this.redecideAfter(here); if (e.live) this.lose(e, here, 'dragged'); this.at.junk = cfg.search.drift; }
   // Given up on training the feed for now.

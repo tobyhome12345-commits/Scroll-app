@@ -19,6 +19,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 12 | Medium, wins everything · Hard, second game, short phone, misses three quarters | 8 | 9 | 8 | 8 | 8 | 8 | 8 | 8 |
 | 13 | Easy, second game, short phone, misses a third · Death Wish, likes Juno, wins everything | 8 | 9 | 8 | 8 | 8 | 9 | 8 | 8 |
 | 14 | Easy, wins everything · Medium, third game, short phone, misses a third | 8 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
+| 15 | Hard, likes Juno, misses a third · Medium, second game, likes the shadow, wins everything | 8 | 9 | 8 | 7 | 8 | 9 | 8 | 8 |
 
 ## Round 1
 
@@ -307,3 +308,22 @@ Juno real?" came up five times.
 3. **The ending and the clue page disagreed.** If you'd found a clue in an earlier game, the end could say "Juno is still in there" and then "You saved everybody!". Clues from earlier games count now, until you've saved everybody once.
 4. **The mirror, the photo and the made-up comments** (above).
 5. **Things hiding behind things.** The clock in a puzzle about "the same minute" was behind the instructions. So were STOPPING and HOLD ON TIGHT on the bus. The 1/2 dots looked like eyes, so they say 1 and 2 (or BEFORE and AFTER). The notebook's red "!" goes away when an act ends.
+
+## Round 15
+
+Hard (first game, missed a third, still saved everybody) and Medium (second
+game, freed the shadow). No errors, nothing got stuck.
+
+**Why those scores.** Variety goes back up to 9: the five "is this Juno real?"
+puzzles are four, and the new one is nothing like the others. Pacing goes back
+to 8. Fair drops to 7, because of number 1 below: a puzzle that breaks when you
+look away and come back isn't fair.
+
+**The 5 weakest, all fixed**
+1. **Leave a puzzle halfway, come back, and it was broken.** Before-and-after mixed two pictures up (Mr Pell, sat in Nana Bo's front room). The comments and the chat came out twice. Now it's all just as you left it, and there's a new test (`tests/play/back.mjs`) that leaves and comes back to every single one.
+2. **A clue could come back after an act's big moment.** If the last thing you scrolled past was a clue, the big answer came first and the clue turned up after it, like a joke after the punchline. Now it comes back *before*. New unit test, five orders, thirteen clues.
+3. **Act 3 ended on nearly the same picture it had just shown you** (Juno behind glass, twice). The words said "Juno opened the feed to look for me, and it grabbed her", so now that's the picture: Juno on her phone, looking for you, and the feed coming out of the top of it.
+4. **The two biggest reveals of Act 1 came back to back.** There's one quiet post in between now: Nana Bo's jigsaw, with one person missing.
+5. **Sound for the new bits.** The switchboard rings, Juno's voice is tinny down the can, and both new pictures have their own sounds and buzzes. Her tune starts when she's grabbed, and stops.
+
+Also: the padlocks no longer sit on top of the bakery's sign.

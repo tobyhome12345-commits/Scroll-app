@@ -147,6 +147,7 @@
      ]
     },
     "!bench",
+    "q-nana2",
     "!mirror"
    ],
    "told": [
@@ -1795,10 +1796,12 @@
      {
       "a": {
        "scene": "bakery",
-       "held": "pell"
+       "held": "pell",
+       "plain": 1
       },
       "b": {
-       "scene": "bakery"
+       "scene": "bakery",
+       "plain": 1
       },
       "capA": "How we got out. Before…",
       "capB": "…and after! love Nana Bo",

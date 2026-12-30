@@ -11,6 +11,7 @@ import { sneak } from '../art/scenes/feed.js';
 export class Steer extends Play {
   constructor(...a) { super(...a); this.anti = this.enc.twist === 'stop'; this.wanted = this.anti ? this.e.topic !== this.enc.want : this.e.topic === this.enc.want; this.score = 0; this.lin = 0; }
   begin() { if (this.e.kind === 'secret') { this.hit = 0.5; this.strip(true); return; } this.strip(); }
+  again() { if (this.sheet) { this.sheet.end(); this.sheet = null; } this.sweep(); this.begin(); }
   // The bar under the logo: how close the hidden post is.
   strip(open) {
     this.G.stripEl.textContent = ''; const B = this.bar = this.add(el('div', 'steer'), this.G.stripEl), n = this.F.need(this.enc.id), s = open ? n : this.F.at.steer ? this.F.at.steer.got : 0; B.append(el('b', '', this.enc.label)); const row = el('span'); for (let i = 0; i < n; i++) row.append(el('i', i < s ? 'on' : '')); B.append(row); this.row = row; if (open) B.classList.add('open');

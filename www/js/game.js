@@ -177,7 +177,7 @@ export class Game {
     const old = this.feed.entries[from]; if (old && this.arrived !== null && this.posts[old.id] && old.kind !== 'steer') this.feed.algo.left(this.posts[old.id].tags, old.revealed || old.kind !== 'normal' ? 1.5 : this.since, old.liked);
     if (this.play && this.play.away) this.play.away(this.since, i - from); this.unplay(); this.calmDown(); this.unview(); this.toastEl.classList.remove('on'); this.hint(''); this.darkV = 0; this.arrived = i; this.since = 0; this.idle = 0; this.feed.stats.posts++; this.feed.ensure(i);
     // Walked properly away from a secret without solving it? Another one's on its way (but you can still turn round).
-    this.feed.entries.forEach((e, k) => { if (e.live && !e.practice && i - k >= 2) { this.note('missed', e.id); this.feed.lose(e, i, this.haul ? 'dragged' : 'walked'); this.redraw(e); } });
+    for (const e of this.feed.leftBehind(i)) { this.note('missed', e.id); this.feed.lose(e, i, this.haul ? 'dragged' : 'walked'); this.redraw(e); }
     this.music();
   }
   music() { const e = this.entry; sound.play(this.post(e).mood, this.wrongOf(e), e.act || 0); }
@@ -193,7 +193,7 @@ export class Game {
     if (!this.haul && F.wake(e, i)) { this.note('awake', e.id); this.play = null; this.equip(c); this.redraw(e); }
     this.stay = this.watch; let plan = null, opts = null; if (F.hunted(e)) { [plan, opts] = F.plan(e); opts.rng = this.rng; } this.stay.arrive(e, plan, opts); F.met(e); if (e.kind === 'card' && !this.haul) F.fresh(); this.showStrikes(); if (this.haul) return;
     if (e.kind === 'card') { this.badge(false); sound.act(e.act); haptics.send([30, 90, 50], [.5, 0, .8]); save.reach(this.level.id, e.act); if (e.act > 1) this.toast('progress saved'); this.begs = 0; this.fresh = true; }
-    if (c.play && !c.play.done && c.play !== this.play) { this.play = c.play; this.play.begun = true; this.play.begin(); this.note('play', e.enc); }
+    if (c.play && !c.play.done && c.play !== this.play) { const p = this.play = c.play; if (p.begun) p.again(); else { p.begun = true; p.begin(); } this.note('play', e.enc); }
     else if (e.kind === 'secret' && e.live && e.type === 'chase') this.won(e, [200, 480]);   // (closed the app just as you caught up with it)
     if (e.kind !== 'normal' && this.mo.on) this.mo.hide(true);
     while (F.remarks.length) this.pipe(F.remarks.shift(), 5); if (this.fresh && e.kind === 'normal' && e.id !== 'mo-hi') { this.fresh = false; this.muse('start'); }

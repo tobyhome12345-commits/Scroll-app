@@ -51,7 +51,7 @@ export class Cans extends Talk {
   frame(dt) {
     if (!this.box || this.done || !this.here) return; this.s += dt;
     if (this.p === 'wait') { if (this.s > 0.5) this.go('send'); }
-    else if (this.p === 'send') { if (!this.said) { this.said = true; this.line.classList.remove('on'); sound.voice('juno', this.lines[this.n].say, { pan: -0.6, max: 6 }); } if (this.s > 0.62 && !this.snap) { this.snap = 1; sound.snap(); } if (this.s > 1.3) { this.snap = 0; this.put(); sound.page(2); haptics.tick(0.5); this.go('read'); } }
+    else if (this.p === 'send') { if (!this.said) { this.said = true; this.line.classList.remove('on'); sound.voice('juno', this.lines[this.n].say, { tin: 1, max: 6 }); } if (this.s > 0.62 && !this.snap) { this.snap = 1; sound.snap(); } if (this.s > 1.3) { this.snap = 0; this.put(); sound.page(2); haptics.tick(0.5); this.go('read'); } }
     else if (this.p === 'fix') { if (this.s > 1.75) { if (++this.n < this.lines.length) this.go('send'); else { this.go('off'); this.got = true; this.box.classList.add('gone'); } } }
     else if (this.p === 'off' && this.s > 0.7) this.win([130, 420]);
   }
@@ -59,7 +59,7 @@ export class Cans extends Talk {
   move(f) { if (this.w && Math.hypot(f.x - f.x0, f.y - f.y0) > 16) { this.w.classList.remove('held'); this.w = null; } }
   up(f) {
     const w = this.w; this.w = null; if (!w || this.p !== 'read') return; w.classList.remove('held'); if (w.dataset.w !== 'swap') { this.miss = (this.miss || 0) + 1; w.classList.add('shake'); setTimeout(() => w.classList.remove('shake'), 400); this.slip(f.x, f.y, 'no, she meant that one!'); return; }
-    const l = this.lines[this.n]; w.textContent = l.ok + (l.end || ''); w.className = 'fixed'; this.line.classList.add('good'); sound.crack(Math.min(3, this.n + 1)); haptics.thud(0.6 + 0.1 * this.n, 40); sound.voice('juno', l.say, { pan: -0.3, max: 6, wait: 0.12 }); this.G.toast(l.why, 1700); this.go('fix');
+    const l = this.lines[this.n]; w.textContent = l.ok + (l.end || ''); w.className = 'fixed'; this.line.classList.add('good'); sound.crack(Math.min(3, this.n + 1)); haptics.thud(0.6 + 0.1 * this.n, 40); sound.boing(); sound.voice('juno', l.say, { tin: 1, max: 6, wait: 0.16 }); this.G.toast(l.why, 1700); this.go('fix');
   }
   tip() { if (this.done || this.got) return ''; const E = this.enc; return this.p === 'fix' ? '' : this.n && !this.easy ? '' : (this.easy || this.isNew && this.level < 2) && this.stuck > 14 && this.ready ? E.hint1 : this.ready ? E.tip2 : E.tip; }
   look(v) { v.p = this.p; v.s = this.s; v.n = this.n; v.of = this.lines.length; }

@@ -2,6 +2,7 @@
 // presses; it says when you've won, slipped up or got away.
 //
 //   begin()          the post has come to rest
+//   again()          …you had a look at something else, and came back. It's all still there
 //   frame(dt)        every frame
 //   down/move/up(f)  a finger. Return true from down() to keep that finger;
 //                    otherwise the feed scrolls with it as usual
@@ -24,6 +25,7 @@ export class Play {
   get H() { return this.G.H; }
   get here() { return this.G.scroller.index === this.c.index && !this.G.scroller.moving; }
   begin() {}
+  again() {}
   frame() {}
   look() {}
   down() { return false; }
@@ -47,5 +49,6 @@ export class Play {
   slip(x, y, say) { return this.G.wrong({ x, y }, this.e, say ? { say } : null); }
   // It got away.
   lose(how) { if (this.done) return; this.done = true; this.G.flunk(this.e, how); }
-  end() { for (const k of this.kids) k.remove(); this.kids = []; }
+  sweep() { for (const k of this.kids) k.remove(); this.kids = []; }
+  end() { this.sweep(); }
 }

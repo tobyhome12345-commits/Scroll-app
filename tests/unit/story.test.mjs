@@ -42,3 +42,13 @@ test('starting from any act works, and you already know the answers so far', () 
 test('only one live encounter at a time', () => { for (const p of PATHS.filter(p => p.run < 2)) walk(p, (F, e, i) => { const n = F.entries.slice(0, i + 1).filter(e => e.kind === 'secret' && e.live && !e.lost).length; assert.ok(n <= 1 + (e.kind === 'secret' ? 0 : 0), n + ' live'); }); });
 test('strikes: none on easy, then 5, 3 and 1. Nothing in the first chapter costs one', () => { assert.deepEqual(MODES.map(m => tell({ mode: m }).rules.strikes || 0), [0, 5, 3, 1]); const F = tell({ mode: 'death' }); walk({ mode: 'death', run: 0, skill: 1, love: 'cat' }, (F, e) => { if (e.act === 0) assert.ok(F.safe(e)); }); assert.ok(F); });
 test('changing mode in the middle keeps your place and your used strikes', () => { const F = tell({ mode: 'medium', act: 2 }); F.ensure(3); F.strike(); F.strike(); const at = F.entries.slice(0, 2).map(e => e.id); F.setMode('hard', 1); assert.equal(F.strikes, 1); assert.deepEqual(F.entries.slice(0, 2).map(e => e.id), at); F.setMode('medium', 1); assert.equal(F.strikes, 3); F.setMode('easy', 1); live(F, { from: 1 }); });
+
+test('nothing comes back after an act has had its big moment, even if you walk straight past it', () => {
+  for (const run of [0, 1, 2, 3, 4]) for (const skip of ['machine', 'photo', 'bench', 'moons', 'kitchens', 'chat', 'prints', 'drawer', 'singer', 'nobody', 'bed', 'sticker', 'flour']) {
+    const F = tell({ run, mode: 'hard' }); let done = null, been = 0; for (let i = 0; i < 400; i++) {
+      F.ensure(i); const e = F.entries[i], b = e.enc && F.enc(e); if (e.kind === 'finale') break; if (e.kind === 'card') done = null; for (const w of F.leftBehind(i)) F.lose(w, i, 'walked');
+      if (done && e.kind !== 'normal') assert.fail(`${e.enc} came back after ${done} (${skip} skipped, run ${run})`);
+      if (e.kind === 'secret' && e.live && !(e.enc === skip && been++ < 1)) { F.reveal(e, i); if (b.must) done = e.enc; } else if (e.kind === 'steer') F.steer(e, 1, i); assert.ok(i < 399, 'it ends');
+    }
+  }
+});
