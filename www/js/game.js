@@ -293,6 +293,8 @@ export class Game {
       if (!this.ended) { this.idle = f || !st.still && st.state !== 'revealed' ? 0 : this.idle + dt; this.feed.stats.time += dt; this.feel(dt); this.begging(dt); this.chatter(dt); this.hint(this.haul || sc.moving && sc.mode !== 'free' || !this.play ? '' : this.play.tip()); }
       if (!this.ended) { this.layout(); this.draw(dt); this.hud(dt, this.touch.lead); }
     }
+    // A cat purring, a toaster, the sea. Only while everything's calm.
+    if (!this.ended && this.entry && this.entry.kind !== 'card') { const q = !this.scroller.moving && !this.haul && !this.entry.revealed && this.stay.state === 'calm'; if (this.entry !== this.placeE) { this.placeE = this.entry; this.placeT = 1.3; } else if (q && (this.placeT -= dt) < 0) { this.placeT = cfg.sound.places * (0.8 + Math.random() * 0.6); sound.place((this.post(this.entry).art || {}).scene); } }
     this.mo.frame(dt); sound.frame(dt);
   }
   // A sideways fight: the picture gets dragged across instead of up.

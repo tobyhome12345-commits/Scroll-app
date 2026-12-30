@@ -104,7 +104,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Soup asleep | quiet | like, look around | | cosy |
 | **Mr Pell's bread** | hold (safe) | press and hold; the date | These posts are from next Tuesday. | odd |
 | Juno and a gull | quiet | Juno's on here too! (…hugging a gull) | | sunny |
-| **Lost property** | look behind (safe) | drag things aside | Somebody lost this phone. The feed tore their name off. | curious |
+| **Lost property** | look behind (safe) | drag things aside | Next week, somebody loses this phone. The feed tore their name off. | curious |
 | Dez and the fan | quiet | breather | | silly |
 | **Nana's wall** | hold + first pull | the tug of war; two tricks | There's a shadow in the posts. It wants me to stop. | tense |
 
@@ -113,7 +113,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Dez v. cat | quiet | "trick is, you let go" | (the way out, as a joke) | silly |
-| **Left on the bus** | fake comment (safe) | how the feed talks | The feed writes fake comments. It doesn't want me to ask. | funny |
+| **The lost property hut** (on the pier) | fake comment (safe) | how the feed talks | The feed writes fake comments. It doesn't want me to ask. | funny |
 | Washing line ⇄ Gerald | quiet | thread flavour | | |
 | **17 missed calls** (J1) | look behind | several covers, some with Mo behind | Juno rang this phone 17 times. So she knows whose it is. | worried |
 | Pell's queue | quiet | | | silly |
@@ -129,8 +129,8 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Pell burnt it | quiet | "looked at my phone for a second. it was Thursday" | the feed eats days | funny, then not |
 | **Down the street** | chase (safe) | follow the string from post to post | The shadow isn't scary. It wants to show me something. | breathless |
 | Nana's chess | quiet | "some things you win by sitting still" | | cosy |
-| **Two moons** (S2) | hold, a slow heavy tide, downwards | ends with the feed giving up | The shadow makes posts wrong on purpose, so I'll stop and look. | eerie |
-| **What the feed is hiding** | steer (safe) | like shadows on purpose | The feed hides the shadow's posts. They're not on the same side. | cheeky |
+| **Two moons** (S2) | hold, a slow heavy tide, downwards | ends with the feed giving up | The shadow puts the mistakes in. It wants me to stop and look. | eerie |
+| **What the feed is hiding** | steer (safe) | like shadows on purpose | The feed was hiding this one. It doesn't want me and the shadow to talk. | cheeky |
 | **Are you there?** | freeze (safe) | finger off, keep still | The feed only knows I'm here when I touch it. | held breath |
 | **Flour** ⇄ **Pancakes** | look behind ⇄ fake comment | thread depth | The shadow only meant to scroll for a minute. ⇄ The feed answers for Juno. She never does. | sad |
 | **Machine 4** (S3) | rewind, twist: the tape fights back | | The shadow's wearing my hoodie. One long string. | strange |
@@ -144,21 +144,22 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | **Same minute** (J2) | compare (safe) | flick between two of her posts | It's MY photo of Juno. The feed cut her out and keeps using it. | off |
 | **Say hi to Juno** (J3) | message (safe) | ask what only Juno knows | This Juno doesn't know I'm Lemon. She isn't Juno. | funny, cold |
 | Gerald | quiet | | | silly |
-| **Bathroom singer** | hold, sideways, stop and start | the feed pulls left and right | She's cardboard! Every time I stop for Juno, the feed makes another one. | creepy |
 | **Footprints** ⇄ **The drawer** | rewind ⇄ look behind | thread depth | The feed reached out and pulled the shadow in. That's how it gets you. ⇄ The feed's made a fake ME. Once I'm stuck, it'll post as me too. | sad ⇄ creepy-funny |
-| **Stop feeding it** | steer, twist: *stop* it showing you Juno | | The real Juno knocked on my door. I was too busy scrolling to hear. | clever |
+| ↳ **Bathroom singer** (second game, instead) | hold, sideways, stop and start | the feed pulls left and right | She's cardboard! Every time I stop for Juno, the feed makes another one. | creepy |
+| Nana, asleep on the phone | quiet | it gets everybody | | funny, sad |
+| **Stop feeding it** | steer, twist: *stop* it showing you Juno. It cheats: a paw presses the heart for you | | The real Juno knocked on my door. I was too busy scrolling to hear. | clever |
 | **Back up the street** | chase, twist: upwards, and Mo's chasing too | | The real Juno's stuck INSIDE the feed. | breathless |
-| **SET PIECE: the gull test** | fly the gull along a wall of Junos | cardboard doesn't flinch | **Juno came into the feed to look for me. That's how it got her.** | hilarious, then not |
+| **SET PIECE: the gull test** | fly the gull along a wall of Junos | cardboard doesn't flinch | **When I didn't answer, Juno opened the feed to look for me. And it grabbed her.** | hilarious, then not |
 
 ### Act 4: HOW DO I GET OUT? → *Stop touching the screen.* (Monday. Tomorrow. Then today.)
 
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Pell's shut | quiet | "gone outside" | | calm |
-| **Nobody ever leaves** | fake comment, twist: find the only REAL one | | Nana Bo, Mr Pell and Dez couldn't stop scrolling either. They got out. | desperate |
-| **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | Juno nearly got out. She let go for nine seconds. Not quite enough. ("Do one more than me!") | tense |
+| **Nobody ever leaves** | fake comment, twist: find the only REAL one | | Nana Bo, Mr Pell and Dez were stuck scrolling too. And they got out. | desperate |
 | The wall, with one missing | quiet | "eight of me is PLENTY!! don't count!!" | | funny |
 | **Spot the difference** | compare, twist: three quick pairs | | Everyone who got out did one thing: they put it down. | brisk |
+| **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | Juno let go for nine seconds. Then the feed grabbed her again. So close! ("Do one more than me!") | tense |
 | **Two Junos** | message, twist: one of them's real | | When the feed feels me touch the screen, it holds us tighter. | urgent |
 | **My room** (S4) | freeze, twist: pull the note out only while it isn't looking | | When it begs: hands off. Count to ten. | held breath |
 | Power cut | quiet | everyone's outside | | lovely |
@@ -168,7 +169,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 
 | Kind | Where | First time | Twist |
 |---|---|---|---|
-| hold | tutorial ×2, acts 1, 2, 3 | on the date, no pull | short / slow tide / sideways |
+| hold | tutorial ×2, acts 1, 2, (3) | on the date, no pull | short / slow tide / sideways |
 | look behind | tutorial, acts 1, (2 or 3), 4 | one sticker | decoys / the cup trick |
 | rewind | acts 1, 2, (3) | the bench | the tape fights back |
 | fake comment | acts 1, (2), 4 | one fake | only one real |

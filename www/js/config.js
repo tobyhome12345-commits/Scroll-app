@@ -165,6 +165,7 @@ const SPEC = {
     music:          [0.6,  0, 1, 0.02,  'The music'],
     tension:        [0.75, 0, 1, 0.02,  'Tension drone and heartbeat'],
     effects:        [0.8,  0, 1, 0.02,  'Swipes, strain, reveals'],
+    places:         [5,    2, 30, 0.5,  'Seconds between the little noises a place makes'],
   },
   look: {
     renderScale:    [2,    0.75, 3, 0.25, 'Sharpness of the drawings (lower = faster)'],

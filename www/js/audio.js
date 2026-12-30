@@ -29,6 +29,8 @@ const MOODS = {
   dawn:   { bpm: 72, k: '2-3-4-3-2-3-4---', b: '0-------0-------', pad: 1, birds: 1, all: 1 },
 };
 
+// Which little noise belongs to which picture.
+const PLACES = { 'soup-window': 'purr', 'nana-asleep': 'snore', 'nana-scarf': 'needles', 'nana-chess': 'clock', 'nana-jigsaw': 'cards', bakery: 'bread', 'bakery-burnt': 'bread', 'bakery-flour': 'flap', 'bakery-queue': 'coo', 'bakery-closed': 'leaves', 'pigeon-council': 'coo', 'garage-toaster': 'toaster', 'garage-fan': 'fan', 'garage-tug': 'rope', laundrette: 'wash', 'juno-gull': 'gull', pier: 'gull', 'pier-bench': 'boat', 'lost-board': 'flap', lighthouse: 'boat', 'harbour-dusk': 'boat', 'beach-prints': 'boat', 'bus-lost': 'boat', 'rain-street': 'drip', 'bus-stop': 'drip', 'night-bus': 'bus', 'bus-empty': 'bus', 'juno-kitchen': 'spoon', 'juno-pancakes': 'munch', 'letter-box': 'letters', 'park-bench': 'leaves', 'roof-moons': 'crickets', 'flats-night': 'crickets', 'town-blackout': 'crickets', 'washing-line': 'flap', lantern: 'rope', 'juno-birthday': 'party', 'juno-booth': 'shutter', 'juno-wall': 'cards', 'juno-drawer': 'cards', 'mo-eye': 'breath', 'juno-mirror': 'hum', 'juno-door': 'letters', gerald: 'drip', 'soup-door': 'scratch', 'your-room': 'clock' };
 class Sound {
   constructor() { this.on = true; this.ctx = null; this.tension = 0; this.pull = 0; this.mood = null; this.wrong = 0; this.step = 0; this.at = 0; this.duck = 1; this.up = 1; this.run = 0; this.still = 0; }
 
@@ -145,6 +147,38 @@ class Sound {
   shake() { this.fxAt(t => { for (let i = 0; i < 6; i++) this.note(900 + (i % 2) * 260, t + i * 0.045, 0.045, 'triangle', 0.09); this.note(980, t + 0.1, 0.4, 'sine', 0.1, null, 420); }); }
   rewind() { this.fxAt(t => { for (let i = 0; i < 7; i++) this.note(900 + i * 110 + R() * 60, t + i * 0.04, 0.03, 'square', 0.024); }, 6); }
   lullaby(k) { this.lu = (this.lu || 0) + 1; const n = [74, 72, 69, 72, 74, 74, 69, null][this.lu % 8]; if (n) this.fxAt(t => { this.box(N(n - k * 2.4), t, 0.1 + 0.06 * k); }); }
+  // ── every place has its own little noises ───────────
+  // Quiet ones, now and then, while you're just looking. Nothing here means anything: it's only a cat.
+  place(scene) {
+    const p = PLACES[scene]; if (!p || this.still) return false; const c = this.ctx, k = 1 - this.wrong * 0.35;
+    this.fxAt(t => { const n = (f, d, len, v, to, w = 'triangle') => this.note(f * (1 - this.wrong * 0.06), t + d, len, w, v * k, null, to), h = (d, len, f, v, q = 1, to, sw) => this.hiss(t + d, len, f, v * k, null, q, to, sw), w = (d, f, v = 0.16) => this.wood(t + d, v * k, f); ({
+      purr: () => { for (let i = 0; i < 26; i++) h(i * 0.043, 0.026, i % 13 < 7 ? 420 : 340, 0.27, 2.4); },
+      snore: () => { h(0, 0.8, 300, 0.2, 2.6, 520, 0.7); n(760, 1.05, 0.42, 0.075, 470, 'sine'); },
+      needles: () => { for (let i = 0; i < 6; i++) w(i * 0.17 + (i % 2) * 0.03, i % 2 ? 1650 : 1980, 0.12); },
+      clock: () => { for (let i = 0; i < 4; i++) w(i * 0.5, i % 2 ? 620 : 820, 0.15); },
+      bread: () => { for (let i = 0; i < 8; i++) h(R() * 0.9, 0.014, 3200 + R() * 2400, 0.2, 5); n(220, 1, 0.16, 0.09, 262); n(262, 1.18, 0.2, 0.08, 208); },
+      coo: () => { for (const [d, f, l] of [[0, 330, 0.16], [0.2, 392, 0.34], [0.6, 330, 0.2]]) for (let i = 0; i < l / 0.04; i++) n(f + (i % 2) * 26, d + i * 0.04, 0.045, 0.12, 0, 'sine'); },
+      toaster: () => { w(0, 300, 0.25); n(330, 0.02, 0.22, 0.13, 1180); w(0.52, 210, 0.14); },
+      fan: () => { for (let i = 0; i < 7; i++) h(i * 0.2, 0.15, 620, 0.13, 1.6, 980, 0.5); w(1.42, 540, 0.08); },
+      rope: () => { for (let i = 0; i < 6; i++) n(210 + i * 13, i * 0.055, 0.05, 0.05, 0, 'sawtooth'); h(0, 0.35, 700, 0.08, 2.4); n(520, 0.5, 0.2, 0.1, 380); },
+      wash: () => { for (let i = 0; i < 3; i++) { h(i * 0.55, 0.42, 380, 0.15, 1.2, 900, 0.5); w(i * 0.55 + 0.4, 330, 0.13); } n(2100, 1.3, 0.03, 0.05, 0, 'sine'); },
+      gull: () => { for (let i = 0; i < 3; i++) n(980 + i * 40, i * 0.19, 0.15, 0.12, 690, 'sawtooth'); },
+      boat: () => { n(196, 0, 0.7, 0.1, 185); n(1568, 0.9, 0.7, 0.05, 0, 'sine'); h(0.2, 0.9, 480, 0.12, 0.9, 260, 0.5); },
+      drip: () => { for (const [d, f] of [[0, 900], [0.34, 1150], [0.5, 820], [0.97, 1020]]) n(f, d, 0.05, 0.13, f * 1.6, 'sine'); },
+      bus: () => { for (let i = 0; i < 9; i++) h(i * 0.09, 0.05, 300, 0.2, 2); this.box(1318, t + 0.95, 0.09); },
+      spoon: () => { for (let i = 0; i < 5; i++) n(2350 + (i % 3) * 210, i * 0.13, 0.11, 0.05, 0, 'sine'); w(0.8, 460, 0.13); },
+      letters: () => { w(0, 520, 0.2); h(0.05, 0.12, 1900, 0.2, 1.4, 900); w(0.24, 300, 0.2); },
+      leaves: () => { for (let i = 0; i < 9; i++) h(i * 0.08 + R() * 0.04, 0.08, 2600 + R() * 1500, 0.1, 1.6); this.bird(t + 0.9, 0.05); },
+      crickets: () => { for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) n(4100, j * 0.42 + i * 0.045, 0.028, 0.085, 0, 'sine'); },
+      flap: () => { h(0, 0.12, 700, 0.18, 1, 1300); h(0.2, 0.1, 600, 0.13, 1, 1000); w(0.5, 1300, 0.07); },
+      party: () => { n(310, 0, 0.34, 0.09, 460, 'sawtooth'); h(0.45, 0.05, 1800, 0.2); n(700, 0.7, 0.12, 0.07, 1100, 'sine'); },
+      shutter: () => { w(0, 700, 0.18); h(0.03, 0.05, 2600, 0.22, 3); h(0.4, 0.4, 1500, 0.1, 6, 2300, 0.5); },
+      cards: () => { for (let i = 0; i < 4; i++) { h(i * 0.11, 0.04, 1500, 0.18, 1.3); w(i * 0.11, 560 + i * 60, 0.09); } },
+      breath: () => { h(0, 1.1, 340, 0.2, 2.2, 620, 0.6); h(1.3, 1.1, 600, 0.17, 2.2, 300, 0.4); },
+      hum: () => { for (let i = 0; i < 5; i++) n(N(JUNO_ALL[i]) / 2, i * 0.26, 0.2, 0.09, 0, 'sine'); },
+      munch: () => { for (let i = 0; i < 4; i++) h(i * 0.22, 0.07, 1300 + R() * 500, 0.24, 1.4); },
+      scratch: () => { for (let i = 0; i < 5; i++) h(i * 0.13, 0.08, 1500, 0.17, 2.4, 1100); n(620, 0.95, 0.26, 0.1, 440); } })[p](); }, 1.5); return true;
+  }
   blink() { this.fxAt(t => { this.note(480, t, 0.08, 'triangle', 0.14, null, 960); this.hiss(t, 0.05, 2500, 0.08); }, 6); }
 
   // ── hands on: peeling, winding, running, hiding ─────

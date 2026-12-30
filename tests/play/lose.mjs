@@ -7,5 +7,5 @@ const look = () => R.peek(() => ({ i: game.scroller.index, strikes: game.feed.st
 const a = await look(); let n = 0, done = null; const spots = [[60, 650], [330, 700], [40, 420], [360, 520], [200, 690], [40, 250], [350, 380], [200, 520]];
 for (const [x, y] of spots) { const p = await R.glass(x, y); await R.press(...p); await sleep(400); n++; const s = await look(); if (n === 1) await sh('1strike'); if (s.haul) { done = s; await sleep(500); await sh('2out'); break; } await sleep(900); }
 for (let i = 0; i < 40; i++) { const s = await look(); if (i === 8) await sh('3dragged'); if (!s.haul) break; await sleep(200); } await R.settled(); await sleep(1200); await sh('4after'); const b = await look();
-const r = await playOn(R, { style: 'good', dwell: 120, maxMs: 55000, stop: async s => s.enc === 'moons' && s.i > (mode === 'death' ? 0 : a.i) }), c = await look();
+const r = await playOn(R, { style: 'good', dwell: 120, maxMs: 88000, stop: async s => s.enc === 'moons' && s.i > (mode === 'death' ? 0 : a.i) }), c = await look();
 console.log(mode, `wrong guesses: ${n}, out of strikes: ${!!done}, started with ${a.strikes}, after ${b.strikes}, post ${a.i} -> ${b.i}, act ${a.act} -> ${b.act}; the clue came back: ${r.why === 'stop'} at post ${c.i}; errors ${R.errors.length}`); await sh('5back'); await R.close();

@@ -27,10 +27,11 @@ export class Freeze extends Play {
 export class Creep extends Play {
   constructor(...a) { super(...a); this.p = 0; this.state = 'away'; this.s = 0; this.next = 2.2; this.looks = 0; this.turn = 0; this.jolt = 0; }
   get busy() { return !!this.f || this.turn > 0.01 && this.turn < 0.99 || this.jolt > 0; }
-  get locked() { return this.p > 0.02 && !this.done; }
-  down(f) { const E = this.enc, [x, y] = this.at(f); if (this.done) return false; if (this.state === 'look') { this.see(f); return true; } if (Math.abs(x - E.pull[0]) < 110 && y > this.y - 70 && y < this.y + 90) { this.f = f; this.fy = f.y; this.p0 = this.p; sound.stick(0); haptics.tick(0.3); return true; } return this.p > 0.02; }
+  get locked() { return !!this.wins || !!this.f && this.p > 0.02 && !this.done; }
+  down(f) { const E = this.enc, [x, y] = this.at(f); if (this.done) return false; if (this.state === 'look') { this.see(f); this.away = f; return true; } if (Math.abs(x - E.pull[0]) < 110 && y > this.y - 70 && y < this.y + 90) { this.f = f; this.fy = f.y; this.p0 = this.p; sound.stick(0); haptics.tick(0.3); return true; } return false; }
   get y() { return this.enc.pull[1] + this.p * this.enc.pull[2]; }
-  move(f) { if (this.f !== f) return; const q = clamp(this.p0 + (f.y - this.fy) / this.H / 0.46 * (1 + this.help), this.p, 1), d = q - this.p; if (d <= 0) return; this.p = Math.min(q, this.p + 0.045); this.rub = (this.rub || 0) + d; if (this.rub > 0.03) { this.rub = 0; sound.stick(0.4); haptics.tick(0.2); } this.loud = (this.loud || 0) + d; }
+  // (Swiping up always takes you away, even from here. Nobody gets stuck on a post.)
+  move(f) { if ((this.f === f || this.away === f) && !this.wins && f.y0 - f.y > cfg.play.slop * 2.4 && f.y0 - f.y > Math.abs(f.x - f.x0)) { this.f = this.away = null; this.wasLocked = this.G.scroller.locked = false; this.G.release(f); return; } if (this.f !== f) return; const q = clamp(this.p0 + (f.y - this.fy) / this.H / 0.46 * (1 + this.help), this.p, 1), d = q - this.p; if (d <= 0) return; this.p = Math.min(q, this.p + 0.045); this.rub = (this.rub || 0) + d; if (this.rub > 0.03) { this.rub = 0; sound.stick(0.4); haptics.tick(0.2); } this.loud = (this.loud || 0) + d; }
   up() { this.f = null; }
   see(f) { this.f = null; this.p = Math.max(0, this.p - [0.12, 0.25, 0.35, 0.5][this.level]); this.jolt = 1; this.got0 = true; sound.gotcha(); haptics.send([60, 40, 100], [1, 0, 0.8]); this.G.shout(this.enc.caught[(this.nth = (this.nth || 0) + 1) % this.enc.caught.length], 1.2); this.s = Math.max(this.s, 0); this.slip(f.x, f.y, 'it felt that'); }
   frame(dt) {

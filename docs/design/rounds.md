@@ -11,6 +11,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 4 | Medium, wins everything · Easy, second game, small screen | 8 | 9 | 8 | 7 | 8 | 9 | 7 | 8 |
 | 5 | Hard, likes the shadow · Death Wish, likes Juno | 8 | 8 | 8 | 8 | 8 | 9 | 7 | 8 |
 | 6 | Easy, likes the shadow · Hard, third game, likes Juno | 7 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
+| 7 | Medium, likes Juno · Easy, small old phone, skips everything · Hard, skips everything | 8 | 8 | 8 | 7 | 8 | 9 | 8 | 8 |
 
 ## Round 1
 
@@ -135,3 +136,23 @@ back, not "facing the wrong way". Every fake Juno post has Juno in it (one was a
 plant). Something you missed says "have another go!". The first big clue says
 there are eight. The three phones they put down look like phones. The feed says
 why it's like this: it's so quiet when everybody goes.
+
+## Round 7
+
+This round was for people who are *bad* at it, or can't be bothered: two of the
+three players skipped every puzzle they could, one of them on a small old phone.
+
+**Why those scores.** Story 8: the phone's journey and Juno's both add up when
+you read the notes from top to bottom. Pacing 8: Act 3 is shorter and moves.
+Fairness drops to 7, because a player got **stuck**. Nothing else moved.
+
+**The 5 weakest, all fixed**
+1. **You could get stuck on the bed.** While the feed was looking at you, or once the note had moved a hair, swiping up did nothing, ever. Now swiping up always takes you away, from anywhere. New check: `leave.mjs` swipes off every single encounter.
+2. **On small phones the tip box sat on the first comment.** Which matters, when the puzzle is reading comments. Smaller tip, and the comments start underneath it.
+3. **Skipping something meant seeing it three times.** Scroll past twice and it leaves you alone. Try and lose, and you still get three goes.
+4. **Catching a post while it's sliding didn't catch it.** It carried on until your thumb had moved a bit. Now it stops dead under your thumb. New check: `feel.mjs` measures the feel frame by frame (a flick settles in about 350 ms, no bounce, one flick is always one post, and things you drag move on the very next frame).
+5. **Quiet posts were too quiet.** Every place now has its own little noises: Soup purrs, needles click, the toaster pops, machine 4 sloshes, the pigeons coo. 26 of them, all measured, and only while things are calm.
+
+**Also:** the ME sticker had slid off MY PHOTO!. And good news: a player who
+skipped nearly everything, on Hard, still got all four answers and an ending that
+made sense ("There's a way to save everybody…").

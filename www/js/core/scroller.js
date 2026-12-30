@@ -33,7 +33,11 @@ export class Scroller {
   get flip() { return this.free ? this.free.flip : 1; }
 
   // ── finger ───────────────────────────────────────────
-  down(f) { this.grab = { f, y: f.y, x: f.x, moved: false, base: 0 }; }
+  down(f) {
+    const g = this.grab = { f, y: f.y, x: f.x, moved: false, base: 0 };
+    // Catch it while it's still sliding and it stops right there, under your thumb.
+    if (this.mode === 'snap' && !this.locked && Math.abs(this.pos - this.index) > 0.03) { g.moved = true; g.base = this.pos; this.mode = 'drag'; this.snap = null; this.hooks.dragStart(); }
+  }
 
   // Should this other finger take over? Only if the first one is just resting.
   wants(f) {
