@@ -219,11 +219,12 @@ export class Story {
   }
 
   // ── the end ──────────────────────────────────────────
-  counts() { const n = t => this.keys.filter(b => b.thread === t && this.found[b.id]).length; return { shadow: n('shadow'), juno: n('juno') }; }
-  // Clues from earlier games count towards saving everybody. Once you've done that, only this game's do (or you'd never see the other two again).
-  // How many of the other one's clues you missed. (That's why you couldn't find their hand.)
-  gap(kind) { return this.missed.filter(b => b.thread !== kind).length; }
-  ending(p) { const c = this.counts(), all = p && !p.endings.true && this.keys.every(b => this.found[b.id] || p.found[b.id]); if (!this.missed.length || all) return 'true'; return c.shadow === c.juno ? this.lean() : c.shadow > c.juno ? 'shadow' : 'juno'; }
+  // p: what's been saved from earlier games. Clues from those count too (the clue page shows them), so the ending has to agree with it.
+  // Once you've saved everybody, only this game's count, or you'd never see the other two endings again.
+  has(id, p) { return !!(this.found[id] || p && !p.endings.true && p.found[id]); }
+  // How many of the other one's clues you missed. (That's why you couldn't tell which hand was theirs.)
+  gap(kind, p) { return this.keys.filter(b => b.thread !== kind && !this.has(b.id, p)).length; }
+  ending(p) { const s = this.gap('juno', p), j = this.gap('shadow', p); if (!s && !j) return 'true'; return s === j ? this.lean() : s < j ? 'shadow' : 'juno'; }
 
   serialize(index) {
     let from = Math.max(0, index - 10); while (index > 0 && this.entries[index].kind === 'run') index--; if (index && this.entries[index + 1] && this.entries[index + 1].kind === 'run' && this.entries[index].kind !== 'run' && this.entries[index + 1].k === 0 && this.midRun) index++; from = Math.min(from, index);

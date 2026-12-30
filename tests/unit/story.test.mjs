@@ -25,6 +25,11 @@ test('clues from an earlier game count, until everybody has been saved once', ()
   assert.notEqual(F.ending(), 'true'); assert.notEqual(F.ending({ found: { photo: true }, endings: {} }), 'true'); assert.equal(F.ending({ found: all, endings: { shadow: true } }), 'true'); assert.notEqual(F.ending({ found: all, endings: { true: true } }), 'true');
 });
 test('an ending says how many clues you really missed, and never none', () => { for (const lose of [['photo'], ['calls'], ['photo', 'moons'], ['calls', 'chat', 'sticker'], S, J, [...S, ...J]]) { const F = tell({ mode: 'medium' }); live(F, { fall: false, win: id => !lose.includes(id) }); const k = F.ending(), n = lose.filter(x => E[x].thread !== k).length; assert.equal(F.gap(k), n); assert.ok(n > 0 && n < 5); } });
+test('the ending agrees with the clue page, which remembers earlier games', () => {
+  const F = tell({ mode: 'hard', run: 1 }); live(F, { fall: false, win: id => !['photo', 'calls'].includes(id) }); const p = { found: { calls: true }, endings: { shadow: true } };
+  assert.equal(F.ending(p), 'juno'); assert.equal(F.gap('juno', p), 1);  // (all of Juno's are on the page, so she's the one who gets out)
+  assert.equal(F.ending({ found: { photo: true }, endings: {} }), 'shadow'); assert.equal(F.ending({ found: { photo: true, calls: true }, endings: {} }), 'true'); assert.notEqual(F.ending({ found: { photo: true, calls: true }, endings: { true: true } }), 'true');
+});
 test('all three endings, on every mode, whichever thread you follow', () => {
   for (const mode of MODES) for (const run of [0, 1, 3]) { const end = lose => { const F = tell({ mode, run }), n = {}; live(F, { fall: false, win: id => !lose.includes(id) || E[id].must && (n[id] = (n[id] || 0) + 1) > 1 }); return F.ending(); }; assert.equal(end([]), 'true'); assert.equal(end(J), 'shadow'); assert.equal(end(S), 'juno'); }
 });
