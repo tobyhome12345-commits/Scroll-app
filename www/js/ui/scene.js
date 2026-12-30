@@ -4,8 +4,11 @@ import { Stage } from '../art/stage.js';
 import { sheet } from './skins.js';
 
 export class Scene {
-  constructor(root, art, wrong = 0) { const p = this.el = document.createElement('div'); p.className = 'pic'; p.innerHTML = '<canvas class="bg"></canvas><canvas class="live"></canvas><canvas class="fg"></canvas>'; root.appendChild(p); const [a, b, c] = p.children; this.stage = new Stage(a, b, c); this.root = root; this.art = art; this.wrong = wrong; this.t = 1; this.wait = 0; this.v = {}; this.fit(); }
-  fit() { const w = this.root.clientWidth, h = this.root.clientHeight, s = Math.min(2, window.devicePixelRatio || 1); this.stage.size(Math.round(w * s), Math.round(h * s)); this.stage.set(this.art, this.wrong); this.stage.finish(); this.wait = 0; }
+  // slow: don't draw it all at once, somebody will call draw() a few times first.
+  constructor(root, art, wrong = 0, slow = false) { this.slow = slow; const p = this.el = document.createElement('div'); p.className = 'pic'; p.innerHTML = '<canvas class="bg"></canvas><canvas class="live"></canvas><canvas class="fg"></canvas>'; root.appendChild(p); const [a, b, c] = p.children; this.stage = new Stage(a, b, c); this.root = root; this.art = art; this.wrong = wrong; this.t = 1; this.wait = 0; this.v = {}; this.fit(); }
+  fit() { const w = this.root.clientWidth, h = this.root.clientHeight, s = Math.min(2, window.devicePixelRatio || 1); this.stage.size(Math.round(w * s), Math.round(h * s)); this.stage.set(this.art, this.wrong); if (!this.slow) this.stage.finish(); this.wait = 0; }
+  // A few milliseconds of drawing. True while there's more to do.
+  draw(ms) { const s = this.stage; if (s.jobs.length) { s.work(ms); return true; } if (s.raw) { s.paint(1, this.v); return true; } return false; }
   frame(dt, fps = 15) { this.t += dt; this.wait -= dt; if (this.wait > 0) return; this.wait = Math.max(0, this.wait + 1 / fps); this.stage.paint(this.t, this.v); }
   end() { this.el.remove(); }
 }

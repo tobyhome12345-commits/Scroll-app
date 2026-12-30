@@ -167,6 +167,27 @@ export class Ink {
   wash(color, a, op = 'multiply') { const g = this.g; g.save(); g.globalCompositeOperation = op; g.globalAlpha = a; this.fill(color); g.restore(); }
 }
 
+// ── drawing in bites ─────────────────────────────────────
+// A whole picture is too much for one frame on a slow phone. With P.cut set, the
+// brush stops when its time's up. Next time round the same picture is drawn
+// again, but everything that's already on the paper is skipped over.
+const PAINT = ['fill', 'stroke', 'fillRect', 'strokeRect', 'clearRect', 'fillText', 'strokeText', 'drawImage', 'putImageData'], nothing = () => {}, NONE = [];
+const mute = (g, off) => { for (const m of PAINT) if (off) g[m] = nothing; else delete g[m]; };
+// Draws up to `ms` worth of fn(P), having already done `done` strokes. Returns how many are done now, or -1 when it's finished.
+export function bite(P, fn, done, ms) {
+  if (ms === Infinity && !done) { fn(P); return -1; }
+  const c = P.cut = { done, n: 0, last: done, until: performance.now() + ms, stop: false, on: !done }; if (done) mute(P.g, true);
+  try { fn(P); } finally { mute(P.g, false); P.cut = null; } return c.stop ? c.last : -1;
+}
+// Something slow that isn't painting on this sheet, like cutting out a cardboard Juno: counts as one stroke.
+Ink.prototype.step = function (fn) { if (!this.cut || this.deep || this.go()) fn(); };
+Ink.prototype.go = function () {
+  const c = this.cut; c.n++; if (c.n > c.done + 1 && !c.stop && performance.now() > c.until) c.stop = true; const on = c.n > c.done && !c.stop; if (on) c.last = c.n; if (on !== c.on) { c.on = on; mute(this.g, !on); } return on;
+};
+for (const m of ['shape', 'oval', 'dot', 'stroke', 'pen', 'flat', 'limb', 'hatch', 'brush', 'letters', 'text', 'grain', 'fill', 'wash']) {
+  const f = Ink.prototype[m]; Ink.prototype[m] = function (a, b, c, d, e, g) { if (!this.cut || this.deep) return f.call(this, a, b, c, d, e, g); if (!this.go()) return NONE; this.deep = true; try { return f.call(this, a, b, c, d, e, g); } finally { this.deep = false; } };
+}
+
 let tile = null;
 function grainTile() {
   if (tile) return tile; const s = 256; tile = document.createElement('canvas'); tile.width = tile.height = s; const c = tile.getContext('2d'), d = c.createImageData(s, s), a = d.data;

@@ -1,6 +1,7 @@
 // Ties a level together: feed (what), scroller (where), stay (what happens
 // when you stop), and the screen, sound and vibration that go with them.
 import { cfg } from './config.js';
+import { frame, fitFrame } from './frame.js';
 import { hit } from './core/hunt.js';
 import { LIES, tricksIn } from './core/fight.js';
 import { Scroller } from './core/scroller.js';
@@ -62,8 +63,8 @@ export class Game {
   letGo() { const f = this.mine || this.also; this.mine = this.also = null; if (f && this.play) this.play.up(f, true); }
   breathe() { this.letGo(); this.touch.clear(); this.scroller.grab = null; this.hold = null; if (this.ended) return; if (this.scroller.mode === 'drag') this.scroller.go(this.scroller.index); this.calmly(); haptics.stop(); }
 
-  resize() { this.W = $('#app').clientWidth || 400; this.H = $('#app').clientHeight || 800; this.scroller.height = this.H; this.applyScale(); for (const c of this.cards) c.y = null; }
-  applyScale() { const s = Math.min(this.scale || cfg.look.renderScale, window.devicePixelRatio || 1, 3); for (const c of this.cards) c.size(this.W, this.H, Math.max(0.6, s)); }
+  resize() { fitFrame($('#app')); this.W = $('#app').clientWidth || 400; this.H = $('#app').clientHeight || 800; this.scroller.height = this.H; this.applyScale(); for (const c of this.cards) c.y = null; }
+  applyScale() { const s = Math.min(this.scale || cfg.look.renderScale, (window.devicePixelRatio || 1) * frame.k, 3); for (const c of this.cards) c.size(this.W, this.H, Math.max(0.6, s)); }
   setCalm(v) { this.calm = v; for (const c of this.cards) c.calm = v; }
 
   // ── fingers ──────────────────────────────────────────
@@ -286,14 +287,16 @@ export class Game {
     if (!this.ended) {
       this.watchSpeed(real); if (this.slamT !== undefined) this.slamT += dt; const sc = this.scroller, st = this.stay, f = this.touch.lead;
       const pl = this.play; sc.update(Math.min(0.1, real)); if (pl && this.play === pl && !this.haul) { pl.tick(dt); if (this.play === pl && pl.locked !== !!pl.wasLocked) { pl.wasLocked = pl.locked; if (!(this.hold && this.hold.right)) sc.locked = pl.locked; } } this.updateHold(dt); this.updateHaul(dt); st.update(dt, { down: !!f, x: f ? f.x / this.W : 0, y: f ? f.y / this.H : 0 }, sc.moving);
-      if (this.stay.gripping || this.stay.state === 'beg') { const side = this.stay.opts && this.stay.opts.axis === 'x'; this.sideways(side ? st.fight.shown : 0); sc.pos = sc.index + (side ? 0 : st.fight.shown); st.fight.wasDanger = st.fight.held ? 0 : st.fight.danger; }
+      if (this.stay.gripping || this.stay.state === 'beg') { const side = this.stay.opts && this.stay.opts.axis === 'x'; this.sideways(side ? st.fight.shown : 0); sc.pos = sc.index + (side ? 0 : st.fight.shown); st.fight.wasDanger = st.fight.held ? 0 : st.fight.danger; } else this.straighten(dt);
       if (!this.ended) { this.idle = f || !st.still && st.state !== 'revealed' ? 0 : this.idle + dt; this.feed.stats.time += dt; this.feel(dt); this.begging(dt); this.chatter(dt); this.hint(this.haul || sc.moving && sc.mode !== 'free' || !this.play ? '' : this.play.tip()); }
       if (!this.ended) { this.layout(); this.draw(dt); this.hud(dt, this.touch.lead); }
     }
     this.mo.frame(dt); sound.frame(dt);
   }
   // A sideways fight: the picture gets dragged across instead of up.
-  sideways(x) { if (x === this.sideX) return; this.sideX = x; const c = this.cardFor(this.scroller.index); c.shove(x * this.W); }
+  sideways(x) { if (x === this.sideX) return; this.sideX = x; if (x && !this.sideC) this.sideC = this.cardFor(this.scroller.index); if (this.sideC) this.sideC.shove(x * this.W); if (!x) this.sideC = null; }
+  // Won, lost or let go: the picture slides back to where it belongs.
+  straighten(dt) { if (this.sideX) this.sideways(Math.abs(this.sideX) < 0.004 ? 0 : this.sideX * Math.max(0, 1 - dt * 14)); }
   // Small talk, when there's room for it.
   chatter() {
     const st = this.stay; if (this.after && this.time > this.after) { this.after = 0; if (st.state === 'revealed') this.muse('found'); } if (this.idle > 26 && this.entry.kind === 'normal' && !this.play) { this.idle = 12; this.muse('idle'); }
@@ -333,14 +336,18 @@ export class Game {
 
   draw(dt) {
     const sc = this.scroller, st = this.stay, slow = 1 / (this.weak ? Math.min(11, cfg.look.sceneFps) : cfg.look.sceneFps); let best = null, late = -Infinity;
-    // Still pictures first: whatever's on screen, then the neighbours.
-    let job = this.cards.find(c => c.entry && c.stage.jobs.length && !c.stage.ready && Math.abs(c.y) < this.H - 0.5);
-    if (!job && (sc.mode === 'idle' || sc.mode === 'free' || st.locked) && (!sc.grab || sc.mode === 'free')) job = this.cards.find(c => c.entry && c.stage.jobs.length && (c.index === sc.index + 1)) || this.cards.find(c => c.entry && c.stage.jobs.length && (sc.mode === 'free' || Math.abs(c.index - sc.index) <= 1));
-    if (job) { job.stage.work(); if (job.stage.ready) { job.stage.paint(job.t, this.look(job)); job.dirty = false; } this.shown(job); if (!(Math.abs(job.y) < this.H - 0.5) && st.state !== 'turn') return; }
+    // Still pictures first: whatever's on screen. A few milliseconds a frame, so nothing ever stops to wait for a drawing.
+    const wants = c => c.entry && (c.stage.jobs.length || c.stage.raw && c.stage.ready), seen = c => Math.abs(c.y) < this.H - 0.5;
+    const now = this.cards.find(c => c.entry && c.stage.jobs.length && !c.stage.ready && seen(c)); if (now) { now.stage.work(cfg.look.bite * 2); if (now.stage.ready) { now.stage.paint(now.t, this.look(now)); now.dirty = false; } this.shown(now); }
     for (const c of this.cards) {
       if (!c.entry || !c.stage.ready) continue; const vis = Math.abs(c.y) < this.H - 0.5, cur = c.index === sc.index, T = cur && c.entry.live ? st.tension : 0;
       if (vis) { c.t += dt * (1 - 0.7 * T); c.next -= dt; if (cur && !sc.moving) { if (c.chat(dt, !this.play && !this.hintS && (st.still || st.state === 'tension'))) { sound.comment(); }  } }
       const need = c.dirty ? (vis ? 1e6 : -Infinity) : vis && c.next <= 0 ? -c.next : -Infinity; if (need > late) { late = need; best = c; }
+    }
+    // Nothing to move this frame? Get on with the neighbours.
+    if (!best && !now && (sc.mode === 'idle' || sc.mode === 'free' || st.locked) && (!sc.grab || sc.mode === 'free')) {
+      const job = this.cards.find(c => wants(c) && c.index === sc.index + 1) || this.cards.find(c => wants(c) && (sc.mode === 'free' || Math.abs(c.index - sc.index) <= 1));
+      if (job) { if (job.stage.ready && job.stage.raw) { job.stage.paint(job.t, this.look(job)); job.dirty = false; } else job.stage.work(cfg.look.bite); this.shown(job); }
     }
     // While the feed is moving, moving it smoothly comes first.
     if (!best || (sc.moving && !best.dirty && (this.weak || best.index !== sc.index))) return;

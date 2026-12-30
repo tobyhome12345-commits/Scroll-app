@@ -67,7 +67,8 @@ export class Story {
     if (e.kind === 'secret') {
       const L = (this.level.hunts || {})[enc.id], set = L && (L[m] || L.medium || L.easy), v = set ? set[(e.v || 0) % set.length] : null, look = enc.looks && enc.looks[(e.v || 0) % enc.looks.length];
       const n = (e.v || 0) % ((enc.alts || []).length + 1), alt = n ? enc.alts[n - 1] : null, wear = alt && { caption: alt.caption, art: alt.flip ? { flip: p.art.flip ? 0 : 1 } : {} };
-      return this.worn[key] = Object.assign(dress(p, enc.look, look, wear, L && L.all, v), { truth: { user: 'my notes', caption: enc.fact } });
+      const q = dress(p, enc.look, look, wear, L && L.all, v); if (enc.low && q.art.low === undefined) { q.art.low = enc.low; q.art.top = enc.low - 300; }
+      return this.worn[key] = Object.assign(q, { truth: { user: 'my notes', caption: enc.fact } });
     }
     if (e.pick) return this.worn[key] = dress(p, p.again[(e.pick - 1) % p.again.length]);
     const k = (this.level.looks || {})[e.id]; if (!k || e.kind !== 'normal') return p; const d = cfg[m].decoys; return this.worn[key] = dress(p, k.all, d > 0 && k.hard, d > 1 && k.death);

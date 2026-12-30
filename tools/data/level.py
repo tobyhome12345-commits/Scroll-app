@@ -138,6 +138,9 @@ enc('b-comment', 'comment', 'b-comment', 'The feed always tells me to keep going
 enc('b-behind', 'behind', 'b-behind', 'If the feed covers something up, it’s worth a look.', style='busted', word='THE FEED\nHID IT!', simple=1, time=2.6, tip='What’s it covering up now?', pieces=[dict(kind='poster', at=[200, 500], size=[230, 190], text='DON’T LOOK', color='red', hides=1)])
 enc('b-freeze', 'freeze', 'b-freeze', 'It can’t feel me if I don’t touch it.', time=2.6, tip='Finger off. Keep still.', lines=['hello again?', 'still there?', 'hm.'], caught=['THERE YOU ARE!', 'I FELT THAT!'])
 
+# Things you have to touch, low down in the picture. On short screens it slides up so the words never cover them.
+for k, y in dict(flour=722, drawer=650, machine=664, prints=724, bench=714, calls=620, bed=650, sticker=640).items(): E[k]['low'] = y
+
 # ── the second time round ───────────────────────────────
 # One that got away, or a new game: the same trick never comes back wearing the same clothes. F = the picture's the other way round.
 F = 1

@@ -1,5 +1,6 @@
 // Turns raw pointer events into one clean "leading finger", whatever the
 // other fingers (or a palm) are doing.
+import { fx, fy } from '../frame.js';
 export class Touch {
   constructor(el, handlers) {
     this.fingers = new Map();
@@ -17,7 +18,7 @@ export class Touch {
   down(e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (e.target.closest('.native')) return;
-    const f = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, target: e.target, samples: [[e.timeStamp, e.clientY]] };
+    const f = { id: e.pointerId, x: fx(e.clientX), y: fy(e.clientY), x0: fx(e.clientX), y0: fy(e.clientY), t0: e.timeStamp, target: e.target, samples: [[e.timeStamp, fy(e.clientY)]] };
     this.fingers.set(f.id, f);
     if (!this.lead) { this.lead = f; this.h.down(f); } else if (this.h.extra && this.h.extra(f)) { this.lead = f; this.h.down(f); }
   }
@@ -25,9 +26,9 @@ export class Touch {
     const f = this.fingers.get(e.pointerId);
     if (!f) return;
     const all = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
-    if (all && all.length > 1) for (const c of all) this.sample(f, c.timeStamp, c.clientY);
-    else this.sample(f, e.timeStamp, e.clientY);
-    f.x = e.clientX; f.y = e.clientY;
+    if (all && all.length > 1) for (const c of all) this.sample(f, c.timeStamp, fy(c.clientY));
+    else this.sample(f, e.timeStamp, fy(e.clientY));
+    f.x = fx(e.clientX); f.y = fy(e.clientY);
     if (f === this.lead) this.h.move(f);
     // The leading finger is only resting and this one is really swiping: swap.
     else if (this.lead && this.h.wants && this.h.wants(f)) { this.lead = f; this.h.take(f); }
@@ -35,7 +36,7 @@ export class Touch {
   up(e, cancelled) {
     const f = this.fingers.get(e.pointerId);
     if (!f) return;
-    if (!cancelled && e.clientY !== f.y) { this.sample(f, e.timeStamp, e.clientY); f.x = e.clientX; f.y = e.clientY; if (f === this.lead) this.h.move(f); }
+    if (!cancelled && fy(e.clientY) !== f.y) { this.sample(f, e.timeStamp, fy(e.clientY)); f.x = fx(e.clientX); f.y = fy(e.clientY); if (f === this.lead) this.h.move(f); }
     f.tUp = e.timeStamp;
     this.fingers.delete(f.id);
     if (f !== this.lead) return;

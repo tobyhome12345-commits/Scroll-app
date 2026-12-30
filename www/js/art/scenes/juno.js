@@ -31,19 +31,28 @@ const junoAt = (P, t, o, x = 198, y = 520) => { const C = P.C; juno(P, x, y, 1.3
   const X = 26, Y = 84 + br; P.limb([-66, 60, -78, 116, -10, 116 + br], [40, 38, 30], 'gold', { shade: 7, ink: 3.4 }); P.limb([68, 62, 88, 118, 44, 118 + br], [40, 38, 30], 'gold', { shade: 7, ink: 3.4 });
   mug(P, X, Y + 32, 1.12, { flip: o.wrongSide }); hand(P, X - 26, Y + 14, 0.1, C.skinJ, 'hold', 1.15); P.at(X + 27, Y + 16, [-1.15, 1.15], -0.1, () => hand(P, 0, 0, 0, C.skinJ, 'hold', 1)); } }); };
 // A flat cut-out Juno on a stick. The feed has a drawer full of them.
-const CUTS = {};
+const CUTS = new Map(), CW = 520, CH = 720;
+const mk = fn => { const q = document.createElement('canvas'); q.width = CW; q.height = CH; fn(q.getContext('2d')); return q; }, tint = (src, col) => mk(g => { g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, CW, CH); });
+// One cut-out, made once and kept. Each part is made the first time it's needed.
+function cut(P, o = {}) {
+  const who = o.who || 'juno', mood = o.mood || (who === 'dez' ? 'grin' : 'smile'), rimW = Math.round((o.rim || 1) * 2) / 2, key = [who, mood, rimW, Math.round(P.wrong * 20)].join(); let c = CUTS.get(key); if (c) { CUTS.delete(key); CUTS.set(key, c); return c; }
+  const C = P.C, ink = P.sub(P.g), made = {}, once = (k, fn) => made[k] = made[k] || fn(), on = g => { const I = ink.sub(g); g.setTransform(2, 0, 0, 2, 260, 340); return I; };
+  c = {
+    get art() { return once('art', () => mk(g => (who === 'dez' ? dez : who === 'nana' ? nana : juno)(on(g), 0, 0, 1, { t: 0.4, eyes: 1, mood }))); },
+    get fat() { return once('fat', () => mk(g => { for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; g.drawImage(c.art, Math.cos(a) * 13 * rimW, S(a) * 13 * rimW); } })); },
+    get edge() { return once('edge', () => tint(c.fat, C.ink)); },
+    get front() { return once('front', () => mk(g => { g.drawImage(tint(c.fat, C.white), 0, 0); g.drawImage(c.art, 0, 0); })); },
+    get back() { return once('back', () => mk(g => { g.drawImage(tint(c.fat, mix(C.brown, C.gold, 0.55)), 0, 0); g.globalCompositeOperation = 'source-atop'; const I = on(g); for (let k = -160; k < 190; k += 8) I.stroke([-130, k, 0, k + 1, 130, k], 1.5, C.t('brown', 0.12), { flat: true }); g.setTransform(1, 0, 0, 1, 0, 0); })); },
+  };
+  CUTS.set(key, c); if (CUTS.size > 8) CUTS.delete(CUTS.keys().next().value); return c;
+}
 export function cutout(P, x, y, s, o = {}) {
-  const who = o.who || 'juno', rimW = o.rim || 1, key = who + (o.mood || '') + rimW; let c = CUTS[key];
-  if (!c || c.wrong !== P.wrong) {
-    const mk = fn => { const q = document.createElement('canvas'); q.width = 520; q.height = 720; fn(q.getContext('2d')); return q; }, tint = (src, col) => mk(g => { g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, 520, 720); });
-    const art = mk(g => { const I = P.sub(g); g.setTransform(2, 0, 0, 2, 260, 340); (who === 'dez' ? dez : who === 'nana' ? nana : juno)(I, 0, 0, 1, { t: 0.4, eyes: 1, mood: o.mood || (who === 'dez' ? 'grin' : 'smile') }); }), fat = mk(g => { for (let i = 0; i < 28; i++) { const a = i / 28 * TAU; g.drawImage(art, Math.cos(a) * 13 * rimW, S(a) * 13 * rimW); } }), rim = tint(fat, P.C.white);
-    const front = mk(g => { g.drawImage(rim, 0, 0); g.drawImage(art, 0, 0); }), back = mk(g => { const card = P.C.t('gold', -0.05); g.drawImage(tint(fat, mix(P.C.brown, P.C.gold, 0.55)), 0, 0); g.globalCompositeOperation = 'source-atop'; const I = P.sub(g); g.setTransform(2, 0, 0, 2, 260, 340); for (let k = -160; k < 190; k += 8) I.stroke([-130, k, 0, k + 1, 130, k], 1.5, P.C.t('brown', 0.12), { flat: true }); g.setTransform(1, 0, 0, 1, 0, 0); });
-    c = CUTS[key] = { front, back, edge: tint(fat, P.C.ink), wrong: P.wrong };
-  }
+  const c = cut(P, o);
   const w = o.turn === undefined ? 1 : o.turn, g = P.g; P.at(x, y, [s, s], o.a || 0, () => { if (o.stick !== false) P.limb([0, 150, 0, 330], [11, 11], P.C.t('gold', 0.3), { ink: 3 }); g.save(); g.scale(Math.max(0.03, Math.abs(w)) * (w < 0 ? -1 : 1), 1); g.drawImage(c.edge, -127, -166, 260, 360); g.drawImage(w < 0 ? c.back : c.front, -130, -170, 260, 360);
     if (w < 0) { const f = P.flip; P.flip = -(f || 1); P.shape(poly(-9, 60, 9, 60, 26, 210, 6, 210), P.C.t('brown', 0.2), { ink: 3 }); P.shape(poly(-34, 48, 34, 46, 34, 64, -34, 66), P.C.t('sage', 0.5), { ink: 2 }); const T = (o.back || 'JUNO').split('\n'), y0 = o.backY === undefined ? -60 : o.backY, bw = Math.max(...T.map(l => l.length)) * 13 + 22; P.shape(poly(-bw / 2, y0 - 26, bw / 2, y0 - 28, bw / 2, y0 + T.length * 27 - 14, -bw / 2, y0 + T.length * 27 - 12), 'cream', { ink: 2.6 }); P.letters(T.join('\n'), 0, y0, 26, 'red', { lead: 1.04 }); P.flip = f; } g.restore(); });
 }
-const warm = (P, ...who) => who.forEach(w => cutout(P, 900, 0, 1, { who: w, stick: false })); // get these ready early
+// Get these ready early, a part at a time. 'juno', or 'juno:grin' for a mood.
+export const warm = (P, ...who) => who.forEach(w => { const [n, mood] = w.split(':'), c = cut(P, { who: n, mood }); for (const k of ['art', 'fat', 'edge', 'front', 'back']) P.step(() => c[k]); });
 function counter(P, y = 668) { const C = P.C; P.shape(`-14,${y}! 414,${y + 8}! 414,${y + 44}! -14,${y + 36}!`, 'cream', { shade: [0, 10], ink: 4 }); P.shape(`-14,${y + 34}! 414,${y + 42}! 414,1000! -14,1000!`, C.t('red', -0.06), { ink: 4 }); P.flat(`-14,${y + 36}! 414,${y + 44}! 414,${y + 62}! -14,${y + 54}!`, 'ink', 0.3); }
 const K = {
   'juno-kitchen': {

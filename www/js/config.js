@@ -166,6 +166,7 @@ const SPEC = {
   look: {
     renderScale:    [2,    0.75, 3, 0.25, 'Sharpness of the drawings (lower = faster)'],
     sceneFps:       [15,   6, 60, 1,   'How often drawings animate'],
+    bite:           [6,    1, 60, 1,   'Drawing new pictures: milliseconds a frame'],
     slideLook:      [1,    0, 2, 0.1,   'How deep the front of a post sits when you scroll'],
     vignette:       [0.85, 0, 1, 0.05,  'How dark the edges get with tension'],
   },

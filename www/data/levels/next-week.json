@@ -364,6 +364,7 @@
      "say": "just a gull"
     }
    ],
+   "low": 714,
    "alts": [
     {
      "caption": "Still nobody on the bench. Not a soul.",
@@ -630,6 +631,7 @@
      }
     }
    ],
+   "low": 620,
    "alts": [
     {
      "caption": "It rang all through my lunch. Somebody answer it!"
@@ -901,6 +903,7 @@
      }
     ]
    ],
+   "low": 722,
    "alts": [
     {
      "caption": "Wiped it twice. It came back twice. Still just flour.",
@@ -985,6 +988,7 @@
    "clue": "Act 2. Something’s going round and round in machine 4.",
    "tip": "What’s in machine 4? Wind it to the right moment. The feed will try to push past it!",
    "hint1": "Hold it at the bit where you can see the strings.",
+   "low": 664,
    "alts": [
     {
      "caption": "Rang the man about machine 4. The man won’t come.",
@@ -1412,6 +1416,7 @@
    "time": 4,
    "tip": "Somebody walked down this beach and never walked back. Wind it and see why.",
    "hint1": "Stop it when the feed grabs them.",
+   "low": 724,
    "alts": [
     {
      "caption": "Footprints. They only go one way.",
@@ -1495,6 +1500,7 @@
      }
     ]
    ],
+   "low": 650,
    "alts": [
     {
      "caption": "ignore this one!! there’s nothing in my drawer!!",
@@ -1661,6 +1667,7 @@
    "tip": "Juno left you a note! Watch where it goes…",
    "pick": "Which sticker is it under? Pull it off.",
    "hint1": "Pull one off and see.",
+   "low": 640,
    "alts": [
     {
      "caption": "i’m so cosy!! i’m never leaving!! new post!!"
@@ -1831,6 +1838,7 @@
     "WHAT’S THAT?",
     "PUT IT BACK!"
    ],
+   "low": 650,
    "alts": [
     {
      "caption": "nothing under me!! just sitting!! la la la!"

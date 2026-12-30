@@ -17,10 +17,13 @@ export async function open({ w = 412, h = 915, dpr = 1, out = 'tests/out', tweak
   if (!title && !pier) { await page.evaluate(o => { app.title.hide(); if (o.act || o.only) app.play(o); else app.play(); }, opts); if (!opts.act && !opts.only) await page.evaluate(() => app.intro.end1()); await page.waitForFunction('window.game.arrived !== null && !game.ended'); await sleep(700); }
   if (pier) await page.evaluate(() => { app.title.hide(); app.play(); });
   const cdp = await ctx.newCDPSession(page), R = { page, ctx, browser, errors, w, h, cdp, fingers: new Map(), log: [] };
-  const send = type => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...R.fingers.entries()].map(([id, p]) => ({ x: p[0], y: p[1], id })) });
+  // On squat screens the game sits in a column. The robot thinks in game pixels; its fingers land on glass.
+  const F = R.frame = await page.evaluate(() => { const r = document.querySelector('#app').getBoundingClientRect(), k = r.width / document.querySelector('#app').clientWidth; return { x: r.left, y: r.top, k, w: document.querySelector('#app').clientWidth, h: document.querySelector('#app').clientHeight }; }), at = (p, id) => ({ x: p[0] * F.k + F.x, y: p[1] * F.k + F.y, id });
+  w = R.w = F.w; h = R.h = F.h; R.local = p => p && [(p[0] - F.x) / F.k, (p[1] - F.y) / F.k, ...p.slice(2)];
+  const send = type => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...R.fingers.entries()].map(([id, p]) => at(p, id)) });
   R.down = (x, y, id = 0) => { R.fingers.set(id, [x, y]); return send('touchStart'); };
   R.move = async (x, y, id = 0) => { R.fingers.set(id, [x, y]); send('touchMove').catch(() => {}); };   // fired without waiting, like a real screen
-  R.up = (id = 0) => { const p = R.fingers.get(id); R.fingers.delete(id); return cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: R.fingers.size && p ? [{ x: p[0], y: p[1], id }] : [] }); };
+  R.up = (id = 0) => { const p = R.fingers.get(id); R.fingers.delete(id); return cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: R.fingers.size && p ? [at(p, id)] : [] }); };
   R.cancel = () => { R.fingers.clear(); return cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }); };
   // from → to in ms, one finger
   R.drag = async (x, y, X, Y, ms = 260, { lift = true, start = true, curve = 1 } = {}) => { if (start) await R.down(x, y); const t0 = performance.now(); let k = 0; while (k < 1) { await sleep(8); k = Math.min(1, (performance.now() - t0) / ms); const e = Math.pow(k, curve); await R.move(x + (X - x) * e, y + (Y - y) * e); } if (lift) await R.up(); };
@@ -35,7 +38,7 @@ export async function open({ w = 412, h = 915, dpr = 1, out = 'tests/out', tweak
   });
   // Picture → glass
   R.glass = (x, y) => page.evaluate(([x, y]) => { const p = game.glassAt(x, y); return [Math.max(4, Math.min(game.W - 4, p[0])), Math.max(4, Math.min(game.H - 4, p[1]))]; }, [x, y]);
-  R.box = sel => page.evaluate(sel => { const c = game.cardFor(game.scroller.index).el, e = c.querySelector(sel) || document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return b.width ? [b.left + b.width / 2, b.top + b.height / 2, b.width, b.height] : null; }, sel);
+  R.box = sel => page.evaluate(sel => { const c = game.cardFor(game.scroller.index).el, e = c.querySelector(sel) || document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); const a = document.querySelector('#app').getBoundingClientRect(), k = a.width / document.querySelector('#app').clientWidth; return b.width ? [(b.left + b.width / 2 - a.left) / k, (b.top + b.height / 2 - a.top) / k, b.width / k, b.height / k] : null; }, sel);
   R.peek = fn => page.evaluate(fn);
   // Press and hold until the ring has closed.
   R.press = async (x, y, ms = 1500) => { await R.down(x, y); const t0 = performance.now(); while (performance.now() - t0 < ms) { await sleep(40); if (await page.evaluate(() => !game.hold || game.hold.done)) break; } await R.up(); await sleep(60); };

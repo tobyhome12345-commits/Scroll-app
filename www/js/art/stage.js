@@ -2,7 +2,7 @@
 //   bg   (still, drawn once)   live (moves, redrawn on twos)   fg (still, drawn once)
 // Suspicious posts also have a reveal: their own animation, drawn on the live
 // sheet using pictures of the other two.
-import { Ink, W, H } from './ink.js';
+import { Ink, W, H, bite } from './ink.js';
 import { scenes } from './scenes/index.js';
 import { styles } from './styles.js';
 import { quirks } from './quirks.js';
@@ -19,27 +19,31 @@ const canvas = (w, h) => { const c = document.createElement('canvas'); c.width =
 
 export class Stage {
   constructor(bg, live, fg) { this.bg = bg; this.live = live; this.fg = fg; this.under = null; this.jobs = []; this.ready = false; this.wrong = 0; }
-  size(w, h) { for (const [c, k] of [[this.bg, 1], [this.live, 1], [this.fg, OVER]]) { const H2 = Math.round(h * k); if (c.width !== w || c.height !== H2) { c.width = w; c.height = H2; } } this.under = null; this.w = w; this.h = h; }
+  size(w, h) { for (const [c, k] of [[this.bg, 1], [this.live, 1], [this.fg, OVER]]) { const H2 = Math.round(h * k); if (c.width !== w || c.height !== H2) { c.width = w; c.height = H2; this.done = 0; } } this.under = null; this.w = w; this.h = h; }
   // art: {scene, …options}. Drawing happens bit by bit, see work().
   set(art, wrong = 0) {
-    this.art = art || {}; this.wrong = wrong; this.def = scenes[this.art.scene]; if (!this.def) throw new Error('no scene ' + this.art.scene); this.ready = false; this.under = null; this.memo = {};
+    this.art = art || {}; this.wrong = wrong; this.def = scenes[this.art.scene]; if (!this.def) throw new Error('no scene ' + this.art.scene); this.ready = false; this.under = null; this.memo = {}; this.done = 0; this.raw = true;
     this.style = !this.def.reveal && styles[this.art.style]; this.jobs = ['bg', 'fg']; if (this.def.under || this.style && this.style.under) this.jobs.push('under');
   }
   ink(c, h) { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; const P = new Ink(g, this.wrong); this.f = fit(g, c.width, h || c.height, this.art); if (this.art.flip) { g.translate(W, 0); g.scale(-1, 1); P.flip = -1; } return P; }
-  bake(what) {
-    const o = this.art, D = this.def;
-    if (what === 'bg') { const P = this.ink(this.bg); P.fill('cream'); D.bg(P, o, this); this.quirk('bg', P, o); this.night(P, o); P.grain(); }
-    if (what === 'fg') { const g = this.fg.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.fg.width, this.fg.height); const q = o.quirk && quirks[o.quirk]; if (D.fg || q && q.fg) { const P = this.ink(this.fg, this.h); if (D.fg) D.fg(P, o, this); this.quirk('fg', P, o); P.grain(); } }
-    if (what === 'under') { this.under = canvas(this.w, this.h); const P = this.ink(this.under); P.fill('ink'); if (this.style && this.style.under) this.style.under(P, o, this); else D.under(P, o, this); P.grain(); }
+  // One sheet, for up to `ms`. Returns true when it's finished.
+  bake(what, ms = Infinity) {
+    const o = this.art, D = this.def, done = this.done, first = !done; let k = -1;
+    if (what === 'bg') k = bite(this.ink(this.bg), P => { P.fill('cream'); D.bg(P, o, this); this.quirk('bg', P, o); this.night(P, o); P.grain(); }, done, ms);
+    if (what === 'fg') { if (first) { const g = this.fg.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.fg.width, this.fg.height); } const q = o.quirk && quirks[o.quirk]; if (D.fg || q && q.fg) k = bite(this.ink(this.fg, this.h), P => { if (D.fg) D.fg(P, o, this); this.quirk('fg', P, o); P.grain(); }, done, ms); }
+    if (what === 'under') { if (first) this.under = canvas(this.w, this.h); k = bite(this.ink(this.under), P => { P.fill('ink'); if (this.style && this.style.under) this.style.under(P, o, this); else D.under(P, o, this); P.grain(); }, done, ms); }
+    this.done = k < 0 ? 0 : k; return k < 0;
   }
   night() {}
   quirk(where, P, o, t) { const q = o.quirk && quirks[o.quirk]; if (q && q[where]) q[where](P, t); }
   // Do one piece of the still drawing. Returns true while there's more to do.
-  work() { const j = this.jobs.shift(); if (!j) return false; this.bake(j); if (j === 'fg') this.ready = true; return this.jobs.length > 0; }
+  work(ms) { const j = this.jobs[0]; if (!j) return false; if (!this.bake(j, ms)) return true; this.jobs.shift(); if (j === 'fg') this.ready = true; return this.jobs.length > 0; }
   finish() { while (this.work()); }
+  // Somebody already drew this one, off to the side. Copy it across.
+  take(o) { o.finish(); for (const w of ['bg', 'fg']) { const g = this[w].getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this[w].width, this[w].height); g.drawImage(o[w], 0, 0, this[w].width, this[w].height); } this.f = o.f; this.done = 0; this.jobs = this.jobs.filter(j => j === 'under'); this.ready = true; }
   // v: {wake, reach, r (reveal 0..1), grip:[x,y]}
   paint(t, v = {}) {
-    while (!this.ready) this.work(); if (v.r > 0 && this.jobs.length) this.finish();
+    this.raw = false; while (!this.ready) this.work(); if (v.r > 0 && this.jobs.length) this.finish();
     const g = this.live.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, this.w, this.h);
     const P = this.ink(this.live), D = this.def; P.boil = v.still || v.calm ? 0 : Math.floor(t * 5) % 3; P.K = this.f.k;
     const reveal = v.r > 0 && (D.reveal || this.style && this.style.draw); this.fg.style.visibility = reveal ? 'hidden' : 'visible';

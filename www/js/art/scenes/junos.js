@@ -2,7 +2,7 @@
 import { lerp, rnd, seg, ease, out, back, clamp01, poly, TAU } from '../ink.js';
 import { juno, hand, shadow, mo, seagull } from '../cast.js';
 import { gerald } from '../props.js';
-import { cutout, junoBack } from './juno.js';
+import { cutout, junoBack, warm } from './juno.js';
 import { you } from './feed.js';
 import { lemon } from './found.js';
 const S = Math.sin;
@@ -37,7 +37,7 @@ const bubble = (P, x, y, w, h, text, tail, o = {}) => P.at(x, y, o.s || 1, o.a |
 export default {
   // "say hi!! i'm definitely juno!!"
   'juno-chat': {
-    bg(P, o) { const C = P.C; P.fill(C.t('pink', 0.12)); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; if (i % 2) P.flat([[200, 330, true], [200 + Math.cos(a) * 700, 330 + S(a) * 700, true], [200 + Math.cos(a + 0.39) * 700, 330 + S(a + 0.39) * 700, true]], C.t('pink', 0.3)); } P.flat(poly(-10, 560, 410, 556, 410, 900, -10, 900), C.t('teal', -0.1)); P.shape(poly(-10, 548, 410, 543, 410, 566, -10, 570), 'cream', { ink: 3.6 }); gerald(P, 346, 520, 0.9, {}); },
+    bg(P, o) { const C = P.C; P.fill(C.t('pink', 0.12)); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; if (i % 2) P.flat([[200, 330, true], [200 + Math.cos(a) * 700, 330 + S(a) * 700, true], [200 + Math.cos(a + 0.39) * 700, 330 + S(a + 0.39) * 700, true]], C.t('pink', 0.3)); } P.flat(poly(-10, 560, 410, 556, 410, 900, -10, 900), C.t('teal', -0.1)); P.shape(poly(-10, 548, 410, 543, 410, 566, -10, 570), 'cream', { ink: 3.6 }); gerald(P, 346, 520, 0.9, {}); warm(P, 'juno', 'juno:grin'); },
     live(P, t, v, o) {
       const C = P.C, c = v.crack || 0, f = v.flash || 0, talk = v.talk && t * 6 % 2 < 1, j = f > 0 ? S(t * 60) * 7 * f : 0; P.light('200,130 330,230 330,440 200,560 70,440 70,230', 0.22, 'white');
       cutout(P, 190 + j, 470, 1.24, { stick: false, mood: talk ? 'grin' : 'smile', rim: 1 + c * 0.5, a: S(t * 1.4) * 0.014 + (f > 0 ? S(t * 30) * 0.03 : 0) });

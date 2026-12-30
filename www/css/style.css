@@ -4,7 +4,7 @@
 @font-face { font-family: 'Londrina Solid'; font-weight: 900; src: url(../fonts/londrina-solid-latin-900-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Shantell Sans'; font-weight: 500; src: url(../fonts/shantell-sans-latin-500-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Shantell Sans'; font-weight: 700; src: url(../fonts/shantell-sans-latin-700-normal.woff2) format('woff2'); }
-:root { --top: env(safe-area-inset-top, 0px); --bottom: env(safe-area-inset-bottom, 0px); --ink: #201a20; --cream: #f8ecd2; --red: #e2552d; --gold: #f0ad38; --teal: #23897f; --navy: #21385a; --dim: #b8a992; }
+:root { --zoom: 1; --top: calc(env(safe-area-inset-top, 0px) / var(--zoom)); --bottom: calc(env(safe-area-inset-bottom, 0px) / var(--zoom)); --ink: #201a20; --cream: #f8ecd2; --red: #e2552d; --gold: #f0ad38; --teal: #23897f; --navy: #21385a; --dim: #b8a992; }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; background: var(--ink); overscroll-behavior: none; }
 body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--ink); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

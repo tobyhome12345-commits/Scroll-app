@@ -1,5 +1,6 @@
 // Before the phone: ten minutes on the pier with Juno. Under a minute to play.
 // Everything she does here comes back later.
+import { fx, fy } from './frame.js';
 import { Scene } from './ui/scene.js';
 import { sound } from './audio.js';
 import { haptics } from './haptics.js';
@@ -24,7 +25,7 @@ export class Intro {
   constructor(done) {
     this.done = done; this.born = Date.now(); const R = this.root = $('#cut'); R.innerHTML = ''; R.className = 'native on pier'; this.scene = new Scene(R, { scene: 'pier' }); this.v = this.scene.v = { step: 'chip', k: 0, say: 0, born: this.born };
     this.bub = el('div', 'speech'); this.tipE = el('div', 'dothis'); this.skip = el('button', 'quiet skip', 'Skip'); R.append(this.bub, this.tipE, this.skip); this.skip.onclick = e => { e.stopPropagation(); sound.tap(); this.end1(); };
-    this.i = -1; this.t = 0; this.log = []; const at = e => { const s = this.scene.stage, k = s.w / R.clientWidth; return [(e.clientX * k - s.f.dx) / s.f.k, (e.clientY * k - s.f.dy) / s.f.k]; };
+    this.i = -1; this.t = 0; this.log = []; const at = e => { const s = this.scene.stage, k = s.w / R.clientWidth; return [(fx(e.clientX) * k - s.f.dx) / s.f.k, (fy(e.clientY) * k - s.f.dy) / s.f.k]; };
     R.onpointerdown = e => { if (e.target === this.skip) return; sound.unlock(); this.down(at(e)); }; R.onpointermove = e => { if (this.held) this.move(at(e)); }; R.onpointerup = R.onpointercancel = () => this.up(); this.next(); sound.play('sea', 0);
   }
   get step() { return STEPS[this.i]; }

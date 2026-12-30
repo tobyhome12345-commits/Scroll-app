@@ -5,6 +5,7 @@ import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { Play, el, clamp } from './base.js';
 import { Scene } from '../ui/scene.js';
+import { Stage } from '../art/stage.js';
 import { hit } from '../core/hunt.js';
 
 export class Compare extends Play {
@@ -16,8 +17,14 @@ export class Compare extends Play {
   begin() {
     this.pic = this.c.el.querySelector('.pic'); this.two = el('div', 'two'); this.pic.after(this.two); this.kids.push(this.two); this.dots = this.add(el('div', 'dots')); this.dots.innerHTML = '<i class="on"></i><i></i>'; this.arrow = this.add(el('div', 'flick')); this.load();
   }
+  // Pair number i, being drawn a little at a time behind the scenes.
+  ahead(i) {
+    const p = this.pairs[i], q = { b: new Scene(this.two, p.b, 0, true), a: null }; q.b.v = { side: 1 }; q.b.el.style.visibility = 'hidden';
+    if (i) { const S = this.c.stage; q.a = new Stage(...[0, 1, 2].map(() => document.createElement('canvas'))); q.a.size(S.w, S.h); q.a.set(this.dress(p.a), 0); } return q;
+  }
   load() {
-    const p = this.pair; if (this.scene) this.scene.end(); if (this.n) this.c.stage.set(this.dress(p.a), 0); this.c.stage.finish(); this.c.art = this.dress(p.a); this.c.dirty = true; this.scene = new Scene(this.two, p.b); this.scene.v = { side: 1 }; this.scene.stage.paint(1, this.scene.v); this.side = 0; this.x = 0; this.clock = 0; this.write(); this.place();
+    const p = this.pair, q = this.next || this.ahead(this.n); if (this.scene) this.scene.end(); if (q.a) { this.c.stage.set(this.dress(p.a), 0); this.c.stage.take(q.a); this.c.art = this.dress(p.a); this.c.dirty = true; }
+    this.scene = q.b; q.b.el.style.visibility = ''; this.next = this.n + 1 < this.pairs.length ? this.ahead(this.n + 1) : null; this.side = 0; this.x = 0; this.clock = 0; this.write(); this.place();
   }
   write() { const p = this.pair; this.c.cap.textContent = (this.side ? p.capB : p.capA) || this.c.cap.textContent; if (this.dots) [...this.dots.children].forEach((d, i) => d.classList.toggle('on', i === this.side)); }
   place() { const X = -this.x * this.W; this.pic.style.transform = `translate3d(${X.toFixed(1)}px,0,0)`; const s = this.x < 0 ? -1 : 1; this.two.style.transform = `translate3d(${(X + s * this.W).toFixed(1)}px,0,0)`; }
@@ -33,7 +40,8 @@ export class Compare extends Play {
     if ((to !== 0) !== (this.side === 1)) { this.side = to ? 1 : 0; this.flicks++; this.write(); sound.swipe(0.6, 1); haptics.tick(0.35); } this.to = to;
   }
   frame(dt) {
-    if (!this.scene) return; if (!this.f && this.to !== undefined && this.x !== this.to) { this.x += (this.to - this.x) * Math.min(1, dt * 17); if (Math.abs(this.x - this.to) < 0.002) this.x = this.to; this.place(); }
+    if (!this.scene) return; if (!this.scene.draw(cfg.look.bite) && this.next) { const a = this.next.a; if (!this.next.b.draw(cfg.look.bite) && a.jobs.length) a.work(cfg.look.bite); }
+    if (!this.f && this.to !== undefined && this.x !== this.to) { this.x += (this.to - this.x) * Math.min(1, dt * 17); if (Math.abs(this.x - this.to) < 0.002) this.x = this.to; this.place(); }
     if (Math.abs(this.x) > 0.01) this.scene.frame(dt, 12); this.clock += dt; if (this.arrow) this.arrow.classList.toggle('on', !this.flicks && this.t > 1.2 && !this.done);
     if (this.fin) { this.fin -= dt; if (this.fin <= 0) { this.fin = 0; if (this.n + 1 < this.pairs.length) { this.n++; this.load(); sound.page(this.n); this.G.toast(`${this.pairs.length - this.n} to go`); } else { this.close(); this.win(this.spot); } } }
   }
@@ -45,5 +53,5 @@ export class Compare extends Play {
   }
   tip() { if (this.flicks && !this.got && this.isNew && this.stuck < cfg.play.hintOne) return this.enc.tip2 || this.enc.tip; return super.tip(); }
   look(v) { v.side = 0; }
-  end() { if (this.pic) this.pic.style.transform = ''; if (this.scene) this.scene.end(); super.end(); }
+  end() { if (this.pic) this.pic.style.transform = ''; if (this.scene) this.scene.end(); if (this.next) { this.next.b.end(); this.next = null; } super.end(); }
 }
