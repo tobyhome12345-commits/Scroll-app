@@ -356,10 +356,11 @@ export class Game {
       if (vis) { c.t += dt * (1 - 0.7 * T); c.next -= dt; if (cur && !sc.moving) { if (c.chat(dt, !this.play && !this.hintS && (st.still || st.state === 'tension'))) { sound.comment(); }  } }
       const need = c.dirty ? (vis ? 1e6 : -Infinity) : vis && c.next <= 0 ? -c.next : -Infinity; if (need > late) { late = need; best = c; }
     }
-    // Nothing to move this frame? Get on with the neighbours.
-    if (!best && !now && (sc.mode === 'idle' || sc.mode === 'free' || st.locked) && (!sc.grab || sc.mode === 'free')) {
+    // Nothing to move this frame? Get on with the neighbours. (On a slow phone there's ALWAYS something to move: every third frame is theirs anyway. And when something's waiting for them, they come first.)
+    const press = !!(this.play && this.play.waiting); this.starved = best && !now ? (this.starved || 0) + 1 : 0; const turn = this.starved > (press ? 0 : 2) && !best.dirty;
+    if ((!best || turn) && !now && (sc.mode === 'idle' || sc.mode === 'free' || st.locked) && (!sc.grab || sc.mode === 'free')) {
       const job = this.cards.find(c => wants(c) && c.index === sc.index + 1) || this.cards.find(c => wants(c) && (sc.mode === 'free' || Math.abs(c.index - sc.index) <= 1));
-      if (job) { if (job.stage.ready && job.stage.raw) { job.stage.paint(job.t, this.look(job)); job.dirty = false; } else job.stage.work(cfg.look.bite); this.shown(job); }
+      if (job) { if (job.stage.ready && job.stage.raw) { job.stage.paint(job.t, this.look(job)); job.dirty = false; } else job.stage.work(cfg.look.bite * (press ? 3 : 1)); this.shown(job); if (turn) { this.starved = 0; return; } }
     }
     // While the feed is moving, moving it smoothly comes first.
     if (!best || (sc.moving && !best.dirty && (this.weak || best.index !== sc.index))) return;

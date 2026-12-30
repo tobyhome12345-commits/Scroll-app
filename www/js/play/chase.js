@@ -35,7 +35,9 @@ export class Chase extends Play {
     if (this.easy && past && this.lost > 1.2) this.s += dt * 0.9;
     if (this.s >= this.goal + 0.42 && pos > this.goal - 0.35) { this.state = 'home'; this.got = true; this.out = 0; sc.unroll(this.goal); }
   }
-  ready() { return !this.G.cards.some(c => c.entry && !c.stage.ready && c.index >= this.first); }
+  // (Wait till the next pictures are drawn. But not for ever.)
+  ready() { return this.t > 7 || !this.G.cards.some(c => c.entry && !c.stage.ready && c.index >= this.first && c.index <= this.first + 2); }
+  get waiting() { return this.state === 'wait'; }
   // Home: the post it was running to.
   landed(i) { if (this.done || i !== this.goal) return; const e = this.G.feed.entries[i]; this.e = e; this.got = true; this.sheetOut(); this.done = true; setTimeout(() => { if (this.G.entry === e) this.G.won(e, [200, 480]); }, 260); }
   sheetOut() { sound.run = 0; document.body.classList.remove('chased'); if (this.sheet) { this.sheet.end(); this.sheet = null; } }

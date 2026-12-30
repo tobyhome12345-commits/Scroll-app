@@ -28,6 +28,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 21 | Easy, gets some wrong, likes Juno · Death Wish, second game, gets some wrong | 9 | 9 | 8 | 8 | 8 | 9 | 9 | 8 |
 | 22 | Medium, gets some wrong, likes Juno · Hard, third game, likes the shadow | 8 | 8 | 7 | 9 | 8 | 9 | 9 | 8 |
 | 23 | Easy, second game, misses nearly everything · Hard, gets some wrong, likes the shadow | 9 | 9 | 7 | 9 | 8 | 9 | 9 | 8 |
+| 24 | Medium, gets some wrong, likes the shadow · Death Wish, second game, likes Juno, small phone | 8 | 8 | 7 | 7 | 8 | 9 | 9 | 8 |
 
 ## Round 1
 
@@ -509,3 +510,27 @@ length.
 3. **An ending said "I'd missed too many of its clues"... after finding 7 out of 8.** It says how many you really missed. A new test checks it.
 4. **On tiny phones, five comments covered the caption.** They all fit, with room for the picture.
 5. **The LOST & FOUND sign was always behind the tip.** It's on the lid of the box now.
+
+## Round 24
+
+Medium (first game, some wrong) and Death Wish (second game, small phone). Then
+story tester 12.
+
+**Story tester 12.** All five questions right: four fresh testers in a row. Marks:
+clarity 6, variety 7, pacing 6, art 9, wanting to keep playing 7.
+
+**Why those scores.** Story 8: the four answers land, but the ending argued with
+Act 4 (below). Fairness drops to 7, because Death Wish found a real bug. Pacing 7:
+missed puzzles all came back in a lump at the end of the act.
+
+**The 5 weakest, all fixed**
+1. **The second chase could get stuck.** Put your thumb on the glass early, on a slowish phone, and the next pictures never got a turn at being drawn, so the shadow never set off. Waiting pictures always get a turn now, and there's a robot test for exactly this (`tests/play/early.mjs`). I first thought it was the robot being slow. It wasn't.
+2. **"If it lets go of me, it lets go of her"... and then it kept her.** Now the feed lets go of everybody, and a hundred FAKE hands come out of the phone with the real one. The clues are how you'd know which is hers. (Or which shadow is you.) New picture for both endings.
+3. **Missed puzzles all came back at the end of the act.** They come back a few posts later now, in among everything else.
+4. **"Next week, Juno rings 17 times", when next week she's trapped.** Now: 17 missed calls, all from Juno.
+5. **The Juno chat said "look in your Notes", and the useful bit was right at the bottom.** In Act 3, what you know about Juno comes first.
+
+**Also fixed:** "HI, LEMON" looked like LEMÓN; a label hidden behind the date; the
+shadow stood on Nana Bo's face (it runs between her and Dez now); the clue page hid
+Juno's row of pictures; the hidden-Juno puzzle's tip; "somebody LOSES this phone
+next week" when you've already found it.
