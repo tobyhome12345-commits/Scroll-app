@@ -135,7 +135,7 @@ export class Story {
       const id = s.slice(1), b = E[id]; if (this.state[id].result && !b.must) { at.slot++; continue; }
       if ((b.must || b.last) && at.wait.length) return this.settle(after);  // loose ends first
       if (b.type === at.type) return after ? this.filler() : this.bridge(b.type);
-      at.slot++; const e = this.meet(id); if (why) e.why = why; return e;
+      at.slot++; at.wait.forEach(w => w.n -= 0.5); const e = this.meet(id); if (why) e.why = why; return e;
     }
   }
   // Bring back whatever's still waiting, without two of a kind in a row.
@@ -196,7 +196,7 @@ export class Story {
     if (!e.live) return; this.redecideAfter(here); e.live = false; e.lost = true; if (e.practice) return; const st = this.state[e.enc]; e.walked = how === 'walked'; st.turn++; st.tries++; e.walkTry = e.walked; this.stats.slips++; if (e.walked) st.walks = (st.walks || 0) + 1;
     if (this.enc(e).must || this.level.bridges.includes(e.enc)) { if (this.enc(e).must) this.at.wait.unshift({ id: e.enc, n: 1 }); return; }
     // Try and lose: three goes at the big ones. Just scroll past it: it asks once more, then leaves you alone.
-    if (st.tries >= this.goes(e.enc) || st.walks >= 2) st.result = 'missed'; else this.at.wait.push({ id: e.enc, n: this.level.retryGap });
+    if (st.tries >= this.goes(e.enc) || st.walks >= 2) st.result = 'missed'; else this.at.wait.push({ id: e.enc, n: this.level.retryGap - (e.walked ? 1 : 0) });   // (you'd already gone two posts by then)
   }
   // Arriving at post i: what have you walked away from? Normally that's anything two posts back. Right before
   // an act's big moment (or its end) it's the last one, so it comes back first and never treads on the ending.
