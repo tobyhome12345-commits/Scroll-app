@@ -50,45 +50,45 @@ A slow minor blues in C, with triplets, brushes and a walking bass that keeps lo
 F sharp minor, 86, big sour chords, and every so often a beat goes missing or one too many turns up. 1 (8) the tune, tripping · 2 (8) the same chords with the floor pulled out · 3 (8) the shadow under the table · 4 (6) nobody's playing the drums · 5 (8) Juno, two beats early every time · 6 (8) the tune against itself  
 *The main tune:* 0:00, 0:22, 1:06, 1:45. *The shadow's:* 0:02, 0:25, 0:44, 1:48. *Juno's:* 1:23.
 
-**Death Wish: 3:47 A.M.** (E minor, 1:42 before it comes round again)  
-E minor, 168: very fast drums, very slow everything else, like lying perfectly still with your heart going. A (16) the feed's tune at half speed over the break · B (16) the shadow, long notes, the drums thin out · C (8) nothing but the electric piano and a tapping foot, Juno on the phone · D (16) up a step every four bars · E (16) the tune at both speeds at once  
-*The main tune:* 0:00, 0:28, 1:00, 1:20. *The shadow's:* 0:04, 0:22, 1:20. *Juno's:* 0:45.
+**Death Wish: 3:47 A.M.** (E minor, 1:48 before it comes round again)  
+E minor, 168: very fast drums, very slow everything else, like lying perfectly still with your heart going. 0 (4) lying there, listening · A (16) the feed's tune at half speed over the break · B (16) the shadow, long notes, the drums thin out · C (8) nothing but the electric piano and a tapping foot, Juno on the phone · D (16) up a step every four bars · E (16) the tune at both speeds at once  
+*The main tune:* 0:05, 0:34, 1:05, 1:25. *The shadow's:* 0:10, 0:28, 1:25. *Juno's:* 0:51.
 
 Title: *Blankets*. Act breaks: *Other Side of the Record*. Endings: *Kettle On* (everybody), *Warm Coat* (the shadow), *Ring Me Later* (Juno).
 
 ### Synth
 
-**Easy: Screensaver** (D major, 1:36 before it comes round again)  
-D major over one long low D, 100. It builds like something's booting up, one light at a time. A (8) the arpeggio, with the feed's tune picked out in bells · B (8) the ghost of somebody, no drums · A2 (8) everything's on, tune on the big saws · C (8) Juno, square and delighted · D (8) the picture flickers: chords from a different screen  
-*The main tune:* 0:00, 0:33, 0:38, 1:26. *The shadow's:* 0:02, 0:19, 0:38. *Juno's:* 0:57.
+**Easy: Screensaver** (D major, 1:45 before it comes round again)  
+D major over one long low D, 100. It builds like something's booting up, one light at a time. 0 (4) one light, then two, then all of them · A (8) the arpeggio, with the feed's tune picked out in bells · B (8) the ghost of somebody, no drums · A2 (8) everything's on, tune on the big saws · C (8) Juno, square and delighted · D (8) the picture flickers: chords from a different screen  
+*The main tune:* 0:09, 0:43, 0:48, 1:36. *The shadow's:* 0:12, 0:28, 0:48. *Juno's:* 1:07.
 
-**Medium: Blinking Cursor** (G minor, 1:51 before it comes round again)  
-G dorian, 112. Two arpeggios counting to different numbers, and a tune that takes twice as long as you expect. A (16) the tune in slow motion · B (12) somebody's typing at the other end, and it isn't words · C (12) Juno, sending the same message again and again · A2 (12) the tune in slow motion and at full speed, at once  
-*The main tune:* 0:00, 1:25. *The shadow's:* 0:06, 0:34, 1:25. *Juno's:* 1:00.
+**Medium: Blinking Cursor** (G minor, 2:00 before it comes round again)  
+G dorian, 112. Two arpeggios counting to different numbers, and a tune that takes twice as long as you expect. 0 (4) one, two, three. One, two, three, four, five · A (16) the tune in slow motion · B (12) somebody's typing at the other end, and it isn't words · C (12) Juno, sending the same message again and again · A2 (12) the tune in slow motion and at full speed, at once  
+*The main tune:* 0:08, 1:34. *The shadow's:* 0:15, 0:42, 1:51. *Juno's:* 1:08.
 
-**Hard: Do Not Unplug** (E minor, 1:35 before it comes round again)  
-Seven beats in the bar, E phrygian: the chord next door is only half a step away and it keeps coming round. 1 (8) the feed's whole tune squeezed into seven, over one low E · 2 (6) the ghost in the wires · 3 (8) Juno's message, corrupted · 4 (8) the tune again with the bass running up behind it  
-*The main tune:* 0:00, 0:31, 1:10. *The shadow's:* 0:09, 0:25. *Juno's:* 0:44.
+**Hard: Do Not Unplug** (E minor, 1:54 before it comes round again)  
+Seven beats in the bar, E phrygian: the chord next door is only half a step away and it keeps coming round. 1 (8) the feed's whole tune squeezed into seven, over one low E · 2 (6) the ghost in the wires · 3 (8) Juno's message, corrupted · 4 (6) the plug wobbles: three notes going round in fives while the bar goes round in sevens · 5 (8) the tune again with the bass running up behind it  
+*The main tune:* 0:00, 0:31, 1:29. *The shadow's:* 0:09, 0:25. *Juno's:* 0:44.
 
-**Death Wish: Everything Is Loading** (C minor, 1:40 before it comes round again)  
-C minor, 144. A bass in sixteenths that never once stops to think, and every sixteen bars the whole floor drops by the worst interval there is. A (16) the tune over the engine; halfway through it falls down a hole and carries on · B (12) half speed: the ghost, enormous · C (8) Juno in a very small room · D (8) the bar goes up · E (16) the feed's tune, the ghost's, and Juno's first bar, all at the same time  
-*The main tune:* 0:00, 1:00, 1:13. *The shadow's:* 0:01, 0:26, 1:15. *Juno's:* 0:46, 1:26.
+**Death Wish: Everything Is Loading** (C minor, 1:46 before it comes round again)  
+C minor, 144. A bass in sixteenths that never once stops to think, and every sixteen bars the whole floor drops by the worst interval there is. 0 (4) it's warming up · A (16) the tune over the engine; halfway through it falls down a hole and carries on · B (12) half speed: the ghost, enormous · C (8) Juno in a very small room · D (8) the bar goes up · E (16) the feed's tune, the ghost's, and Juno's first bar, all at the same time  
+*The main tune:* 0:06, 0:50, 1:06, 1:20. *The shadow's:* 0:08, 0:33, 1:21. *Juno's:* 0:53, 1:33.
 
 Title: *Power On*. Act breaks: *Please Wait*. Endings: *Power Off* (everybody), *Dial Tone* (the shadow), *Full Signal* (Juno).
 
 ### Chiptune
 
 **Easy: Pocket Money** (C major, 1:30 before it comes round again)  
-C major, 138, skanking off-beats, and a bass that thinks it's the star. A (8) the feed's tune, hopping · A' (8) again, with a friend a third above · B (8) round the back of the shop: the shadow, and somebody's tiptoeing · C (8) Juno races it · X (4) the bass gets its big moment · A'' (8) all together, up a step · T (8) game over? continue? the music hangs on one odd chord and counts  
-*The main tune:* 0:00, 0:13, 0:55, 1:02. *The shadow's:* 0:01, 0:15, 0:27, 0:59, 1:04. *Juno's:* 0:41.
+C major, 138, skanking off-beats, and a bass that thinks it's the star. A (8) the feed's tune, hopping · A' (8) the band stops dead and the tune keeps going, over a bass that's walking downstairs · B (8) round the back of the shop: the shadow, and somebody's tiptoeing · C (8) Juno races it · X (4) the bass gets its big moment · A'' (8) all together, up a step, and the shadow's humming along underneath · T (8) game over? continue? the music hangs on one odd chord and counts  
+*The main tune:* 0:00, 0:13, 0:55, 1:02. *The shadow's:* 0:01, 0:15, 0:27, 0:59, 1:02. *Juno's:* 0:41.
 
-**Medium: Wrong Way Round the Maze** (A minor, 1:31 before it comes round again)  
-A minor, 126, a shuffle. The feed's tune is a round: the second voice comes in half a bar late and never catches up. 1 (8) the round, on tiptoe · 2 (8) up a fourth, the walls have moved · 3 (12) the shadow at the end of a corridor · 4 (8) Juno, and an echo of Juno that isn't quite · 5 (12) three voices, nobody knows who's following who  
-*The main tune:* 0:00, 0:15, 1:08. *The shadow's:* 0:30. *Juno's:* 0:53.
+**Medium: Wrong Way Round the Maze** (A minor, 1:39 before it comes round again)  
+A minor, 126, a shuffle. The feed's tune is a round: the second voice comes in half a bar late and never catches up. 0 (4) footsteps · 1 (8) the round, on tiptoe · 2 (8) up a fourth, the walls have moved: the bass runs off with the tune and everybody has to chase it · 3 (12) the shadow at the end of a corridor · 4 (8) Juno, and an echo of Juno that isn't quite · 5 (12) three voices, nobody knows who's following who  
+*The main tune:* 0:07, 0:22, 1:16. *The shadow's:* 0:38. *Juno's:* 1:00.
 
-**Hard: Battery Low** (D minor, 1:31 before it comes round again)  
-D minor, 146. Somebody's been cutting bars in half and putting them back in the wrong places. 1 (8) the feed's tune with a beat missing every other bar · 2 (8) again, with a wrong-way descant · 3 (12) it's gone quiet: the shadow over a heartbeat · 4 (8) Juno, played on a machine that keeps skipping · 5 (6) all the way down the stairs in semitones · 6 (8) the tune, everything on, no beat where you left it  
-*The main tune:* 0:00, 0:12, 0:57, 1:06, 1:24. *The shadow's:* 0:01, 0:14, 0:25, 1:07, 1:18. *Juno's:* 0:44.
+**Hard: Battery Low** (D minor, 1:41 before it comes round again)  
+D minor, 116. A tango on a handheld that keeps dying: it cuts out in the middle of a word, thinks about it, and carries on from exactly where it stopped. 1 (8) the feed's tune as a tango, all elbows · 2 (10) again, and the power goes three times · 3 (8) running on nothing: the shadow over a slow habanera · 4 (9) Juno, in a hurry, getting shorter and shorter until there's only the low-battery beep · 5 (8) on charge: the first bar of the tune climbing a semitone at a time · 6 (8) full power  
+*The main tune:* 0:00, 0:16, 1:08, 1:25. *The shadow's:* 0:00, 0:20, 0:36, 1:27. *Juno's:* 0:53.
 
 **Death Wish: Fugue for Four Thumbs** (G minor, 1:31 before it comes round again)  
 G minor, 178. The feed's tune gets itself a wig and a church organ and starts copying itself. A (8) a grand entrance, slightly too fast · F (16) a real fugue: the tune, then the tune answering itself a fifth away, then in the bass, then everybody · B (16) half speed: the shadow's hymn · C (8) Juno, at the speed Juno actually talks · S (8) the copies start before the last one's finished · Z (12) the tune, the ghost and the fugue all at once, and off the end of the pier  
