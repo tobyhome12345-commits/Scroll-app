@@ -49,5 +49,7 @@ def build():
     kinds(P, 'kit', dict(low=('kick', 1), mid=('tom', .8), crack=('snare', .85), tick=('tick', .7), tock=('tock', .8), shake=('hat', .72), sweep=('zip', .8)), bars=16, vel=.58)
     R = dict(shad='flute', june=['sweet', 'bell'], feed='lead', arp='run', pad='pad', bass='bass', tick=('kit', 'tock'), kit='kit', last='bell', up=dict(shad=0, feed=0)); reveals(P, R, 70, 4, arp='0 1 2 3 2 1 2 1', lo=65, hi=82, padr=(58, 77, 2)); R['up'] = dict(feed=0, last=0); R['arp'] = 'blip'
     beg(P, R, "3e 5e 6q. 5e 3q | 2e 3e 5q. 3e 2q | 1e 2e 3q. 5e 6q | #5e^ -e #5e^ -e 7q -q | 3e 5e 6q. 5e 3q | 2e 3e 5q. 3e 2q | 4e 6e 1'q. 6e 4q | #5e^ -e #5e^ -e 7q -q", 'Gm | F | Eb | D7 | Gm | F | Cm7 | D7', 8, key=F, arp='0 1 2 0 1 2 0 1', grid=.25, lo=58, hi=75, hold=.9, beat={'kick': 'x.....x.x.......', 'snare': '....x.......x...', 'hat': 'x.x.x.x.x.x.x.x.'}, bass='1.8.1.8.', last="3w | 2w | 1w | 7,w | 3w | 2w | 1w | 7,w", padr=(58, 77, 2))
+    P.hush(P.where['Z'], 2)
+    P.story(); P.haunt('lead', 'bell', 1, up=0, vel=.6); P.haunt('flute', 'sweet', 2, up=12, vel=.7, g=(6, 9))
     return P
 if __name__ == '__main__': d = build().write(); print(d['name'], round(d['len'] * 60 / d['bpm'], 1), 's', sum(len(p['e']) // 4 for p in d['parts']), 'notes')

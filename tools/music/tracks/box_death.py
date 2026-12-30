@@ -80,5 +80,6 @@ def build():
     # ── LETTING GO ──
     g = P.prog('Dm | A7/C# | F Bb | A7 | Dm | Gm/Bb | Ebmaj7 | A7 | Dm | A7/C# | F Bb | A7', layer='beg'); P.beat('kit', {'kick': 'x.....x.....', 'shake': 'o.o.x.o.o.x.'}, 0, 12, grid=.5, layer='beg', o=.2, vel=.55, meter=6); P.comp('reed', g, '.xx.xx', grid=1, lo=55, hi=70, n=3, vel=.6, ring=.7, layer='beg', o=.32); P.bass('bass', g, '1..5..', grid=1, layer='beg', o=.46, vel=.65, hold=.7); P.arp('whirl', g, '0 1 2 1 2 1', grid=1, lo=52, hi=67, n=3, layer='beg', o=.62, vel=.45, hold=1.3)
     P.mel('lead', SONG + ' | ' + ' | '.join(SONG.split(' | ')[:4]), layer='beg', o=.80, vel=.62); P.mel('top', "5'w~h | -w -h | 3'w~h | -w -h | 5'w~h | -w -h | 3'w~h | -w -h | 2'w~h | -w -h | 2'w~h | -w -h", layer='beg', o=1.01, vel=.9)
+    P.story(thin=('beat', 'arp')); P.haunt('lead', 'top', 1, up=0, vel=.5)
     return P
 if __name__ == '__main__': d = build().write(); print(d['name'], round(d['len'] * 60 / d['bpm'], 1), 's', sum(len(p['e']) // 4 for p in d['parts']), 'notes')

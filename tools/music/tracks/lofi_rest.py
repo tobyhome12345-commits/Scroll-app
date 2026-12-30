@@ -1,6 +1,13 @@
 """Lo-fi: the title, the act breaks, the endings."""
-import common
-O = dict(style='lofi', swing=.13, wet=.42, wow=[6, .5], loose=1.5, bpm=dict(title=70, act=72, true=68, shadow=66, juno=84), key=dict(title=63, act=63, true=65, shadow=58, juno=68),
+import common; from common import *
+def finale(P, b, Z, k):
+    """They've been playing together so long they've swapped tunes: the horn has the feed's, the piano has the shadow's, and the bass goes for a walk. Then they put the instruments down one at a time."""
+    q = P.prog(tr(HOME, P.t), b); sing(P, 'shad', tunes.home, b, up=-12, vel=.80, arch=.25, **k); sing(P, 'lead', tunes.shadow, b, vel=.66, late=.02, **k); sing(P, 'soft', "3'w | 5'h 3'h | -h 1'q. 6e | 2'w | 3'h 1'h | 3'w | 6h 1'h | 2'q 7q 1'h", b, vel=.42, **k)
+    sing(P, 'june', "-w | 5'q 5q -h | -w | 5'q 5q 6e 7e 1'e 2'e | -w | 5'q 5q -h | 4'q 4q 5e 6e 7e 2'e | 1'h. -q", b, vel=.52, **k); P.comp('arp', q, '..x=..x=', grid=.5, lo=50, hi=71, n=4, vel=.48, strum=.02); P.pad('pad', q, 60, 83, 3, .6); P.bass('bass', q, '1.3.5.a.', vel=.62, hold=.85)
+    P.beat('kit', {'kick': 'x.......x.......', 'snare': '....x.......x...', 'hat': 'x...x.o.x...x.o.'}, b, 7, vel=.42); P.beat('kit', {'kick': 'x...............', 'hat': 'x...x...o.......'}, b + 7, 1, vel=.38); P.beat('clock', {'dust': 'x...'}, b, 16, vel=.5)
+    z = P.prog(tr('Fmaj7 | C/E | Dm7 | Cmaj7 | Fmaj7 | Fm6 | C/G | G7sus4', P.t), Z); P.comp('arp', z, 'x=======', grid=.5, lo=50, hi=71, n=4, vel=.40, strum=.05); P.bass('bass', z[:6], '1.......', vel=.5); P.pad('pad', z[:4], 60, 83, 3, .45)
+    sing(P, 'high', "3e 5e 6q. 5e 3q | -w | 1e 2e 3q. 5e 6q | -w | 3e 5e 6q. 5e 3q | -w | -w | -w", Z, up=12, vel=.62, human=2, **k); sing(P, 'shad', "-w | 5h 3h | -w | 3h 2h | -w | 4w | 3w_ | -w", Z, up=-12, vel=.42, **k); sing(P, 'soft', "-w | -w | -w | -h 5'q? 5q? | -w | -h 6e? 1'e? 4'q? | -h 5e? 1'e? 3'q? | 1'w?_", Z, vel=.42, **k)
+O = dict(style='lofi', finale=finale, swing=.13, wet=.42, wow=[6, .5], loose=1.5, bpm=dict(title=70, act=72, true=68, shadow=66, juno=84), key=dict(title=63, act=63, true=65, shadow=58, juno=68),
   roles=dict(lead=('felt', .48, 0, dict(pan=-.05, rev=.5, soft=2000)), soft=('vibes', .26, 0, dict(pan=.22, rev=.55, soft=2200)), shad=('horn', .24, 0, dict(pan=-.12, rev=.6, att=.08)), june=('flute', .24, 0, dict(pan=.2, rev=.5, att=.05)), arp=('ep', .34, 0, dict(pan=-.2, rev=.35, soft=1500)),
     pad=('strings', .10, 0, dict(pan=.15, rev=.7, att=.45)), bass=('bass', .46, 0, dict(rev=.08, soft=700)), high=('gtr', .24, 0, dict(pan=.35, rev=.4, soft=1700)), kit=('drums', .46, 0, dict(rev=.14)), clock=('drums', .24, 0, dict(pan=.35, rev=.4))),
   arp=(50, 71, 4), pad=(60, 83, 3), pat=dict(thin=dict(comp='x=======', strum=.04, vel=.46, pad=.4, bass='1.......'), soft=dict(comp='x==.x===', strum=.025, vel=.48, pad=.5, bass='1...5.a.'), full=dict(comp='x=.x=.x=', strum=.02, vel=.50, pad=.6, bass='1..15.a.')),

@@ -6,9 +6,19 @@ def load(f): return np.fromfile(f + '.f32', dtype=np.float32).reshape(-1, 2).ast
 def spectrum(x):
     f, p = sg.welch(x.mean(1), SR, nperseg=8192); return [10 * np.log10(np.sum(p[(f >= a) & (f < b)]) + 1e-15) for a, b in BANDS]
 def phone(x): return hp(x.T, 380, 2).T          # a phone's little speaker, roughly
+def tears(x):
+    """Real clicks: one jagged sample all by itself. (A drum's first moment is jagged too, but it stays that way for a while.)"""
+    out = []
+    for c in (0, 1):
+        d = np.abs(np.diff(x[:, c], n=2)); at = np.where(d > .25)[0]; last = -9999
+        for i in at:
+            if i - last < 600: continue
+            last = i; pk = d[i:i + 12].max(); after = d[i + 40:i + 400]; before = d[max(0, i - 400):max(1, i - 40)]
+            if after.size and after.max() < .16 * pk and before.max() < .16 * pk: out.append(i)
+    return out
 def report(f, x=None, loop=None):
     x = load(f) if x is None else x; L = lufs(x); st = lufs(x, gate=False, win=3.0); st = st[st > -60]; pk = np.max(np.abs(x)); sp = np.array(spectrum(x)); sp -= sp.max(); P = lufs(phone(x)); m, s = x.mean(1), (x[:, 0] - x[:, 1]) / 2
-    clicks = int(np.sum(np.abs(np.diff(x[:, 0], n=2)) > .5)); quiet = np.mean(np.sqrt(np.convolve(m ** 2, np.ones(4800) / 4800, 'same')[::4800]) < 10 ** (-52 / 20))
+    clicks = len(tears(x)); quiet = np.mean(np.sqrt(np.convolve(m ** 2, np.ones(4800) / 4800, 'same')[::4800]) < 10 ** (-52 / 20))
     d = dict(lufs=round(L, 1), peak=round(20 * np.log10(pk + 1e-9), 1), lo=round(float(np.percentile(st, 10)), 1), hi=round(float(np.max(st)), 1), phone=round(P - L, 1), width=round(float(np.std(s) / (np.std(m) + 1e-9)), 2), clicks=clicks, silent=round(float(quiet), 2), bands=' '.join(f'{v:.0f}' for v in sp))
     if loop:                                        # the join: is it any different from an ordinary bar line?
         def flux(t): i = int(t * SR); a = x[i - 4096:i].mean(1); b = x[i:i + 4096].mean(1); A, B = [np.log(np.abs(np.fft.rfft(v * np.hanning(4096))) + 1e-3) for v in (a, b)]; return float(np.mean(np.abs(A - B)))

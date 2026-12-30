@@ -1,16 +1,18 @@
 """BLINKING CURSOR. Synth, Medium. G dorian, 112. Two arpeggios counting to different numbers, and a tune that takes twice as long as you expect.
-A (16) the tune in slow motion · B (12) somebody's typing at the other end, and it isn't words · C (12) Juno, sending the same message again and again · A2 (12) the tune in slow motion and at full speed, at once"""
+0 (4) one, two, three. One, two, three, four, five · A (16) the tune in slow motion · B (12) somebody's typing at the other end, and it isn't words · C (12) Juno, sending the same message again and again · A2 (12) the tune in slow motion and at full speed, at once"""
 from compose import *; from kinds import kinds; from scenes import *
 def build():
     P = Piece('synth-medium', 'Blinking Cursor', Key(67, 'dorian'), 112, wet=.45, echo=[.75, .42, .55], loose=.3); F = Key(70); k_ = dict(key=F)
     P.ch('arp', 'pluck', .30, pan=-.28, rev=.25, echo=.25, soft=2000).ch('arp2', 'pluck', .24, pan=.32, rev=.3, echo=.3, soft=1700).ch('bell', 'bell', .30, pan=.12, rev=.5, echo=.25, soft=2400).ch('lead', 'lead', .17, pan=.04, rev=.45, echo=.25, att=.03).ch('bass', 'bass', .42, soft=750).ch('sub', 'sub', .24, att=.05)
     P.ch('ghost', 'ghost', .25, pan=-.1, rev=.7, echo=.2, att=.12).ch('sqr', 'sqr', .14, pan=.15, rev=.35, echo=.35, att=.012).ch('poly', 'poly', .14, pan=-.12, rev=.55, att=.4).ch('vox', 'vox', .11, pan=.22, rev=.7, att=.45).ch('blip', 'blip', .16, pan=.4, rev=.4, echo=.3).ch('kit', 'drums', .44, rev=.10, soft=3000).ch('clock', 'drums', .16, pan=.4, rev=.5, echo=.3)
-    A = P.section('A', 16); B = P.section('B', 12); C = P.section('C', 12, key=F); D = P.section('A2', 12); P.hook = P.B(A)
+    I = P.section('0', 4); A = P.section('A', 16); B = P.section('B', 12); C = P.section('C', 12, key=F); D = P.section('A2', 12); P.hook = P.B(A)
     q = 'Gm7 | Gm7 | C7sus4 | C7sus4 C9 | Ebmaj7 | Ebmaj7 | Dm7 | D7sus4 | Gm7 | Gm7 | C7sus4 | C7sus4 C9 | Ebmaj7 | Cm7 | D7sus4 | D7'; a = P.prog(q, A); a2 = P.prog(' | '.join(q.split(' | ')[8:]) + ' | Ebmaj7 | Cm7 | D7sus4 | D7', D)
-    bc = P.prog('Gm | Gm | Gm/F | Gm/F | Eb | Eb | Cm7 | D7 | Gm | Gm/F | Am7b5 | D7b9', B); bw = P.prog('Ebmaj7 | Ebmaj7 | Bb/D | Bb/D | Cm7 | Cm7 | Bb | Bb | Ebmaj7 | F/Eb | Dm7 | Gm7 F', B); c = P.prog('Bb | Bb | Gm7 | Gm7 | Ebmaj7 | Ebmaj7 | F | F | Bb/D | Ebmaj7 | Cm7 F7 | D7', C)
+    bc = P.prog('Gm | Gm | Gm/F | Gm/F | Eb | Eb | Cm7 | D7 | Gm | Gm/F | Am7b5 | D7b9', B); bw = P.prog('Ebmaj7 | Ebmaj7 | Bb/D | Bb/D | Cm7 | Cm7 | Bb | Bb | Ebmaj7 | F/Eb | Dm7 | Gm7 F', B); c = P.prog('Bb | Bb | Gm7 | Gm7 | Eb | Eb | F | F | Bb/D | Ebmaj7 | Cm7 F7 | D7', C)
     s1 = tunes.slow(tunes.feed); s2 = tunes.slow("3e 5e 6e 6e? 6e 5e 3q | 2e 3e 5e 5e? 5e 3e 2q | 1e 2e 3e 3e? 3e 5e 6q | 5e^ 5e^? 5e^ 5e^? 5q -q | 3e 5e 6e b7e 6e 5e 3q | 2e 3e 5e 6e 5e 3e 2q | 4e 6e 1'e 1'e? 1'e 6e 5q | 2e^ 2e^? 2e^ 2e^? 2q -q")
     P.mel('lead', s1, A, up=0, vel=.78, g=(0, 4), meter=8, arch=.1, **k_); P.mel('lead', s2, A, vel=.78, g=(5, 9), meter=8, arch=.1, **k_); P.mel('bell', s1, A, up=12, vel=.5, g=(2, 9), meter=8, **k_); half = tunes.slow("3e 5e 6q. 5e 3q | 2e 3e 5q. 3e 2q | 4e 6e 1'q. 6e 5q | 2e^ -e 2e^ -e 2q -q | 4e 6e 1'q. 6e 5q | 2e^ 2e^ 2e^ 2e^ #5q -q"); P.mel('lead', half, D, up=0, vel=.80, meter=8, arch=.1, **k_)
     P.mel('bell', "3e 5e 6q. 5e 3q | -w | 2e 3e 5q. 3e 2q | -w | 4e 6e 1'q. 6e 5q | -w | 2e^ -e 2e^ -e 2q -q | -w | 4e 6e 1'q. 6e 5q | 4e 6e 1'q. 6e 5q | 2e^ 2e^ 2e^ 2e^ 2e^ 2e^ 2q | #5e^ #5e^ #5e^ #5e^ 7q -q", D, up=12, vel=.62, **k_)
+    # ── is somebody there? ──
+    i = P.prog('Gm7 | Gm7 | C7sus4 | C7sus4 C9', I); P.arp('arp', i, '0 1 2', grid=.5, lo=57, hi=74, vel=.44, hold=1.3); P.arp('arp2', i[2:], '3 - 1 2 -', grid=.25, lo=62, hi=79, vel=.36, hold=1.2); P.bass('sub', i, '1.......', vel=.55); P.mel('blip', "-h -q 6'e? 6'e? | -w | -h -q 5'e? 5'e? | -h -e 5'e? -q", I, vel=.5, **k_)
     # ── typing… typing… ──
     P.mel('ghost', "6w | 6h 5h | 5w | 3w | 4w | 3h 2h | 6w | 5h 1'h | 6w | 5h 1'h | 2'w | 1'h #5h", B, vel=.68, f='!warm', arch=0, **k_); P.mel('ghost', "6w | 5h 3h | 5w | 3w | 4w | 3h 2h | 3w | 5h 1'h | 6w | 5h 1'h | 2'w | 1'h 2'h", B, vel=.74, f='warm', arch=0, **k_)
     P.mel('blip', "-w | -h 6'e? 6'e? -e 6'e? | -w | -q 5'e? 5'e? -e 5'e? -q | -w | -h -e 3'e? 3'e? 3'e? | -w | -q #5'e? -e #5'e? #5'e? -q | -w | -h 6'e? 6'e? -e 6'e? | -w | -q #5'e? #5'e? #5'e? -e #5'q?", B, vel=.6, f='!warm', **k_); P.arp('arp2', bw, '0 1 2 3 2 1', grid=.5, lo=58, hi=75, vel=.38, hold=2, f='warm')
@@ -30,5 +32,7 @@ def build():
     kinds(P, 'kit', dict(low=('kick', 1), mid=('tom', .8), crack=('snare', .85), tick=('tick', .7), tock=('tock', .8), shake=('hat', .55), sweep=('zap', .8)), bars=8, vel=.60)
     R = dict(shad='ghost', june=['sqr', 'bell'], feed='lead', arp='arp2', pad='poly', bass='sub', tick=('kit', 'tock'), kit='kit', last='bell', up=dict(shad=0)); reveals(P, R, 70, 4, padr=(55, 75, 3))
     R['arp'] = 'arp'; R['up'] = dict(feed=0, last=0); beg(P, R, "3e 5e 6q. 5e 3q | -w | 2e 3e 5q. 3e 2q | -w | 1e 2e 3q. 5e 6q | -w | 2e^ -e 2e^ -e 2q -q | -w", 'Gm7 | Gm7 | C7sus4 | C7sus4 C9 | Ebmaj7 | Ebmaj7 | D7sus4 | D7sus4', 8, key=F, arp='0 1 2', lo=57, hi=74, beat={'kick': 'x.....x...x.....', 'clap': '....x.......x...', 'hat': 'x.oox.oox.oox.oo'}, bass='1..1..1.', last="6'w | -w | 5'w | -w | 3'w | -w | 2'w | -w", padr=(55, 75, 3))
+    P.hush(P.where['A2'], 2)
+    P.story(frantic=('lead',)); P.haunt('lead', 'bell', .75, up=12, vel=.65); P.haunt('ghost', 'vox', 2, up=12, vel=.8, g=(6, 9))
     return P
 if __name__ == '__main__': d = build().write(); print(d['name'], round(d['len'] * 60 / d['bpm'], 1), 's', sum(len(p['e']) // 4 for p in d['parts']), 'notes')

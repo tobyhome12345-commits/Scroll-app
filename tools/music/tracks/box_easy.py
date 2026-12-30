@@ -77,5 +77,6 @@ def build():
     # ── LETTING GO: one player leaves at a time, until there's one note left ──
     g = P.prog('G | D/F# | Em7 | Cadd9', layer='beg'); P.beat('kit', {'boom': 'x..o............'}, 0, 4, layer='beg', o=.22, vel=.5); P.bass('bass', g, '1...5...', layer='beg', o=.44, vel=.6); P.arp('thumb', g, '0 2 1 3 2 1 3 2', lo=50, hi=69, layer='beg', o=.62, vel=.5, hold=1.8); P.pad('reed', g, 55, 71, 3, .55, layer='beg', o=.34)
     P.mel('lead', "3e 5e 6q. 5e 3q | 2e 3e 5q. 3e 2q | 1e 2e 3q. 5e 6q | 5e^ -e 5e^ -e 5q -q", layer='beg', o=.80, vel=.6); P.mel('top', "3'w | 2'w | 1'w | 2'w", layer='beg', o=1.01, vel=.75)
+    P.story(thin=())
     return P
 if __name__ == '__main__': d = build().write(); print(d['name'], d['len'] * 60 / d['bpm'], 's', sum(len(p['e']) // 4 for p in d['parts']), 'notes')
