@@ -123,7 +123,7 @@
     {
      "got": "nana",
      "yes": "There’s a shadow in them. It wants me to stop scrolling.",
-     "no": "Somebody was standing in Nana Bo’s room. Then they’d gone."
+     "no": "Somebody was standing in Nana Bo’s room. It wasn’t Nana Bo."
     },
     {
      "got": "board",
@@ -330,7 +330,7 @@
   "board": {
    "type": "behind",
    "post": "board",
-   "fact": "Next week, somebody loses this phone. The feed tore their name off!",
+   "fact": "Somebody’s lost this phone! But the feed tore their name off.",
    "simple": 1,
    "time": 3.2,
    "tip": "Something’s been covered up. Drag the sticker off.",
@@ -544,7 +544,7 @@
   "calls": {
    "type": "behind",
    "post": "calls",
-   "fact": "Next week, Juno rings this phone 17 times! So she KNOWS whose it is.",
+   "fact": "17 missed calls, and they’re ALL from Juno! So she KNOWS whose phone it is.",
    "name": "17 calls",
    "key": 1,
    "thread": "juno",
@@ -773,7 +773,7 @@
     "c-queue"
    ],
    "time": 4,
-   "word": "HI,\nLEMON!",
+   "word": "HI\nLEMON!",
    "tip": "It’s running away from the feed! Stay close to it. Scroll down!",
    "tip2": "Not too slow, not too fast.",
    "alts": [
@@ -918,7 +918,7 @@
   "flour": {
    "type": "behind",
    "post": "flour",
-   "fact": "The shadow wrote that. Next week, I say “one minute”… and I never stop.",
+   "fact": "The shadow wrote that! It kept saying “one more minute”. That’s how it got stuck.",
    "time": 4,
    "tip": "Somebody’s been writing in the flour. Move Mr Pell’s things out of the way.",
    "hint1": "Drag the bread, the cloth and the bag aside.",
@@ -1106,7 +1106,7 @@
    "thread": "juno",
    "time": 4.4,
    "clue": "Act 3. Two kitchens at ten past four.",
-   "tip": "Two posts from Juno, same day, same minute. Flick sideways to see both.",
+   "tip": "Two posts from Juno, both at TEN PAST FOUR. Flick sideways to see both.",
    "tip2": "They can’t both be true. Hold what gives it away.",
    "hint1": "What’s it like outside?",
    "hint2": "It can’t rain AND be sunny. Hold the window.",
@@ -1394,7 +1394,7 @@
    "time": 4.2,
    "clue": "Act 3. Ask her something only Juno knows.",
    "tip": "Is that really Juno? Ask things only she would know. Don’t tell her the answers!",
-   "hint1": "Your Notes say what you know about Juno.",
+   "hint1": "What did she call you on the pier? What did she HATE? It’s all in your Notes.",
    "hello": [
     "hi friend!! it’s me, juno!! why did you stop scrolling??",
     "heyyy it’s juno!! don’t go anywhere!!"
@@ -1671,7 +1671,7 @@
      "x-boat"
     ]
    },
-   "tip": "What’s behind all the fake Junos? Skip them, FAST, till the feed runs out! Like anybody else.",
+   "tip": "What’s behind all these Junos? Skip them, FAST! Tap the heart on anybody who ISN’T Juno.",
    "tip2": "Too slow, and it presses the heart FOR you.",
    "tip3": "Hey! The feed pressed the heart! Tap it off.",
    "alts": [
@@ -2487,16 +2487,15 @@
     "end-a",
     "end-a",
     {
-     "scene": "portrait",
-     "who": "juno",
-     "out": 0
+     "scene": "hands",
+     "lost": "juno"
     }
    ],
    "lines": [
     "I let go. The shadow counted to ten… and the feed let go of EVERYBODY! Two hands came out of the phone.",
     "It was the shadow’s. It stepped out, stretched, and was just… me again.",
-    "I’m out, and the shadow’s out. I’ll never be stuck in there next week.",
-    "But Juno’s hand slipped away! I’d missed {gap} of her clues, so I couldn’t find it in time. She’s still in there."
+    "So I’m out, and the shadow’s out. There’s only one of me again!",
+    "But then a hundred FAKE Junos stuck their hands out too! I’d missed {gap} of her clues, so I couldn’t tell which was real."
    ],
    "who": {
     "you": 1,
@@ -2515,16 +2514,15 @@
     "end-b",
     "end-b",
     {
-     "scene": "portrait",
-     "who": "shadow",
-     "out": 0
+     "scene": "hands",
+     "lost": "shadow"
     }
    ],
    "lines": [
     "I let go. The shadow counted to ten… and the feed let go of EVERYBODY! Two hands came out of the phone.",
     "It was Juno’s! “Took you long enough, Lemon,” she said. Then she hugged me. Twice.",
     "I’m out, and the real Juno’s out. No more fake ones.",
-    "But the shadow’s hand slipped away! I’d missed {gap} of its clues, so I couldn’t find it in time."
+    "But there were shadows EVERYWHERE in there! I’d missed {gap} of its clues, so I couldn’t tell which one was me."
    ],
    "who": {
     "you": 1,
@@ -2554,7 +2552,7 @@
     "end-true"
    ],
    "lines": [
-    "I let go. The shadow counted to ten… and the feed let go of EVERYBODY! Two hands came out of the phone. I grabbed BOTH.",
+    "I let go. The shadow counted to ten… and the feed let go of EVERYBODY! Two hands came out of the phone. I’d know them ANYWHERE. I grabbed them both!",
     "The shadow climbed out, stretched, and turned back into me. Just one of me again.",
     "Then out climbed Juno. The REAL one. “Took you long enough, Lemon.”",
     "At ten past four we were on the pier, like we said. High. Low. Too slow!",

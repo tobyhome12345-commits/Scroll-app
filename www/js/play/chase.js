@@ -41,10 +41,10 @@ export class Chase extends Play {
   sheetOut() { sound.run = 0; document.body.classList.remove('chased'); if (this.sheet) { this.sheet.end(); this.sheet = null; } }
   drop(how) { this.done = true; this.sheetOut(); sound.snapString(); haptics.send([30, 30, 90], [.6, 0, 1]); this.G.flunk(this.e, how); }
   down() { return false; }
-  tip() { if (this.done || this.state === 'home') return ''; return this.state === 'wait' ? this.enc.tip : this.isNew && this.t - this.t0 < 3.5 ? this.enc.tip2 || '' : ''; }
+  tip() { if (this.done || this.state === 'home') return ''; return this.state === 'wait' ? this.enc.tip : this.isNew && this.t - this.t0 < 2.6 ? this.enc.tip2 || '' : ''; }
   show(dt) {
     const G = this.G, f = G.touch.lead, U = 400 / this.W, HH = this.H * U, y = this.y; this.sheet.draw(dt, (P, t) => {
-      const Y = this.up ? HH * (1 - y) : HH * y, dir = this.up ? -1 : 1, x = 200 + 104 * S((this.s - this.at0) * 4.4), dx = Math.cos((this.s - this.at0) * 4.4) * (this.pause > 0 || this.state === 'wait' ? 0 : 1), side = x > 230 ? -1 : 1, tx = f ? f.x * U : x + side * 132, ty = f ? f.y * U : clamp(Y, -60, HH + 60) - 30 + S(t * 2.2) * 9;
+      const Y = this.up ? HH * (1 - y) : HH * y, dir = this.up ? -1 : 1, x = 200 + 104 * clamp((this.s - this.at0) / 1.3, 0.24, 1) * S((this.s - this.at0) * 4.4), dx = Math.cos((this.s - this.at0) * 4.4) * (this.pause > 0 || this.state === 'wait' ? 0 : 1), side = x > 230 ? -1 : 1, tx = f ? f.x * U : x + side * 132, ty = f ? f.y * U : clamp(Y, -60, HH + 60) - 30 + S(t * 2.2) * 9;
       // the string
       const yy = clamp(Y, -60, HH + 60), hx = x + 8, hy = yy - 62, tight = clamp(Math.max(this.lost / this.slackMax, Math.abs(Y - ty) / HH * 0.9), 0, 1), sag = (1 - tight) * 64 * clamp(Math.abs(tx - hx) / 130, 0, 1), C = P.C, d = []; for (let i = 0; i <= 10; i++) { const k = i / 10; d.push(lerp(hx, tx, k) + S(k * 9 + t * 5) * 9 * (1 - tight) * S(k * Math.PI), lerp(hy, ty, k) + S(k * Math.PI) * sag + S(t * 40 + i) * tight * 2.4); } P.stroke(d, 8, 'cream', { flat: true }); P.stroke(d, 4.6, tight > 0.8 ? 'red' : 'teal', { flat: true }); if (f) P.oval(tx, ty, 30, 30, null, { ink: 4, line: 'teal' }); else P.oval(tx, ty, 7, 9, 'red', { ink: 2.6 });  // (nobody holding it: it streams out sideways)
       if (this.state === 'home') { this.out += dt; } runner(P, x, yy, 0.72, { t, phase: this.ph, go: this.state === 'wait' ? 0.5 : this.pause > 0 ? 0 : 1, face: dx >= 0 ? 1 : -1, wave: this.state === 'wait' ? 1 : this.pause > 0 ? 0.6 : 0, climb: dir < 0 });

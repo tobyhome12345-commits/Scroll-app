@@ -106,7 +106,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Soup asleep | quiet | like, look around | | cosy |
 | **Mr Pell's bread** | hold (safe) | press and hold; the date | These posts are all from next week. That hasn't happened yet! | odd |
 | Juno and a gull | quiet | Juno's on here too! (…hugging a gull) | | sunny |
-| **Lost property** | look behind (safe) | drag things aside | Next week, somebody loses this phone. The feed tore their name off. | curious |
+| **Lost property** | look behind (safe) | drag things aside | Somebody's lost this phone! But the feed tore their name off. | curious |
 | Dez and the fan | quiet | breather | | silly |
 | **Nana's wall** | hold + first pull | the tug of war; two tricks | There's a shadow in the posts. It wants me to stop. | tense |
 
@@ -117,7 +117,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Dez v. cat | quiet | "trick is, you let go" | (the way out, as a joke) | silly |
 | **The lost property hut** (on the pier) | fake comment (safe) | how the feed talks | The feed writes fake comments. It doesn't want me to ask. | funny |
 | Washing line ⇄ Gerald | quiet | thread flavour | | |
-| **17 missed calls** (J1) | look behind | several covers, some with Mo behind | Next week, Juno rings this phone 17 times! So she KNOWS whose it is. | worried |
+| **17 missed calls** (J1) | look behind | several covers, some with Mo behind | 17 missed calls, and they’re ALL from Juno! So she KNOWS whose phone it is. | worried |
 | Pell's queue | quiet | | | silly |
 | **The photo** (S1) | hold, short and vicious | three fast yanks, then snap | "L" is me: L for Lemon! I took this photo of Juno. How did the feed get it? | tense |
 | Dez's toaster | quiet | | | silly |
@@ -143,7 +143,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 |---|---|---|---|---|
 | Umbrella | quiet | | | gentle |
 | **Same minute** (J2) | compare (safe) | flick between two of her posts | It can't be sunny AND raining! She's in neither kitchen: she's cut out of MY photo. | off |
-| **Flour** ⇄ **Pancakes** | look behind ⇄ fake comment | thread depth | The shadow wrote that. Next week, I say "one minute"… and I never stop. ⇄ Nobody's seen the real Juno for days! The feed just answers for her. | sad |
+| **Flour** ⇄ **Pancakes** | look behind ⇄ fake comment | thread depth | The shadow wrote that! It kept saying "one more minute". That’s how it got stuck. ⇄ Nobody's seen the real Juno for days! The feed just answers for her. | sad |
 | **Say hi to Juno** (J3) | message (safe) | ask what only Juno knows | The real Juno calls me Lemon. This is the FEED, pretending! So where's the REAL one? | funny, cold |
 | The neighbour's letter | quiet | says which day Juno went looking for you | | sad |
 | **Footprints** ⇄ **The drawer** (only when you play again) | rewind ⇄ look behind | thread depth | First your hands go dark. Then it pulls you in, and only your phone's left. ⇄ The feed's made a fake ME. Once I'm stuck, it'll post as me too. | sad ⇄ creepy-funny |
@@ -217,8 +217,9 @@ The quiet posts in between come out of a pile of ten, least-seen first.
 ## 4. The three endings
 
 The shadow counts to ten on its fingers, the feed lets go of EVERYBODY, and two
-hands reach out of the phone. Miss too many of somebody's clues and you can't
-find their hand in time: it slips away.
+hands reach out of the phone. You grab one. Then a whole crowd of hands comes out,
+all the same: a hundred FAKE Junos, or everybody else's shadow. The clues are how
+you'd know the real one. Miss any and you can't tell, so they're left behind.
 
 | | You | The shadow | Juno | When |
 |---|---|---|---|---|

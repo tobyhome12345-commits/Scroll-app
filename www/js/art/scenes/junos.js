@@ -108,7 +108,7 @@ export default {
           for (const s of [-1, 1]) { P.limb([200 + s * 104, 580, 200 + s * 122, py + 50, 200 + s * 62, py + 30], [54, 50, 42], 'gold', { ink: 3.8, shade: 8 }); for (let i = 0; i < 4; i++) P.limb([200 + s * 58, py + 2 + i * 17, 200 + s * 30, py + i * 17], [17, 15], C.skinJ, { ink: 2.6 }); }
         }));
         // GOT you.
-        if (g > 0) for (const s of [-1, 1]) { const hx = lerp(46, 92, g) - sq * 0.4, hy = lerp(560, 452, g) + (s > 0 ? 14 : 0); furry(P, [200 + s * 34, py - 66, 200 + s * lerp(60, 172, g), lerp(570, 566, g), 200 + s * lerp(56, 178, g), lerp(560, 474, g), 200 + s * hx, hy], [32, 32, 30, 28], C.t('gold', 0.2), { ink: 3.6, shade: 5, tufts: 11 }); P.at(200 + s * hx, hy, [s, 1], 0, () => { P.oval(-6, 0, 25, 22, C.t('gold', 0.16), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-22, j * 11, 4.6, C.t('red', 0.25)); }); }
+        if (g > 0) for (const s of [-1, 1]) { const hx = lerp(46, 92, g) - sq * 0.4, hy = lerp(560, 452, g) + (s > 0 ? 14 : 0); furry(P, [200 + s * 34, py - 66, 200 + s * lerp(60, 172, g), lerp(570, 566, g), 200 + s * lerp(56, 178, g), lerp(560, 474, g), 200 + s * hx, hy], [32, 32, 30, 28], C.t('gold', 0.2), { ink: 3.6, shade: 5, tufts: 7 }); P.at(200 + s * hx, hy, [s, 1], 0, () => { P.oval(-6, 0, 25, 22, C.t('gold', 0.16), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-22, j * 11, 4.6, C.t('red', 0.25)); }); }
       }
       const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'IT GOT\nME TOO!', 200, 168, 100, 'cream', { by: 'juno', write: w, edge: 15, weight: 900, lead: 0.86 });
     },

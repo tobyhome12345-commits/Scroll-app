@@ -42,6 +42,7 @@ export class Ending {
 // The big clues. The ones that got away stay blank, with a hint.
 export function showRecap(F, posts, progress, kind, { mode = 'easy', death } = {}, go) {
   hideEnd(); const L0 = F.level, found = progress.found, best = progress.best || {}, E = $('#end'), keys = F.keys, miss = keys.filter(b => !found[b.id]), p = el('p');
+  E.classList.toggle('tight', miss.length > 1 && miss.length < 5);
   E.append(badge(mode, death ? ', BEATEN' : '')); E.append(el('h2', { textContent: miss.length ? `${keys.length - miss.length} of ${keys.length} secret clues` : 'You saved everybody!' }));
   if (miss.length) p.append('That was one ending. Find ', el('b', { textContent: 'every secret clue' }), ' and you can save everybody.'); else p.textContent = 'You found every secret clue, and everybody’s outside. Go and join them.'; E.append(p);
   if (miss.length) { const ul = el('ul', { className: 'clues' }); for (const b of miss) ul.append(el('li', {}, b.clue)); E.append(ul); }

@@ -63,6 +63,17 @@ export function byLemon(P, t, hole) {
 }
 
 // The photo from that afternoon. o.maker: [x, y, size, darkness] of whoever took it.
+// Everybody's hand at once, all the same. Which one's the real one? You needed the clues.
+const CROWD = [[24, 262], [92, 196], [166, 166], [238, 168], [310, 198], [376, 266], [58, 372], [130, 312], [202, 290], [272, 314], [344, 376]];
+function crowd(P, t, v, o) {
+  const C = P.C, k = v.k === undefined ? 0.4 : v.k, J = o.lost === 'juno', down = ease(seg(k, 0.62, 1)) * 470, g = P.g;
+  phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); }); g.save(); g.beginPath(); g.rect(-60, -80, 520, 726); g.moveTo(292, 646); g.ellipse(200, 646, 92, 20, 0, 0, TAU); g.clip();
+  CROWD.forEach(([x, y], i) => { const up = back(seg(k, 0.01 + rnd(i) * 0.06, 0.14 + rnd(i) * 0.08)), w = S(t * 2.4 + i * 1.7) * 7, Y = lerp(760, y, up) + down + S(t * 3 + i) * 5, a = (x - 200) / 420, far = i < 6; if (Y > 700) return; const c = J ? C.t('gold', far ? -0.16 : 0) : C.t('navy', far ? -0.62 : -0.5);
+    P.limb([200 + (x - 200) * 0.3, 720, 200 + (x - 200) * 0.62 + w * 0.4, lerp(720, Y + 60, 0.62), x + w, Y + 44], far ? [44, 38, 32] : [52, 46, 37], c, J ? { shade: 7, ink: 3.8 } : { ink: 4, line: 'sage' }); hand(P, x + w, Y + 14, -Math.PI / 2 + a + w * 0.012, J ? C.skinJ : C.t('sage', far ? -0.42 : -0.3), 'open', far ? 1.4 : 1.72); });
+  g.restore();
+  // You, reaching. Not knowing.
+  for (const s of [-1, 1]) { const u = ease(seg(k, 0.1, 0.3)), x = 200 + s * lerp(260, 164, u) + S(t * 1.8 + s) * 6, y = lerp(800, 560, u) + S(t * 2.1 + s * 2) * 8; P.limb([200 + s * 290, 860, 200 + s * 214, 700, x, y + 34], [84, 68, 52], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, x, y, -Math.PI / 2 - s * 0.45, C.skinP, 'open', 1.95); }
+}
 // Your phone, held up in front of her. Then the picture, for a moment.
 function snap(P, t, k, done, D) {
   const C = P.C, u = done ? 1 - ease(clamp01((D - 0.12) / 0.3)) : ease(clamp01(k / 0.4)), y = (1 - u) * 620, W = 340, x = 30, Y = 232 + y;
@@ -84,7 +95,7 @@ export default {
   hands: {
     bg(P) { const C = P.C; P.fill(C.t('navy', -0.12)); for (let r = 0; r < 9; r++) for (let c = 0; c < 5; c++) { const x = c * 92 - 30 + (r % 2) * 14, y = r * 104 - 20; P.flat(poly(x, y, x + 88, y + 4, x + 90, y + 100, x + 2, y + 98), C.t(['red', 'navy', 'teal', 'gold', 'pink'][(r * 2 + c) % 5], -0.5), 0.55); P.stroke([x + 90, y, x + 91, y + 104], 1.6, C.t('navy', -0.4)); } },
     live(P, t, v, o) {
-      const C = P.C, k = v.k === undefined ? 1 : v.k, up = back(seg(k, 0.02, 0.16)), up2 = back(seg(k, 0.07, 0.22)), G = ease(seg(k, 0.24, 0.32)), pull = ease(seg(k, 0.36, 0.9)) * 26, w = S(t * 2.2) * 5, both = o.grab === 'both', mineS = both || o.grab === 'shadow', mineJ = both || o.grab === 'juno';
+      if (o.lost) return crowd(P, t, v, o); const C = P.C, k = v.k === undefined ? 1 : v.k, up = back(seg(k, 0.02, 0.16)), up2 = back(seg(k, 0.07, 0.22)), G = ease(seg(k, 0.24, 0.32)), pull = ease(seg(k, 0.36, 0.9)) * 26, w = S(t * 2.2) * 5, both = o.grab === 'both', mineS = both || o.grab === 'shadow', mineJ = both || o.grab === 'juno';
       phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); for (let i = 0; i < 4; i++) { const u = (t * 0.35 + i / 4) % 1; Q.oval(0, 0, 14 + u * 90, 20 + u * 130, null, { ink: 5 * (1 - u), line: 'gold' }); } });
       for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.27, r = 300 + S(t * 3 + i) * 12; P.g.save(); P.g.globalAlpha *= 0.13; P.flat([200 + Math.cos(a - 0.05) * 90, 540 + S(a - 0.05) * 90, 200 + Math.cos(a - 0.07) * (r + 420), 540 + S(a - 0.07) * (r + 420), 200 + Math.cos(a + 0.07) * (r + 420), 540 + S(a + 0.07) * (r + 420), 200 + Math.cos(a + 0.05) * 90, 540 + S(a + 0.05) * 90], 'gold'); P.g.restore(); }
       const lost = (u, yes) => yes ? 0 : ease(seg(k, 0.5, 0.95)) * 210, sy = lerp(640, 330, up) - (mineS ? pull : -lost(k, 0)) + w, jy = lerp(640, 316, up2) - (mineJ ? pull : -lost(k, 0)) - w, clip = (x, f) => { P.g.save(); P.g.beginPath(); P.g.rect(-60, -80, 520, 728); P.g.moveTo(200, 646); P.g.ellipse(158, 646, 42, 17, 0, 0, TAU); P.g.moveTo(286, 646); P.g.ellipse(242, 646, 44, 17, 0, 0, TAU); P.g.clip(); f(); P.g.restore(); };
