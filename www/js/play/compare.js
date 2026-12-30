@@ -17,7 +17,7 @@ export class Compare extends Play {
   dress(a) { return Object.assign({ style: this.enc.style }, a); }
   get caption() { return this.pairs[0].capA; }
   begin() {
-    this.pic = this.c.el.querySelector('.pic'); this.two = el('div', 'two'); this.pic.after(this.two); this.kids.push(this.two); this.dots = this.add(el('div', 'dots')); this.dots.innerHTML = '<i class="on"></i><i></i>'; this.dots.classList.toggle('low', !!this.enc.put); this.arrow = this.add(el('div', 'flick')); this.load();
+    this.pic = this.c.el.querySelector('.pic'); this.two = el('div', 'two'); this.pic.after(this.two); this.kids.push(this.two); this.dots = this.add(el('div', 'dots')); for (const [i, w] of (this.enc.tabs || ['1', '2']).entries()) this.dots.append(el('i', i ? '' : 'on', w)); this.arrow = this.add(el('div', 'flick')); this.load();
   }
   // Pair number i, being drawn a little at a time behind the scenes.
   ahead(i) {

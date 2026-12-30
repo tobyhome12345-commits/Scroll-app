@@ -141,7 +141,7 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Umbrella | quiet | | | gentle |
-| **Same minute** (J2) | compare (safe) | flick between two of her posts | Same Juno, both times! She's a CUT-OUT. The feed snipped her out of MY photo. | off |
+| **Same minute** (J2) | compare (safe) | flick between two of her posts | Same Juno, both times! The feed cut her out of MY photo. It was on my phone! | off |
 | **Say hi to Juno** (J3) | message (safe) | ask what only Juno knows | This Juno doesn't know I'm Lemon. She isn't Juno. | funny, cold |
 | The neighbour's letter | quiet | says which day Juno went looking for you | | sad |
 | **Footprints** ⇄ **The drawer** (only when you play again) | rewind ⇄ look behind | thread depth | First your hands go dark. Then it pulls you in, and only your phone's left. ⇄ The feed's made a fake ME. Once I'm stuck, it'll post as me too. | sad ⇄ creepy-funny |
@@ -155,11 +155,11 @@ and linger on. The middle of each act is shuffled when you play again (except th
 | Post | Kind | Purpose | Fact it teaches | Mood |
 |---|---|---|---|---|
 | Pell's shut | quiet | "gone outside" | | calm |
-| **Nobody ever leaves** | fake comment, twist: find the only REAL one and **drag them out** through the hole | | People DO get out! Nana Bo, Mr Pell and Dez got stuck, and now they're outside. | desperate |
+| **Nobody ever leaves** | fake comment, twist: find the only REAL one and **drag them out** through the hole | | People DO get out! The feed had hold of Nana Bo, Mr Pell and Dez too. Not now! | desperate |
 | The wall, with one missing | quiet | "eight of me is PLENTY!! don't count!!" | | funny |
 | **Before and after** | compare, twist: spot what they put down, then **put it down for them**, three times | practises the ending | They all got out the same way. They put the phone down, and LEFT it down. | brisk |
 | **The last sticker** (J4) | look behind, twist: it shuffles them like cups | | Juno nearly got out! She let go for NINE seconds. Then she touched it. ("Do one more than me!") | tense |
-| **Two Junos** | message, twist: one of them's real | | That's really her! If the feed has to let go of me, it lets go of Juno too. | urgent |
+| **Two tin cans** | message, twist: the feed keeps swapping one of her words | The feed holding on to Juno with one arm and you with the other | That’s really her! If the feed has to let go of me, it lets go of Juno too. | urgent, funny |
 | **My room** (S4) | freeze, twist: pull the note out only while it isn't looking | | The feed will beg me to stay. Don't touch anything till I've counted to ten. | held breath |
 | Power cut | quiet | everyone's outside | | lovely |
 | **SET PIECE: today** | everything at once, then nothing at all | | **I let go.** | enormous, then silent |

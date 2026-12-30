@@ -192,7 +192,7 @@ export class Game {
     if (e.kind === 'finale') { this.unplay(); this.stay = this.finale; this.finale.arrive(e, this.level.finale, { rng: this.rng, loop: e.loop, begs: this.begs || 0 }); this.showStrikes(); return; }
     if (!this.haul && F.wake(e, i)) { this.note('awake', e.id); this.play = null; this.equip(c); this.redraw(e); }
     this.stay = this.watch; let plan = null, opts = null; if (F.hunted(e)) { [plan, opts] = F.plan(e); opts.rng = this.rng; } this.stay.arrive(e, plan, opts); F.met(e); if (e.kind === 'card' && !this.haul) F.fresh(); this.showStrikes(); if (this.haul) return;
-    if (e.kind === 'card') { sound.act(e.act); haptics.send([30, 90, 50], [.5, 0, .8]); save.reach(this.level.id, e.act); if (e.act > 1) this.toast('progress saved'); this.begs = 0; this.fresh = true; }
+    if (e.kind === 'card') { this.badge(false); sound.act(e.act); haptics.send([30, 90, 50], [.5, 0, .8]); save.reach(this.level.id, e.act); if (e.act > 1) this.toast('progress saved'); this.begs = 0; this.fresh = true; }
     if (c.play && !c.play.done && c.play !== this.play) { this.play = c.play; this.play.begun = true; this.play.begin(); this.note('play', e.enc); }
     else if (e.kind === 'secret' && e.live && e.type === 'chase') this.won(e, [200, 480]);   // (closed the app just as you caught up with it)
     if (e.kind !== 'normal' && this.mo.on) this.mo.hide(true);

@@ -18,6 +18,7 @@ touch input. Scores are out of 10 and only move when something really changed.
 | 11 | Easy, likes Juno, wins everything · Death Wish, third game, likes the shadow | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
 | 12 | Medium, wins everything · Hard, second game, short phone, misses three quarters | 8 | 9 | 8 | 8 | 8 | 8 | 8 | 8 |
 | 13 | Easy, second game, short phone, misses a third · Death Wish, likes Juno, wins everything | 8 | 9 | 8 | 8 | 8 | 9 | 8 | 8 |
+| 14 | Easy, wins everything · Medium, third game, short phone, misses a third | 8 | 8 | 7 | 8 | 8 | 9 | 8 | 8 |
 
 ## Round 1
 
@@ -280,3 +281,29 @@ a 9 *before* that. Everything else is good but still has rough edges.
 3. **"What the feed is hiding" dragged on in Death Wish.** Four locks could mean nine posts in a row. It's three now.
 4. **Signs behind signs.** The bakery's sign, the laundrette's sign and "SHE MOVED! FIND HER!" were all half hidden behind something else. Gone, gone, and shorter.
 5. **The shadow went see-through while it turned back into you.** You could see the desk through both of you. It stays solid now, and the titles sit above the posters on short phones.
+
+## Round 14
+
+Easy (first game, saved everybody) and Medium (third game, mixed choices). No
+errors, nothing got stuck. Story tester 7 went through the Easy one.
+
+**Story tester 7: 5 out of 5.** They were sure of all five answers, and scored it
+story 7, variety 7, pacing 6, art 9, wanting to keep playing 8.
+
+**What they found muddling, and what changed**
+- *What does "stuck" mean?* Nana Bo was "stuck" at home with a phone; Juno was stuck behind glass. Now it's one rule everywhere: first it has hold of your hands (they go dark), then it pulls you in. Nana Bo, Mr Pell and Dez have dark fingers BEFORE and normal ones AFTER. So has Juno, the time she nearly got out.
+- *"I've turned the phone over!" But I can still see the feed?* It's a mirror now, and the game says so.
+- *"Only ONE is a real person" with Nana Bo stood outside.* Now it's "The feed wrote all of these… except ONE", and the made-up ones have made-up names (happy_person_1, definitely_dez).
+- *How did the feed get my photo?* It was on my phone. Now somebody says that.
+- *The game said "that's MY shadow!" in Act 1*, and then spent Act 2 asking what the shadow is. That line's gone.
+- *"Big clues" that skip the biggest answers.* They're secret clues now, which is what they are.
+
+**Why those scores.** Pacing drops to 7 because the tester and I agree: "is this
+Juno real?" came up five times.
+
+**The 5 weakest, all fixed**
+1. **"Is this Juno real?" five times.** The last one (two Junos, pick one) is gone. In its place: two tin cans and a bit of string. The *real* Juno is on the other end, the feed is sat on the string, and it keeps swapping one of her words. Tap the word that isn't hers. New picture, new controls, and a new ending picture with the feed holding on to both of you, which is the fact it teaches.
+2. **What "stuck" means** (above).
+3. **The ending and the clue page disagreed.** If you'd found a clue in an earlier game, the end could say "Juno is still in there" and then "You saved everybody!". Clues from earlier games count now, until you've saved everybody once.
+4. **The mirror, the photo and the made-up comments** (above).
+5. **Things hiding behind things.** The clock in a puzzle about "the same minute" was behind the instructions. So were STOPPING and HOLD ON TIGHT on the bus. The 1/2 dots looked like eyes, so they say 1 and 2 (or BEFORE and AFTER). The notebook's red "!" goes away when an act ends.

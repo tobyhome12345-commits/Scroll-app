@@ -2032,7 +2032,7 @@
   "comments": []
  },
  "pairs": {
-  "user": "mrs_okafor",
+  "user": "nana.bo",
   "caption": "Look what they’ve all put down.",
   "art": {
    "scene": "bakery",
@@ -2073,11 +2073,11 @@
    }
   ]
  },
- "twins": {
-  "user": "juno.and.co",
-  "caption": "there’s only one me!! ignore the other one!!",
+ "cans": {
+  "user": "more.",
+  "caption": "putting you through!! please hold!!",
   "art": {
-   "scene": "two-junos"
+   "scene": "tin-cans"
   },
   "tags": [
    "juno"

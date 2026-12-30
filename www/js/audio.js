@@ -260,7 +260,7 @@ class Sound {
   reveal(id, len) { this.duck = 0.12; this.fxAt(t => { const a = k => t + k * len, S = SCENES[SAME[id] || id]; if (S) S(this, a, len); else this.down3(a(0.5)); }); }
 }
 const count = (n, fn) => { for (let i = 0; i < n; i++) fn(i, i / n); };
-const SAME = { date: 'dates', board: 'board', bench: 'bench', found: 'busted', 'b-comment': 'busted', calls: 'calls', photo: 'pier', mirror: 'peel', street: 'stop', hidden: 'cupboard', freeze: 'eye', 'b-freeze': 'eye', machine: 'wash', kitchens: 'kitchen', singer: 'mirror', upstreet: 'flats', drawer: 'wall', nobody: 'outside', sticker: 'note', pairs: 'down1', twins: 'gulls', 'b-behind': 'board' };
+const SAME = { date: 'dates', board: 'board', bench: 'bench', found: 'busted', 'b-comment': 'busted', calls: 'calls', photo: 'pier', mirror: 'peel', street: 'stop', hidden: 'cupboard', freeze: 'eye', 'b-freeze': 'eye', machine: 'wash', kitchens: 'kitchen', singer: 'mirror', upstreet: 'flats', drawer: 'wall', nobody: 'outside', sticker: 'note', pairs: 'down1', cans: 'gulls', 'b-behind': 'board' };
 const SCENES = {
   // The tutorial and the new kinds of encounter.
   dates: (s, a, l) => { s.paper(a(0.05), 0.2, 0.3); s.thud(a(0.18), 0.5, 140); count(7, i => { s.paper(a(0.34 + i * 0.05), 0.09, 0.24); s.wood(a(0.34 + i * 0.05), 0.24, 300 + i * 24); }); s.thud(a(0.72), 0.7, 110); s.down3(a(0.76), 0.22, 0.17); },

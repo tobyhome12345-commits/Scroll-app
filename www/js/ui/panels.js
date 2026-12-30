@@ -47,7 +47,7 @@ export class Debug {
     const said = b => { const t = b.textContent; b.textContent = 'Done'; setTimeout(() => b.textContent = t, 900); };
     const tool = (t, fn) => el('button', { textContent: t, onclick: e => { fn(); said(e.target); } });
     const tools = el('div', { className: 'tools' }, tool('Win this', () => { const s = g.stay; if (g.play && !s.gripping && g.entry.live && g.scroller.mode !== 'free') return g.won(g.entry); if (s.gripping) { if (s.def) { s.startBeg(); s.free = 8; } else { s.phase = s.plan.length - 1; s.phaseT = 999; s.fight.held = true; } } }),
-      tool('Find every big clue', () => { g.feed.keys.forEach(b => { g.feed.found[b.id] = true; save.find(b.id); }); }),
+      tool('Find every secret clue', () => { g.feed.keys.forEach(b => { g.feed.found[b.id] = true; save.find(b.id); }); }),
       tool('Clear tag scores', () => { g.feed.algo.scores = {}; g.feed.redecideAfter(g.scroller.index); }),
       tool('Copy changed values', () => { const t = JSON.stringify(tweaks(), null, 1); try { navigator.clipboard.writeText(t).catch(() => {}); } catch {} }),
       tool('Reset all values', () => { resetValues(); this.syncAll(); g.applyScale(); }));

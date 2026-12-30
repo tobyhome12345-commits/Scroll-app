@@ -10,7 +10,7 @@ You find a phone on a bench by the sea. It's got one app on it, and the app's al
 
 Whose phone is it? What's that shadow doing in the pictures? What's up with your friend Juno? And why does the app get so *upset* whenever you stop scrolling?
 
-A short opening, a tutorial, then one full level: **Next Week**. Four acts, four big questions, eight big clues, three endings, about 20 minutes. Play it again and it changes: different order, different details, different comments. And your room on the title screen remembers who you saved, and who you didn't.
+A short opening, a tutorial, then one full level: **Next Week**. Four acts, four big questions, eight secret clues, three endings, about 20 minutes. Play it again and it changes: different order, different details, different comments. And your room on the title screen remembers who you saved, and who you didn't.
 
 ### Things you'll do
 

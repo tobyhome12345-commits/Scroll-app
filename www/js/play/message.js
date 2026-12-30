@@ -36,16 +36,31 @@ export class Message extends Talk {
   look(v) { v.crack = this.got1 / this.need; v.flash = this.flash || 0; v.talk = this.wait > 0 && this.queue.length ? 1 : 0; }
 }
 
-export class Twins extends Talk {
-  constructor(...a) { super(...a); const E = this.enc; this.left = this.rng.next() < 0.5; const n = [2, 3, 3, 3][this.level], m = ['easy', 'medium', 'hard', 'death'][this.level]; this.rounds = shuffle(this.rng, E.rounds).slice(0, n).map(r => ({ ask: r.ask, real: r.real, fake: r.fake[m] || r.fake.medium })); this.i = -1; this.wait = 0.4; this.phase = 'talk'; }
-  begin() { super.begin(); const B = this.box = this.add(el('div', 'chat twins')); this.q = el('div', 'msg me big'); this.pair = el('div', 'pair2'); this.a = el('div', 'msg them'); this.b = el('div', 'msg them'); this.pair.append(this.a, this.b); this.opts = el('div', 'opts'); B.append(this.pair, this.q, this.opts); }
-  frame(dt) { if (!this.box || this.done || !this.here) return; if (this.fin) { this.fin -= dt; if (this.fin <= 0) { this.box.classList.add('gone'); this.win(this.left ? [110, 420] : [290, 420]); } return; } this.wait -= dt; if (this.wait > 0 || this.phase !== 'talk') return; if (this.step === 1) { this.step = 2; const r = this.rounds[this.i], A = this.left ? r.real : r.fake, B = this.left ? r.fake : r.real; this.a.textContent = A; this.b.textContent = B; this.pair.classList.add('on'); const X = (s, left, w) => sound.voice(s === r.real ? 'juno' : 'fake', s, { pan: left ? -0.7 : 0.7, wait: w, max: 7, sly: this.level > 2 }); X(A, true, 0); X(B, false, 0.85); this.phase = 'read'; this.offer(); return; } this.i++; this.q.textContent = this.rounds[this.i].ask; this.q.classList.add('on'); this.pair.classList.remove('on'); sound.bip(true); this.step = 1; this.wait = 1; }
-  offer() { const last = this.i >= this.rounds.length - 1; this.opts.textContent = ''; const b = el('div', 'opt1', last ? 'Now hold the real one' : 'Ask something else'); if (last) b.classList.add('note'); else b.dataset.next = 1; this.opts.append(b); this.opts.classList.add('on'); this.last = last; }
-  down(f) { const b = f.target && f.target.closest && f.target.closest('[data-next]'); if (!b || this.done) return false; this.b0 = b; b.classList.add('held'); return 'maybe'; }
-  up() { const b = this.b0; this.b0 = null; if (!b) return; b.classList.remove('held'); if (this.phase !== 'read' || this.last) return; this.phase = 'talk'; this.opts.classList.remove('on'); this.wait = 0.2; this.step = 0; haptics.tick(0.4); }
-  move(f) { if (this.b0 && Math.abs(f.y - f.y0) > 14) { this.b0.classList.remove('held'); this.b0 = null; } }
-  holds(x, y) { return !this.done && !this.fin && this.phase === 'read' && y > 150 && y < 640; }
-  judge(x) { if ((x < 200) === this.left) { this.got = true; this.fin = 0.7; this.pick = this.left ? -1 : 1; return { ok: true }; } this.bad = true; return { say: 'that one’s cardboard!' }; }
-  tip() { return this.done || this.got ? '' : this.phase === 'read' && this.last ? this.enc.tip2 : this.enc.tip; }
-  look(v) { v.lv = this.level; v.left = this.left; v.pick = this.pick || 0; v.told = this.bad && this.easy ? 1 : 0; v.talk = this.phase === 'read' ? 1 : 0; }
+// It's really her this time, down a tin can and a bit of string. But the feed's
+// sat on the string, and it keeps swapping one of her words.
+export class Cans extends Talk {
+  constructor(...a) { super(...a); const E = this.enc, n = [2, 3, 3, 4][this.level], m = this.m = ['easy', 'medium', 'hard', 'death'][this.level], L = E.lines; this.lines = [...shuffle(this.rng, L.slice(0, -1)).slice(0, n - 1), L[L.length - 1]].map(l => ({ ...l, bad: l.bad[m] || l.bad.medium })); this.n = 0; this.go('wait'); }
+  begin() { super.begin(); this.box = this.add(el('div', 'chat cans')); this.line = el('div', 'msg them'); this.box.append(this.line); }
+  go(p) { this.p = p; this.s = 0; this.said = false; }
+  get busy() { return true; }
+  get ready() { return this.p === 'read'; }
+  put() {
+    const l = this.lines[this.n], [a, b] = l.say.split('{}'); this.line.textContent = ''; this.line.classList.remove('good'); const add = (t, bad) => { const w = el('b', bad ? 'swap' : '', t); w.dataset.w = bad ? 'swap' : 'hers'; this.line.append(w, ' '); return w; };
+    for (const w of a.split(' ').filter(Boolean)) add(w); this.bad = add(l.bad + (l.end || ''), true); for (const w of b.split(' ').filter(Boolean)) add(w); this.line.classList.add('on');
+  }
+  frame(dt) {
+    if (!this.box || this.done || !this.here) return; this.s += dt;
+    if (this.p === 'wait') { if (this.s > 0.5) this.go('send'); }
+    else if (this.p === 'send') { if (!this.said) { this.said = true; this.line.classList.remove('on'); sound.voice('juno', this.lines[this.n].say, { pan: -0.6, max: 6 }); } if (this.s > 0.62 && !this.snap) { this.snap = 1; sound.snap(); } if (this.s > 1.3) { this.snap = 0; this.put(); sound.page(2); haptics.tick(0.5); this.go('read'); } }
+    else if (this.p === 'fix') { if (this.s > 1.75) { if (++this.n < this.lines.length) this.go('send'); else { this.go('off'); this.got = true; this.box.classList.add('gone'); } } }
+    else if (this.p === 'off' && this.s > 0.7) this.win([130, 420]);
+  }
+  down(f) { const w = f.target && f.target.closest && f.target.closest('[data-w]'); if (!w || this.p !== 'read' || this.done) return false; this.w = w; w.classList.add('held'); return 'maybe'; }
+  move(f) { if (this.w && Math.hypot(f.x - f.x0, f.y - f.y0) > 16) { this.w.classList.remove('held'); this.w = null; } }
+  up(f) {
+    const w = this.w; this.w = null; if (!w || this.p !== 'read') return; w.classList.remove('held'); if (w.dataset.w !== 'swap') { this.miss = (this.miss || 0) + 1; w.classList.add('shake'); setTimeout(() => w.classList.remove('shake'), 400); this.slip(f.x, f.y, 'no, she meant that one!'); return; }
+    const l = this.lines[this.n]; w.textContent = l.ok + (l.end || ''); w.className = 'fixed'; this.line.classList.add('good'); sound.crack(Math.min(3, this.n + 1)); haptics.thud(0.6 + 0.1 * this.n, 40); sound.voice('juno', l.say, { pan: -0.3, max: 6, wait: 0.12 }); this.G.toast(l.why, 1700); this.go('fix');
+  }
+  tip() { if (this.done || this.got) return ''; const E = this.enc; return this.p === 'fix' ? '' : this.n && !this.easy ? '' : (this.easy || this.isNew && this.level < 2) && this.stuck > 14 && this.ready ? E.hint1 : this.ready ? E.tip2 : E.tip; }
+  look(v) { v.p = this.p; v.s = this.s; v.n = this.n; v.of = this.lines.length; }
 }
