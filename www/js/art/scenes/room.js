@@ -1,4 +1,5 @@
 // Your room, your door, the feed's own face, and how it all ends.
+import { gotout } from '../moments.js';
 import { lerp, rnd, seg, ease, out, back as pop, clamp01, poly, W, H, TAU } from '../ink.js';
 import { juno, soup, shadow, hand, mo, dez, nana, pell, marguerite, pigeon } from '../cast.js';
 import { cloud, roofs, rain, sign, phone, steam, lamp, windowBox, mug, gerald, clock } from '../props.js';
@@ -129,9 +130,7 @@ export default {
     fg(P, o) {},
     // (the torn one) The rest of the wall comes down too.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, op = ease(seg(k, 0.06, 0.46)), g = P.g; garden(P, t); const who = [[78, 640, () => pell(P, 0, 0, 0.72, { t, mood: 'proud' })], [322, 630, () => dez(P, 0, 0, 0.72, { t, mood: 'grin' })], [200, 690, () => nana(P, 0, 0, 0.98, { t, mood: 'smile' })]]; who.forEach(([x, y, f], i) => P.at(x, y + (1 - pop(seg(k, 0.3 + i * 0.07, 0.46 + i * 0.07))) * 300 - Math.abs(S(t * 3 + i)) * 7, 1, 0, f));
-      if (op < 1) { const X = lerp(0, -470, op); g.save(); g.translate(X, 0); g.rotate(-op * 0.12); P.clip([[-20, -20, true], [440, -20, true], [420, 204, true], ...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 920, true], [-20, 920, true]], () => St.pic(P, 'bg')); mo(P, 158, 700, 1.62, { t, mood: 'sad', bald: 0.3, armL: 1, armR: 1, hands: true, look: [8, 0] }); g.restore(); }
-      const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'THEY\nGOT OUT!', 200, 172, 108, 'cream', { by: 'me', write: w, edge: 15, weight: 900, lead: 0.88 });
+      const g = P.g, op = ease(seg(k, 0.06, 0.46)); gotout(P, t, k, v, o, St, () => { if (op >= 1) return; g.save(); g.translate(lerp(0, -470, op), 0); g.rotate(-op * 0.12); P.clip([[-20, -20, true], [440, -20, true], [420, 204, true], ...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 920, true], [-20, 920, true]], () => St.pic(P, 'bg')); mo(P, 158, 700, 1.62, { t, mood: 'sad', bald: 0.3, armL: 1, armR: 1, hands: true, look: [8, 0] }); g.restore(); });
     },
   },
   // The last post. It has you in its arms.

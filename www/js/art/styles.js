@@ -4,7 +4,7 @@
 import { lerp, rnd, seg, ease, out, back, clamp01, poly, W, H, TAU, sketch } from './ink.js';
 import { shadow, mo, pell, nana, dez, soup } from './cast.js';
 import { cloud } from './props.js';
-import { theirs } from './quirks.js';
+import { putdown } from './moments.js';
 import { card, cutout, spring } from './paper.js';
 import { held } from './rips.js';
 import { outline, piece, rolled, concertina, boing, tiles } from './folds.js';
@@ -87,17 +87,8 @@ export const styles = {
       const w = seg(k, 0.6, 0.86); if (w > 0) word(P, v, w, 158, 70, { edge: 13, lead: 0.84, by: 'me' });
     },
   },
-  // Three phones, face down. Three people, outside.
-  putdown: {
-    draw(P, t, k, v, o, St) {
-      // The page folds up like a fan. Outside: three people, up they pop, and down go three phones.
-      const C = P.C, q = held(P, k, 4, 12), fold = ease(seg(q, 0.02, 0.26)); P.fill(C.t('sage', 0.4)); P.oval(330, 290, 46, 46, 'gold', { ink: 0 }); cloud(P, 90, 300, 0.8); P.flat('-10,500 120,470 280,486 410,460 410,900 -10,900', C.t('teal', 0.25)); P.stroke('-10,500 120,470 280,486 410,460', 3.6);
-      [[72, 520, 0.62, pell, { mood: 'proud' }], [200, 526, 0.72, nana, { mood: 'smile' }], [330, 520, 0.66, dez, { mood: 'grin' }]].forEach(([x, y, s, f, p], i) => { const u = seg(q, 0.2 + i * 0.07, 0.44 + i * 0.07); if (u <= 0) return; const Y = y + (P.still ? 320 * (1 - ease(u)) : 320 * Math.exp(-5.5 * u) * Math.cos(11 * u) * (1 - u)) - (u >= 1 && !P.still ? Math.abs(S(t * 3 + i)) * 7 : 0); boing(P, x, 700, x, Math.min(690, Y + 70), 54, [['red', 'cream'], ['teal', 'cream'], ['gold', 'cream']][i], { n: 7 }); P.at(x, Y, 1, S(u * 14) * 0.08 * (1 - u), () => f(P, 0, 0, s, Object.assign({ t: t + i }, p))); });
-      const tb = back(seg(q, 0.12, 0.28)); if (tb > 0) P.at(0, 906, [1, Math.max(0.03, tb)], 0, () => P.at(0, -906, 1, 0, () => { card(P, poly(-14, 588, 414, 582, 414, 920, -14, 920), 'wood', { ink: 4, t: 0, lift: -9 }); for (const y of [640, 700, 770]) P.stroke([-10, y, 410, y - 5], 2.4, C.t('wood', -0.25)); }));
-      for (let i = 0; i < 3; i++) { const u = seg(q, 0.46 + i * 0.07, 0.54 + i * 0.07); if (u > 0) P.at(78 + i * 122, lerp(200, 652, u * u), lerp(1.4, 1, u), (i - 1) * 0.14 + (1 - u) * 1.6, () => { P.dark([-30, -46, 36 + (1 - u) * 30, -46, 38 + (1 - u) * 30, 56 + (1 - u) * 40, -28, 58 + (1 - u) * 40], 0.35); P.at(0, 0, 1.1, 0, () => theirs(P)); }); }
-      if (fold < 1) concertina(P, St, St.keep('all', Q => St.whole(Q, 1, {})), fold, 8); const w = seg(k, 0.66, 0.9); if (w > 0) P.letters(v.word || 'PUT IT\nDOWN.', 200, 160, 108, 'cream', { write: w, edge: 15, weight: 900, lead: 0.88 });
-    },
-  },
+  // Three phones, face down. (Seen from the ceiling.)
+  putdown: { draw: putdown },
   // It peels itself off the wall and walks up to you.
   stepout: {
     draw(P, t, k, v, o, St) {
