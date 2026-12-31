@@ -35,7 +35,7 @@ export class Tug {
     for (const s of [-1, 1]) {
       const c = this.side ? [200 + d * 146 + this.far, H * (s < 0 ? 0.25 : 0.7)] : [200 + s * 172, H * (d > 0 ? 0.27 : 0.6)], ang = this.side ? d * Math.PI / 2 : d > 0 ? 0 : Math.PI, L = this.side ? 90 : (d > 0 ? c[1] : H - c[1]) + 40, k = Math.round(this.in * 6) / 6, off = this.out, fly = off * off * 460;
       // The paper gives a bit: folds, from the thing that's biting it to whatever's holding it down.
-      if (this.at && this.in >= 1 && !off && T > 0.25) { const [x, y] = [this.at[0] + this.far, this.at[1]], l = Math.hypot(x - c[0], y - c[1]) || 1, u = 34 / l, w = 78 / l; crease(P, lerp(c[0], x, u), lerp(c[1], y, u), lerp(x, c[0], w), lerp(y, c[1], w), 0.9 * T); }
+      if (this.at && this.in >= 1 && !off && T > 0.25) { const [x, y] = [this.at[0] + this.far, this.at[1]], l = Math.hypot(x - c[0], y - c[1]) || 1, u = 34 / l, w = 78 / l; crease(P, lerp(c[0], x, u), lerp(c[1], y, u), lerp(x, c[0], w), lerp(y, c[1], w), 0.62 * T); }
       P.at(c[0], c[1], 1, ang + (still ? 0 : (off ? off * s * 5 : S(n * 2.4 + s) * 0.05 * T)), () => {
         const y0 = -L * (1 - k) - fly, buzz = still ? 0 : (n % 2 ? 1 : -1) * 2.2 * T * (T > 0.55 ? 1 : 0), sag = s * (this.side ? 1 : -d) * (slack * 26 + off * 40), e = -L - 30, col = YARN[this.act], m = lerp(y0 - 14, e, 0.5), pts = [0, y0 - 12, sag * 0.8 + buzz, lerp(y0 - 12, m, 0.5), sag - buzz, m, sag * 0.5 + buzz, lerp(m, e, 0.5), 0, e];
         P.stroke(pts.map((v, i) => i % 2 ? v + 3 : v + 2.4), 7, 'rgba(23,17,28,.34)', { flat: true }); P.stroke(pts, 7.4, 'ink', { flat: true }); P.stroke(pts, 3.8, col, { flat: true });
