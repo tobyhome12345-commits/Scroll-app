@@ -4,7 +4,7 @@ import { cfg, spec, setValue, resetValues, tweaks } from '../config.js';
 import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { save } from '../save.js';
-import { ModeSlider } from './slider.js';
+import { ModeSlider, ROOM } from './slider.js';
 import { StylePicker } from './tunes.js';
 import { Ears, MusicSwitch, BuzzSwitch, CalmSwitch, TidySwitch, Peephole, CardToy } from './toybox.js';
 import { Shelf, CutLetters } from './shelf.js';
@@ -50,7 +50,7 @@ const tabArt = (i, on) => (P, w, h) => card(P, [[3, h + 8, true], [6, 10], [15, 
 
 export class Settings {
   // app: {game, title(), startOver(), playing}
-  constructor(root, app) { this.root = root; this.app = app; const s = save.settings(); haptics.on = s.buzz; music.style = s.style; music.vol = s.tuneVol; music.on = s.music; music.mode = s.mode; sound.set(s.fxVol); this.calm(s.calm); this.tidy(s.tidy); root.addEventListener('click', e => { if (e.target === root || e.target.classList.contains('hinge')) this.close(); }); }
+  constructor(root, app) { this.root = root; this.app = app; const s = save.settings(); haptics.on = s.buzz; music.style = s.style; music.vol = s.tuneVol; music.on = s.music; music.mode = s.mode; sound.set(s.fxVol); this.calm(s.calm); this.tidy(s.tidy); root.addEventListener('click', e => { if (e.target === root || e.target.classList.contains('hinge')) this.close(); }); addEventListener('resize', () => { if (this.open) this.fit(); }); }
   get open() { return this.root.classList.contains('on') && !this.root.classList.contains('bye'); }
   // Everything that moves for fun stops here.
   calm(on) { document.body.classList.toggle('calm', on); this.app.game.setCalm(on); for (const t of this.toys || []) { t.calm = on; t.drawn = false; } if (this.tunes) this.tunes.calm(on); }
@@ -58,7 +58,12 @@ export class Settings {
   tidy(on) { const B = document.body.classList; if (B.contains('tidy') === !!on) return; B.toggle('tidy', !!on); if (this.app.title) this.app.title.again(); }
   get neat() { return document.body.classList.contains('tidy'); }
   sheet(kind, ...kids) {
-    clearTimeout(this.going); this.root.textContent = ''; this.root.className = 'native on ' + kind; const foot = kids.pop(), s = el('div', { className: 'sheet0' }, el('div', { className: 'in' }, ...kids), foot), h = el('div', { className: 'hinge' }, s); this.root.append(h); backing(s, sheetArt(kind, this.neat)); this.app.game.breathe(); this.hinge = h; if (this.quietly) return kind === 'cards' || turn(s.querySelector('.in')); if (kind.includes('hang')) { h.prepend(el('i', { className: 'chain' }), el('i', { className: 'chain r' })); hang(h); return sound.sign(); } unfold(h); sound.unfold();
+    clearTimeout(this.going); this.root.textContent = ''; this.root.className = 'native on ' + kind; const foot = kids.pop(), s = el('div', { className: 'sheet0' }, el('div', { className: 'in' }, ...kids), foot), h = el('div', { className: 'hinge' }, s); this.root.append(h); const plan = this.plan; this.plan = null; if (!this.fit() && plan) return plan(); backing(s, sheetArt(kind, this.neat || kind.includes('tabbed'))); this.app.game.breathe(); this.hinge = h; if (this.quietly) return kind === 'cards' || turn(s.querySelector('.in')); if (kind.includes('hang')) { h.prepend(el('i', { className: 'chain' }), el('i', { className: 'chain r' })); hang(h); return sound.sign(); } unfold(h); sound.unfold();
+  }
+  // Nothing's ever stuck behind the buttons: the page measures itself, then folds up tighter, one step at a time, until it's all showing.
+  fit() {
+    const s = this.root.querySelector('.sheet0'), I = s && s.querySelector('.in'); if (!I) return true; const ride = (this.toys || []).find(t => t.trim), C = s.classList, over = () => I.scrollHeight - I.clientHeight, sky = () => { if (!ride || over() <= 0) return; ride.trim(ROOM); if (over() <= 0) for (let n = 0; n <= ROOM; n += 4) { ride.trim(n); if (over() <= 0) break; } };
+    C.remove('snug1', 'snug2', 'snug3', 'snug4'); this.root.classList.remove('tight'); if (ride) { ride.low = false; ride.trim(0); ride.settle(); } for (let i = 1; i < 5 && over() > 0; i++) { C.add('snug' + i); if (i > 1) this.root.classList.add('tight'); if (ride) ride.low = true; if (ride) { ride.trim(0); ride.settle(); } sky(); } return over() <= 1;
   }
   toy(t) { t.calm = save.settings().calm; (this.toys = this.toys || []).push(t); t.start(); return t; }
   button(t, fn, cls = '') { return el('button', { textContent: t, className: cls, onclick: () => { sound.tap(); haptics.tick(0.4); fn(); } }); }
@@ -69,14 +74,15 @@ export class Settings {
     if (this.neat) return this.folder(s, back, A.playing);
     // (It's always there when you've stopped playing. On the title screen it's only there sometimes.)
     const top = el('div', { className: 'top0' }, A.playing ? this.sign() : el('h2', { textContent: 'Settings' })); if (A.playing || (this.seen = (this.seen || 0) + 1) % 3 === 0) top.append(this.toy(new Peephole()).box);
-    this.sheet(A.playing ? 'set hang' : 'set', top, this.ears().box, this.switches(s), this.picker(), this.slider(), ...(A.playing ? [el('p', { className: 'aside', textContent: 'A new difficulty starts with the next post.' })] : []),
+    // (Really can't fit? Then it's a folder with tabs, like it is with tidy menus on.)
+    this.plan = () => { for (const t of [...this.toys, ...this.tunes.b]) t.seen = true; /* (so the ones nobody saw stop moving) */ this.toys = []; this.folder(save.settings(), back, A.playing); }; this.sheet(A.playing ? 'set hang' : 'set', top, this.ears().box, this.switches(s), this.picker(), this.slider(), ...(A.playing ? [el('p', { className: 'aside', textContent: 'A new difficulty starts with the next post.' })] : []),
       A.playing ? this.foot(back, this.button('Title', () => { this.close(true); A.leave(); }, 'quiet')) : this.foot(back));
   }
   // Somebody always turns the sign round.
   sign() { let n = 0; const h = el('h2', { textContent: SIGNS[0], onclick: () => { n = (n + 1) % SIGNS.length; sound.sign(0.5); haptics.tick(0.5); swing(this.hinge); flip(h, () => { h.textContent = SIGNS[n]; h.classList.toggle('long', SIGNS[n].length > 7); }); } }); return h; }
   folder(s, back, playing, tab = this.tab || 0, still) {
     this.tab = tab; const page = [() => [this.ears().box, this.picker()], () => [this.switches(s)], () => [this.slider(), ...(playing ? [el('p', { className: 'aside', textContent: 'A new difficulty starts with the next post.' })] : [])]][tab](); if (tab) this.earsT = this.tunes = null;
-    this.sheet('set', el('div', { className: 'page0' }, ...page), playing ? this.foot(back, this.button('Title', () => { this.close(true); this.app.leave(); }, 'quiet')) : this.foot(back));
+    this.sheet('set tabbed', el('div', { className: 'page0' }, ...page), playing ? this.foot(back, this.button('Title', () => { this.close(true); this.app.leave(); }, 'quiet')) : this.foot(back));
     const row = el('div', { className: 'tabs0' }); row.setAttribute('role', 'tablist'); TABS.forEach(([name], i) => { const b = el('button', { className: 'tab0' + (i === tab ? ' on' : ''), textContent: name, onclick: () => { if (i === this.tab) return; sound.page(i); haptics.tick(0.35); this.quietly = true; this.toys = []; this.folder(save.settings(), back, playing, i); this.quietly = false; } }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === tab); row.append(b); requestAnimationFrame(() => backing(b, tabArt(i, i === tab))); });
     this.hinge.firstElementChild.prepend(row);
   }
