@@ -1,8 +1,9 @@
 // More things to make words out of. (See words.js.)
 //   A: where the letters go    k: 0 … 1, how far along    t: seconds
-import { lerp, rnd, seg, ease, clamp01, poly, TAU } from './ink.js';
+import { lerp, rnd, seg, ease, clamp01, poly, TAU, W } from './ink.js';
+import { upright } from './folds.js';
 import { card, spring, under } from './paper.js';
-import { glyph, turn, spots } from './glyph.js';
+import { glyph, lay, turn, spots } from './glyph.js';
 const S = Math.sin, cos = Math.cos, SHADE = 'rgba(23,17,28,.32)';
 const blobs = (g, L, r, color, dx = 0, dy = 0) => { g.fillStyle = color; g.beginPath(); L.forEach(([x, y], i) => { const q = r * (0.8 + rnd(i * 3.7) * 0.45); g.moveTo(x + dx + q, y + dy); g.arc(x + dx, y + dy, q, 0, TAU); }); g.fill(); };
 const every = (P, A, k, fn, m) => { for (const [n, r] of A.rows.entries()) for (const l of r.L) { const u = turn(P, k, l.i, A.n, m); if (u > 0) fn(l, r, u, n); } };
@@ -10,7 +11,22 @@ const every = (P, A, k, fn, m) => { for (const [n, r] of A.rows.entries()) for (
 // A pattern to fill letters with, drawn once.
 const PATS = {}; const pattern = (P, name, w, h, draw) => { const c = PATS[name] || (PATS[name] = (() => { const v = document.createElement('canvas'); v.width = w * 2; v.height = h * 2; const q = v.getContext('2d'); q.scale(2, 2); draw(q); return v; })()), p = P.g.createPattern(c, 'repeat'); p.setTransform(new DOMMatrix().scale(0.5)); return p; };
 
+// Dug into something: sand, or flour. The bits that came out are piled up round the edge.
+//   deep: the shady side of the groove   floor: the bottom of it   rim: what got pushed out   k: how far along
+export function carved(P, text, x, y, size, { deep, floor, rim, lump = 6, k = 1, lead = 1, m = 1 }) {
+  if (k <= 0) return; if (P.flip < 0) return upright(P, () => carved(P, text, W - x, y, size, { deep, floor, rim, lump, k, lead, m })); const A = lay(P, text, x, y, size, { gap: 0.035 }), g = P.g; A.rows.forEach((r, n) => { for (const l of r.L) if ((l.i + m) / (A.n + m) <= k + 0.001) P.at(l.x, y + n * size * lead, 1, (rnd(l.i * 7 + n) - 0.5) * 0.06, () => {
+    const e = spots(l.c, A.size, 5).edge; blobs(g, e, lump + 1, SHADE, 1.5, 4.5); blobs(g, e, lump, rim); glyph(P, l.c, A.size, deep); g.save(); g.beginPath(); g.rect(-A.size, -A.size * 0.735 + 4, A.size * 2, A.size); g.clip(); P.at(1, 2.6, 1, 0, () => glyph(P, l.c, A.size, floor)); g.restore(); }); });
+}
+
 export const MORE = {
+  // Cut out of the moon, craters and all, and let down on bits of thread.
+  moonie(P, A, k, t) {
+    const C = P.C, g = P.g, mk = (name, c) => pattern(P, name, 70, 64, q => { q.fillStyle = C.t(c, name === 'moon1' ? 0.62 : 0.12); q.fillRect(0, 0, 70, 64); for (const [x, y, r] of [[12, 14, 7], [38, 8, 4], [56, 26, 8], [27, 36, 5], [46, 50, 6], [9, 52, 5], [64, 58, 3]]) { q.fillStyle = C.t(c, name === 'moon1' ? 0.22 : -0.2); q.beginPath(); q.arc(x, y, r, 0, TAU); q.fill(); q.fillStyle = C.t(c, name === 'moon1' ? 0.4 : -0.06); q.beginPath(); q.arc(x + 1.2, y + 1.4, r * 0.72, 0, TAU); q.fill(); } });
+    const p1 = mk('moon1', 'gold'), p2 = mk('moon2', 'gold'), all = []; every(P, A, k, (l, r, u, n) => { const d = u >= 1 ? 1 : spring(u, 5), y = r.y - (1 - d) * 60, sw = P.still ? 0 : S(t * 1.3 + l.x * 0.02 + n) * 0.035; all.push([l, r, u, n, y, sw]); });
+    for (const [l, r, , n, y] of all) { const up = n ? A.rows[n - 1].y - A.size * 0.1 : r.y - A.size * 1.5; if (n && (l.x < A.rows[n - 1].x0 + 8 || l.x > A.rows[n - 1].x1 - 8)) continue; P.stroke([l.x, up, l.x + 1, y - A.size * 0.5], 1.8, C.t('cream', -0.1), { flat: true }); }
+    for (const w of [34, 22]) { g.save(); g.globalAlpha *= 0.1; for (const [l, , u, , y, sw] of all) if (u >= 1) P.at(l.x, y, 1, sw, () => glyph(P, l.c, A.size, null, w, C.t('gold', 0.6))); g.restore(); }
+    for (const [l, , , n, y, sw] of all) P.at(l.x, y - A.size * 0.8, 1, sw + (rnd(l.i * 5) - 0.5) * 0.08, () => P.at(0, A.size * 0.8, 1, 0, () => { P.at(3, 6, 1, 0, () => glyph(P, l.c, A.size, null, 11, SHADE)); glyph(P, l.c, A.size, null, 11); glyph(P, l.c, A.size, n > 1 ? p2 : p1); }));
+  },
   // Hedges, cut into letters. They grow.
   hedge(P, A, k, t) {
     const C = P.C, g = P.g; every(P, A, k, (l, r, u) => { const sp = spots(l.c, A.size, 6), h = u >= 1 ? 1 : 0.15 + u * 0.95, sway = P.still ? 0 : S(t * 1.5 + l.i) * 0.012; P.at(l.x, r.y, [1, h], sway, () => {
@@ -79,4 +95,4 @@ export const MORE = {
     const m = P.still ? 10 : Math.floor(seg(k, 0.5, 1) * 10.01), r = A.rows[0], y = r.y - A.size * 0.74 - 38; for (let i = 0; i < m; i++) { const q = i % 5, x = 226 + Math.floor(i / 5) * 74 + (q < 4 ? q * 13 : 0), d = q < 4 ? [x + rnd(i) * 3, y, x - rnd(i * 2) * 3, y + 30] : [x - 9, y + 25, x + 49, y + 4]; P.stroke(d, 10, 'ink', { flat: true }); P.stroke(d, 4.4, i === 9 ? 'gold' : 'cream', { flat: true }); }
   },
 };
-export const HOWMORE = { hedge: { gap: 0.1, lead: 1.02, room: 368, over: 8 }, biscuits: { gap: 0.13, lead: 1.14, room: 340, over: 16 }, doors: { gap: 0.2, lead: 1.42, room: 352, over: 34 }, thumbs: { gap: 0.03, lead: 1 }, tiptoe: { gap: 0.04, lead: 1.2 }, chain: { gap: 0.13, lead: 1.06, room: 352 }, copies: { gap: 0.03 }, felt: { gap: 0.13, lead: 1.1, room: 340, over: 14 }, holes: { gap: 0.05, lead: 1.02 }, chalk: { gap: 0.02, lead: 0.92 } };
+export const HOWMORE = { moonie: { gap: 0.05, lead: 1.12, room: 196, over: 14 }, hedge: { gap: 0.1, lead: 1.02, room: 368, over: 8 }, biscuits: { gap: 0.13, lead: 1.14, room: 340, over: 16 }, doors: { gap: 0.2, lead: 1.42, room: 352, over: 34 }, thumbs: { gap: 0.03, lead: 1 }, tiptoe: { gap: 0.04, lead: 1.2 }, chain: { gap: 0.13, lead: 1.06, room: 352 }, copies: { gap: 0.03 }, felt: { gap: 0.13, lead: 1.1, room: 340, over: 14 }, holes: { gap: 0.05, lead: 1.02 }, chalk: { gap: 0.02, lead: 0.92 } };

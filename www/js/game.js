@@ -226,7 +226,7 @@ export class Game {
     if (this.shoutT) { const top = Math.max(this.H * (this.stay && /beg|over/.test(this.stay.state) || this.play && this.play.high ? 0.095 : 0.17), y + 12); this.begEl.style.top = top + 'px'; y = Math.max(y, top + this.begEl.offsetHeight); }
     if (on) this.toastEl.style.top = y && !this.toastEl.classList.contains('low') ? y + 26 + 'px' : '';
   }
-  toast(s, ms = 1700, low = this.play && this.play.low) { text(this.toastEl, s); const L = this.toastEl.classList; L.toggle('low', !!low); L.toggle('mid', low === 2); L.add('on'); this.tipEl.classList.toggle('hush', !!(low || this.play && this.play.swap)); this.stack(); clearTimeout(this.toastT); this.toastT = setTimeout(() => { L.remove('on'); this.tipEl.classList.remove('hush'); }, ms); }
+  toast(s, ms = 1700, low = this.play && this.play.low) { text(this.toastEl, s); const L = this.toastEl.classList; L.toggle('low', !!low); L.toggle('mid', low === 2); L.toggle('sign', !low && !!this.entry && this.entry.kind === 'card'); L.add('on'); this.tipEl.classList.toggle('hush', !!(low || this.play && this.play.swap)); this.stack(); clearTimeout(this.toastT); this.toastT = setTimeout(() => { L.remove('on'); this.tipEl.classList.remove('hush'); }, ms); }
   // The feed pops up in person. (Not while you're in the middle of something.)
   pipe(s, secs) { if (!s) return; this.mo.say(this.fill(s), secs, this.entry.act || 0); this.moAt = this.time + 9; }
   // It has something to say about whatever just happened. kind: see "mo" in the level.

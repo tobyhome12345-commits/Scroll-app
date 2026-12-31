@@ -3,7 +3,8 @@
 // shut, and there's somebody behind them.
 import { lerp, clamp01, rnd, poly } from '../art/ink.js';
 import { card, shift, peer, under } from '../art/paper.js';
-import { mo, soup } from '../art/cast.js';
+import { mo, soup, juno, hand } from '../art/cast.js';
+import { you } from '../art/scenes/feed.js';
 import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { Toy } from './toy.js';
@@ -11,36 +12,54 @@ const S = Math.sin, WW = 62, WH = 60, X = i => 46.5 + (i % 4) * 82.5, Y = i => i
 
 export class House extends Toy {
   // list: eight of {name, on, best, who, snap}   floors: what's on the two signs   tapped(i): somebody knocked
-  constructor(list, floors, { all, neat, tapped }) {
-    super(340, H, { over: [26, 22, 8, 22], cls: 'house', fps: 20, k: 2.5 }); Object.assign(this, { list, floors, all, neat, tapped }); this.o = list.map(() => 0); this.v = list.map(() => 0); this.shake = list.map(() => 0); this.peekAt = -1; this.look = [0, 0]; this.todo = list.map((w, i) => i).filter(i => list[i].on); this.pics = []; this.first = true;
+  // out: who you saved ('juno' or 'shadow'). They wait outside. The other one's behind the front door.
+  constructor(list, floors, { all, out, neat, tapped }) {
+    super(340, H, { over: [out && !all ? 58 : 26, 22, 8, 22], cls: 'house', fps: 20, k: 2.5 }); Object.assign(this, { list, floors, all, out: all ? null : out, neat, tapped }); this.ring = 0; this.o = list.map(() => 0); this.v = list.map(() => 0); this.shake = list.map(() => 0); this.peekAt = -1; this.look = [0, 0]; this.todo = list.map((w, i) => i).filter(i => list[i].on); this.pics = []; this.first = true;
     list.forEach((w, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pane'; Object.assign(b.style, { left: (X(i) - 36) / 3.4 + '%', top: (Y(i) - 40) / H * 100 + '%', width: 72 / 3.4 + '%', height: 96 / H * 100 + '%' }); b.setAttribute('aria-label', w.on ? w.name : 'A clue you missed'); b.onclick = () => this.knock(i); this.box.append(b); });
+    if (this.out) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pane'; Object.assign(b.style, { left: 136 / 3.4 + '%', top: (G - 48) / H * 100 + '%', width: 70 / 3.4 + '%', height: 58 / H * 100 + '%' }); b.setAttribute('aria-label', 'Knock on the front door'); b.onclick = () => this.rap(); this.box.append(b); }
     this.box.addEventListener('pointermove', e => { this.look = this.at(e); }); this.box.addEventListener('pointerdown', e => { this.look = this.at(e); });
   }
   knock(i) { sound.unlock(); this.shake[i] = 1; haptics.tick(0.45); if (this.list[i].on) { this.v[i] = 5; sound.page(i); } else { sound.prod(this.list[i].who === 'shadow' ? 'shadow' : 'juno', i); this.peek(i); } this.tapped(i); }
+  // Knock, knock. They come to the door. They can't come out.
+  rap() { sound.unlock(); this.ring = 2.4; sound.steps(); haptics.tick(0.5); setTimeout(() => { if (this.ring > 0) sound.prod(this.out === 'juno' ? 'shadow' : 'juno', 1); }, 420); }
   peek(i) { this.peekAt = i; this.peekT = 1.7; }
   move(dt) {
     // The pictures get drawn a few milliseconds at a time, and the shutters open when there's one to show.
     if (this.todo.length) { const i = this.todo[0]; this.job = this.job || this.list[i].snap(); const c = this.job && this.job(9); if (!this.job || c) { this.pics[i] = c; this.job = null; this.todo.shift(); } }
     let busy = this.first; this.first = false; this.list.forEach((w, i) => { const to = w.on && this.pics[i] && this.t > 0.45 + i * 0.13 ? 1 : 0; if (to && !this.v[i] && this.o[i] === 0) { sound.page(i); haptics.tick(0.15); } if (this.o[i] !== to || this.v[i]) { busy = true; const d = to - this.o[i]; this.v[i] += (d * 210 - this.v[i] * 15) * Math.min(dt, 0.05); this.o[i] += this.v[i] * Math.min(dt, 0.05); if (Math.abs(to - this.o[i]) < 0.004 && Math.abs(this.v[i]) < 0.05) { this.o[i] = to; this.v[i] = 0; } } if (this.shake[i]) { busy = true; this.shake[i] = Math.max(0, this.shake[i] - dt * 2.2); } });
     if (this.peekT > 0) { this.peekT -= dt; busy = true; } else if (!this.calm && !this.neat) { this.wait = (this.wait === undefined ? 3 : this.wait) - dt; if (this.wait < 0) { this.wait = 5 + rnd(this.t) * 4; const m = this.list.map((w, i) => i).filter(i => !this.list[i].on); if (m.length) this.peek(m[Math.floor(rnd(this.t * 3) * m.length)]); } }
+    if (this.ring > 0) { this.ring = Math.max(0, this.ring - dt); busy = true; }
     return busy || !this.calm && !this.neat && Math.floor(this.t * 6) !== Math.floor((this.t - dt) * 6);
   }
   paint(P, t, q) {
-    const C = P.C, neat = this.neat, all = this.all, wall = all ? C.t('pink', 0.12) : C.t('red', -0.24), trim = all ? 'cream' : C.t('cream', -0.12), T = P.still || neat ? 0 : q;
+    const C = P.C, neat = this.neat, all = this.all, dusk = this.out === 'juno', wall = all ? C.t('pink', 0.12) : dusk ? C.t('gold', -0.2) : C.t('red', -0.24), trim = all ? 'cream' : C.t('cream', -0.12), T = P.still || neat ? 0 : q;
     // chimney, and what's coming out of it
     if (!neat) { for (let i = 0; i < 3; i++) { const u = (T * 0.16 + i / 3) % 1; P.g.save(); P.g.globalAlpha *= Math.min(1, (1 - u) * 1.6) * 0.8; P.oval(268 + S(u * 5 + i) * 5 + u * 12, 6 - u * 30, 5 + u * 6, 4.4 + u * 5, C.t('stone', 0.3), { ink: 1.8 }); P.g.restore(); } P.shape(poly(255, 4, 281, 4, 280, 40, 256, 40), C.t('red', -0.38), { ink: 3 }); P.shape(poly(251, 0, 285, 0, 285, 9, 251, 9), trim, { ink: 2.6 }); }
     // roof, wall
     card(P, [[3, 44, true], [3, G, true], [170, G + 2], [337, G, true], [337, 44, true]], wall, { t: 5, lift: 9, ink: 3.6 });
-    if (!neat) { for (const [x, y] of [[14, 182], [306, 60], [12, 62], [300, 184], [66, 318], [290, 322], [114, 330]]) for (let b = 0; b < 3; b++) P.stroke([x + (b % 2) * 6, y + b * 5, x + 12 + (b % 2) * 5, y + b * 5], 1.6, C.t(all ? 'pink' : 'red', all ? -0.12 : -0.42), { flat: true }); }
-    const roof = [[-13, 48, true], [22, 16, true], [318, 15, true], [353, 48, true]]; card(P, roof, all ? 'teal' : C.t('navy', -0.3), { t: 4, lift: 5, ink: 3.4 }); P.clip(roof, () => { for (let r = 0; r < 2; r++) for (let i = 0; i < 19; i++) P.pen(P.line([[-14 + i * 20 + r * 10, 18 + r * 14], [-4 + i * 20 + r * 10, 30 + r * 14], [6 + i * 20 + r * 10, 18 + r * 14]], false), 1.7, C.t(all ? 'teal' : 'navy', all ? -0.25 : 0.12), { flat: true }); });
+    if (!neat) { for (const [x, y] of [[14, 182], [306, 60], [12, 62], [300, 184], [66, 318], [290, 322], [114, 330]]) for (let b = 0; b < 3; b++) P.stroke([x + (b % 2) * 6, y + b * 5, x + 12 + (b % 2) * 5, y + b * 5], 1.6, C.t(all ? 'pink' : dusk ? 'gold' : 'red', all ? -0.12 : dusk ? -0.36 : -0.42), { flat: true }); }
+    const roof = [[-13, 48, true], [22, 16, true], [318, 15, true], [353, 48, true]]; card(P, roof, all ? 'teal' : dusk ? C.t('red', -0.3) : C.t('navy', -0.3), { t: 4, lift: 5, ink: 3.4 }); P.clip(roof, () => { for (let r = 0; r < 2; r++) for (let i = 0; i < 19; i++) P.pen(P.line([[-14 + i * 20 + r * 10, 18 + r * 14], [-4 + i * 20 + r * 10, 30 + r * 14], [6 + i * 20 + r * 10, 18 + r * 14]], false), 1.7, C.t(all ? 'teal' : dusk ? 'red' : 'navy', all ? -0.25 : dusk ? -0.5 : 0.12), { flat: true }); });
+    const nk = this.ring, come = clamp01(Math.min(nk * 4, (2.4 - nk) * 3)); if (this.out) this.waiting(P, t, come);
     // the way out
-    const dk = all ? 1 : 0; P.at(0, G - 324, 1, 0, () => { P.shape(poly(148, 325, 148, 280, 192, 280, 192, 325), all ? C.t('gold', 0.3) : 'ink', { ink: 3 }); P.at(149, 0, [dk ? 0.36 : 1, 1], 0, () => { P.shape(poly(0, 325, 0, 281, 42, 281, 42, 325), 'teal', { ink: 2.8, shade: 3 }); P.shape(poly(9, 295, 33, 295, 33, 301, 9, 301), 'gold', { ink: 1.8 }); P.dot(36, 309, 2.2, 'gold'); }); P.shape([[134, 324, true], [206, 324, true], [211, 333, true], [129, 333, true]], C.t('stone', 0.1), { ink: 2.6 }); });
+    const dk = all ? 1 : 0; P.at(0, G - 324, 1, 0, () => { P.shape(poly(148, 325, 148, 280, 192, 280, 192, 325), all ? C.t('gold', 0.3) : 'ink', { ink: 3 }); if (this.out) this.inside(P, t, come); P.at(149, 0, [dk ? 0.36 : this.out ? 0.6 - come * 0.16 + (P.still ? 0 : S(t * 40) * 0.05 * clamp01(nk - 1.9) * 2) : 1, 1], 0, () => { P.shape(poly(0, 325, 0, 281, 42, 281, 42, 325), 'teal', { ink: 2.8, shade: 3 }); P.shape(poly(9, 295, 33, 295, 33, 301, 9, 301), 'gold', { ink: 1.8 }); P.dot(36, 309, 2.2, 'gold'); }); P.shape([[134, 324, true], [206, 324, true], [211, 333, true], [129, 333, true]], C.t('stone', 0.1), { ink: 2.6 }); });
     if (!neat) { P.at(238, G + 6, 0.29, 0, () => soup(P, 0, 0, 1, { t: P.still ? 1 : t, look: all ? [0, 0] : [-4, -6] })); for (const [x, s] of [[36, 1], [306, 1.1]]) P.shape([[x - 32 * s, G + 9, true], [x - 34 * s, G - 4], [x - 20 * s, G - 15], [x - 8 * s, G - 10], [x + 4 * s, G - 22], [x + 18 * s, G - 13], [x + 30 * s, G - 12], [x + 33 * s, G + 9, true]], C.t('teal', all ? 0.1 : -0.3), { ink: 3, shade: 4 }); }
     // whose floor is it?
     this.floors.forEach((f, r) => { const y = 63 + r * 123; P.at(170, y, 1, neat ? 0 : r ? 0.012 : -0.012, () => { const w = f.length * 6.6 + 16; card(P, [[-w, -10, true], [w, -10, true], [w + 6, 0, true], [w, 11, true], [-w, 11, true], [-w - 6, 0, true]], r ? 'gold' : C.t('navy', -0.5), { t: 2, lift: 2, ink: 2.4 }); P.letters(f, 0, 7, 20, r ? 'ink' : 'cream', { weight: 900, track: 1 }); }); });
     this.list.forEach((w, i) => this.window(P, w, i, t, trim));
     // (what it was found on, if that's not the mode you're on now)
     this.list.forEach((w, i) => { if (w.best && this.o[i] > 0.5) P.at(X(i) + 22, Y(i) + 24, 1, 0.2, () => { card(P, poly(-19, -7, 19, -7, 19, 7, -19, 7), { easy: 'teal', medium: 'gold', hard: 'red', death: '#17111c' }[w.best.id], { t: 1.5, lift: 1, ink: 1.8 }); P.letters(w.best.id === 'death' ? 'DEATH' : w.best.id.toUpperCase(), 0, 4.4, w.best.id === 'medium' ? 10.5 : 12, w.best.id === 'medium' ? 'ink' : 'cream'); }); });
+  }
+  // Somebody's still in there.
+  inside(P, t, come) {
+    const C = P.C, w = P.still ? 0 : S(t * (2 + come * 7)) * (0.14 + come * 0.2); if (this.out === 'juno') { for (const x of [177, 186]) P.dot(x, 297, 2.4, 'cream', 3.6); P.limb([188, 312, 198 + come * 3, 306 - come * 4, 201 + come * 5, 298 - come * 8], [6.4, 5.4, 4.6], C.t('navy', -0.35), { ink: 2 }); hand(P, 202 + come * 5, 295 - come * 9, -1.4 + w, C.t('navy', -0.35), 'open', 0.34, {}); }
+    else { P.clip(poly(149, 281, 191, 281, 191, 324, 149, 324), () => juno(P, 184, 316, 0.23, { t: P.still ? 1 : t, mood: come > 0.3 ? 'o' : 'smile', look: [-5, 1] })); P.limb([190, 314, 199 + come * 3, 308 - come * 4, 202 + come * 5, 299 - come * 8], [7.6, 6.4, 5.4], 'gold', { ink: 2 }); hand(P, 203 + come * 5, 295 - come * 9, -1.4 + w, C.skinJ, 'open', 0.34); }
+  }
+  // And somebody isn't: up on the roof, feet dangling. They look down when you knock.
+  waiting(P, t, come) {
+    const C = P.C, T = P.still ? 1 : t, Y = 20, look = come > 0.3 ? [1, 7] : null, sit = (x, r, leg, shoe, fn) => { const k = q => P.still ? 0 : S(T * 2.3 + r + q * 2.2) * 0.2; P.flat([x - 22, Y + 2, x + 24, Y + 1, x + 20, Y + 10, x - 18, Y + 11], '#17111c', 0.35); P.clip([[x - 60, -70, true], [x + 60, -70, true], [x + 60, Y, true], [x + 24, Y, true], [x, Y + 5], [x - 24, Y, true], [x - 60, Y, true]], fn); P.stroke([x - 20, Y, x, Y + 4.6, x + 20, Y], 2.6); for (const q of [-1, 1]) P.at(x + q * 8, Y + 2, 1, k(q), () => { P.limb([0, 0, q, 9, 0, 19], [9, 8, 7], leg, { ink: 2.2 }); P.shape([[-5.4, 18, true], [4.6, 17, true], [5.6 + q * 2, 25], [-5.4 + q * 2, 25.6]], shoe, { ink: 2 }); }); };
+    if (this.out === 'juno') { sit(66, 0, C.t('teal', -0.35), 'red', () => you(P, 66, 4, 0.235, T + 2, { look: look || [3, -3], sad: 1 })); sit(118, 1.4, C.t('navy', 0.05), 'red', () => juno(P, 118, 2, 0.29, { t: T, mood: look ? 'o' : 'smile', look: look || [4, -4], tilt: P.still ? 0 : S(T * 0.9) * 0.05 })); }
+    // On your own, with a gap where she ought to be.
+    else { sit(82, 0, C.t('teal', -0.35), 'red', () => you(P, 82, 4, 0.235, T, { look: look || [3, 6], sad: 1 })); P.at(126, 13, 1, -0.04, () => { P.shape(poly(-11, -13, 10, -14, 11, 4, -10, 5), 'white', { ink: 2.2, shade: 2 }); P.letters('CHIPS', 0, -1, 8.6, 'red', { neat: true, weight: 900 }); for (const [a, b] of [[-7, -0.2], [-2, 0.05], [3, -0.08], [7, 0.24]]) P.at(a, -13, 1, b, () => P.shape(poly(-1.7, -8, 1.7, -8, 1.7, 2, -1.7, 2), 'gold', { ink: 1.6 })); }); }
   }
   window(P, w, i, t, trim) {
     const C = P.C, o = this.o[i], sh = this.shake[i], jig = P.still ? 0 : S(t * 46) * sh * 0.03, a = (rnd(i * 3 + 1) - 0.5) * (this.neat ? 0 : 0.035) + jig, hw = WW / 2, hh = WH / 2, B = poly(-hw, -hh, hw, -hh, hw, hh, -hw, hh); const crack = i === this.peekAt && this.peekT > 0 ? clamp01(Math.min(this.peekT * 5, (1.7 - this.peekT) * 5)) * 0.3 : 0;
@@ -55,7 +74,7 @@ export class House extends Toy {
       // the sill
       P.shape([[-hw - 9, hh + 4, true], [hw + 9, hh + 3, true], [hw + 7, hh + 11, true], [-hw - 7, hh + 11, true]], trim, { ink: 2.4 });
     });
-    if (w.on) P.letters(w.name, X(i), Y(i) + 58, 16, this.all ? 'ink' : 'cream', { neat: true, alpha: clamp01(o) });
+    if (w.on) P.letters(w.name, X(i), Y(i) + 58, 16, this.all || this.out === 'juno' ? 'ink' : 'cream', { neat: true, alpha: clamp01(o) });
   }
 }
 
