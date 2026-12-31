@@ -9,7 +9,7 @@ import { StylePicker } from './tunes.js';
 import { Ears, MusicSwitch, BuzzSwitch, CalmSwitch, TidySwitch, Peephole, CardToy } from './toybox.js';
 import { Shelf, CutLetters } from './shelf.js';
 import { el } from './toy.js';
-import { unfold, turn, putAway, rattle, backing } from './motion.js';
+import { unfold, turn, putAway, rattle, backing, hang, swing, unhook, flip } from './motion.js';
 import { card, ripped, pin, sheetPts, tape, pencil, stitches } from '../art/paper.js';
 import { poly } from '../art/ink.js';
 import { mo } from '../art/cast.js';
@@ -23,6 +23,13 @@ const sheetArt = (kind, neat) => (P, w, h) => {
   const col = { set: 'teal', ask: 'red', chap: 'gold', tell: 'gold' }[kind] || 'teal'; if (neat && !['cards', 'chap', 'tell'].includes(kind)) { card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 6, lift: 8, ink: 3.6, core: P.C.t(col, -0.1) }); return; }
   // The cupboard: doors off, dark inside.
   if (kind === 'chap') { card(P, sheetPts(0, 0, w, h, { seed: 9 }), P.C.t('wood', 0.02), { t: 7, lift: 10, ink: 3.8 }); P.stroke([14, 24, w * 0.3, 22, w * 0.5, 25], 1.8, P.C.t('wood', -0.22)); P.stroke([w * 0.6, 40, w - 16, 38], 1.8, P.C.t('wood', -0.22)); P.stroke([18, h - 20, w * 0.4, h - 18], 1.8, P.C.t('wood', -0.22)); for (const [x, y] of [[13, 13], [w - 13, 13], [13, h - 13], [w - 13, h - 13]]) { P.oval(x, y, 4, 4, P.C.t('stone', -0.05), { ink: 1.8 }); P.stroke([x - 2.4, y - 1, x + 2.4, y + 1], 1.4); } return; }
+  // The sign off a shop door, on two chains. (You've gone out. The feed's minding the shop.)
+  if (kind.includes('hang')) {
+    const C = P.C, r = 17, bite = (x, y, a) => Array.from({ length: 5 }, (_, i) => { const A = a + i / 4 * Math.PI / 2; return [x + Math.cos(A) * r, y + Math.sin(A) * r, i % 4 === 0]; }).reverse(), d = [...bite(0, 0, 0), ...bite(w, 0, Math.PI / 2), ...bite(w, h, Math.PI), ...bite(0, h, Math.PI * 1.5)]; card(P, d, 'red', { t: 8, lift: 13, ink: 4 });
+    P.stroke([26, 9, w * 0.5, 7, w - 26, 9], 3, C.t('red', 0.42), { flat: true }); P.stroke([9, 30, 8, h * 0.5, 9, h - 30], 2, C.t('red', 0.25), { flat: true }); for (const [x, y, l] of [[w * 0.62, 26, 26], [w * 0.2, 53, 34], [w - 22, 47, 11]]) P.stroke([x, y, x + l, y + 1.4], 1.8, C.t('red', -0.2), { flat: true });
+    const p = sheetPts(11, 60, w - 22, h - 75, { seed: 6 }); P.flat(p.map(([x, y, c]) => [x + 1, y - 3, c]), C.t('red', -0.35)); P.shape(p, 'cream', { ink: 3.2 }); for (const [x, y] of [[23, h - 27], [w - 23, h - 27]]) { P.oval(x, y, 3.6, 3.6, C.t('gold', -0.1), { ink: 1.8 }); P.stroke([x - 2, y - 1, x + 2, y + 1.2], 1.3); }
+    for (const x of [35, w - 35]) { P.oval(x, 13, 7.5, 7, C.t('gold', -0.05), { ink: 2.6 }); P.oval(x, 13.5, 3.8, 3.6, 'ink', { ink: 0 }); } return;
+  }
   // A page ripped out of a sketchbook, pinned over a red one.
   if (kind === 'ask') { P.at(w / 2, h / 2, 1, -0.022, () => ripped(P, -w / 2 - 2, -h / 2 + 2, w + 4, h - 2, 'red', { torn: 'rl', amp: 3, seed: 8, lift: 12, rim: 4 })); ripped(P, 1, 0, w - 2, h, 'cream', { torn: 'rl', amp: 2.6, step: 12, seed: 3, lift: 5, rim: 3 }); pin(P, 20, 15, 'teal', 1.25); pin(P, w - 20, 15, 'gold', 1.25); return; }
   // A letter, by air mail. Guess who's on the stamp.
@@ -33,6 +40,7 @@ const sheetArt = (kind, neat) => (P, w, h) => {
   card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 5, lift: 5, ink: 3.6 }); pencil(P, [14, 62, w * 0.55, 60, w - 14, 62], 1.4, 0.3); pencil(P, [w - 22, 14, w - 23, h * 0.5, w - 22, h - 14], 1.2, 0.2); tape(P, 26, 6, 66, -0.42, { h: 20 }); tape(P, w - 28, 8, 62, 0.5, { h: 20, color: P.C.t('red', 0.35) });
 };
 // With tidy menus on, Settings is a folder with three dividers, one toy to a page.
+const SIGNS = ['Paused', 'Back soon', 'Chip break', 'Shhh…', 'Still here'];
 const TABS = [['Sound', 'gold'], ['Switches', 'pink'], ['Difficulty', 'teal']];
 const tabArt = (i, on) => (P, w, h) => card(P, [[3, h + 8, true], [6, 10], [15, 2], [w - 14, 1], [w - 5, 10], [w - 2, h + 8, true]], on ? 'cream' : TABS[i][1], { t: 3, lift: 4, ink: 3.4 });
 
@@ -46,7 +54,7 @@ export class Settings {
   tidy(on) { const B = document.body.classList; if (B.contains('tidy') === !!on) return; B.toggle('tidy', !!on); if (this.app.title) this.app.title.again(); }
   get neat() { return document.body.classList.contains('tidy'); }
   sheet(kind, ...kids) {
-    clearTimeout(this.going); this.root.textContent = ''; this.root.className = 'native on ' + kind; const foot = kids.pop(), s = el('div', { className: 'sheet0' }, el('div', { className: 'in' }, ...kids), foot), h = el('div', { className: 'hinge' }, s); this.root.append(h); backing(s, sheetArt(kind, this.neat)); this.app.game.breathe(); this.hinge = h; if (this.quietly) return kind === 'cards' || turn(s.querySelector('.in')); unfold(h); sound.unfold();
+    clearTimeout(this.going); this.root.textContent = ''; this.root.className = 'native on ' + kind; const foot = kids.pop(), s = el('div', { className: 'sheet0' }, el('div', { className: 'in' }, ...kids), foot), h = el('div', { className: 'hinge' }, s); this.root.append(h); backing(s, sheetArt(kind, this.neat)); this.app.game.breathe(); this.hinge = h; if (this.quietly) return kind === 'cards' || turn(s.querySelector('.in')); if (kind.includes('hang')) { h.prepend(el('i', { className: 'chain' }), el('i', { className: 'chain r' })); hang(h); return sound.sign(); } unfold(h); sound.unfold();
   }
   toy(t) { t.calm = save.settings().calm; (this.toys = this.toys || []).push(t); t.start(); return t; }
   button(t, fn, cls = '') { return el('button', { textContent: t, className: cls, onclick: () => { sound.tap(); haptics.tick(0.4); fn(); } }); }
@@ -56,10 +64,12 @@ export class Settings {
     this.toys = []; const s = save.settings(), A = this.app, back = this.button(A.playing ? 'Back to it' : 'Done', () => this.close());
     if (this.neat) return this.folder(s, back, A.playing);
     // (It's always there when you've stopped playing. On the title screen it's only there sometimes.)
-    const top = el('div', { className: 'top0' }, el('h2', { textContent: A.playing ? 'Paused' : 'Settings' })); if (A.playing || (this.seen = (this.seen || 0) + 1) % 3 === 0) top.append(this.toy(new Peephole()).box);
-    this.sheet('set', top, this.ears().box, this.switches(s), this.picker(), this.slider(), ...(A.playing ? [el('p', { className: 'aside', textContent: 'A new difficulty starts with the next post.' })] : []),
+    const top = el('div', { className: 'top0' }, A.playing ? this.sign() : el('h2', { textContent: 'Settings' })); if (A.playing || (this.seen = (this.seen || 0) + 1) % 3 === 0) top.append(this.toy(new Peephole()).box);
+    this.sheet(A.playing ? 'set hang' : 'set', top, this.ears().box, this.switches(s), this.picker(), this.slider(), ...(A.playing ? [el('p', { className: 'aside', textContent: 'A new difficulty starts with the next post.' })] : []),
       A.playing ? this.foot(back, this.button('Title', () => { this.close(true); A.leave(); }, 'quiet')) : this.foot(back));
   }
+  // Somebody always turns the sign round.
+  sign() { let n = 0; const h = el('h2', { textContent: SIGNS[0], onclick: () => { n = (n + 1) % SIGNS.length; sound.sign(0.5); haptics.tick(0.5); swing(this.hinge); flip(h, () => { h.textContent = SIGNS[n]; h.classList.toggle('long', SIGNS[n].length > 7); }); } }); return h; }
   folder(s, back, playing, tab = this.tab || 0, still) {
     this.tab = tab; const page = [() => [this.ears().box, this.picker()], () => [this.switches(s)], () => [this.slider(), ...(playing ? [el('p', { className: 'aside', textContent: 'A new difficulty starts with the next post.' })] : [])]][tab](); if (tab) this.earsT = this.tunes = null;
     this.sheet('set', el('div', { className: 'page0' }, ...page), playing ? this.foot(back, this.button('Title', () => { this.close(true); this.app.leave(); }, 'quiet')) : this.foot(back));
@@ -97,7 +107,7 @@ export class Settings {
   }
   ask(title, note, yes, fn) { this.sheet('tell', el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.foot(this.button('No, go back', () => this.close(), 'quiet'), this.button(yes, () => { this.close(); fn(); }, 'hot'))); }
   close(leaving) {
-    if (!this.open) return; const R = this.root; clearTimeout(this.sorting); this.tidy(save.settings().tidy); this.tab = 0; R.classList.add('bye'); putAway(this.hinge); this.going = setTimeout(() => { R.className = 'native'; R.textContent = ''; }, 190); sound.page(0); music.endPreview(); this.tunes = null; this.toys = []; ears.unhush(); if (!leaving) this.app.settled();
+    if (!this.open) return; const R = this.root; clearTimeout(this.sorting); this.tidy(save.settings().tidy); this.tab = 0; const sign = R.classList.contains('hang'); R.classList.add('bye'); (sign ? unhook : putAway)(this.hinge); this.going = setTimeout(() => { R.className = 'native'; R.textContent = ''; }, 190); sound.page(0); music.endPreview(); this.tunes = null; this.toys = []; ears.unhush(); if (!leaving) this.app.settled();
   }
 }
 

@@ -5,7 +5,9 @@ import { Ink, poly, rnd } from '../art/ink.js';
 import { sheet } from './skins.js';
 
 const S = Math.sin;
-export const WHO = { 'pell.bakes': 'pell', 'dez.fixes.it': 'dez', 'nana.bo': 'nana', 'soup.official': 'soup', 'harbour.diary': 'harbour', 'juno.and.co': 'juno', 'more.': 'more', 'last.bus.47': 'bus', 'flat.9b': 'flat', 'nightowl_ines': 'owl', 'mrs_okafor': 'post', 'pigeon.council': 'coo', 'spin.cycle': 'wash' };
+export const WHO = { 'pell.bakes': 'pell', 'dez.fixes.it': 'dez', 'nana.bo': 'nana', 'soup.official': 'soup', 'harbour.diary': 'harbour', 'juno.and.co': 'juno', 'more.': 'more', 'last.bus.47': 'bus', 'flat.9b': 'flat', 'nightowl_ines': 'owl', 'mrs_okafor': 'post', 'pigeon.council': 'coo', 'spin.cycle': 'wash',
+  // People you only meet in the comments. They get one each as well, so a funny bit of paper never means a funny sort of person.
+  gull_facts: 'gull', 'fern.next.door': 'fern', 'tim.tam.tom': 'wrap', dad_of_dez: 'till', happy_person_1: 'dots', happy_person_2: 'wave', definitely_dez: 'brown' };
 
 // Edges run round a 96 box; the corners are 24, and whatever's between them repeats.
 const run = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -26,6 +28,13 @@ const SKINS = {
   owl(P, C) { const c = C.t('navy', 0.8); face(P, plain, c); return c; },
   post(P, C) { const c = C.t('gold', 0.66); face(P, plain, c); P.stroke([12, 12, 84, 12], 2.2, C.t('gold', 0.1), { flat: true }); return c; },
   coo(P, C) { const c = C.t('stone', 0.66); face(P, plain, c); P.pen(P.line(plain.map(p => [48 + (p[0] - 48) * 0.84, 46 + (p[1] - 46) * 0.82, true]), true), 2, C.t('stone', -0.3)); return c; },
+  gull(P, C) { const c = C.t('teal', 0.8); face(P, plain, c); P.clip(plain, () => { P.flat(poly(0, 0, 96, 0, 96, 15, 0, 15), C.t('teal', 0.3)); for (let i = 0; i < 9; i++) P.oval(i * 12, 15, 7, 5, c, { ink: 0 }); }); P.pen(P.line(plain, true), 3.2); return c; },
+  fern(P, C) { const c = C.t('sage', 0.45), d = [...run(9, i => [4 + i * 11, 6 + (rnd(i + 3) - 0.5) * 6, true]), ...run(7, i => [91 + (rnd(i + 9) - 0.5) * 4, 14 + i * 12, true]), ...run(9, i => [92 - i * 11, 88 + (rnd(i + 30) - 0.5) * 5, true]), ...run(7, i => [5 + (rnd(i + 50) - 0.5) * 4, 84 - i * 12, true])]; face(P, d, c); return c; },
+  wrap(P, C) { const c = C.t('red', 0.62), d = [[5, 5, true], [91, 5, true], ...run(8, i => [i % 2 ? 87 : 93, 10 + i * 10.6, true]), [91, 88, true], [5, 88, true], ...run(8, i => [i % 2 ? 9 : 3, 83 - i * 10.6, true])]; face(P, d, c); for (const x of [14, 18, 78, 82]) P.stroke([x, 8, x, 86], 2, C.t('red', 0.2), { flat: true }); return c; },
+  till(P, C) { const c = C.t('cream', 0.6); face(P, [...teeth(8, -4, 12), ...teeth(86, 4, 12).reverse()], c, { shade: 0 }); return c; },
+  dots(P, C) { const c = C.t('pink', 0.55); face(P, plain, c); for (let i = 0; i < 8; i++) { P.dot(6 + i * 12, 13, 2.8, C.t('red', 0.15)); P.dot(6 + i * 12, 81, 2.8, C.t('red', 0.15)); } return c; },
+  wave(P, C) { const c = C.t('gold', 0.55), d = [...run(8, i => [4 + i * 12.4, i % 2 ? 9 : 4]), ...run(6, i => [i % 2 ? 87 : 92, 18 + i * 13]), ...run(8, i => [91 - i * 12.4, i % 2 ? 84 : 89]), ...run(6, i => [i % 2 ? 9 : 4, 80 - i * 13])]; face(P, d, c); return c; },
+  brown(P, C) { const c = C.t('wood', 0.66); face(P, plain, c); for (const y of [12, 82]) P.stroke([4, y, 92, y], 2, C.t('wood', 0.3), { flat: true }); return c; },
   wash(P, C) { face(P, plain, 'white'); for (const y of [10, 82]) for (let i = 0; i < 8; i++) P.stroke([4 + i * 12, y - 2.4, 10 + i * 12, y + 2.4], 2.2, C.t('teal', 0.2), { flat: true }); return C.white; },
 };
 // Little things stuck on the top edge, over on the right where there's nothing to read.
@@ -48,6 +57,8 @@ export function paperFor(user) {
   const k = WHO[user]; if (!k || done[k]) return k || ''; done[k] = 1; const R = document.documentElement.style; let fill = '';
   R.setProperty('--lb-' + k, url(sheet(96, 96, 2.25, P => { P.amp = 1; fill = SKINS[k](P, P.C); }))); R.setProperty('--lf-' + k, fill); R.setProperty('--lt-' + k, BITS[k] ? url(sheet(80, 44, 2.25, BITS[k])) : 'none'); return k;
 }
+// A comment, on whatever its writer had to hand.
+export function scrapFor(e, user) { const k = paperFor(user); if (!k) return; e.classList.add('own'); e.style.setProperty('--sb', `var(--lb-${k})`); e.style.setProperty('--sf', `var(--lf-${k})`); }
 export function warm() { const l = Object.keys(WHO).filter(u => !done[WHO[u]]); const next = () => { const u = l.shift(); if (!u) return; paperFor(u); setTimeout(next, 90); }; setTimeout(next, 700); }
 
 // Scraps for comments: ripped out of something, each a bit different.

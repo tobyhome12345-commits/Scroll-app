@@ -5,6 +5,7 @@ import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { cfg } from '../config.js';
 import { Play, el } from './base.js';
+import { scrapFor } from '../ui/papers.js';
 
 export class Comment extends Play {
   // The tip goes underneath the comments if there's room, and above them if there isn't. Messages take its place.
@@ -19,7 +20,7 @@ export class Comment extends Play {
   // A long tip pushes the comments down, so it never sits on the first one.
   clear() { const T = this.G.tipEl, s = this.G.hintS; if (this.under === s) return; this.under = s; if (!s || T.classList.contains('low')) return; const y = T.offsetTop + T.offsetHeight + 5; if (y > this.box.offsetTop) this.box.style.setProperty('top', y + 'px', 'important'); }
   frame(dt) {
-    if (this.done || !this.box) return; this.clear(); if (this.n < this.lines.length && (this.wait -= dt) <= 0) { const L = this.lines[this.n++], d = L.el = el('div', 'say big'), b = el('b', '', L.u); d.append(b, ' ' + L.t.replace(/Nana Bo/g, 'Nana\u00a0Bo')); d.dataset.c = this.n - 1; d.style.setProperty('--r', (((this.n * 37) % 5) - 2) * 0.35 + 'deg'); this.box.append(d); sound.voice(L.u, L.t); this.wait = 0.55 + L.t.length * 0.012; }
+    if (this.done || !this.box) return; this.clear(); if (this.n < this.lines.length && (this.wait -= dt) <= 0) { const L = this.lines[this.n++], d = L.el = el('div', 'say big'), b = el('b', '', L.u); d.append(b, ' ' + L.t.replace(/Nana Bo/g, 'Nana\u00a0Bo')); d.dataset.c = this.n - 1; scrapFor(d, L.u); d.style.setProperty('--r', (((this.n * 37) % 5) - 2) * 0.35 + 'deg'); this.box.append(d); sound.voice(L.u, L.t); this.wait = 0.55 + L.t.length * 0.012; }
     if (this.fin) { this.fin -= dt; if (this.fin <= 0) { this.box.classList.add('gone'); this.win([200, 420]); } }
   }
   line(t) { const d = t && t.closest && t.closest('.say.big'); return d && this.lines[+d.dataset.c]; }

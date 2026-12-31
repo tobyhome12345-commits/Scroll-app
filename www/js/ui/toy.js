@@ -16,7 +16,7 @@ export class Toy {
     if (this.going) return; this.going = true; let last = 0;
     const f = now => {
       if (this.seen && !this.box.isConnected) { this.going = this.seen = false; return; } if (this.box.isConnected) this.seen = true; requestAnimationFrame(f); if (now - last < this.gap) return; const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
-      if (this.box.isConnected && this.visible()) { this.t += dt; if (this.move(dt) !== false || !this.drawn) this.draw(); }
+      if (this.box.isConnected && (this.visible() || !this.drawn)) { this.t += dt; if (this.move(dt) !== false || !this.drawn) this.draw(); }
     }; requestAnimationFrame(f);
   }
   // Scrolled out of sight, or on a page that's closed? Then don't bother.

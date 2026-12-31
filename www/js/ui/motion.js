@@ -30,6 +30,12 @@ export const rattle = (e, much = 5, n = 7) => poses(e, Array.from({ length: n + 
 export const turn = e => poses(e, [{ transform: 'translateX(34px) rotate(1.6deg)', opacity: 0.2 }, { transform: 'translateX(12px) rotate(.7deg)' }, { transform: 'translateX(-5px) rotate(-.4deg)' }, { transform: 'none' }], 190);
 // Folds itself up and drops out of sight.
 export const putAway = e => calm() ? e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' }).finished.catch(() => {}) : poses(e, [{ transform: 'none' }, { transform: 'translateY(26px) rotate(2deg) scaleY(.8)' }, { transform: 'translateY(38vh) rotate(5deg) scaleY(.5)' }, { transform: 'translateY(110vh) rotate(9deg) scaleY(.4)' }], 180, { hold: true });
+// A sign on chains: let down from the top, a bit crooked, and it takes a moment to settle.
+const SWAY = (a, n = 6) => Array.from({ length: n }, (_, i) => ({ transform: i === n - 1 ? 'none' : `rotate(${(a * Math.cos(i * 2.2) * (1 - i / n)).toFixed(2)}deg)` }));
+export const hang = e => calm() ? e.animate([{ opacity: 0 }, { opacity: 1 }], 160) : poses(e, [{ transform: 'translateY(-105vh) rotate(-3deg)' }, { transform: 'translateY(-48vh) rotate(-2.6deg)' }, { transform: 'translateY(-9vh) rotate(-1.4deg)' }, { transform: 'translateY(9px) rotate(1.5deg)' }, { transform: 'translateY(-4px) rotate(1deg)' }, { transform: 'rotate(-.8deg)' }, { transform: 'rotate(.3deg)' }, { transform: 'none' }], 430, { delay: 70 });
+export const swing = (e, a = 1.7) => poses(e, SWAY(a), 420);
+export const unhook = e => calm() ? putAway(e) : poses(e, [{ transform: 'translateY(8px) rotate(.8deg)' }, { transform: 'translateY(-34vh) rotate(2deg)' }, { transform: 'translateY(-110vh) rotate(3deg)' }], 180, { hold: true });
+export const flip = (e, fn) => { if (calm()) return fn(); poses(e, [{ transform: 'scaleX(.55) rotate(-1.4deg)' }, { transform: 'scaleX(.08)' }], 110).then(() => { fn(); poses(e, [{ transform: 'scaleX(.4)' }, { transform: 'scaleX(1.08) rotate(1deg)' }, { transform: 'none' }], 170); }); };
 
 // ── paper behind real words ──────────────────────────────
 // Draws a sheet of card behind an element, however big it turns out to be.

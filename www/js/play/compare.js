@@ -17,7 +17,7 @@ export class Compare extends Play {
   dress(a) { return Object.assign({ style: this.enc.style }, a); }
   get caption() { return this.pairs[0].capA; }
   begin() {
-    this.pic = this.c.el.querySelector('.pic'); this.two = el('div', 'two'); this.pic.after(this.two); this.kids.push(this.two); this.dots = this.add(el('div', 'dots')); this.tabs = (this.enc.tabs || ['1', '2']).map((w, i) => el('i', i ? '' : 'on', w)); this.dots.classList.toggle('wide', !!this.enc.tabs); this.dots.append(el('s'), ...this.tabs); this.arrow = this.add(el('div', 'flick')); this.load();
+    this.pic = this.c.el.querySelector('.pic'); this.two = el('div', 'two'); this.pic.after(this.two); this.kids.push(this.two); this.dots = this.add(el('div', 'dots')); this.tabs = (this.enc.tabs || ['1', '2']).map((w, i) => el('i', i ? '' : 'on', w)); this.dots.classList.toggle('wide', !!this.enc.tabs); this.dots.append(...this.tabs); this.arrow = this.add(el('div', 'flick')); this.load();
   }
   // Pair number i, being drawn a little at a time behind the scenes.
   ahead(i) {
@@ -30,7 +30,7 @@ export class Compare extends Play {
     this.scene = q.b; q.b.el.style.visibility = ''; this.next = this.n + 1 < this.pairs.length ? this.ahead(this.n + 1) : null; this.side = 0; this.x = 0; this.clock = 0; this.write(); this.place();
   }
   write() { const p = this.pair; this.c.cap.textContent = (this.side ? p.capB : p.capA) || this.c.cap.textContent; if (this.dots) this.tabs.forEach((d, i) => d.classList.toggle('on', i === this.side)); }
-  place() { const X = -this.x * this.W; this.pic.style.transform = `translate3d(${X.toFixed(1)}px,0,0)`; if (this.dots) this.dots.style.setProperty('--x', clamp(Math.abs(this.x), 0, 1).toFixed(3)); const s = this.x < 0 ? -1 : 1; this.two.style.transform = `translate3d(${(X + s * this.W).toFixed(1)}px,0,0)`; }
+  place() { const X = -this.x * this.W; this.pic.style.transform = `translate3d(${X.toFixed(1)}px,0,0)`; if (this.dots) { this.dots.style.setProperty('--x', clamp(Math.abs(this.x), 0, 1).toFixed(3)); this.dots.classList.toggle('b', Math.abs(this.x) > 0.5); } const s = this.x < 0 ? -1 : 1; this.two.style.transform = `translate3d(${(X + s * this.W).toFixed(1)}px,0,0)`; }
   get busy() { return !!this.f; }
   // Their phone, to pull down on to the table.
   get grab() { return this.enc.put && !this.side && Math.abs(this.x) < 0.05; }

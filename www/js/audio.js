@@ -93,6 +93,10 @@ class Sound {
   // Everything getting put away (or pulled back out).
   shuffle(neat) { this.fxAt(t => { for (let i = 0; i < 4; i++) { const n = neat ? i : 3 - i; this.paper(t + i * 0.08, 0.05, 0.2, neat); this.wood(t + 0.04 + i * 0.08, 0.3, 280 + n * 70); } }); }
   // Folded card, opening. A bee. And everything going quiet.
+  // A shop sign on two chains: a rattle, a knock, a bit of a swing.
+  sign(v = 1) { this.fxAt(t => { for (let i = 0; i < 6; i++) this.note(1500 + R() * 1400, t + i * 0.034, 0.06, 'triangle', 0.05 * v, null, 1100); this.wood(t + 0.2, 0.5 * v, 230); this.wood(t + 0.33, 0.24 * v, 260); this.note(1900, t + 0.21, 0.24, 'sine', 0.03 * v); }); }
+  // One strip, off a pad.
+  paper0() { this.fxAt(t => { this.paper(t, 0.16, 0.4); this.paper(t + 0.12, 0.1, 0.2); }); }
   unfold() { this.fxAt(t => { for (let i = 0; i < 3; i++) { this.paper(t + i * 0.075, 0.05, 0.14 + i * 0.05); this.wood(t + i * 0.075, 0.16, 300 + i * 60); } }); }
   bee() { this.fxAt(t => { for (let i = 0; i < 9; i++) this.note(196 + (i % 2) * 14, t + i * 0.05, 0.055, 'sawtooth', 0.1); }); }
   hushed() { this.fxAt(t => { this.hiss(t, 0.7, 1800, 0.16, null, 1.2, 300, 0.2); [74, 69, 62].forEach((n, i) => this.box(K(n), t + i * 0.16, 0.13)); }); }
