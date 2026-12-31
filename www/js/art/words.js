@@ -1,7 +1,7 @@
 // The big words at the end of a reveal, made of whatever's lying about in the
 // picture: washing on a line, label tape, cardboard, a sign with bulbs round it.
 import { lerp, rnd, seg, ease, back, clamp01, poly, W, TAU } from './ink.js';
-import { card, ripped, shift, spring, under, tape, peg } from './paper.js';
+import { card, ripped, shift, spring, under, peg } from './paper.js';
 import { ripline } from './rips.js';
 import { upright } from './folds.js';
 const S = Math.sin, cos = Math.cos, FONT = '"Londrina Solid"';
@@ -39,10 +39,9 @@ const KINDS = {
   },
   // Cut out of a box: thick, brown, and you can see the wiggly middle along the edge.
   cardboard(P, A, k, t) {
-    const C = P.C, g = P.g, q0 = C.t('wood', 0.5), c = document.createElement('canvas'); c.width = 7; c.height = 7; const q = c.getContext('2d'); q.fillStyle = C.t('wood', -0.34); q.fillRect(0, 0, 7, 7); q.fillStyle = C.t('wood', 0.3); q.fillRect(0, 0, 3, 7); const pat = g.createPattern(c, 'repeat');
+    const C = P.C, g = P.g, q0 = C.t('wood', 0.8), c = document.createElement('canvas'); c.width = 7; c.height = 7; const q = c.getContext('2d'); q.fillStyle = C.t('wood', -0.34); q.fillRect(0, 0, 7, 7); q.fillStyle = C.t('wood', 0.3); q.fillRect(0, 0, 3, 7); const pat = g.createPattern(c, 'repeat');
     for (const r of A.rows) for (const l of r.L) { const u = turn(P, k, l.i, A.n); if (u <= 0) continue; P.at(l.x, r.y + (l.i % 2 ? 5 : -3), [1, u >= 1 ? 1 : 0.25 + u * 0.85], (rnd(l.i * 5) - 0.5) * 0.12, () => {
-      P.at(9, 13, 1, 0, () => glyph(P, l.c, A.size, null, 10, 'rgba(23,17,28,.3)')); glyph(P, l.c, A.size, null, 11); for (let i = 7; i > 0; i--) P.at(i * 0.8, i * 1.1, 1, 0, () => glyph(P, l.c, A.size, null, 9)); for (let i = 6; i > 0; i--) P.at(i * 0.8, i * 1.1, 1, 0, () => glyph(P, l.c, A.size, pat, 3.4, pat)); glyph(P, l.c, A.size, q0, 5, 'ink'); glyph(P, l.c, A.size, q0, 1.4, C.t('wood', 0.78));
-      if (l.i % 4 === 1) tape(P, 2, -A.size * 0.62, 30, 0.4 + rnd(l.i) * 0.5); }); }
+      P.at(9, 13, 1, 0, () => glyph(P, l.c, A.size, null, 14, 'rgba(23,17,28,.3)')); glyph(P, l.c, A.size, null, 15); for (let i = 7; i > 0; i--) P.at(i * 0.8, i * 1.1, 1, 0, () => glyph(P, l.c, A.size, null, 13)); for (let i = 6; i > 0; i--) P.at(i * 0.8, i * 1.1, 1, 0, () => glyph(P, l.c, A.size, pat, 3.4, pat)); glyph(P, l.c, A.size, q0, 6, 'ink'); glyph(P, l.c, A.size, q0); }); }
   },
   // Off a label maker. Clunk, clunk, clunk.
   label(P, A, k) {
@@ -70,17 +69,17 @@ const KINDS = {
   bitten(P, A, k, t) {
     const g = P.g, eat = P.still ? 1 : seg(k, 0.72, 1), w = seg(k, 0, 0.7), all = A.rows.flatMap(r => r.L.map(l => [l, r])), who = [all[0], all[Math.floor(all.length / 2) - 1], all[all.length - 2]];
     // Three mouthfuls: [x, y, size, which way it bit]
-    const B = who.map(([l, r], j) => [l.x + l.w * [-0.5, 0.42, 0.5][j], r.y - A.size * [0.8, -0.02, 0.82][j], A.size * 0.2, [0.7, 3.9, -0.7][j]]).filter((b, j) => eat * 3.2 > j + 0.4);
+    const B = who.map(([l, r], j) => [l.x + l.w * [-0.5, 0.42, 0.5][j], r.y - A.size * [0.8, -0.02, 0.82][j], A.size * [0.13, 0.2, 0.2][j], [0.7, 3.9, -0.7][j]]).filter((b, j) => eat * 3.2 > j + 0.4);
     const tooth = ([x, y, r, a], [dx, dy, q]) => { const X = x + (dx * cos(a) - dy * S(a)) * r, Y = y + (dx * S(a) + dy * cos(a)) * r; g.beginPath(); g.rect(-200, -200, 900, 1500); g.moveTo(X + r * q, Y); g.arc(X, Y, r * q, 0, TAU, true); g.clip(); };
     g.save(); for (const b of B) for (const m of [[0, 0, 1], [-0.86, 0.34, 0.72], [0.8, 0.46, 0.7]]) tooth(b, m);
     for (const [l, r] of all) { const u = turn(P, w, l.i, A.n); if (u > 0) P.at(l.x, r.y, u >= 1 ? 1 : 0.6 + u * 0.5, (rnd(l.i * 3) - 0.5) * 0.08, () => { glyph(P, l.c, A.size, 'cream', 15); glyph(P, l.c, A.size, 'cream'); }); } g.restore();
-    B.forEach(([x, y, r], i) => { for (let j = 0; j < 3; j++) { const f = P.still || k >= 1 ? 1 : clamp01(eat * 3.2 - i - 0.4), X = x + (rnd(i * 7 + j) - 0.5) * r * 2.2, Y = y + r * 1.1 + f * (6 + rnd(i + j * 3) * 20); P.shape(poly(X - 4, Y - 3, X + 3, Y - 4, X + 4, Y + 3, X - 2, Y + 4), 'cream', { ink: 2.2 }); } });
+    B.forEach(([x, y, r], i) => { const [ox, oy] = [[-1, -0.5], [0.5, 1], [1, -0.1]][i]; for (let j = 0; j < 3; j++) { const f = P.still || k >= 1 ? 1 : clamp01(eat * 3.2 - i - 0.4), d = r * 0.5 + f * (r * 0.5 + j * 9), X = x + ox * d - oy * (j - 1) * 9, Y = y + oy * d + ox * (j - 1) * 9; P.shape(poly(X - 4, Y - 3, X + 3, Y - 4, X + 4, Y + 3, X - 2, Y + 4), 'cream', { ink: 2.2 }); } });
   },
   // A present's label, on a bit of string.
   gift(P, A, k, t) {
     const C = P.C, r = A.rows[0], z = P.still ? 1 : spring(seg(k, 0, 0.55), 6), sw = P.still ? 0 : S(t * 1.7) * 0.02 + (1 - clamp01(k * 1.4)) * 0.25, h = A.size * 1.32, y = r.y - A.size * 0.37, x0 = r.x0 - 66, x1 = r.x1 + 22; P.at(x0 + 26, y, [z, z], sw - 0.03, () => P.at(-x0 - 26, 0, 1, 0, () => {
       const d = [[x0, -h * 0.2, true], [x0 + 30, -h / 2, true], [x1, -h / 2, true], [x1, h / 2, true], [x0 + 30, h / 2, true], [x0, h * 0.2, true]]; card(P, d, 'cream', { t: 5, lift: 12, ink: 4 }); const c = (x0 + x1) / 2, m = d.map(([x, y, f]) => [c + (x - c) * 0.95, y * 0.86, f]); P.stroke([...m, m[0]], 3, 'red', { flat: true });
-      for (let i = 0; i < 9; i++) { const X = lerp(x0 + 48, x1 - 18, i / 8); for (const s of [-1, 1]) P.oval(X, s * h * 0.385, 3.4, 3.4, i % 2 ? 'teal' : 'red', { ink: 0 }); } P.oval(x0 + 25, 0, 9, 9, 'gold', { ink: 3 }); P.oval(x0 + 25, 0, 4.4, 4.4, '#17111c', { ink: 0 }); for (const [w, c] of [[6, 'ink'], [3, 'red']]) P.stroke([x0 + 25, 0, x0 - 6, -40, x0 + 20, -h * 0.5 - 46, x0 + 56, -h * 0.5 - 80], w, c, { flat: true });
+      for (let i = 0; i < 9; i++) { const X = lerp(x0 + 48, x1 - 18, i / 8); for (const s of [-1, 1]) P.oval(X, s * h * 0.385, 3.4, 3.4, i % 2 ? 'teal' : 'red', { ink: 0 }); } P.oval(x0 + 25, 0, 9, 9, 'gold', { ink: 3 }); P.oval(x0 + 25, 0, 4.4, 4.4, '#17111c', { ink: 0 }); for (const [w, c] of [[6, 'ink'], [3, 'red']]) P.stroke([x0 + 25, 0, x0 + 8, -26, x0 - 14, -30, x0 - 60, -8], w, c, { flat: true });
       for (const l of r.L) { const u = turn(P, k * 1.4 - 0.45, l.i, A.n); if (u > 0) P.at(l.x, A.size * 0.36, 1, (rnd(l.i * 3) - 0.5) * 0.06, () => { P.g.save(); P.g.globalAlpha *= u; glyph(P, l.c, A.size * 0.94, 'ink'); P.g.restore(); }); } }));
   },
   // Half of it's his, half of it's yours. Same rip, straight down the middle.
@@ -89,7 +88,7 @@ const KINDS = {
     P.clip([[-40, -60, true], ...L, [-40, 960, true]], () => go(-1)); P.clip([[440, -60, true], ...L, [440, 960, true]], () => go(1));
   },
 };
-const HOW = { blocks: { gap: 0, room: 372 }, label: { gap: 0.07, room: 330, lead: 1.16 }, strips: { gap: 0.02, lead: 1.06, room: 330 }, slap: { gap: 0.03, lead: 1.02, room: 334, over: 20 }, pegs: { gap: 0.06, lead: 1.16, over: 10 }, bulbs: { room: 262, lead: 0.92, over: 40 }, gift: { room: 270, over: 12 }, cardboard: { gap: 0.09, room: 356 }, bitten: { lead: 0.94 }, split: {} };
+const HOW = { blocks: { gap: 0, room: 372 }, label: { gap: 0.07, room: 330, lead: 1.16 }, strips: { gap: 0.02, lead: 1.06, room: 330 }, slap: { gap: 0.03, lead: 1.02, room: 334, over: 20 }, pegs: { gap: 0.06, lead: 1.16, over: 10 }, bulbs: { room: 262, lead: 0.92, over: 40 }, gift: { room: 270, over: 12 }, cardboard: { gap: 0.06, room: 362 }, bitten: { lead: 0.94 }, split: {} };
 export function words(P, kind, text, x, y, size, k, t = 0, o = {}) {
   if (k <= 0) return; if (P.flip < 0) return upright(P, () => words(P, kind, text, W - x, y, size, k, t, o)); const h = Object.assign({}, HOW[kind], o), A = lay(P, text, x, y, size, h);
   if (kind === 'blocks') { const n = Math.max(...text.split('\n').map(r => [...r].length)), w = Math.min(h.block || 66, 366 / n); let i = 0; A.size = w; A.lh = w * 1.12; const T = P.top || 0; let y0 = Math.max(y, T + 118 + w * 0.6); if (T > 3) y0 = Math.min(y0, P.low - 210 - (A.rows.length - 1) * A.lh); A.rows = text.split('\n').map((r, m) => { const all = [...r], W0 = all.length * w; return { y: y0 + m * A.lh, w: W0, x0: x - W0 / 2, x1: x + W0 / 2, L: all.map((c, j) => ({ c, w, x: x - W0 / 2 + (j + 0.5) * w, i: c === ' ' ? -1 : i++ })).filter(l => l.i >= 0) }; }); A.n = i; }
