@@ -50,12 +50,17 @@ export default {
   },
   // Dark, except when it isn't.
   'shake-dark': {
-    bg(P, o) { const C = P.C; P.fill(C.t('navy', -0.34)); P.brush(null, C.t('navy', -0.16), { n: 22, len: 240, w: 34, alpha: 0.5, a: 1.4, seed: 4 }); P.flat(poly(-10, 700, 410, 694, 410, 900, -10, 900), C.t('navy', -0.52)); for (let i = 0; i < 6; i++) P.stroke([-10, 720 + i * 32, 410, 714 + i * 32], 2, C.t('navy', -0.2), { flat: true }); },
+    // Torn sheets, one behind the other, all the way down. It's been keeping things in the back here.
+    bg(P, o) {
+      const C = P.C; P.fill(C.t('teal', -0.34)); P.brush(null, C.t('teal', -0.24), { n: 16, len: 200, w: 30, alpha: 0.5, a: 1.4, seed: 4 });
+      [[232, 452, 0.02], [205, 408, -0.14], [178, 356, -0.28], [148, 300, -0.42]].forEach(([rx, ry, d], i) => { const q = (e, z) => Array.from({ length: 64 }, (_, j) => { const a = j / 64 * TAU, w = S(a * 4 + i * 2) * 9 + S(a * 7 + i) * 6 + (rnd(j * 1.7 + i * 9 + z) - 0.5) * 11 + e; return [212 + i * 8 + Math.cos(a) * (rx + w), 430 + i * 12 + S(a) * (ry + w), true]; }); P.flat(q(5, 0).map(([x, y, c]) => [x - 2, y - 7, c]), '#0d0a12', 0.42); P.flat(q(3, 0), C.t('navy', 0.34 - i * 0.07)); P.flat(q(-3, 5), C.t('navy', d)); });
+      P.flat([[70, 762, false], [262, 716, false], [420, 744, false], [430, 900, true], [40, 900, true]], '#0d0a12', 0.5);
+    },
     live(P, t, v, o) {
-      const C = P.C, k = v.k || 0, st = v.step, L = v.torch || 0, hit = v.p === 'clap', no = v.p === 'no', ln = { ink: 3, line: C.t('sage', -0.1) }, br = S(t * 1.6) * 3, X = 262, shy = v.p === 'light' || v.p === 'lit' || v.p === 'dark';
+      const C = P.C, k = v.k || 0, st = v.step, L = v.torch || 0, hit = v.p === 'clap', no = v.p === 'no', ln = { ink: 0 }, br = S(t * 1.6) * 3, X = 262, shy = v.p === 'light' || v.p === 'lit' || v.p === 'dark';
       // Its hood strings, one long, one short. You'll see those again.
-      P.at(X, 560 + br + (shy ? 34 : 0), 1, 0, () => { P.g.save(); P.g.globalAlpha *= shy ? 0.62 : 1; P.limb([96, 40, 150, 170, 142, 300], [66, 52, 42], C.t('navy', -0.6), ln); P.shape([-118, 420, -110, 160, -84, 70, 84, 70, 112, 170, 124, 420], C.t('navy', -0.6), ln); you(P, 0, 0, 1.45, t, { dark: 1, noArm: 1 }); P.g.restore(); });
-      const at = HANDS[st]; if (at && k > 0) { const x = lerp(60, at[0], k), y = lerp(660, at[1], k), pull = v.p === 'back' ? 1 : 0; P.limb(y < 500 ? [166, 640, 72, 560, x - 6, y + 44] : [166, 620, 84, 640, x - 22, y + 8], [74, 58, 44], C.t('navy', -0.5), ln); const flat = st === 'low'; P.at(x, y, 1, 0, () => hand(P, 0, 0, flat ? -0.15 : -1.45 + (st === 'slow' ? 0.2 : 0), C.t('sage', -0.42), 'open', 2.4, { extra: true })); if (hit) burst(P, at, v.s / 0.36, C); }
+      P.at(X, 560 + br + (shy ? 34 : 0), 1, 0, () => { P.g.save(); P.g.globalAlpha *= shy ? 0.62 : 1; const arm = [96, 40, 150, 170, 142, 300], bod = [-118, 420, -110, 160, -84, 70, 84, 70, 112, 170, 124, 420]; P.limb(arm, [78, 64, 54], RIM, { ink: 0 }); P.shape(bod, RIM, { ink: 11, line: RIM }); you(P, 0, 0, 1.45, t, { dark: 1, noArm: 1, rim: 1 }); P.limb(arm, [66, 52, 42], COAL, ln); P.shape(bod, COAL, ln); P.stroke([88, 96, 94, 210, 88, 330], 2.4, C.t('navy', 0.1)); you(P, 0, 0, 1.45, t, { dark: 1, noArm: 1, rim: 2 }); P.g.restore(); });
+      const at = HANDS[st]; if (at && k > 0) { const x = lerp(60, at[0], k), y = lerp(660, at[1], k), sl = y < 500 ? [166, 640, 72, 560, x - 6, y + 44] : [166, 620, 84, 640, x - 22, y + 8]; P.limb(sl.map((q, i) => i % 2 ? q + 7 : q + 3), [84, 68, 54], 'rgba(13,10,18,.45)', { ink: 0 }); P.limb(sl, [85, 69, 55], RIM, { ink: 0 }); P.limb(sl, [73, 57, 43], COAL, ln); const flat = st === 'low'; P.at(x, y, 1, 0, () => hand(P, 0, 0, flat ? -0.15 : -1.45 + (st === 'slow' ? 0.2 : 0), C.t('sage', -0.42), 'open', 2.4, { extra: true })); if (hit) burst(P, at, v.s / 0.36, C); }
       if (st === 'palm' && k > 0) { const q = v.palm || 0; for (let i = 0; i < 16; i++) if (i / 16 < q) { const a = i / 16 * TAU - TAU / 4, r = 118 + 6 * S(t * 8 + i); P.stroke([at[0] + Math.cos(a) * r, at[1] - 10 + S(a) * r, at[0] + Math.cos(a) * (r + 26), at[1] - 10 + S(a) * (r + 26)], 8, 'gold', { flat: true }); } }
       if (v.me && !L) { const [x, y] = v.me; P.limb([420, 1000, 380, (y + 1000) / 2, x + 34, y + 60], [90, 72, 56], C.t('navy', 0.16), { ink: 4, shade: 9 }); hand(P, x + 20, y + 34, -1.85, C.skinP, 'open', 2); }
       // Somebody's coming with a torch.
@@ -66,8 +71,8 @@ export default {
     // The page rips in two, straight down the middle of it. Guess who's underneath.
     reveal(P, t, k0, v, o, St) {
       const C = P.C, k = held(P, k0), X = 200, Y = 640, Z = 1.62, came = ease(seg(k, 0, 0.08)), L = ripline(X, { seed: 6, amp: 12 }), off = seg(k, 0.4, 0.62), tip = lerp(-30, H + 60, Math.pow(seg(k, 0.1, 0.4), 1.25)), me = o => you(P, X, Y, Z, 0, Object.assign({ noArm: 1 }, o));
-      const page = St.keep('dark', P => { St.pic(P, 'bg'); you(P, X, Y, Z, 0, { dark: 1, noArm: 1 }); });
-      if (k < 0.08) { St.pic(P, 'bg'); you(P, lerp(262, X, came), lerp(560, Y, came), lerp(1.45, Z, came), 0, { dark: 1, noArm: 1 }); return; }
+      const dark = (P, x, y, z) => { you(P, x, y, z, 0, { dark: 1, noArm: 1, rim: 1 }); you(P, x, y, z, 0, { dark: 1, noArm: 1, rim: 2 }); }, page = St.keep('dark', P => { St.pic(P, 'bg'); dark(P, X, Y, Z); });
+      if (k < 0.08) { St.pic(P, 'bg'); dark(P, lerp(262, X, came), lerp(560, Y, came), lerp(1.45, Z, came)); return; }
       // Underneath: today, in daylight.
       P.fill(C.t('pink', 0.22)); P.brush(null, C.t('pink', 0.45), { n: 18, len: 200, w: 30, alpha: 0.5, a: 1.4, seed: 4, box: [180, 0, 220, 700] }); P.light('400,60! 400,330! 150,760! 60,560!', 0.4, C.t('gold', 0.7)); P.flat(poly(-10, 700, 410, 694, 410, 900, -10, 900), C.t('brown', 0.24)); P.stroke('-10,700 410,694', 4); for (let i = 1; i < 4; i++) P.stroke([-10, 700 + i * 46, 410, 694 + i * 46], 2.2, C.t('brown', 0.02)); me({ shut: !v.calm && t % 4 < 0.14 });
       // Its half stays where it is. Yours comes away.
@@ -80,6 +85,8 @@ export default {
     },
   },
 };
+// What it's made of: rough black paper, torn out by hand.
+const COAL = '#191624', RIM = '#cfc4b4';
 // Where the shadow holds its hand for each bit of the handshake.
 export const HANDS = { high: [128, 300], low: [130, 590], slow: [128, 330], palm: [142, 420] };
 function doors(P, t, open, rattle) {
@@ -104,8 +111,9 @@ function paw(P, x, y, sd, s) { const C = P.C; P.limb([x + sd * 130, y + 260, x +
 function burst(P, [x, y], k, C) { if (k > 1) return; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, r = 60 + k * 60; P.stroke([x + Math.cos(a) * r, y + S(a) * r, x + Math.cos(a) * (r + 34 * (1 - k)), y + S(a) * (r + 34 * (1 - k))], 8, 'gold', { flat: true }); } }
 // You: hood up, one string longer than the other, lemon on the phone.
 export function you(P, x, y, s, t, o = {}) {
-  const C = P.C, br = S(t * 1.5) * 1.5, D = o.dark, coat = D ? C.t('navy', -0.6) : 'navy', L = D ? { ink: 3, line: C.t('sage', -0.2) } : { ink: 3.8, shade: 9, dark: 0.4 }, up = o.up || 0; P.at(x, y, s, 0, () => {
+  const C = P.C, br = S(t * 1.5) * 1.5, D = o.dark, coat = o.rim === 1 ? RIM : o.rim ? COAL : D ? C.t('navy', -0.6) : 'navy', L = o.rim ? (o.rim === 1 ? { ink: 8.5, line: RIM } : { ink: 0 }) : D ? { ink: 3, line: C.t('sage', -0.2) } : { ink: 3.8, shade: 9, dark: 0.4 }, up = o.up || 0; P.at(x, y, s, 0, () => {
     P.shape([-94, 200, -88, 60, -74, 0, -44, -40 + br, 0, -52 + br, 44, -40 + br, 74, 0, 88, 60, 94, 200], coat, L); P.shape([-62, -70 + br, -70, -130 + br, -50, -186 + br, 0, -206 + br, 50, -186 + br, 70, -130 + br, 62, -70 + br, 34, -34 + br, 0, -28 + br, -34, -34 + br], coat, L);
+    if (o.rim === 1) return; if (o.rim) { P.stroke([-58, -64 + br, -34, -32 + br, 0, -25 + br, 34, -32 + br, 58, -64 + br], 2.4, C.t('navy', 0.16)); P.stroke([-66, 10, -58, 80, -62, 150], 2, C.t('navy', 0.1)); }
     P.shape([-40, -82 + br, -46, -128 + br, -32, -164 + br, 0, -176 + br, 32, -164 + br, 46, -128 + br, 40, -82 + br, 0, -58 + br], D ? '#0f0d17' : C.skinP, { ink: 2.8, shade: D ? 0 : 6 }); const Y = -118 + br;
     if (D) for (const k of [-16, 16]) P.dot(k, Y, 7, 'cream', 10); else { P.shape([-42, Y - 10, -34, Y - 42, 0, Y - 56, 34, Y - 42, 42, Y - 10, 22, Y - 26, 0, Y - 22, -20, Y - 28], C.t('brown', -0.3), { ink: 2.4 }); for (const k of [-16, 16]) eye(P, k, Y, 6.6, { open: o.shut ? 0 : 1, look: o.look || [D ? 1 : -1.6, 0] }); P.stroke([-9, Y + 26, 0, Y + 29 + (o.sad ? -5 : 2), 10, Y + 25], 3); P.stroke([-2, Y + 6, 3, Y + 13, -3, Y + 15], 2); }
     P.stroke([-20, -40 + br, -23, -10, -21, 22], 6, 'cream', { flat: true }); P.dot(-21, 25, 5, 'red'); P.stroke([20, -40 + br, 25, 20, 22, 92], 6, 'cream', { flat: true }); P.dot(22, 95, 5, 'red');

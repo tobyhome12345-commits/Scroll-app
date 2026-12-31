@@ -225,7 +225,7 @@ button.quiet { border-image-source: var(--btn-stone); } button.hot { border-imag
 .tidy #end .flats { margin-top: 26px; } .tidy #end .clues li:nth-child(even) { margin: 7px 0 0; } .calm #end .clues li.now { animation: none; background: rgba(240,173,58,.4); }
 /* The mode you finished on */
 .badge { display: inline-block; border: 10px solid transparent; border-image: var(--box-teal) 72 fill / 10px; font: 400 20px/20px Londrina; letter-spacing: .5px; color: var(--cream); padding: 0 5px; transform: rotate(-2deg); align-self: flex-start; } .badge.easy { border-image-source: var(--box-teal); } .badge.medium { border-image-source: var(--box-gold); color: var(--ink); } .badge.hard { border-image-source: var(--box-red); } .badge.death { border-image-source: var(--box-ink); color: var(--gold); }
-#end .badge { margin-bottom: 10px; } #cut .badge { position: absolute; left: -9px; bottom: -18px; font-size: 17px; line-height: 17px; white-space: nowrap; }
+#end .badge { margin-bottom: 10px; } .sky0 { display: flex; align-items: flex-start; } .sky0 .badge { flex: none; } .stars0 { flex: 1 1 0; min-width: 0; max-width: 236px; margin: -34px 74px -30px 10px; } #cut .badge { position: absolute; left: -9px; bottom: -18px; font-size: 17px; line-height: 17px; white-space: nowrap; }
 .btnrow { margin-top: 20px; }
 #end.on .btnrow.foot0 { position: sticky; bottom: calc(-28px - var(--bottom)); margin: 14px -22px calc(-28px - var(--bottom)); padding: 14px 22px calc(22px + var(--bottom)); background: linear-gradient(rgba(28,44,71,0), var(--sky) 22px); }
 

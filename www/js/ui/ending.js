@@ -6,7 +6,7 @@ import { haptics } from '../haptics.js';
 import { MODES, rank } from '../config.js';
 import { words } from './card.js';
 import { snap } from './scribbles.js';
-import { House, Moon } from './house.js';
+import { House, Moon, Stars, Sun } from './house.js';
 import { backing, calm, drop, popUp, slap } from './motion.js';
 import { Marquee } from './marquee.js';
 import { Turns } from './turns.js';
@@ -74,7 +74,7 @@ const keeps = [];
 export function showRecap(F, posts, progress, kind, { mode = 'easy', death } = {}, go) {
   hideEnd(); const L0 = F.level, found = progress.found, best = progress.best || {}, E = $('#end'), keys = F.keys, miss = keys.filter(b => !found[b.id]), p = el('p'), neat = document.body.classList.contains('tidy'), calm = document.body.classList.contains('calm'), T = Object.keys(L0.threads), slips = {}; keeps.length = 0; const toy = t => { t.calm = calm; keeps.push(t); t.start(); return t.box; };
   E.classList.toggle('dawn', !miss.length);
-  if (miss.length && !neat) E.append(toy(new Moon())); E.append(badge(mode, death ? ', BEATEN' : '')); E.append(el('h2', { textContent: miss.length ? `${keys.length - miss.length} of ${keys.length} secret clues` : 'You saved everybody!' }));
+  if (!neat) E.append(toy(miss.length ? new Moon() : new Sun())); const sky = el('div', { className: 'sky0' }, badge(mode, death ? ', BEATEN' : '')); E.append(sky); if (!neat) { sky.append(toy(new Stars(T.flatMap(t => keys.filter(b => b.thread === t)).map(b => !!found[b.id])))); requestAnimationFrame(() => { const s = sky.querySelector('.stars0'); if (s && s.offsetWidth < 96) s.remove(); }); } E.append(el('h2', { textContent: miss.length ? `${keys.length - miss.length} of ${keys.length} secret clues` : 'You saved everybody!' }));
   if (miss.length) p.append('That was one ending. Find ', el('b', { textContent: 'every secret clue' }), ' and you can save everybody.'); else p.textContent = 'You found every secret clue, and everybody’s outside. Go and join them.'; E.append(p);
   // Hints for the ones that got away, on strips torn off a notebook.
   if (miss.length) { const ul = el('ul', { className: 'clues' }), few = miss.length > 4 ? 3 : miss.length; miss.slice(0, few).forEach((b, i) => { const [, a, rest] = b.clue.match(/^(Act \d+)\. (.*)$/) || [0, '', b.clue], li = slips[b.id] = el('li', {}, el('b', { textContent: a }), el('span', { textContent: rest })); ul.append(li); requestAnimationFrame(() => backing(li, (P, w, h) => neat ? ripped(P, 0, 0, w, h, 'cream', { torn: '-', seed: i + 4, lift: 4, ink: 2.4 }) : puff(P, w, h, i), { over: 14 })); }); if (few < miss.length) ul.append(el('li', { className: 'more' }, `…and ${miss.length - few} more`)); E.append(ul); }

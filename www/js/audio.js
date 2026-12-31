@@ -137,6 +137,7 @@ class Sound {
     sleepy: () => { [81, 77, 74].forEach((n, i) => this.box(K(n), t + i * 0.24, 0.24)); },
   })[name]?.(); }); }
   wheel(k) { this.fxAt(t => { this.note(k > 0.5 ? 1500 : 1050 + R() * 60, t, 0.07, 'sine', 0.05 + k * 0.04, null, k > 0.5 ? 2100 : 1250); this.wood(t + 0.05, 0.07 + 0.1 * k, 300); }); }
+  star(i) { this.fxAt(t => { this.box(K([72, 74, 76, 79, 81, 84, 86, 88][i % 8]), t, 0.13); }); }
   ding() { this.fxAt(t => { this.box(K(84), t, 0.15); this.box(K(88), t + 0.1, 0.13); }); }
   bip(up) { this.fxAt(t => this.note(up ? 620 : 540, t, 0.08, 'triangle', 0.12, null, up ? 920 : 760), 9); }
   angry() { this.fxAt(t => { for (let i = 0; i < 4; i++) this.note(320 - i * 34, t + i * 0.06, 0.07, 'square', 0.08); }); }
