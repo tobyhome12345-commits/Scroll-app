@@ -6,9 +6,12 @@ import { save } from '../save.js';
 import { ModeSlider } from './slider.js';
 import { StylePicker } from './tunes.js';
 import { Ears, MusicSwitch, BuzzSwitch, CalmSwitch, TidySwitch, Peephole, CardToy } from './toybox.js';
+import { Shelf, CutLetters } from './shelf.js';
 import { el } from './toy.js';
 import { unfold, turn, putAway, rattle, backing } from './motion.js';
-import { card, sheetPts, tape, pencil, stitches } from '../art/paper.js';
+import { card, ripped, pin, sheetPts, tape, pencil, stitches } from '../art/paper.js';
+import { poly } from '../art/ink.js';
+import { mo } from '../art/cast.js';
 import { CARDS, ORDER } from '../art/endcards.js';
 import { music } from '../music/index.js';
 import { ears } from '../ears.js';
@@ -16,7 +19,13 @@ import { ears } from '../ears.js';
 // The sheet everything's stuck to: neat card on a scrap of something brighter.
 // (Tidy menus: one clean card, and nothing else.)
 const sheetArt = (kind, neat) => (P, w, h) => {
-  const col = { set: 'teal', ask: 'red', chap: 'gold', tell: 'gold' }[kind] || 'teal'; if (neat && kind !== 'cards') { card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 6, lift: 8, ink: 3.6, core: P.C.t(col, -0.1) }); return; }
+  const col = { set: 'teal', ask: 'red', chap: 'gold', tell: 'gold' }[kind] || 'teal'; if (neat && !['cards', 'chap', 'tell'].includes(kind)) { card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 6, lift: 8, ink: 3.6, core: P.C.t(col, -0.1) }); return; }
+  // The cupboard: doors off, dark inside.
+  if (kind === 'chap') { card(P, sheetPts(0, 0, w, h, { seed: 9 }), P.C.t('wood', 0.02), { t: 7, lift: 10, ink: 3.8 }); P.stroke([14, 24, w * 0.3, 22, w * 0.5, 25], 1.8, P.C.t('wood', -0.22)); P.stroke([w * 0.6, 40, w - 16, 38], 1.8, P.C.t('wood', -0.22)); P.stroke([18, h - 20, w * 0.4, h - 18], 1.8, P.C.t('wood', -0.22)); for (const [x, y] of [[13, 13], [w - 13, 13], [13, h - 13], [w - 13, h - 13]]) { P.oval(x, y, 4, 4, P.C.t('stone', -0.05), { ink: 1.8 }); P.stroke([x - 2.4, y - 1, x + 2.4, y + 1], 1.4); } return; }
+  // A page ripped out of a sketchbook, pinned over a red one.
+  if (kind === 'ask') { P.at(w / 2, h / 2, 1, -0.022, () => ripped(P, -w / 2 - 2, -h / 2 + 2, w + 4, h - 2, 'red', { torn: 'rl', amp: 3, seed: 8, lift: 12, rim: 4 })); ripped(P, 1, 0, w - 2, h, 'cream', { torn: 'rl', amp: 2.6, step: 12, seed: 3, lift: 5, rim: 3 }); pin(P, 20, 15, 'teal', 1.25); pin(P, w - 20, 15, 'gold', 1.25); return; }
+  // A letter, by air mail. Guess who's on the stamp.
+  if (kind === 'tell') { card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 5, lift: 10, ink: 3.6 }); const n = Math.round(w / 21); for (const y of [7, h - 15]) for (let i = 0; i < n; i++) P.flat([[6 + i * (w - 12) / n, y + 8, true], [12 + i * (w - 12) / n, y, true], [19 + i * (w - 12) / n, y, true], [13 + i * (w - 12) / n, y + 8, true]], i % 2 ? 'teal' : 'red'); P.at(w - 50, 60, 1, 0.07, () => { const d = [[-27, -31, true], [27, -31, true], [27, 31, true], [-27, 31, true]]; card(P, d, 'white', { t: 2, lift: 3, ink: 2.4 }); P.clip(poly(-22, -26, 22, -26, 22, 26, -22, 26), () => { P.flat(poly(-22, -26, 22, -26, 22, 26, -22, 26), 'teal'); mo(P, 0, 32, 0.24, { t: 1, look: [-7, 4], eyes: 1, noArms: true, still: true }); }); P.pen(P.line(poly(-22, -26, 22, -26, 22, 26, -22, 26), true), 2); }); const g = P.g; g.save(); g.globalAlpha *= 0.4; for (const r of [15, 21]) P.pen(P.line(Array.from({ length: 12 }, (_, i) => [w - 84 + Math.cos(i / 12 * 6.283) * r, 78 + Math.sin(i / 12 * 6.283) * r]), true), 1.8); g.restore(); return; }
   // The album: a dark page, with corners to hold the big one.
   if (kind === 'cards') { card(P, sheetPts(0, 0, w, h, { seed: 9 }), P.C.t('navy', -0.35), { t: 7, lift: 10, ink: 3.6, core: 'red' }); if (!neat) { const g = P.g; g.save(); g.globalAlpha *= 0.5; stitches(P, [16, 16, 16, h - 16], { color: 'gold', gap: 17, len: 6 }); g.restore(); } return; }
   P.at(w / 2, h / 2, 1, 0.018, () => card(P, sheetPts(-w / 2 + 2, -h / 2 + 4, w - 4, h - 2, { seed: 4 }), P.C.t(col, -0.04), { t: 5, lift: 12, ink: 3.4 }));
@@ -73,7 +82,7 @@ export class Settings {
     add(TidySwitch, 'Tidy menus', s.tidy, on => { this.keep(v => { v.tidy = on; }); sound.shuffle(on); this.tab = 1; clearTimeout(this.sorting); this.sorting = setTimeout(() => { if (!this.open) return; this.tidy(on); this.show(); }, 420); }); return row;
   }
   // Just the slider, and a way in. Shown before the tutorial and before a level.
-  choose(title, go) { this.toys = []; this.sheet('ask', el('h2', { textContent: title }), this.slider(), this.picker(), this.foot(this.button('Back', () => this.close(), 'quiet'), this.button('Start', () => { this.close(); go(); }, 'hot'))); }
+  choose(title, go) { this.toys = []; const s = this.slider(), S = this.toys[this.toys.length - 1]; this.sheet('ask', this.toy(new CutLetters(title, () => S.at0, this.neat)).box, s, this.picker(), this.foot(this.button('Back', () => this.close(), 'quiet'), this.button('Start', () => { this.close(); go(); }, 'hot'))); }
   tell(title, note) { this.sheet('tell', el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.foot(this.button('Nice', () => this.close(), 'hot'))); }
   // The ending cards, out of their album. c: which one's on top.
   gallery(got, c) {
@@ -82,8 +91,8 @@ export class Settings {
   }
   // Pick any part you've already reached.
   chapters(list) {
-    const k = [el('h2', { textContent: 'Chapters' })]; for (const c of list) { const b = this.button('', () => { this.close(); c.go(); }, c.locked ? 'quiet chap' : 'chap'); b.append(el('span', { textContent: c.locked ? '???' : c.name }), el('i', { textContent: c.locked ? '' : c.note || '' })); b.disabled = !!c.locked; k.push(b); }
-    this.sheet('chap', ...k, this.foot(this.button('Back', () => this.close(), 'quiet')));
+    this.toys = []; const k = list.map((c, i) => this.toy(new Shelf(i, c, () => { sound.tap(); this.close(); c.go(); }, this.neat)).box);
+    this.sheet('chap', el('h2', { textContent: 'Chapters' }), ...k, this.foot(this.button('Back', () => this.close(), 'quiet')));
   }
   ask(title, note, yes, fn) { this.sheet('tell', el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.foot(this.button('No, go back', () => this.close(), 'quiet'), this.button(yes, () => { this.close(); fn(); }, 'hot'))); }
   close(leaving) {

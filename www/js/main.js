@@ -52,7 +52,7 @@ class App {
   ask(title, fn) { this.settings.choose(title, () => { save.setSettings(save.settings()); return this.title.open ? this.title.dive(fn) : this.fade(fn); }); }
   chapters() {
     const p = save.progress(), L = this.level, top = p.acts[ID] || 0, F = new Story(L, this.posts), keys = a => F.keys.filter(b => F.actOf(b.id) === a), got = a => keys(a).filter(b => p.found[b.id]).length;
-    this.settings.chapters(L.acts.map((a, i) => ({ name: a.title, note: i ? `${got(i)} of ${keys(i).length} secret clues` : 'the beginning', locked: i > top, go: () => this.ask(a.title, () => this.play(i ? { act: i } : {})) })));
+    this.settings.chapters(L.acts.map((a, i) => ({ name: a.title, got: got(i), of: keys(i).length, locked: i > top, go: () => this.ask(a.title, () => this.play(i ? { act: i } : {})) })));
   }
 
   // ── playing ──────────────────────────────────────────
