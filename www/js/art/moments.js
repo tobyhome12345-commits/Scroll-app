@@ -7,6 +7,7 @@ import { theirs } from './quirks.js';
 import { cloud } from './props.js';
 import { concertina, upright } from './folds.js';
 import { held } from './rips.js';
+import { words } from './words.js';
 const S = Math.sin, cos = Math.cos, DARK = '#15131f';
 const round = (x, y, r, n = 26, wob = 0) => Array.from({ length: n }, (_, i) => { const a = i / n * TAU, q = r + (i % 2 ? wob : 0); return [x + cos(a) * q, y + S(a) * q]; });
 
@@ -53,7 +54,7 @@ export function putdown(P, t, k, v, o, St) {
   });
   // steam, from above: a curl that never quite closes
   if (k > 0.3) for (let i = 0; i < 2; i++) { const [x, y] = [[201, 396], [230, 616]][i], d = []; for (let n = 0; n < 9; n++) { const a = n * 0.62 + (P.still ? 0 : t * 1.4) + i * 2; d.push(x + cos(a) * n * 1.8, y + S(a) * n * 1.8 - n * 1.6); } P.g.save(); P.g.globalAlpha *= 0.6; P.stroke(d, 3, 'white'); P.g.restore(); }
-  if (fold < 1) concertina(P, St, St.keep('all', Q => St.whole(Q, 1, {})), fold, 8); const w = seg(k, 0.64, 0.88); if (w > 0) P.letters(v.word || 'PUT IT\nDOWN.', 200, 160, 108, 'cream', { write: w, edge: 15, weight: 900, lead: 0.88 });
+  if (fold < 1) concertina(P, St, St.keep('all', Q => St.whole(Q, 1, {})), fold, 8); const w = seg(k, 0.64, 0.88); if (w > 0) words(P, 'biscuits', v.word || 'PUT IT\nDOWN.', 200, 150, 100, w, t);
 }
 const phoneAt = (P, [x, y], a, z) => P.at(x, y, 0.84 * z, a, () => { P.dark([-22, -44, 50, -42, 54, 82, -14, 84], 0.3); theirs(P); });
 
@@ -84,7 +85,7 @@ export function gotout(P, t, k, v, o, St, party) {
   who.forEach(([x, y, s, f, p, [sx, sy, up, ws, c, skin, z], a], i) => { const u = at(a, 0.2); if (u <= 0) return; const hop = P.still ? 0 : u >= 1 ? Math.abs(S(t * 3.4 + i * 1.1)) : 0, low = P.still ? 0 : u >= 1 ? Math.max(0, 1 - hop * 5) * 0.05 : 0, Y = y + (P.still ? 300 * (1 - ease(u)) : u < 1 ? 330 * Math.pow(1 - u, 2) - S(u * Math.PI) * 90 : -hop * 26); P.g.save(); P.g.globalAlpha *= Math.min(1, u * 2) * (1 - hop * 0.4); P.oval(x, y + 118 * s, 74 * s * (1 - hop * 0.2), 15 * s, 'rgba(23,17,28,.3)', { ink: 0 }); P.g.restore(); P.at(x, Y + 100 * s, [1 + low, 1 - low], P.still ? 0 : S(t * 3.4 + i * 1.1) * 0.03, () => P.at(0, -100 * s, 1, 0, () => f(P, 0, 0, s, Object.assign({ t: T + i, armsFront: cheer(P, T, i, sx, sy, up, ws, c, skin, z) }, p)))); });
   pops(P, 0, 760, at(0.2, 0.13), () => P.at(0, -760, 1, 0, () => St.put(P, St.keep('grass1', Q => ground(Q, 1)))), 0);
   if (!P.still && k > 0.55) for (let i = 0; i < 2; i++) { const a = t * (1.1 + i * 0.3) + i * 3; bee(P, [330, 70][i] + S(a) * 40, [330, 372][i] + S(a * 2.1) * 16, t, cos(a) > 0 ? 1 : -1); }
-  party(); const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'THEY\nGOT OUT!', 200, 172, 108, 'cream', { by: 'me', write: w, edge: 15, weight: 900, lead: 0.88 });
+  party(); const w = seg(k, 0.56, 0.84); if (w > 0) words(P, 'hedge', v.word || 'THEY\nGOT OUT!', 200, 172, 108, w, t, { by: 'me' });
 }
 
 // ── HI LEMON! ────────────────────────────────────────────

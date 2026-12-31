@@ -93,7 +93,7 @@ const K = {
     reveal(P, t, k, v, o, St) {
       const C = P.C, g = P.g, sh = v.calm ? 0 : (1 - seg(k, 0, 0.12)) * S(t * 50) * 3; if (k < 0.14) { P.at(sh, 0, 1, 0, () => { St.pic(P, 'bg'); junoAt(P, 0.4, { wrongSide: !o.fair, eyes: 1 }); St.pic(P, 'fg'); }); return; }
       St.pic(P, 'under'); const f = seg(k, 0.16, 0.52), a = f * f; // the painted wall tips over backwards
-      if (f > 0) P.at(200, 470, [1, 1], 0, () => { P.letters('SAME JUNO!', 0, -262, 78, 'cream', { by: 'me', write: seg(k, 0.5, 0.72), weight: 900, edge: 11 }); P.letters('(cut out of MY photo)', 0, -214, 32, 'red', { write: seg(k, 0.74, 0.86), weight: 900 }); });
+      if (f > 0) { words(P, 'copies', 'SAME JUNO!', 192, 192, 80, seg(k, 0.5, 0.74), t, { by: 'me' }); P.letters('(cut out of MY photo)', 200, 268, 32, 'red', { write: seg(k, 0.76, 0.88), weight: 900 }); }
       if (f < 1) { const n = 110, c = St.bg, F = St.f, y0 = -F.dy / F.k, h = 480 - y0; for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n, pr = u => { const z = (1 - u) * S(a * 1.55), y = (1 - u) * Math.cos(a * 1.55), q = 1 / (1 + z * 1.3); return [480 - y * h * q, q]; }, [ya, qa] = pr(u0), [yb] = pr(u1); if (yb - ya > 0.05) { const w = 400 * qa; g.drawImage(c, 0, u0 * h * F.k, c.width, h * F.k / n + 1, 200 - w / 2, ya, w, yb - ya + 0.8); } } P.flat(poly(-10, 480, 410, 480, 410, 500, -10, 500), 'ink', 0.3 * (1 - f)); }
       const d = seg(k, 0.5, 0.62), w = Math.max(0, S(d * Math.PI)); if (w > 0) for (const q of [-1, 1]) for (let i = 0; i < 4; i++) P.oval(200 + q * (90 + i * 44 + d * 60), 492 - i * 5 - d * 18, 26 * w, 13 * w, C.t('stone', 0.5), { ink: 2.2, alpha: 0.8 * w });
       const mv = ease(seg(k, 0.6, 0.74)), pq = back(seg(k, 0.64, 0.78)); cutout(P, lerp(198, 284, mv), 520, lerp(1.34, 1.16, mv), { a: S(t * 2.2) * 0.03 * seg(k, 0.5, 0.7) });
@@ -129,7 +129,7 @@ const K = {
       for (const [y, s, at] of [[330, 0.8, 0.38], [500, 1, 0.06], [690, 1.25, 0.46]]) { const u = seg(q, at, at + (y === 500 ? 0.36 : 0.26)); if (u <= 0) continue; const f = Math.max(0.05, S(ease(u) * Math.PI / 2)), w = 152 * s * f, bob = P.still ? 0 : S(t * 1.6 + y) * 2; for (let i = 3; i >= 0; i--) for (const d of i ? [-1, 1] : [1]) panel(200 + d * i * w, y + (i % 2 ? 4 : 0) + bob, s, f, i, 0);
         if (u < 1) for (const d of [-1, 1]) { const X = 200 + d * (3 * w + 70 * s * f + 12); furry(P, [X + d * 220, y + 40, X + d * 110, y + 20, X + d * 16, y + 4], [44, 38, 32], C.t('gold', 0.2), { ink: 3.8, shade: 6, tufts: 5 }); P.at(X, y + 2, [d, 1], 0, () => { P.oval(0, 0, 24, 21, C.t('gold', 0.24), { ink: 3.4, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-15, j * 10, 4.4, C.t('red', 0.25)); }); } }
       if (q < 0.06) cutout(P, 176, 520, 1.3, { stick: false });
-      const w = seg(k, 0.76, 0.96); if (w > 0) { P.letters(v.word || 'THE FEED\nIS JUNO?', 200, 142, 64, 'cream', { by: 'me', write: w, edge: 7 }); }
+      const w = seg(k, 0.76, 0.96); if (w > 0) { words(P, 'chain', v.word || 'THE FEED\nIS JUNO?', 200, 142, 74, w, t, { by: 'me' }); }
     },
   },
   // Watch the mirror, not the girl.
@@ -183,7 +183,7 @@ const K = {
     reveal(P, t, k, v, o, St) {
       const C = P.C, me = back(seg(k, 0.4, 0.56)); St.pic(P, 'bg'); P.wash('ink', 0.3); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const i = r * 4 + c, q = seg(k, 0.05 + rnd(i) * 0.3, 0.22 + rnd(i) * 0.3), x = 56 + c * 96 + (r % 2) * 22 - 10, y = 330 + r * 120; cutout(P, x, y + (1 - out(seg(k, 0, 0.16))) * 260, 0.6 + r * 0.07, { stick: false, turn: q <= 0 ? 1 : Math.cos(ease(q) * Math.PI), a: S(t * 1.3 + i) * 0.03, back: 'FAKE\nNo. ' + (397 + i), backY: -40 }); }
       if (me > 0) P.at(200, 604 - (P.top || 0) * 1.3 + (1 - me) * 420, 1, S(t * 1.8) * 0.025, () => { P.limb([0, 40, 0, 320], [16, 16], C.t('gold', 0.3), { ink: 3.4 }); cutout(P, 0, 0, 1.7, { who: 'me', stick: false }); P.at(0, 66, 1, -0.05, () => { P.shape(poly(-92, -26, 92, -29, 93, 28, -91, 30), 'cream', { ink: 4, shade: 5 }); P.letters('LEMON No. 1', 0, 13, 36, 'red', { weight: 900 }); }); });
-      const w = seg(k, 0.62, 0.84); if (w > 0) P.letters(v.word || 'THAT’S\nME!', 200, 150, 104, 'cream', { by: 'me', write: w, edge: 15, weight: 900, lead: 0.88 });
+      const w = seg(k, 0.62, 0.84); if (w > 0) words(P, 'felt', v.word || 'THAT’S\nME!', 200, 150, 96, w, t, { by: 'me' });
     },
     fg(P, o) { const C = P.C; P.shape(poly(-14, 676, 414, 670, 424, 920, -24, 920), 'wood', { shade: [8, 10], ink: 4.6 }); P.brush(poly(-14, 676, 414, 670, 424, 920, -24, 920), C.t('wood', -0.16), { n: 20, len: 150, w: 4, alpha: 0.5, seed: 12, box: [0, 680, 400, 220] }); P.shape(poly(-20, 662, 420, 656, 420, 684, -20, 690), C.t('wood', 0.16), { shade: [0, 5], ink: 4 }); },
   },

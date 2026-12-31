@@ -25,9 +25,9 @@ export default {
     fg() {},
     reveal(P, t, k, v, o, St) {
       const C = P.C, op = back(seg(k, 0.16, 0.34)), jig = k < 0.16 ? S(t * 55) * 5 : 0; St.pic(P, 'bg'); P.light('60,214! 340,210! 420,700! -20,700!', 0.1 * op, 'white');
-      if (op > 0) { P.clip(poly(58, 208, 342, 208, 344, 672, 56, 672), () => { shadow(P, 200, 760, 1.42, { t, wake: seg(k, 0.4, 0.5), solid: 1, color: C.t('navy', -0.2), up: 0 }); }); }
+      if (op > 0) { P.clip(poly(58, 208, 342, 208, 344, 672, 56, 672), () => { shadow(P, 200, 806 + (P.top || 0) * 0.45, 1.42, { t, wake: seg(k, 0.4, 0.5), solid: 1, color: C.t('navy', -0.2), up: 0 }); }); }
       P.at(jig, 0, 1, 0, () => doors(P, t, op, 0)); bars(P, seg(k, 0.07, 0.4), jig); rope(P, 0, seg(k, 0.12, 0.36)); { const u = seg(k, 0.12, 0.42); if (u < 1) P.at(334 + u * 30, 150 - S(Math.min(1, u * 1.6) * Math.PI) * 70 + u * u * u * 900, 0.52, u * 4 + (u ? 0 : S(t * 55) * 0.08), () => mo(P, 0, 6, 1, { t, mood: 'sad', look: [-5, 5], armL: 1, armR: 1 })); } const n = 9; for (let i = 0; i < n; i++) { const q = seg(k, 0.2 + i * 0.03, 0.44 + i * 0.03); if (q <= 0) continue; const x0 = 200, x1 = [74, 328, 200, 60, 346, 140, 268, 96, 312][i], y1 = [650, 660, 716, 762, 772, 800, 806, 730, 726][i], y = lerp(420, y1, q * q) - S(q * Math.PI) * 170; P.at(lerp(x0, x1, q), y, 1, (1 - q) * 5 + (rnd(i) - 0.5) * 0.7, () => snap(P, i, t, 0.8)); }
-      const w = seg(k, 0.62, 0.9); if (w > 0) P.letters(v.word || 'IT HIDES\nME.', 200, 172, 96, 'cream', { by: 'shadow', write: w, edge: 14, weight: 900, lead: 0.88 });
+      const w = seg(k, 0.62, 0.9); if (w > 0) words(P, 'doors', v.word || 'IT HIDES\nME.', 200, 168, 76, w, t, { by: 'shadow' });
     },
   },
   // It's looking for you. It can't see very well.
@@ -48,7 +48,7 @@ export default {
       const C = P.C, q = held(P, k, 4, 12), shut = ease(seg(q, 0.03, 0.2)), open = back(seg(q, 0.24, 0.46)); if (q < 0.22) St.whole(P, t, Object.assign({}, v)); else { wall(P, C.t('navy', 0.06), C.t('navy', 0)); P.flat(poly(-10, 620, 410, 616, 410, 900, -10, 900), C.t('navy', -0.25)); P.light('200,90 330,330 360,640 200,700 40,640 70,330', 0.14, C.t('gold', 0.5)); const sit = Math.max(0, S(seg(q, 0.42, 0.56) * Math.PI)) * 20; P.at(200, 524 + sit, [1 + sit * 0.004, 1 - sit * 0.006], 0, () => mo(P, 0, 0, 1.45, { t, mood: 'sad', look: [S(t * 1.6) * 7, 2], armL: 0, armR: 0, hands: true, eyes: k > 0.5 && S(t * 1.1) > 0.7 ? 0 : 1 })); }
       const p = ease(seg(q, 0.46, 0.6)); if (p > 0) for (const [x, on] of [[106, 1], [294, 0]]) P.at(x + (on ? -22 : 22), 622 + (1 - p) * 320, 1, on ? -0.05 : 0.05, () => { phone(P, 0, 0, 1.3, { screen: on ? C.t('red', 0.2) : C.t('navy', 0.25), draw: () => mo(P, 0, 34, 0.24, { t, want: on ? 0.8 : 0, mood: on ? 'happy' : 'sad', armL: on, armR: on }) }); if (on) { hand(P, 34, 40, -2.3, C.skinP, 'point', 1.5); } });
       const T = P.top || 0, r = q < 0.22 ? lerp(560, 0, shut) : lerp(0, 330, open); iris(P, 200, (q < 0.22 ? 444 : 480), r, 8, [C.t('red', -0.1), C.t('red', 0.06), C.t('red', -0.2), 'red'], 0.3 + (q < 0.22 ? shut * 0.9 : 0.9 + open * 0.5));
-      const w = seg(k, 0.62, 0.9); if (w > 0) P.letters(v.word || 'NO TOUCH?\nIT’S LOST.', 200, 184, 78, 'cream', { by: 'me', write: w, edge: 13, weight: 900, lead: 0.9 });
+      const w = seg(k, 0.62, 0.9); if (w > 0) words(P, 'thumbs', v.word || 'NO TOUCH?\nIT’S LOST.', 200, 184, 84, w, t, { by: 'me' });
     },
   },
   // Dark, except when it isn't.
@@ -128,7 +128,7 @@ function paw(P, x, y, sd, s) { const C = P.C; P.limb([x + sd * 130, y + 260, x +
 // The big scary face was a cardboard one. Over it goes. And behind it, somebody's looking the wrong way.
 function tiptoe(P, t, k, v, St) {
   const C = P.C, q = held(P, k, 4, 12), still = P.still, calm = still ? 0 : 1; P.fill(C.t('sage', 0.16)); for (let i = 0; i < 12; i++) if (i % 2) P.flat([[i * 60 - 200, -20, true], [i * 60 - 140, -20, true], [i * 60 + 6, 610, true], [i * 60 - 54, 610, true]], C.t('sage', 0.28)); P.shape(poly(-10, 590, 410, 584, 410, 606, -10, 612), 'cream', { ink: 3.6 }); P.flat(poly(-10, 610, 410, 604, 410, 910, -10, 910), C.t('teal', -0.06)); for (let i = -4; i < 9; i++) P.stroke([200 + (i - 2) * 60, 610, 200 + (i - 2) * 104, 910], 2.2, C.t('teal', -0.24));
-  for (const [x, y, z, a] of [[352, 300, 60, 0.2], [64, 356, 44, -0.25]]) { const n = back(seg(q, 0.4, 0.5)); if (n > 0) P.at(x, y - (calm ? Math.abs(S(t * 2 + x)) * 8 : 0), n, a, () => P.letters('?', 0, z * 0.35, z * 1.5, 'gold', { weight: 900, edge: 10 })); }
+  for (const [x, y, z, a] of [[356, 352, 60, 0.2], [64, 356, 44, -0.25]]) { const n = back(seg(q, 0.4, 0.5)); if (n > 0) P.at(x, y - (calm ? Math.abs(S(t * 2 + x)) * 8 : 0), n, a, () => P.letters('?', 0, z * 0.35, z * 1.5, 'gold', { weight: 900, edge: 10 })); }
   // It's got the magnifying glass out. Nothing over there, either.
   const look = q > 0.36, bend = look ? 0.1 : 0; P.dark('158,670 270,644 380,670 270,690', 0.3); P.at(272, 666, 1, bend + S(t * 2.4) * 0.02 * calm, () => { mo(P, 0, 0, 1.34, { t, mood: k > 0.7 ? 'sad' : 'happy', noArms: true, look: look ? [8, 3 + S(t * 1.8) * 3] : [0, 0], eyes: 1 }); if (look) P.at(66, -118 + S(t * 1.8) * 7 * calm, 1, 0.1, () => { P.limb([24, 44, 44, 92], [13, 15], 'brown', { ink: 3.4 }); P.oval(0, 0, 47, 47, C.t('teal', 0.7), { ink: 0, alpha: 0.35 }); const ring = [], h2 = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * TAU; ring.push([Math.cos(a) * 53, S(a) * 53]); h2.unshift([Math.cos(a) * 42, S(a) * 42]); } P.oval(-9, 9, 30, 32, 'white', { ink: 4 }); P.dot(3 + S(t * 1.8) * 3, 14, 19, 'ink'); P.dot(-4, 4, 7, 'white'); P.shape([...ring, ...h2], 'gold', { ink: 0 }); P.stroke(ring.flat(), 3.4); P.stroke(h2.flat(), 3.4); P.stroke([-26, -20, -12, -32], 5, 'white', { flat: true }); P.oval(42, 88, 19, 18, C.t('gold', -0.08), { ink: 3.4, shade: 3 }); }); });
   // Two fingers, on tiptoe.
@@ -138,7 +138,7 @@ function tiptoe(P, t, k, v, St) {
   // Timber!
   const f = seg(q, 0.05, 0.3), g = f * f; if (f < 1) { const s = Math.cos(g * Math.PI / 2); P.dark(poly(-20, 888 - 888 * s - 30 * g, 420, 888 - 888 * s - 30 * g, 420, 910, -20, 910), 0.25 * (1 - g)); P.at(200, 888, [1 + g * 0.24, Math.max(0.012, s)], f > 0 && f < 0.3 ? S(t * 40) * 0.006 * calm : 0, () => P.at(-200, -888, 1, 0, () => { St.put(P, St.keep('face', Q => St.whole(Q, 1, Object.assign({}, v, { r: 0, wake: 0 })))); P.stroke([[0, 4, true], [400, 4, true]], 8); P.flat(poly(0, 0, 400, 0, 400, 888, 0, 888), '#17111c', g * 0.4); })); }
   else if (q < 0.4 && !still) for (const [X, Y, r] of [[30, 710, 26], [104, 744, 20], [300, 746, 22], [376, 710, 28]]) P.oval(X, Y - (q - 0.3) * 300, r * (1.3 - (q - 0.3) * 6), r * (1.1 - (q - 0.3) * 6), C.t('cream', 0.1), { ink: 3 });
-  const l = seg(k, 0.62, 0.88); if (l > 0) P.letters(v.word || 'STILL CAN’T\nFEEL ME!', 200, 178, 78, 'cream', { by: 'me', write: l, edge: 13, weight: 900, lead: 0.9 });
+  const l = seg(k, 0.62, 0.88); if (l > 0) words(P, 'tiptoe', v.word || 'STILL CAN’T\nFEEL ME!', 200, 172, 80, l, t, { by: 'me' });
 }
 function burst(P, [x, y], k, C) { if (k > 1) return; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, r = 60 + k * 60; P.stroke([x + Math.cos(a) * r, y + S(a) * r, x + Math.cos(a) * (r + 34 * (1 - k)), y + S(a) * (r + 34 * (1 - k))], 8, 'gold', { flat: true }); } }
 // You: hood up, one string longer than the other, lemon on the phone.

@@ -4,22 +4,12 @@ import { lerp, rnd, seg, ease, back, clamp01, poly, W, TAU } from './ink.js';
 import { card, ripped, shift, spring, under, peg } from './paper.js';
 import { ripline } from './rips.js';
 import { upright } from './folds.js';
-const S = Math.sin, cos = Math.cos, FONT = '"Londrina Solid"';
-
-// One letter, standing on 0,0.
-const glyph = (P, c, size, fill, edge = 0, line = 'ink') => { const g = P.g; g.save(); g.font = `900 ${size}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; if (edge) { g.lineWidth = edge; g.strokeStyle = P.C[line] || line; g.strokeText(c, 0, 0); } if (fill) { g.fillStyle = P.C[fill] || fill; g.fillText(c, 0, 0); } g.restore(); };
-// Where every letter goes. Same rules as ordinary lettering: it fits across, and
-// on short phones it keeps clear of the top bar and the words at the bottom.
-function lay(P, text, x, y, size, o = {}) {
-  const g = P.g, rows = text.split('\n'), T = P.top || 0, gap = o.gap || 0, meas = z => { g.save(); g.font = `900 ${z}px ${FONT}`; const m = rows.map(r => [...r].map(c => g.measureText(c).width + gap * z)); g.restore(); return m; };
-  let M = meas(size); const wide = Math.max(...M.map(m => m.reduce((a, b) => a + b, 0))), room = o.room || 346; if (wide > room) { size *= room / wide; M = meas(size); }
-  const lh = size * (o.lead || 0.98), up = size * 0.74 + (o.over || 8); y = Math.max(y, T + 107 + up); if (T > 3) y = Math.max(T + 70 + up, Math.min(y, P.low - 196 - (rows.length - 1) * lh)); let i = 0;
-  return { size, lh, y, rows: rows.map((r, n) => { const w = M[n].reduce((a, b) => a + b, 0); let cx = x - w / 2; return { w, x0: x - w / 2, x1: x + w / 2, y: y + n * lh, L: [...r].map((c, j) => { const l = { c, w: M[n][j], x: cx + M[n][j] / 2, i }; cx += M[n][j]; if (c !== ' ') i++; return l; }).filter(l => l.c !== ' ') }; }), n: i };
-}
-// How far along letter i is. (0 … 1, in three poses.)
-const turn = (P, k, i, n, m = 3) => P.still ? 1 : Math.ceil(clamp01((k * (n + m) - i) / m) * 4) / 4;
+import { glyph, lay, turn } from './glyph.js';
+import { MORE, HOWMORE } from './words2.js';
+const S = Math.sin, cos = Math.cos;
 
 const KINDS = {
+  ...MORE,
   // Washing, on a line.
   pegs(P, A, k, t) {
     const C = P.C; A.rows.forEach((r, n) => {
@@ -88,7 +78,7 @@ const KINDS = {
     P.clip([[-40, -60, true], ...L, [-40, 960, true]], () => go(-1)); P.clip([[440, -60, true], ...L, [440, 960, true]], () => go(1));
   },
 };
-const HOW = { blocks: { gap: 0, room: 372 }, label: { gap: 0.07, room: 330, lead: 1.16 }, strips: { gap: 0.02, lead: 1.06, room: 330 }, slap: { gap: 0.03, lead: 1.02, room: 334, over: 20 }, pegs: { gap: 0.06, lead: 1.16, over: 10 }, bulbs: { room: 262, lead: 0.92, over: 40 }, gift: { room: 270, over: 12 }, cardboard: { gap: 0.06, room: 362 }, bitten: { lead: 0.94 }, split: {} };
+const HOW = { ...HOWMORE, blocks: { gap: 0, room: 372 }, label: { gap: 0.07, room: 330, lead: 1.16 }, strips: { gap: 0.02, lead: 1.06, room: 330 }, slap: { gap: 0.03, lead: 1.02, room: 334, over: 20 }, pegs: { gap: 0.06, lead: 1.16, over: 10 }, bulbs: { room: 262, lead: 0.92, over: 40 }, gift: { room: 270, over: 12 }, cardboard: { gap: 0.06, room: 362 }, bitten: { lead: 0.94 }, split: {} };
 export function words(P, kind, text, x, y, size, k, t = 0, o = {}) {
   if (k <= 0) return; if (P.flip < 0) return upright(P, () => words(P, kind, text, W - x, y, size, k, t, o)); const h = Object.assign({}, HOW[kind], o), A = lay(P, text, x, y, size, h);
   if (kind === 'blocks') { const n = Math.max(...text.split('\n').map(r => [...r].length)), w = Math.min(h.block || 66, 366 / n); let i = 0; A.size = w; A.lh = w * 1.12; const T = P.top || 0; let y0 = Math.max(y, T + 118 + w * 0.6); if (T > 3) y0 = Math.min(y0, P.low - 210 - (A.rows.length - 1) * A.lh); A.rows = text.split('\n').map((r, m) => { const all = [...r], W0 = all.length * w; return { y: y0 + m * A.lh, w: W0, x0: x - W0 / 2, x1: x + W0 / 2, L: all.map((c, j) => ({ c, w, x: x - W0 / 2 + (j + 0.5) * w, i: c === ' ' ? -1 : i++ })).filter(l => l.i >= 0) }; }); A.n = i; }

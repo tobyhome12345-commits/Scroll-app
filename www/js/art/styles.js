@@ -7,6 +7,7 @@ import { nextweek, putdown } from './moments.js';
 import { theirs } from './quirks.js';
 import { card, cutout, spring } from './paper.js';
 import { held } from './rips.js';
+import { words } from './words.js';
 import { outline, piece, rolled, tiles, upright } from './folds.js';
 const S = Math.sin, DARK = '#15131f';
 const word = (P, v, k, y, size, o = {}) => { const L = (v.word || '').split('\n'); P.letters(v.word || '', 200, y - (L.length - 1) * size * 0.42, size, o.color || 'cream', Object.assign({ write: k, edge: 9, lead: 0.92, weight: 900 }, o)); };
@@ -76,7 +77,7 @@ export const styles = {
       for (const s of [-1, 1]) { const X = 200 + s * (98 + fx * 80), Y = lerp(560, 418, clamp01(fx)); P.limb([200 + s * 88, 440, 200 + s * (124 + fx * 12), lerp(492, 470, clamp01(fx)), X, Y], [42, 38, 32], C.t('wood', 0.08), { ink: 4, shade: 5 }); mitt(P, X, Y + 8, 0.9, s * 0.3); }
       // The page opens down the middle first, like a coat.
       const sw = ease(seg(q, 0.03, 0.22)); if (sw < 1) { const pic = St.keep('all', Q => St.whole(Q, 1, {})), c = Math.cos(sw * Math.PI / 2); for (const s of [-1, 1]) P.at(s < 0 ? 0 : 400, 0, [Math.max(0.02, c), 1], 0, () => P.at(s < 0 ? 0 : -400, 0, 1, 0, () => { piece(P, St, pic, s < 0 ? -10 : 200, -80, 210, 1080); P.flat(poly(s < 0 ? -10 : 200, -80, s < 0 ? 200 : 410, -80, s < 0 ? 200 : 410, 1000, s < 0 ? -10 : 200, 1000), '#17111c', sw * 0.4); P.stroke([200, -80, 200, 1000], 5); })); }
-      const w = seg(k, 0.6, 0.86); if (w > 0) word(P, v, w, 158, 70, { edge: 13, lead: 0.84, by: 'me' });
+      const w = seg(k, 0.6, 0.86); if (w > 0) words(P, 'holes', v.word || 'THE FEED\nHID IT!', 200, 130, 74, w, t, { by: 'me', lead: 0.92 });
     },
   },
   // Three phones, face down. (Seen from the ceiling.)
