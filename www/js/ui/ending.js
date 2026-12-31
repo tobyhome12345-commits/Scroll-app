@@ -5,6 +5,10 @@ import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { MODES, rank } from '../config.js';
 import { words } from './card.js';
+import { snap } from './scribbles.js';
+import { House, Moon } from './house.js';
+import { backing } from './motion.js';
+import { ripped } from '../art/paper.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -40,16 +44,20 @@ export class Ending {
 }
 
 // The big clues. The ones that got away stay blank, with a hint.
+const keeps = [];
 export function showRecap(F, posts, progress, kind, { mode = 'easy', death } = {}, go) {
-  hideEnd(); const L0 = F.level, found = progress.found, best = progress.best || {}, E = $('#end'), keys = F.keys, miss = keys.filter(b => !found[b.id]), p = el('p');
-  E.classList.toggle('tight', miss.length > 1);
-  E.append(badge(mode, death ? ', BEATEN' : '')); E.append(el('h2', { textContent: miss.length ? `${keys.length - miss.length} of ${keys.length} secret clues` : 'You saved everybody!' }));
+  hideEnd(); const L0 = F.level, found = progress.found, best = progress.best || {}, E = $('#end'), keys = F.keys, miss = keys.filter(b => !found[b.id]), p = el('p'), neat = document.body.classList.contains('tidy'), calm = document.body.classList.contains('calm'), T = Object.keys(L0.threads), slips = {}; keeps.length = 0; const toy = t => { t.calm = calm; keeps.push(t); t.start(); return t.box; };
+  E.classList.toggle('dawn', !miss.length);
+  if (miss.length && !neat) E.append(toy(new Moon())); E.append(badge(mode, death ? ', BEATEN' : '')); E.append(el('h2', { textContent: miss.length ? `${keys.length - miss.length} of ${keys.length} secret clues` : 'You saved everybody!' }));
   if (miss.length) p.append('That was one ending. Find ', el('b', { textContent: 'every secret clue' }), ' and you can save everybody.'); else p.textContent = 'You found every secret clue, and everybody’s outside. Go and join them.'; E.append(p);
-  if (miss.length) { const ul = el('ul', { className: 'clues' }); const few = miss.length > 4 ? 3 : miss.length; for (const b of miss.slice(0, few)) ul.append(el('li', {}, b.clue)); if (few < miss.length) ul.append(el('li', { className: 'more' }, `…and ${miss.length - few} more`)); E.append(ul); }
-  for (const t in L0.threads) { E.append(el('h3', { textContent: L0.threads[t].name })); const row = el('div', { className: 'snaps' }); for (const b of keys.filter(b => b.thread === t)) { const ph = el('div', { className: 'ph' }), s = el('div', { className: 'snap' + (found[b.id] ? '' : ' miss') }, ph); if (found[b.id]) { ph.append(snapshot(Object.assign({ style: b.style }, posts[b.post].art), 88, 195, { r: 1, word: b.word && words(b.word, F.born) })); s.append(el('b', { textContent: b.name })); if (MODES[best[b.id]] && MODES[best[b.id]].id !== mode) s.append(el('i', { className: 'on ' + MODES[best[b.id]].id, textContent: MODES[best[b.id]].name })); } row.append(s); } E.append(row); }
+  // Hints for the ones that got away, on strips torn off a notebook.
+  if (miss.length) { const ul = el('ul', { className: 'clues' }), few = miss.length > 4 ? 3 : miss.length; miss.slice(0, few).forEach((b, i) => { const [, a, rest] = b.clue.match(/^(Act \d+)\. (.*)$/) || [0, '', b.clue], li = slips[b.id] = el('li', {}, el('b', { textContent: a }), el('span', { textContent: rest })); ul.append(li); requestAnimationFrame(() => backing(li, (P, w, h) => ripped(P, 0, 0, w, h, 'cream', { torn: neat ? '-' : 'r', amp: 2.4, step: 8, seed: i + 4, lift: 4, rim: 3, ink: 2.4 }), { over: 14 })); }); if (few < miss.length) ul.append(el('li', { className: 'more' }, `…and ${miss.length - few} more`)); E.append(ul); }
+  // The block of flats: one floor each.
+  const list = T.flatMap(t => keys.filter(b => b.thread === t).slice(0, 4).map(b => ({ id: b.id, who: t, on: !!found[b.id], name: b.name, best: MODES[best[b.id]] && MODES[best[b.id]].id !== mode ? MODES[best[b.id]] : null, snap: () => snap(posts[b.post], Object.assign(b.style ? { style: b.style } : {}, posts[b.post].art), { r: 1, wake: 1, word: b.word ? words(b.word, F.born) : '', today: '', then: '', grip: [200, 400] }, b.id) })));
+  E.append(el('div', { className: 'flats' }, toy(new House(list, T.map(t => L0.threads[t].name), { all: !miss.length, neat, tapped: i => { const li = slips[list[i].id]; if (li) { li.classList.remove('now'); void li.offsetWidth; li.classList.add('now'); li.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } } }))));
   if (!miss.length) { const ph = el('div', { className: 'ph' }, snapshot({ scene: L0.endings.true.scene }, 330, 733, { k: 1 })); E.append(el('div', { className: 'postcard' }, ph, el('p', { textContent: '(one picture. nobody posted it.)' })));
     // Some of the notes only turn up in a different game.
     const all = Object.keys(L0.encounters).filter(k => L0.encounters[k].fact && !L0.bridges.includes(k)), got = all.filter(k => (progress.notes || []).includes(k)).length; E.append(el('p', { className: 'rest' }, got < all.length ? 'My notebook has ' : '', el('b', { textContent: `${got} of ${all.length} notes` }), got < all.length ? ' in it. The rest only turn up if you play again!' : '. That’s every single one. There’s nothing left to scroll for.')); }
-  const L = []; if (miss.length) L.push([miss.length > 1 ? `Go back for those ${miss.length}` : 'Go back for that one', 'missed', 'hot']); L.push(['Title screen', 'title', 'quiet']); L.foot = miss.length > 0; buttons(E, L, go); E.scrollTop = 0; E.classList.add('on');
+  const L = []; if (miss.length) L.push([miss.length > 1 ? `Find those ${miss.length}` : 'Find that one', 'missed', 'hot']); L.push(['Title screen', 'title', 'quiet']); L.foot = miss.length > 0; buttons(E, L, go); E.scrollTop = 0; E.classList.add('on');
 }
 export const hideEnd = () => { const E = $('#end'); E.className = 'native'; E.innerHTML = ''; E.scrollTop = 0; };
