@@ -131,17 +131,32 @@ export default {
   },
   // The last post. It has you in its arms.
   'mo-last': {
-    bg(P, o) { const C = P.C; P.fill(C.t('ink', 0.03)); for (let i = 0; i < 16; i++) { const x = 40 + (i % 4) * 108, y = 120 + Math.floor(i / 4) * 170; P.at(x, y, 1, (rnd(i) - 0.5) * 0.4, () => { P.shape(poly(-44, -70, 44, -70, 44, 70, -44, 70), C.t(['teal', 'red', 'gold', 'navy', 'pink'][i % 5], -0.62), { ink: 3 }); P.shape(poly(0, -34, 26, -4, 11, -4, 11, 28, -11, 28, -11, -4, -26, -4), C.t(['teal', 'red', 'gold', 'navy', 'pink'][i % 5], -0.45), { ink: 2 }); }); } },
+    bg(P, o) { const C = P.C; P.fill(C.t('ink', 0.03)); for (let i = 0; i < 16; i++) P.at(...slot(i), 1, (rnd(i) - 0.5) * 0.4, () => oldPost(P, i)); },
     // v: want 0..1, small 0..1 (how far it has shrunk), up (shadow lifts its hands), mood, gone
-    live(P, t, v, o) {
-      const C = P.C, w = v.want === undefined ? 0.4 : v.want, sm = v.small || 0; if (sm > 0) P.wash('ink', Math.min(0.85, sm)); const wide = 1 - sm; 
-      const cr = v.count === undefined ? 0 : ease(clamp01(v.raise)); shadow(P, lerp(lerp(326, 288, cr), 200, sm), lerp(lerp(452, 546, cr), 596, sm), lerp(lerp(0.86, 0.9, cr), 1.05, sm), { t, wake: 1, solid: 0.9 - 0.25 * sm * (1 - cr), color: sm > 0.4 ? C.t('navy', -0.2) : '#121019', up: Math.max(v.up || 0, cr), wave: v.wave || 0, count: v.count, pop: v.pop });
+    live(P, t, v, o, St) {
+      const C = P.C, w = v.want === undefined ? 0.4 : v.want, sm = v.small || 0; if (sm > 0) P.wash('ink', Math.min(0.85, sm)); if (v.fallen > 0) letIn(P, v.fallen, St);
+      const cr = v.count === undefined ? 0 : ease(clamp01(v.raise)); shadow(P, lerp(lerp(326, 288, cr), 200, sm), lerp(lerp(452, 546, cr), 596, sm), lerp(lerp(0.86, 0.9, cr), 1.05, sm), { t, wake: 1, solid: v.fallen > 0 ? 1 : 0.9 - 0.25 * sm * (1 - cr), color: sm > 0.4 ? C.t('navy', -0.2) : '#121019', up: Math.max(v.up || 0, cr), wave: v.wave || 0, count: v.count, pop: v.pop });
       const s = lerp(3.1 + w * 0.5, 0.42, ease(sm)), y = lerp(850, 700, sm), jit = w > 0.8 && !v.calm ? S(t * 47) * 2 : 0; mo(P, 200 + jit, y, s, { t, mood: v.mood || 'happy', want: w, bald: sm, noArms: true, eyes: v.mood === 'cry' ? undefined : 1, look: v.look || [0, 0] });
       if (sm < 0.75) for (const k of [-1, 1]) { const c = C.t('gold', -0.1), q = 1 - sm; P.limb([200 + k * (260 - 40 * sm), 760, 200 + k * (210 * q + 60), 660, 200 + k * (120 * q + 40), 690 + S(t * 3 + k) * 4], [80 * q + 14, 66 * q + 10, 50 * q + 10], c, { shade: 8, ink: 4 }); for (const b of [-26, 0, 26]) P.limb([200 + k * (122 * q + 40), 690 + b * q, 200 + k * (78 * q + 30), 690 + b * 1.25 * q + S(t * 3 + k) * 4], [24 * q + 4, 18 * q + 4], c, { shade: 3, ink: 3.4 }); }
     },
   },
   // ── endings ──
 };
+// The feed's wall: old posts, going nowhere.
+const slot = i => [40 + (i % 4) * 108, 120 + Math.floor(i / 4) * 170], HUE = ['teal', 'red', 'gold', 'navy', 'pink'], DROP = [3, 12, 0, 13, 5, 15, 10, 2, 7, 8, 14, 1, 4, 11, 9, 6];
+const oldPost = (P, i, d = 0) => { const C = P.C, c = HUE[i % 5]; P.shape(poly(-44, -70, 44, -70, 44, 70, -44, 70), C.t(c, -0.62 + d), { ink: 3 }); P.shape(poly(0, -34, 26, -4, 11, -4, 11, 28, -11, 28, -11, -4, -26, -4), C.t(c, -0.45 + d), { ink: 2 }); };
+// Every finger the shadow counts, another post or two drops off. And it isn't dark back there at all.
+// n: how far it's got, 0 to 10 (and a bit more once it's all over).
+function letIn(P, n, St) {
+  const C = P.C, g = P.g, extra = Math.max(0, n - 10), gone = DROP.map((r, i) => n - 0.35 - r * 0.58).map(a => P.still ? (a > 0 ? 9 : -1) : a), hole = (i, e) => { const [x, y] = slot(i), u = clamp01(gone[i] * 3), k = (0.55 + 0.45 * u) * (1 + 0.24 * Math.min(1, extra)); return Array.from({ length: 26 }, (_, j) => { const a = j / 26 * TAU, c = Math.cos(a), s = S(a), q = 1 / Math.max(Math.abs(c) / 45, Math.abs(s) / 72), w = (rnd(j * 1.9 + i * 7) - 0.5) * 13 + e; return [x + c * (q * 0.94 + w) * k, y + s * (q * 0.94 + w) * k, true]; }); };
+  if (!gone.some(a => a > 0)) return; const day = St.keep('day', Q => {
+    const D = Q.C; Q.fill(D.t('gold', 0.42)); Q.flat('-20,-20! 420,-20! 420,150 300,176 180,150 60,182 -20,160', D.t('pink', 0.3)); Q.flat('-20,-20! 420,-20! 420,70 260,92 120,66 -20,88', D.t('red', 0.34)); Q.light('200,470! 520,60! 420,-60! 200,460!', 0.3, 'white'); Q.light('200,470! -120,60! -20,-60! 200,460!', 0.3, 'white'); Q.light('200,470! 260,-40! 130,-40!', 0.3, 'white'); Q.oval(200, 470, 104, 102, 'gold', { ink: 0 }); Q.oval(200, 470, 78, 76, D.t('gold', 0.5), { ink: 0 });
+    for (const [x, y, k] of [[86, 250, 1], [318, 214, 0.8], [52, 420, 0.7]]) cloud(Q, x, y, k); Q.shape('-20,548 80,540 200,550 320,540 420,548 420,920! -20,920!', D.t('teal', 0.12), { ink: 3 }); for (let i = 0; i < 7; i++) Q.stroke([20 + i * 58, 590 + (i % 3) * 52, 48 + i * 58, 586 + (i % 3) * 52, 74 + i * 58, 591 + (i % 3) * 52], 3, D.t('teal', 0.5));
+  });
+  g.save(); g.beginPath(); gone.forEach((a, i) => { if (a > 0) P.trace(P.line(hole(i, 5), true)); }); g.fillStyle = C.t('cream', -0.08); g.fill(); g.restore();
+  g.save(); g.beginPath(); gone.forEach((a, i) => { if (a > 0) P.trace(P.line(hole(i, 0), true)); }); g.clip(); St.put(P, day); g.restore();
+  gone.forEach((a, i) => { if (a <= 0 || a > 1.3) return; const f = Math.round(a * 9) / 9, [x, y] = slot(i); P.at(x + (rnd(i * 3) - 0.5) * 60 * f, y + f * f * 720 - S(Math.min(1, f * 4) * Math.PI) * 14, 1, (rnd(i) - 0.5) * 0.4 + (rnd(i * 5) - 0.5) * 3 * f, () => { P.dark(poly(-38, -62, 52, -62, 52, 80, -38, 80), 0.35); oldPost(P, i, 0.2); }); });
+}
 // You, from behind. Never a face: it's you.
 // Your shadow on the wall by the window. It should do what you do.
 function youShadow(P, x, y, t, wave) { const C = P.C, c = C.t('navy', -0.55), a = wave ? 0.55 + 0.45 * S(t * 2.6) : 0, g = P.g; g.save(); g.globalAlpha *= 0.68; P.clip(poly(-10, 0, 410, 0, 410, 556, -10, 556), () => { P.flat([x - 74, y + 60, x - 74, y - 8, x - 52, y - 58, x, y - 72, x + 52, y - 58, x + 74, y - 8, x + 74, y + 60], c); P.oval(x, y - 98, 42, 48, c, { ink: 0 }); if (wave) P.limb([x + 56, y - 30, x + 82, y - 78, x + 66 + a * 26, y - 140], [27, 22, 20], c, { ink: 0 }); if (wave) for (const q of [-9, 0, 9]) P.limb([x + 66 + a * 26 + q * 0.6, y - 140, x + 67 + a * 30 + q * 1.5, y - 164 + Math.abs(q) * 0.4], [7, 6], c, { ink: 0 }); }); g.restore(); }

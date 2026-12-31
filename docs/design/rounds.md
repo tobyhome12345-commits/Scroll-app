@@ -666,3 +666,24 @@ bad joins. `theory.py` finds notes that rub. `where.py` finds the main tune.
 | 6 | One harsh guitar and some loud ticking in Lo-fi. | Swapped and turned down. Nothing else came up that a player would notice, so that was the end. |
 
 **Not tested:** real phone speakers, real headphones, a real phone call, and human ears.
+
+## The paper style (from version 0.11.0)
+
+The whole game's a handmade paper world now. The difficulty slider was the bar:
+if a screen looked plain next to it, it got redone. Every screen has its own idea,
+so it doesn't all look the same. (**Spoilers below!**)
+
+| Round | The plainest things | What changed |
+|---|---|---|
+| First pass | Everything | Paper toolkit, Settings toys, the title room, five pop-up act breaks, the messy notebook, torn/folded/peeled reveals, ending scenes and cards, icon, splash, page turns, a world that falls apart act by act. |
+| 1 | The pier, the feed's six tricks, running out of strikes | A toy theatre on strings. A hamster wheel, a billboard, stretchy arms, a nightcap. Two folded arms that haul your post away. |
+| 2 | Puzzle controls: grey knobs, plain boxes, a two-way switch | A ship's wheel, a beach ball and a button on a thread. Speech balloons. Words pegged on strings. A sliding card that follows your finger. |
+| 3 | Pop-up messages, pier captions, date tags, the hints at the end | The feed leans in holding its own sign (and it gets chewed). Signs on sticks. Swing tags. Paper clouds. Posts knock apart when you prod them. |
+| 4 | The tug of war, the handshake, the empty sky on the clue page | Cords and clips that get nastier every act, stitches that pop one at a time, torn black paper closing in, somebody behind the mirror. A torn-paper shadow in a tunnel. One star for every clue. |
+| 5 | The very end just went dark | Every finger the shadow counts, posts drop off the wall and the morning comes through the holes. |
+
+**Two switches:** *Less flashing* turns off the choppy movement, the tilt and the big
+transitions. *Tidy menus* keeps every screen's own look with fewer bits lying about.
+
+**Rule that never bends:** nothing about the paper gives a puzzle away. Every post gets
+the same treatment until you've found the answer.
