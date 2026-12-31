@@ -55,6 +55,12 @@ export function scraps(set) {
   const rip = (sd, tone) => P => { const C = P.C, side = (x0, y0, x1, y1, i0) => run(12, i => { const u = i / 12, e = i ? (rnd(sd * 9 + i0 + i) - 0.5) * 3.6 : 0; return [x0 + (x1 - x0) * u + (y1 === y0 ? 0 : e), y0 + (y1 - y0) * u + (y1 === y0 ? e : 0), true]; }), d = [...side(5, 6, 91, 6, 0), ...side(91, 6, 91, 88, 20), ...side(91, 88, 5, 88, 40), ...side(5, 88, 5, 6, 60)];
     P.flat(d.map(p => [p[0] + 1.6, p[1] + 5, true]), '#17111c', 0.42); P.shape(d, 'white', { ink: 3 }); P.shape(d.map(([x, y], i) => [48 + (x - 48) * (0.925 + rnd(i + sd) * 0.02), 47 + (y - 47) * (0.925 + rnd(i * 2 + sd) * 0.02), true]), tone(C), { ink: 0 }); };
   [C => C.cream, C => C.t('gold', 0.66), C => C.t('teal', 0.76), C => C.t('pink', 0.6)].forEach((t, i) => { let f; set('scrap' + i, url(sheet(96, 96, 2.25, P => { P.amp = 0.6; f = t(P.C); rip(i + 1, t)(P); }))); set('scrapf' + i, f); });
+  // The pages between acts have their own: a patch off a quilt, a bookmark, a theatre ticket, a bit of the dark.
+  const own = (n, sl, fn) => { let f; set(n, url(sheet(96, 96, 3, P => { P.amp = 0.8; f = fn(P, P.C); }))); set(n + 'f', f); };
+  own('patch', 24, (P, C) => { face(P, plain, 'cream'); dashes(P, 'red'); return C.cream; });
+  own('ribbon', 24, (P, C) => { const d = [[4, 6, true], [92, 5, true], [78, 47, true], [92, 89, true], [4, 88, true]]; face(P, d, 'teal'); return C.teal; });
+  own('ticket', 24, (P, C) => { const c = C.t('gold', 0.42), d = [[5, 4, true], [91, 4, true], ...run(7, i => [i % 2 ? 85 : 92, 16 + i * 10, true]), [91, 88, true], [5, 88, true], ...run(7, i => [i % 2 ? 11 : 4, 76 - i * 10, true])]; face(P, d, c); return c; });
+  own('night', 24, (P, C) => { const c = C.t('navy', -0.5); rip(9, () => c)(P); return c; });
   const strip = c => url(sheet(60, 26, 2.25, P => { P.at(30, 12, 1, 0, () => { P.flat(poly(-25, -6, 27, -6, 27, 10, -25, 10), '#17111c', 0.18); P.flat([[-26, 8, true], [-23, 3, true], [-27, -2, true], [-24, -8, true], [26, -8, true], [23, -3, true], [27, 2, true], [24, 8, true]], c(P.C), 0.93); P.stroke([-21, -4, 21, -4.6], 1.8, 'white', { flat: true }); }); }));
   set('sticky', strip(C => C.t('gold', 0.5))); set('sticky2', strip(C => C.t('teal', 0.45)));
 }

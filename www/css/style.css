@@ -270,3 +270,12 @@ button.quiet { border-image-source: var(--btn-stone); } button.hot { border-imag
 .say:not(.big)::after { content: ''; position: absolute; left: -17px; top: -16px; width: 36px; height: 16px; background: var(--sticky) center / contain no-repeat; transform: rotate(-32deg); }
 .said .say { animation: none; }
 .snips { position: absolute; right: -52px; bottom: -28px; width: 170px; height: 260px; pointer-events: none; }
+/* ── the pages between acts: the words are part of the contraption ── */
+.a0 .act p { border-image: var(--patch) 72 fill / 13px round; }
+.a1 .act p { border: 0; border-image: none; background: none; margin: 0; padding: 7px 4px 6px 8px; border-bottom: 2px solid rgba(35, 137, 127, .35); } .a1 .act .so { margin-top: 6px; }
+.a1 .act .n { border-image-source: var(--ribbon); --fill: var(--teal); padding-right: 14px; transform: rotate(-1deg); }
+.a2 .act p { border-image: var(--ticket) 72 fill / 13px round; --fill: var(--ticketf); margin-top: -4px; } .a2 .act p:nth-child(even) { transform: translateX(7px); }
+.a2 .act .n, .a4 .act .n { border-image-source: var(--box); --fill: var(--gold); color: var(--ink); }
+.a3 .act p { border-image: none; border: 2.5px dashed var(--ink); background: var(--white, #fffaf0); padding: 8px 12px 7px; margin-top: 6px; } .a3 .act p:nth-child(even) { transform: rotate(.5deg); }
+.a4 .act p { border-image: var(--night) 72 fill / 13px; --fill: var(--nightf); color: var(--cream); margin-top: -3px; }
+

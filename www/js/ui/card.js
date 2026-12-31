@@ -37,7 +37,7 @@ export class Card {
   bind(entry, post, o = {}) {
     this.entry = entry; this.post = post; this.t = Math.random() * 2 + 0.5; this.dirty = true; this.art = o.art || post.art; this.wrong = o.wrong || 0; this.calm = !!o.calm; this.o = o;
     this.stage.set(this.art, this.wrong); this.fgY = null; this.clearTears();
-    this.el.className = 'card' + (entry.liked ? ' liked' : '') + (entry.revealed ? ' true' : '') + (entry.kind === 'card' ? ' chapter' : '') + (entry.kind === 'finale' ? ' last' : ''); const who = entry.kind !== 'card' && paperFor(post.user); if (who) this.el.classList.add('by', 'by-' + who);
+    this.el.className = 'card' + (entry.liked ? ' liked' : '') + (entry.revealed ? ' true' : '') + (entry.kind === 'card' ? ' chapter a' + (entry.act || 0) : '') + (entry.kind === 'finale' ? ' last' : ''); const who = entry.kind !== 'card' && paperFor(post.user); if (who) this.el.classList.add('by', 'by-' + who);
     this.slot.textContent = ''; this.talk.textContent = ''; this.said = 0; this.sayAt = 1.1; this.hush = 0; this.foot.style.opacity = '';
     const tilt = this.wrong; let h = 0; for (const c of entry.id) h = (h * 31 + c.charCodeAt(0)) % 997; const r = k => ((h * (k * 37 + 11)) % 100) / 50 - 1;
     this.el.style.setProperty('--c1', (r(1) * (0.5 + 3.4 * tilt)).toFixed(2) + 'deg'); this.el.style.setProperty('--c2', (r(2) * (3 + 15 * tilt)).toFixed(2) + 'deg'); this.el.style.setProperty('--c3', (r(3) * (1 + 9 * tilt)).toFixed(2) + 'deg');

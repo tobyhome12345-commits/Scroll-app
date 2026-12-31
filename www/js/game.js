@@ -362,6 +362,7 @@ export class Game {
     for (const c of this.cards) {
       if (!c.entry || !c.stage.ready) continue; const vis = Math.abs(c.y) < this.H - 0.5, cur = c.index === sc.index, T = cur && c.entry.live ? st.tension : 0;
       if (c.prod) this.prodded(c, dt);
+      if (vis && c.entry.kind === 'card') this.unfold(c, dt, cur);
       if (vis) { c.t += dt * (1 - 0.7 * T); c.next -= dt; if (cur && !sc.moving) { if (c.chat(dt, !this.play && !this.hintS && (st.still || st.state === 'tension'))) { sound.comment(); }  } }
       const need = c.dirty ? (vis ? 1e6 : -Infinity) : vis && c.next <= 0 ? -c.next : -Infinity; if (need > late) { late = need; best = c; }
     }
@@ -372,13 +373,21 @@ export class Game {
       if (job) { if (job.stage.ready && job.stage.raw) { job.stage.paint(job.t, this.look(job)); job.dirty = false; } else job.stage.work(cfg.look.bite * (press ? 3 : 1)); this.shown(job); if (turn) { this.starved = 0; return; } }
     }
     // While the feed is moving, moving it smoothly comes first.
-    if (!best || (sc.moving && !best.dirty && (this.weak || best.index !== sc.index))) return;
-    const every = (st.state === 'turn' || best.prod) && best.index === sc.index ? 1 / (this.weak ? 14 : 24) : best.play && best.play === this.play && best.play.busy ? 1 / (this.weak ? 18 : cfg.play.fps) : slow; best.next = Math.max(best.next + every, every * 0.4); best.paint(this.look(best));
+    if (!best || (sc.moving && !best.dirty && (this.weak || best.index !== sc.index && !best.fold))) return;
+    const every = (st.state === 'turn' || best.prod || best.fold) && (best.index === sc.index || best.fold) ? 1 / (this.weak ? 14 : 24) : best.play && best.play === this.play && best.play.busy ? 1 / (this.weak ? 18 : cfg.play.fps) : slow; best.next = Math.max(best.next + every, every * 0.4); best.paint(this.look(best));
+  }
+  // The page between acts opens while you're swiping onto it, then does the rest by itself.
+  // Your finger moves things about on it. (fold: it's busy, so it gets drawn more often.)
+  unfold(c, dt, cur) {
+    const f = !this.haul && cur ? this.touch.lead : null, away = Math.min(1, Math.abs(c.y) / this.H), A = c.at || (c.at = [0, 0]); if (c.openFor !== c.entry) { c.openFor = c.entry; c.open = 0; A[0] = A[1] = 0; c.on = c.sw = c.vs = 0; }
+    c.open = this.calm ? 1 : away > 0.02 ? Math.max(c.open, 0.5 * (1 - away)) : Math.min(1, c.open + dt / 0.95); const x = f ? f.x / this.W * 2 - 1 : 0, y = f ? f.y / this.H * 2 - 1 : 0, k = Math.min(1, dt * (f ? 12 : 2.4)), was = A[0]; A[0] += (x - A[0]) * k; A[1] += (y - A[1]) * k; c.on += ((f ? 1 : 0) - c.on) * Math.min(1, dt * 8);
+    c.vs += ((A[0] - was) / Math.max(dt, 0.004) * 9 - c.sw * 60) * dt; c.vs *= 1 - Math.min(1, dt * 3); c.sw = Math.max(-1.4, Math.min(1.4, c.sw + c.vs * dt)); c.fold = !this.calm && (c.open < 1 || c.on > 0.03);
   }
   // What the picture needs to know about right now.
   look(c) {
     const st = this.stay, e = c.entry, v = {}, cur = st.entry === e;
     if (cur && e.live) { v.wake = st.state === 'panic' || st.state === 'warn' ? 1 : st.tension; v.reach = st.gripping ? clamp01(0.4 + Math.abs(st.fight.y) * 2) : 0; }
+    if (e.kind === 'card') { v.open = this.calm ? 1 : c.openFor === e ? c.open : 0; if (!this.calm) { v.at = c.at; v.on = c.on; v.sw = c.sw; } }
     if (c.prod) v.prod = c.prod; if (c.play && !e.revealed) c.play.look(v);
     if (e.revealed) { v.word = this.fill(this.enc(e).word || ''); v.today = stamp(this.feed.day(e), this.feed.born)[0]; v.then = stamp(7, this.feed.born)[0]; v.grip = this.gripAt; v.wake = 1; v.r = cur && st.state === 'turn' ? Math.max(0.0001, st.r) : 1; }
     if (e.kind === 'finale') { const help = (e.loop || 0) + (this.begs || 0); v.want = cur ? st.want : 0.35; v.small = cur ? st.small : 0; v.up = help > 0 ? 1 : 0; v.wave = help ? 0 : 0.6; v.mood = cur && st.state === 'beg' ? (st.beg > 0.62 ? 'cry' : st.beg > 0.1 ? 'sad' : 'happy') : cur && st.state === 'over' ? 'sad' : 'happy'; if (st.state === 'beg') { v.want *= 0.4; const q = st.beg * 10; v.count = Math.min(10, Math.floor(q)); v.raise = st.t / 0.45; v.pop = v.count ? Math.max(0, 1 - (q % 1) * 4) : 0; } else if (cur && st.state === 'over') { v.count = 10; v.raise = 1; v.pop = 0; } const f = this.touch.lead; v.look = f ? [(f.x / this.W - 0.5) * 12, (f.y / this.H - 0.6) * 12] : [Math.sin(this.time) * 4, 0]; }

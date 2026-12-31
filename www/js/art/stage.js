@@ -47,7 +47,7 @@ export class Stage {
   take(o) { o.finish(); for (const w of ['bg', 'fg']) { const g = this[w].getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this[w].width, this[w].height); g.drawImage(o[w], 0, 0, this[w].width, this[w].height); } this.f = o.f; this.done = 0; this.jobs = this.jobs.filter(j => j === 'under'); this.ready = true; }
   // v: {wake, reach, r (reveal 0..1), grip:[x,y]}
   paint(t, v = {}) {
-    this.raw = false; while (!this.ready) this.work(); if (v.r > 0 && this.jobs.length) this.finish();
+    this.raw = false; while (!this.ready) this.work(); if ((v.r > 0 || this.def.deep) && this.jobs.length) this.finish();
     const g = this.live.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, this.w, this.h);
     const P = this.ink(this.live), D = this.def; P.still = !!(v.still || v.calm); P.boil = P.still ? 0 : Math.floor(t * 5) % 3; P.pose = Math.floor(t * 8); P.K = this.f.k; P.prod = v.prod;
     const reveal = v.r > 0 && (D.reveal || this.style && this.style.draw); this.fg.style.visibility = reveal ? 'hidden' : '';

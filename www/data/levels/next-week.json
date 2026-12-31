@@ -93,7 +93,7 @@
     "There’s one app on it, and it’s already open."
    ],
    "art": {
-    "scene": "act-quilt",
+    "scene": "act-map",
     "n": 1
    },
    "slots": [
@@ -132,7 +132,7 @@
     }
    ],
    "art": {
-    "scene": "act-quilt",
+    "scene": "act-book",
     "n": 1
    },
    "slots": [
@@ -180,7 +180,7 @@
     "Two whole days of scrolling! My hand’s gone a funny colour."
    ],
    "art": {
-    "scene": "act-quilt",
+    "scene": "act-theatre",
     "n": 2
    },
    "slots": [
@@ -226,7 +226,7 @@
     "And Juno says she LOVES gulls now. She HATES gulls!"
    ],
    "art": {
-    "scene": "act-quilt",
+    "scene": "act-doll",
     "n": 3
    },
    "slots": [
@@ -276,7 +276,7 @@
     "{day} is TOMORROW. That’s when it pulls me in."
    ],
    "art": {
-    "scene": "act-quilt",
+    "scene": "act-tunnel",
     "n": 4
    },
    "slots": [
