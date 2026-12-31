@@ -28,7 +28,7 @@ export class Card {
   }
   // Nothing on this one any more.
   drop() { if (this.play) { this.play.end(); this.play = null; } this.entry = null; this.index = -1; this.shove(0); }
-  shove(x) { if (x === this.sx) return; this.sx = x; this.el.querySelector('.pic').style.transform = x ? `translate3d(${x.toFixed(1)}px,0,0)` : ''; }
+  shove(x) { if (x === this.sx) return; this.sx = x; this.el.classList.toggle('shoved', !!x); this.el.querySelector('.pic').style.transform = x ? `translate3d(${x.toFixed(1)}px,0,0)` : ''; }
   size(w, h, scale) {
     const cw = Math.round(w * scale), ch = Math.round(h * scale); this.w = w; this.h = h;
     if (this.bg.width !== cw || this.bg.height !== ch) { this.stage.size(cw, ch); if (this.entry) { this.stage.set(this.art, this.wrong); this.dirty = true; } }
@@ -72,7 +72,7 @@ export class Card {
     const live = [...T.children].filter(c => !c.classList.contains('go')); if (live.length > 1) { if (seek) live[0].style.display = 'none'; live[0].classList.add('go'); setTimeout(() => live[0].remove(), 500); }
     this.sayAt = 1.9 + t.length * 0.05; return 1;
   }
-  dim(v) { v = v < 0.004 ? 0 : v; if (Math.abs(v - this.darkO) > 0.003 || v === 0 && this.darkO) { this.darkO = v; this.dark.style.opacity = v.toFixed(3); } }
+  dim(v) { v = v < 0.004 ? 0 : v; if (Math.abs(v - this.darkO) > 0.003 || v === 0 && this.darkO) { this.darkO = v; this.dark.style.opacity = (this.calm ? v : Math.min(1, v * 2.6)).toFixed(3); const k = Math.round(Math.min(1, v / cfg.look.vignette) * 10) / 10; if (k !== this.darkK) { this.darkK = k; this.dark.style.setProperty('--k', k); } } }
   // It's a pile of cards. The top one goes wherever your finger goes, and the
   // next one down is already lying there. d: how many cards down the pile (0 is the top).
   move(y, d = y / this.h) { if (y === this.y) return; this.y = y; const u = Math.max(0, Math.min(1, d)), off = Math.abs(d) > 1.2; if (this.z !== this.index) { this.z = this.index; this.el.style.zIndex = 9000 - this.index; } this.el.style.transform = off ? `translate3d(0,${y.toFixed(2)}px,0)` : d > 0.0004 ? `translate3d(0,${(y * 0.045).toFixed(2)}px,0) scale(${(1 - 0.05 * u).toFixed(4)})${this.slip ? ` rotate(${(this.slip * u * (this.index % 2 ? 1 : -1)).toFixed(2)}deg)` : ''}` : `translate3d(0,${y.toFixed(2)}px,0)`; const f = -Math.max(-1, Math.min(1, y / this.h)) * this.h * 0.075 * cfg.look.slideLook; if (f !== this.fgY) { this.fgY = f; this.fg.style.transform = f ? `translate3d(0,${(-f).toFixed(1)}px,0)` : ''; } }

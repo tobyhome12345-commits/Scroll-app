@@ -14,6 +14,7 @@ import { Calendar, Pop } from './ui/hud.js';
 import { makePlay } from './play/index.js';
 import { makeView } from './ui/distractview.js';
 import { Heave } from './ui/heave.js';
+import { Tug } from './ui/tug.js';
 import { Shout } from './ui/shout.js';
 import { logo } from './ui/skins.js';
 import { Dangle } from './ui/lurk.js';
@@ -405,13 +406,14 @@ export class Game {
     for (const c of this.cards) if (c.entry) c.dim(c.index === this.scroller.index ? this.darkV : c.darkO * Math.max(0, 1 - dt * 5));
     const fp = f ? { x: f.x, y: f.y, w: this.W } : null; for (const v of this.views) v.frame(dt, grip ? st.fight.shown : 0, H, fp);
     // Ring under the finger: squashes with the pull, turns red when slipping.
-    const R = this.ringEl;
+    const R = this.ringEl; if (!grip && this.tug) this.untug(st.state === 'turn');
     if (grip) {
-      const F = st.fight, p = Math.min(1.3, F.pull), d = F.dir, x = f ? f.x : this.W / 2, y = f ? f.y : H * 0.56, slip = f && F.pull > cfg.hold.gripLimit; R.style.opacity = '1'; R.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; R.classList.toggle('ask', !f); R.classList.toggle('slip', !!slip);
+      const F = st.fight, p = Math.min(1.3, F.pull), d = F.dir, x = f ? f.x : this.W / 2, y = f ? f.y : H * 0.56, slip = f && F.pull > cfg.hold.gripLimit; R.style.opacity = '1'; R.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; R.classList.toggle('ask', !f); R.classList.toggle('slip', !!slip); R.classList.add('sewn');
+      const side = st.opts && st.opts.axis === 'x', tc = this.cardFor(this.scroller.index); if (this.tug && this.tug.card !== tc) this.untug(false); if (!this.tug) this.tug = new Tug(this, tc); this.tug.frame(dt, F, f, side);
       const snap = 1 + 0.5 * Math.max(0, 1 - (this.time - (this.catchT || 0)) / 0.22); // claps shut around a fresh grab
       this.ringI.style.transform = f ? `translateY(${(-p * 15 * d).toFixed(1)}px) scale(${((1 - p * 0.1) * snap).toFixed(3)},${((1 + p * 0.2) * snap).toFixed(3)})` : ''; this.ringB.style.transform = `translateY(${(-p * 6 * d).toFixed(1)}px) scale(${(0.7 + 0.42 * (1 - Math.min(1, Math.max(0, F.y) / cfg.hold.loseAt))).toFixed(3)}) rotate(${(this.time * 40).toFixed(0)}deg)`;
       const has = n => (st.dis || []).find(q => q.name === n), hands = has('hands'), sleepy = has('sleepy'), push = f && F.y > 0.13; const drift = Math.abs(Math.sin(this.time * 6)) * 14;
-      const side = st.opts && st.opts.axis === 'x'; this.ringA.style.opacity = push && !side ? '1' : '0'; if (push && !side) this.ringA.style.transform = d > 0 ? `translateY(${drift.toFixed(1)}px)` : `translateY(${(-186 - drift).toFixed(1)}px) rotate(180deg)`;
+      this.ringA.style.opacity = push && !side ? '1' : '0'; if (push && !side) this.ringA.style.transform = d > 0 ? `translateY(${drift.toFixed(1)}px)` : `translateY(${(-186 - drift).toFixed(1)}px) rotate(180deg)`;
       const wig = f && !push && sleepy && sleepy.lids > 0.42; this.ringS.style.opacity = wig ? '1' : '0'; if (wig) this.ringS.style.transform = `translateX(${(Math.sin(this.time * 9) * 13).toFixed(1)}px)`;
       const word = st.def ? (f ? '' : (this.entry.loop + (this.begs || 0) ? '' : 'hold on :)')) : f ? (hands && hands.grip > 0.72 && hands.shakes < 2 && !push ? 'lift off, grab again' : wig && sleepy.lids > 0.6 && sleepy.wigs < 1.5 ? 'wiggle!' : '') : 'hold'; this.ringT.style.top = wig ? '-116px' : ''; R.classList.toggle('now', !f && F.danger > 0.2); text(this.ringT, word); this.ringOn = true;
     } else if (this.hold && this.hold.t > cfg.search.ringAfter && (!this.hold.done || this.hold.right)) { // closing in on whatever you're holding
@@ -428,6 +430,7 @@ export class Game {
     if (this.markT === undefined || this.time > this.markT) { this.markT = this.time + 0.1; const j = this.calm ? 0 : st.state === 'turn' ? 7 : grip ? 2.5 : 0; this.markEl.style.transform = j ? `translate(${((Math.random() - 0.5) * j).toFixed(1)}px,${((Math.random() - 0.5) * j).toFixed(1)}px)` : ''; }
   }
 
+  untug(won) { this.tug.end(won); this.tug = null; this.ringEl.classList.remove('sewn'); }
   // Phone struggling? Draw the pictures a little softer rather than stutter.
   watchSpeed(real) {
     if (real > 0.25) return; this.slow = this.slow * 0.97 + (real > 0.0215 ? 0.03 : 0);
