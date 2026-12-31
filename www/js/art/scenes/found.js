@@ -3,7 +3,7 @@
 import { mix, lerp, rnd, seg, ease, out, back, clamp01, poly, TAU } from '../ink.js';
 import { juno, hand, shadow, mo, furry, seagull as gull } from '../cast.js';
 import { cloud, rain, phone, sign, roofs, mug } from '../props.js';
-import { card, cutout, crease, stitches, under } from '../paper.js';
+import { card, cutout, crease, stitches, under, shift } from '../paper.js';
 import { held, tag } from '../rips.js';
 import { piece } from '../folds.js';
 const S = Math.sin;
@@ -68,12 +68,14 @@ export function byLemon(P, t, hole) {
 // The photo from that afternoon. o.maker: [x, y, size, darkness] of whoever took it.
 // Everybody's hand at once, all the same. Which one's the real one? You needed the clues.
 const CROWD = [[24, 262], [92, 196], [166, 166], [238, 168], [310, 198], [376, 266], [58, 372], [130, 312], [202, 290], [272, 314], [344, 376]];
+// A rip in the glass, with its edges bent back. where: -1 the far edge, 1 the near one.
+const slit = (P, x, y, rx, ry, n, where, sd = 1) => { if (where < 0) P.oval(x, y, rx, ry, '#120e18', { ink: 3 }); for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n, um = (u0 + u1) / 2, at = u => [x - Math.cos(u * Math.PI) * rx, y + where * S(u * Math.PI) * ry, true], l = (13 + rnd(sd + i * 3) * 15), m = at(um), d = [at(u0), [m[0] - Math.cos(um * Math.PI) * l * 0.8, m[1] + where * (l * 0.9 + 3), true], at(u1)]; P.flat(shift(d, 3, 6), '#17111c', 0.25); P.shape(d, i % 2 ? 'white' : P.C.t('gold', 0.55), { ink: 2.6 }); } };
 function crowd(P, t, v, o) {
   const C = P.C, k = v.k === undefined ? 0.4 : v.k, J = o.lost === 'juno', down = ease(seg(k, 0.62, 1)) * 470, g = P.g;
-  phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); }); g.save(); g.beginPath(); g.rect(-60, -80, 520, 726); g.moveTo(292, 646); g.ellipse(200, 646, 92, 20, 0, 0, TAU); g.clip();
+  phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); }); slit(P, 200, 646, 94, 20, 9, -1, 4); g.save(); g.beginPath(); g.rect(-60, -80, 520, 726); g.moveTo(292, 646); g.ellipse(200, 646, 92, 20, 0, 0, TAU); g.clip();
   CROWD.forEach(([x, y], i) => { const up = back(seg(k, 0.01 + rnd(i) * 0.06, 0.14 + rnd(i) * 0.08)), w = S(t * 2.4 + i * 1.7) * 7, Y = lerp(760, y, up) + down + S(t * 3 + i) * 5, a = (x - 200) / 420, far = i < 6; if (Y > 700) return; const c = J ? C.t('gold', far ? -0.16 : 0) : C.t('navy', far ? -0.62 : -0.5);
     P.limb([200 + (x - 200) * 0.3, 720, 200 + (x - 200) * 0.62 + w * 0.4, lerp(720, Y + 60, 0.62), x + w, Y + 44], far ? [44, 38, 32] : [52, 46, 37], c, J ? { shade: 7, ink: 3.8 } : { ink: 4, line: 'sage' }); hand(P, x + w, Y + 14, -Math.PI / 2 + a + w * 0.012, J ? C.skinJ : C.t('sage', far ? -0.42 : -0.3), 'open', far ? 1.4 : 1.72); });
-  g.restore();
+  g.restore(); slit(P, 200, 646, 94, 20, 9, 1, 9);
   // You, reaching. Not knowing.
   for (const s of [-1, 1]) { const u = ease(seg(k, 0.1, 0.3)), x = 200 + s * lerp(260, 164, u) + S(t * 1.8 + s) * 6, y = lerp(800, 560, u) + S(t * 2.1 + s * 2) * 8; P.limb([200 + s * 290, 860, 200 + s * 214, 700, x, y + 34], [84, 68, 52], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, x, y, -Math.PI / 2 - s * 0.45, C.skinP, 'open', 1.95); }
 }
@@ -103,13 +105,13 @@ export default {
     live(P, t, v, o) {
       if (o.lost) return crowd(P, t, v, o); const C = P.C, k = v.k === undefined ? 1 : v.k, up = back(seg(k, 0.02, 0.16)), up2 = back(seg(k, 0.07, 0.22)), G = ease(seg(k, 0.24, 0.32)), pull = ease(seg(k, 0.36, 0.9)) * 26, w = S(t * 2.2) * 5, both = o.grab === 'both', mineS = both || o.grab === 'shadow', mineJ = both || o.grab === 'juno';
       phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); for (let i = 0; i < 4; i++) { const u = (t * 0.35 + i / 4) % 1; Q.oval(0, 0, 14 + u * 90, 20 + u * 130, null, { ink: 5 * (1 - u), line: 'gold' }); } });
-      for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.27, r = 300 + S(t * 3 + i) * 12; P.g.save(); P.g.globalAlpha *= 0.13; P.flat([200 + Math.cos(a - 0.05) * 90, 540 + S(a - 0.05) * 90, 200 + Math.cos(a - 0.07) * (r + 420), 540 + S(a - 0.07) * (r + 420), 200 + Math.cos(a + 0.07) * (r + 420), 540 + S(a + 0.07) * (r + 420), 200 + Math.cos(a + 0.05) * 90, 540 + S(a + 0.05) * 90], 'gold'); P.g.restore(); }
+      const tk = P.still ? 0 : Math.floor(t * 3) % 2; for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.29, r = 176 + (i % 2) * 26 + (tk === i % 2 ? 9 : 0), R = r + 74 + (i % 2) * 34; P.shape([[200 + Math.cos(a - 0.07) * r, 540 + S(a - 0.07) * r * 1.3, true], [200 + Math.cos(a) * R, 540 + S(a) * R * 1.3, true], [200 + Math.cos(a + 0.07) * r, 540 + S(a + 0.07) * r * 1.3, true]], i % 2 ? 'red' : 'gold', { ink: 3 }); }
       const lost = (u, yes) => yes ? 0 : ease(seg(k, 0.5, 0.95)) * 210, sy = lerp(640, 330, up) - (mineS ? pull : -lost(k, 0)) + w, jy = lerp(640, 316, up2) - (mineJ ? pull : -lost(k, 0)) - w, clip = (x, f) => { P.g.save(); P.g.beginPath(); P.g.rect(-60, -80, 520, 728); P.g.moveTo(200, 646); P.g.ellipse(158, 646, 42, 17, 0, 0, TAU); P.g.moveTo(286, 646); P.g.ellipse(242, 646, 44, 17, 0, 0, TAU); P.g.clip(); f(); P.g.restore(); };
-      for (const [x, u0] of [[158, 0], [242, 0.4]]) for (let i = 0; i < 3; i++) { const u = (t * 0.6 + u0 + i / 3) % 1; P.g.save(); P.g.globalAlpha *= 1 - u; P.oval(x, 648, 40 + u * 34, 15 + u * 15, null, { ink: 4, line: 'red' }); P.g.restore(); }
+      const rip = back(seg(k, 0, 0.06)); if (rip > 0) { slit(P, 158, 646, 43 * rip, 17, 5, -1, 2); slit(P, 242, 646, 45 * rip, 17, 5, -1, 5); }
       clip(0, () => {
         P.limb([166, 700, 150, lerp(690, 520, up), 118, sy + 40], [62, 54, 44], C.t('navy', -0.5), { ink: 5, line: 'sage' }); hand(P, 112, sy + 6, -1.75, C.t('sage', -0.3), 'open', 2.1);
         P.limb([234, 700, 252, lerp(690, 510, up2), 284, jy + 44], [66, 58, 48], 'gold', { shade: 9, ink: 4 }); hand(P, 290, jy + 6, -1.4, C.skinJ, 'open', 2.1);
-      });
+      }); if (rip > 0) { slit(P, 158, 646, 43 * rip, 17, 5, 1, 7); slit(P, 242, 646, 45 * rip, 17, 5, 1, 11); }
       if (G > 0) { const arm = (x, y, sx) => { const X = lerp(sx < 0 ? -90 : 490, x, G), Y = lerp(760, y, G); P.limb([sx < 0 ? -70 : 470, 860, sx < 0 ? 4 : 396, lerp(860, 560, G), X - sx * -26, Y + 42], [84, 70, 54], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, X, Y, sx < 0 ? -0.75 : -2.4, C.skinP, 'hold', 2.2); }; if (mineS) arm(112, sy + 58, -1); if (mineJ) arm(292, jy + 58, 1); if (!both) { const x = mineS ? 146 : 256, y = (mineS ? sy : jy) + 84; const sx = mineS ? -1 : 1; P.limb([sx > 0 ? 470 : -70, 900, sx > 0 ? 404 : -4, lerp(900, 690, G), lerp(sx > 0 ? 470 : -70, x + sx * 26, G), lerp(800, y + 30, G)], [84, 68, 54], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, lerp(sx > 0 ? 470 : -70, x, G), lerp(800, y, G), sx > 0 ? -2.5 : -0.65, C.skinP, 'hold', 2.2); } }
     },
     fg() {},

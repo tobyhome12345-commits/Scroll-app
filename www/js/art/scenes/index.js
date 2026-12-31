@@ -12,4 +12,5 @@ import acts2 from './acts2.js';
 import found from './found.js';
 import feed from './feed.js';
 import junos from './junos.js';
-export const scenes = Object.assign({}, bakery, garage, living, harbour, town, ride, room, juno, bus, acts, acts2, found, feed, junos);
+import ends from './ends.js';
+export const scenes = Object.assign({}, bakery, garage, living, harbour, town, ride, room, juno, bus, acts, acts2, found, feed, junos, ends);

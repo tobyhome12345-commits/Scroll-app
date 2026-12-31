@@ -13,6 +13,7 @@ import { haptics } from './haptics.js';
 import { Intro } from './intro.js';
 import { skins } from './ui/skins.js';
 import { Title } from './ui/title.js';
+import { Turns } from './ui/turns.js';
 import { Notes } from './ui/notes.js';
 import { Settings, Debug } from './ui/panels.js';
 import { showRecap, hideEnd, Ending } from './ui/ending.js';
@@ -22,11 +23,11 @@ class App {
   constructor(posts, levels) {
     this.posts = posts; this.levels = levels; this.level = levels[ID];
     this.game = new Game(posts, { menu: () => { this.settings.show(); music.leaving(); }, over: () => this.game.feed.ending(save.progress()), notes: () => this.showNotes(), debug: () => this.debug.open ? this.debug.close() : this.debug.show(), ended: kind => this.ended(kind) });
-    this.title = new Title($('#title')); this.notes = new Notes($('#notes')); this.settings = new Settings($('#panel'), this); this.debug = new Debug($('#debug'), this.game); this.cut = null; this.intro = null;
+    this.title = new Title($('#title')); this.notes = new Notes($('#notes')); this.settings = new Settings($('#panel'), this); this.debug = new Debug($('#debug'), this.game); this.cut = null; this.intro = null; this.turns = new Turns($('#veil'));
   }
   get playing() { return !this.game.ended; }
-  // Fade out, do something, fade back in.
-  fade(fn) { const v = $('#veil'); v.classList.add('on'); setTimeout(() => { fn(); requestAnimationFrame(() => setTimeout(() => v.classList.remove('on'), 40)); }, 460); }
+  // Cover it all up with paper, do something, and take the paper away. (see turns.js)
+  fade(fn, kind = 'page') { this.turns.go(kind, fn); }
   showNotes() { this.game.breathe(); this.notes.show(this.game.feed, this.game.entry); }
 
   // ── difficulty ───────────────────────────────────────
@@ -49,7 +50,7 @@ class App {
     if (note) this.settings.tell('The story’s been rebuilt!', 'It’s got a proper beginning now, and lots of new things to do. So it starts from the first page. Your endings and settings are still here.');
   }
   // The slider, then in you go.
-  ask(title, fn) { this.settings.choose(title, () => { save.setSettings(save.settings()); return this.title.open ? this.title.dive(fn) : this.fade(fn); }); }
+  ask(title, fn) { this.settings.choose(title, () => { save.setSettings(save.settings()); return this.title.open ? this.title.dive(fn) : this.fade(fn, 'deal'); }); }
   chapters() {
     const p = save.progress(), L = this.level, top = p.acts[ID] || 0, F = new Story(L, this.posts), keys = a => F.keys.filter(b => F.actOf(b.id) === a), got = a => keys(a).filter(b => p.found[b.id]).length;
     this.settings.chapters(L.acts.map((a, i) => ({ name: a.title, got: got(i), of: keys(i).length, locked: i > top, go: () => this.ask(a.title, () => this.play(i ? { act: i } : {})) })));
@@ -63,7 +64,7 @@ class App {
   play(opts = {}) {
     const p = save.progress(), top = !opts.act && !opts.only; if (top && p.acts[ID] > 0) save.edit(p => { p.runs++; });
     const go = born => this.begin(new Story(this.level, this.posts, null, Object.assign({ found: top ? {} : opts.only ? Object.fromEntries(Object.entries(p.found).filter(([k]) => !opts.only.includes(k))) : p.found, mode: this.mode, run: save.progress().runs, scores: halve(p.scores), born }, opts)), 0);
-    if (!top) return go(); this.clear(); this.intro = new Intro(() => { const b = this.intro.born; this.fade(() => { this.clear(); go(b); }); });
+    if (!top) return go(); this.clear(); this.intro = new Intro(() => { const b = this.intro.born; this.fade(() => { this.clear(); go(b); }, 'hole'); });
   }
   clear() { if (this.cut) { this.cut.end(); this.cut = null; } if (this.intro) { this.intro.end(); this.intro = null; } hideEnd(); }
   begin(F, i) { this.clear(); this.game.start(this.level, F, i); }
@@ -72,10 +73,10 @@ class App {
   // ── the end ──────────────────────────────────────────
   ended(kind) {
     const F = this.game.feed; const was = save.progress(); kind = F.ending(was); const gap = F.gap(kind, was), mode = F.played, keys = F.keys; save.setGame(null); const p = save.edit(p => { p.endings[kind] = true; p.last = kind; if (kind === 'true') p.beaten[mode] = true; p.scores = F.algo.scores; p.notes = [...new Set([...(p.notes || []), ...F.notes.slice(F.prior || 0)])]; }), death = kind === 'true' && mode === 'death' && keys.every(b => p.best[b.id] >= 3), E = this.level.endings; if (death) save.edit(p => { p.deathwish = true; });
-    const recap = d => this.fade(() => this.recap(F, kind, mode, d)); this.fade(() => { this.game.empty(); sound.play(''); if (!music.want || music.want.place !== 'end') music.go('end', { kind }); this.show(E[kind], mode, F.born, () => death ? this.fade(() => { music.go('end', { kind: 'shadow', n: 'death' }); this.show(E.death, mode, F.born, () => recap(true)); }) : recap(), gap); });
+    const recap = d => this.fade(() => this.recap(F, kind, mode, d), 'hole'); this.fade(() => { this.game.empty(); sound.play(''); if (!music.want || music.want.place !== 'end') music.go('end', { kind }); this.show(E[kind], mode, F.born, () => death ? this.fade(() => { music.go('end', { kind: 'shadow', n: 'death' }); this.show(E.death, mode, F.born, () => recap(true)); }, 'fold') : recap(), gap); }, 'rip');
   }
   show(def, mode, born, then, gap) { this.clear(); this.cut = new Ending(def, then, mode, born, gap); }
-  recap(F, kind, mode, death) { this.clear(); const q = save.progress(), p = Object.assign({}, q, { found: kind !== 'true' && F.keys.every(b => q.found[b.id]) ? F.found : q.found }), miss = F.keys.filter(b => !p.found[b.id]).map(b => b.id); showRecap(F, this.posts, p, kind, { mode, death }, k => this.fade(() => { if (k === 'missed') this.play({ only: miss }); else { hideEnd(); this.home(); } })); }
+  recap(F, kind, mode, death) { this.clear(); const q = save.progress(), p = Object.assign({}, q, { found: kind !== 'true' && F.keys.every(b => q.found[b.id]) ? F.found : q.found }), miss = F.keys.filter(b => !p.found[b.id]).map(b => b.id); showRecap(F, this.posts, p, kind, { mode, death }, k => this.fade(() => { if (k === 'missed') this.play({ only: miss }); else { hideEnd(); this.home(); } }, k === 'missed' ? 'deal' : 'page')); }
 
   frame(now) { const dt = Math.min(0.05, Math.max(0, (now - (this.last || now)) / 1000)); this.last = now; if (!this.game.paused) { this.title.frame(dt); if (this.cut) this.cut.frame(dt); if (this.intro) this.intro.frame(dt); } if (!this.notes.open && !this.settings.open) this.game.frame(now); else this.game.idleFrame(dt); }
   // Android back: close whatever's open, then settings, then let go of the app.
