@@ -8,8 +8,8 @@ import { Toy } from './toy.js';
 const S = Math.sin, cos = Math.cos;
 
 // The rest of the town, behind the house. Two rows, cut out of darker card.
-export function town(P, w, h, dawn) {
-  const C = P.C, base = h - 14; for (const [r, top, c] of dawn ? [[0, 6, C.t('teal', 0.22)], [1, 58, C.t('teal', 0.08)]] : [[0, -16, C.t('navy', 0.1)], [1, 40, C.t('navy', -0.12)]]) {
+export function town(P, w, h, dawn, dusk) {
+  const C = P.C, base = h - 14; for (const [r, top, c] of dawn ? [[0, 6, C.t('teal', 0.22)], [1, 58, C.t('teal', 0.08)]] : dusk ? [[0, -16, C.t('teal', -0.34)], [1, 40, C.t('teal', -0.5)]] : [[0, -16, C.t('navy', 0.1)], [1, 40, C.t('navy', -0.12)]]) {
     const d = [[-26, base, true]], win = []; let x = -26, i = 0; while (x < w + 26) { const bw = 30 + rnd(i * 3 + r * 7) * 26, y = top + rnd(i * 5 + r * 3 + 1) * 46, kind = Math.floor(rnd(i + r * 11) * 3); if (kind === 0) d.push([x, y + 16, true], [x + bw / 2, y - 6, true], [x + bw, y + 16, true]); else if (kind === 1) d.push([x, y, true], [x + bw * 0.6, y, true], [x + bw * 0.6, y - 12, true], [x + bw * 0.8, y - 12, true], [x + bw * 0.8, y, true], [x + bw, y, true]); else d.push([x, y + 3, true], [x + bw, y - 3, true]); for (let j = 0; j < 7; j++) if (rnd(i * 9 + j + r) > 0.52) win.push([x + bw * (0.24 + 0.4 * (j % 2)), y + 28 + Math.floor(j / 2) * 34]); x += bw; i++; } d.push([w + 26, base, true]);
     P.flat(shift(d, 3, -5), '#17111c', 0.18); P.shape(d, c, { ink: 2.8 }); for (const [a, b] of win) if (b < base - 20) P.shape(poly(a, b, a + 7, b - 1, a + 7, b + 10, a, b + 11), dawn ? C.t('teal', -0.1) : 'gold', { ink: 1.6 });
   }

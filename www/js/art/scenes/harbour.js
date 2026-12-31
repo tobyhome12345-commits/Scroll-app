@@ -5,6 +5,7 @@ import { cloud, roofs, rain, sign, phone, steam } from '../props.js';
 import { hid, blip, faded, there } from '../odd.js';
 import { shift } from '../paper.js';
 import { held } from '../rips.js';
+import { carved } from '../words2.js';
 // A bare foot. left = big toe on the right.
 function foot(P, x, y, s, a, left, o = {}) { const C = P.C, c = o.color || C.t('brown', 0.32), ln = o.line || C.t('brown', 0); P.at(x, y, [left ? s : -s, s], a, () => { P.g.save(); P.g.globalAlpha *= o.a === undefined ? 1 : o.a; P.shape('-8,4 -11,-8 -8,-21 1,-27 10,-19 10,-6 6,5', c, { ink: 2, line: ln }); P.shape('-6,11 6,11 7,21 0,26 -6,21', c, { ink: 2, line: ln }); for (const y of [-18, -11, -4]) P.stroke([-6, y, 6, y + 1], 1.8, ln); P.g.restore(); }); }
 const S = Math.sin;
@@ -42,6 +43,10 @@ function walked(P, t, v) {
   // Two big fluffy arms, out of the screen.
   if (grab > 0 && u < 0.78) { const arms = () => { for (const sd of [-1, 1]) { const g = ease(grab), hx = X + sd * lerp(46, 27, g), hy = lerp(Q + 40, Y - 172 * z, g); P.limb([X + sd * 40, Q + 26, X + sd * (92 - 20 * drag), Math.min(Q + 20, lerp(Q, hy + 34, g)), hx, hy], [36, 36, 32], C.t('gold', -0.06), { ink: 3.6, shade: 6 }); P.at(hx, hy, [sd, 1], 0, () => { P.oval(0, 0, 24, 21, C.t('gold', 0), { ink: 3.4, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-15, j * 10, 4.4, C.t('red', 0.25)); }); } }; above(P, Q + 16, arms); }
 }
+
+const star = P => { const d = []; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU - 1.57, r = i % 2 ? 8.5 : 23; d.push([Math.cos(a) * r, S(a) * r, false]); } P.shape(d, 'red', { ink: 3, shade: 4 }); for (let i = 0; i < 5; i++) for (const r of [5, 11, 16]) P.dot(Math.cos(i * 1.257 - 1.57) * r, S(i * 1.257 - 1.57) * r, 1.6, 'cream'); };
+const shell = (P, c) => { P.shape('-20,8 -22,-6 -12,-19 0,-23 12,-19 22,-6 20,8 7,13! 5,20! -5,20! -7,13!', c, { ink: 3, shade: 4 }); for (const x of [-12, -4, 4, 12]) P.stroke([x * 0.35, 13, x, -15 + Math.abs(x) * 0.5], 2, P.C.t(c, -0.28), { flat: true }); };
+const crab = (P, t) => { const C = P.C, w = P.still ? 0 : S(t * 3) * 0.16, sd = P.still ? 0 : Math.round(S(t * 0.8) * 3) * 2; P.at(sd, 0, 1, 0, () => { for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) P.stroke([s * 13, 3 + i * 2, s * (24 + i), 2 + i * 6, s * (26 + i * 2), 9 + i * 6], 3.4, 'ink'); P.at(s * 17, -5, 1, s * (0.2 + w), () => { P.stroke([0, 0, s * 8, -11], 5, 'ink'); P.shape([s * 4, -12, s * 2, -24, s * 9, -29, s * 9, -20, s * 17, -25, s * 17, -14, s * 10, -9], 'red', { ink: 2.6 }); }); P.stroke([s * 5, -9, s * 6, -17], 2.6); P.dot(s * 6, -19, 4.6, 'ink'); P.dot(s * 6, -19, 3.2, 'cream'); P.dot(s * 6 - 1, -18, 1.6, 'ink'); } P.shape('-20,2 -14,-10 0,-13 14,-10 20,2 11,11 -11,11', 'red', { ink: 3, shade: 4 }); P.stroke([-5, 3, 0, 5, 5, 3], 2); }); };
 
 export default {
   'harbour-dusk': {
@@ -102,7 +107,9 @@ export default {
       const wet = Math.max(...[0, 1, 2].filter(j => k >= j * 0.3).map(j => lerp(396, 580 + j * 56, ease(seg(k, j * 0.3, j * 0.3 + 0.14)))));
       P.clip([-10, 380, 410, 380, 410, wet, 300, wet + 8, 200, wet - 5, 100, wet + 7, -10, wet], () => { P.flat('-10,380! 410,380! 410,900! -10,900!', C.t('gold', 0.18)); P.brush('-10,380! 410,380! 410,900! -10,900!', C.t('gold', 0.02), { n: 26, len: 130, w: 4, alpha: 0.5, box: [0, 400, 400, 350] }); });
       // cut out of the sand, not written on it
-      lines.forEach(([s, ly], j) => { const b = seg(k, j * 0.3 + 0.15, j * 0.3 + 0.27); if (b > 0) P.clip([-10, lerp(ly + 10, ly - 80, b), 410, lerp(ly + 10, ly - 80, b), 410, ly + 20, -10, ly + 20], () => { P.letters(s, 201.5, ly + 3, 56, C.t('cream', 0), { alpha: 0.8 }); P.letters(s, 200, ly, 56, C.t('brown', -0.45)); P.letters(s, 201.5, ly + 2.5, 56, C.t('brown', -0.12)); }); });
+      lines.forEach(([s, ly], j) => { const b = seg(k, j * 0.3 + 0.15, j * 0.3 + 0.27); if (b > 0) P.clip([-10, lerp(ly + 10, ly - 80, b), 410, lerp(ly + 10, ly - 80, b), 410, ly + 20, -10, ly + 20], () => { carved(P, s, 200, ly, 55, { deep: C.t('brown', -0.5), floor: C.t('brown', -0.16), rim: C.t('gold', 0.52) }); }); });
+      // (the sea always leaves you something)
+      const left = (at, x, y, s, a, fn) => { if (k >= at) P.at(x, y, s, a, () => { P.oval(2, 5, 20, 13, C.t('gold', -0.2), { ink: 0, alpha: 0.6 }); fn(); }); }; left(0.16, 44, 552, 0.9, -0.3, () => star(P)); left(0.46, 356, 596, 0.95, 0.3, () => shell(P, 'pink')); left(0.46, 34, 628, 0.62, 0.7, () => shell(P, 'cream')); if ((P.low || H) > 800) left(0.76, 58, 698, 0.95, 0, () => crab(P, t));
       sunk(P, 196, 446, 0.92, t, 1);
       const strip = (Y, col, ph, foam, a) => { const N = 9, w = 440 / N, ox = -20 + S(ph + t * 0.6) * (P.still ? 0 : 7), d = [[-40, 300, true]], f = []; for (let i = 0; i <= N; i++) { const x = ox + i * w, up = Y - 9 + S(i * 1.7 + ph) * 6; d.push([x - w * 0.5, Y + 9 + S(i * 1.7 + ph) * 6, false], [x, up, true]); f.push(x - w * 0.5, Y + 7 + S(i * 1.7 + ph) * 6, x, up - 3); } d.push([440, 300, true]); P.flat(shift(d, 0, 13), '#17111c', 0.2); P.shape(d, col, { ink: 3 }); if (foam) { const W2 = []; for (let i = 0; i <= N; i++) { const x = ox + i * w, up = Y - 9 + S(i * 1.7 + ph) * 6; W2.push([x - w * 0.5, Y + 8 + S(i * 1.7 + ph) * 6, false], [x, up - 1, true]); } for (let i = N; i >= 0; i--) { const x = ox + i * w; W2.push([x, Y - 25 + S(i * 1.7 + ph) * 6, false], [x - w * 0.5, Y - 9 + S(i * 1.7 + ph) * 6, false]); } P.shape(W2, 'white', { ink: 2.6 }); } };
       const y0 = sea(q), y1 = Math.max(396, sea(Math.max(0, q - 0.02)) - 44), y2 = Math.max(394, sea(Math.max(0, q - 0.04)) - 96); strip(y0, C.t('teal', 0.24), 0, 1); if (y0 > 410) { strip(Math.min(y0 - 16, y1), C.t('teal', 0.08), 2, 0); strip(Math.min(y0 - 34, y2), C.t('teal', -0.12), 4, 1); }
