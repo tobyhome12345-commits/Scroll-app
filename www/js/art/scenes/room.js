@@ -3,6 +3,9 @@ import { lerp, rnd, seg, ease, out, back as pop, clamp01, poly, W, H, TAU } from
 import { juno, soup, shadow, hand, mo, dez, nana, pell, marguerite, pigeon } from '../cast.js';
 import { cloud, roofs, rain, sign, phone, steam, lamp, windowBox, mug, gerald, clock } from '../props.js';
 import { hid, blip, faded } from '../odd.js';
+import { cutout } from '../paper.js';
+import { held } from '../rips.js';
+import { punched } from '../folds.js';
 const S = Math.sin;
 
 // o.time: dusk, night, late, dawn. The same room, watched for a week.
@@ -78,8 +81,15 @@ export default {
     fg(P, o) { bed(P, { dark: -0.35 }); },
     // It comes right up to the glass and puts its hand where your finger is.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, col = '#121019', z = ease(seg(k, 0.06, 0.34)), off = ease(seg(k, 0.74, 0.88)); St.pic(P, 'bg'); P.wash('ink', 0.45 * z); if (z < 0.5) you(P, 196, 640, t); shadow(P, lerp(300, 200, z), lerp(560, 1196, z), lerp(1.06, 2.5, z), { t, wake: 1, solid: 0.96, color: col }); P.g.save(); P.g.globalAlpha *= 1 - z; St.pic(P, 'fg'); P.g.restore();
-      const G = v.grip || [200, 480], p = seg(k, 0.36, 0.42); if (p > 0) { const palm = (x, y, sd, press, w) => { const s = lerp(1.78, 1.2, press), c = C.t('navy', -0.28), O = { ink: 3, line: C.t('sage', -0.25), shade: 0 }; P.at(x, y, [sd * s, s], 0.04 * sd, () => { P.limb([-52, 440, -16, 150, 0, 44], [64, 42, 36], c, O); P.shape('-28,46 -32,8 -20,-12 14,-14 30,6 26,44 0,58', c, O); for (const [a, b, X, Y] of [[-19, 4, -36, -62], [-6, 0, -11, -86], [9, 0, 15, -84], [22, 6, 41, -62]]) P.limb([a, b, (a + X) / 2, (b + Y) / 2 + 2, X, Y], [15, 12, 13], c, O); P.limb([-22, 34, -50, 10, -60, -10], [16, 12, 12], c, O); P.oval(-1, 22, 25, 27, c, { ink: 0 }); if (press > 0.4) { P.g.save(); P.g.globalAlpha *= (press - 0.4) * 1.1; P.oval(0, 24, 22, 24, 'sage', { ink: 0 }); for (const [a, b] of [[-36, -60], [-11, -84], [15, -82], [41, -60], [-59, -8]]) P.oval(a, b, 6, 7, 'sage', { ink: 0 }); P.g.restore(); } }); const q = seg(k, 0.88, 0.97); if (q > 0) P.letters(w, x - sd * 1, y + 52, w === 'OFF' ? 46 : 36, 'cream', { write: q, tilt: 0.04 * sd }); }; const pr = p * (1 - off); palm(lerp(G[0], 302, off), lerp(G[1], 566, off), 1, pr, P.flip < 0 ? 'HANDS' : 'OFF'); if (off > 0) palm(98, 566 + (1 - off) * 330, -1, 0, P.flip < 0 ? 'OFF' : 'HANDS'); if (off > 0.05 && off < 1) P.pen(P.line([G[0] - 40, G[1], G[0], G[1] - 50, G[0] + 40, G[1], G[0], G[1] + 50], true), 3 * (1 - off), C.sage); }
+      // The covers fold down, it stands up behind them, and its hands come straight through the page.
+      const C = P.C, col = '#121019', q = held(P, k, 4, 12), z = ease(seg(q, 0.04, 0.3)); St.pic(P, 'bg'); P.wash('ink', 0.45 * z); if (z < 0.5) you(P, 196, 640, t);
+      const big = St.keep('big', Q => cutout(Q, -30, 200, 460, 700, () => shadow(Q, 200, 1196, 2.5, { t: 0, still: true, wake: 1, solid: 1, color: col }), { rim: 9, torn: true, lift: 12, seed: 5 })), u = seg(q, 0.12, 0.36); if (u < 0.2) shadow(P, 300, 560 + u * 900, 1.06, { t, wake: 1, solid: 0.96, color: col }); if (u > 0.1) P.at(200, 1000, [1, 0.35 + 0.65 * pop(u)], S(u * 9) * 0.03 * (1 - u), () => P.at(-200, -1000 + (1 - u) * 420, 1, 0, () => St.put(P, big)));
+      if (z < 1) P.at(0, 890, [1, Math.max(0.02, 1 - z)], 0, () => P.at(0, -890, 1, 0, () => { St.pic(P, 'fg'); P.flat(poly(-10, 560, 410, 560, 410, 890, -10, 890), '#17111c', 0.4 * z); }));
+      const G0 = v.grip || [200, 480], G = [Math.max(96, Math.min(304, G0[0])), Math.max(300, Math.min(500, G0[1]))], palm = (x, y, sd, w, qw) => { const c = C.t('navy', -0.28), O = { ink: 3, line: C.t('sage', -0.25), shade: 0 }; P.at(x, y, [sd * 1.24, 1.24], 0.04 * sd, () => { P.limb([-10, 260, -4, 150, 0, 44], [50, 42, 36], c, O); P.shape('-28,46 -32,8 -20,-12 14,-14 30,6 26,44 0,58', c, O); for (const [a, b, X, Y] of [[-19, 4, -36, -62], [-6, 0, -11, -86], [9, 0, 15, -84], [22, 6, 41, -62]]) P.limb([a, b, (a + X) / 2, (b + Y) / 2 + 2, X, Y], [15, 12, 13], c, O); P.limb([-22, 34, -50, 10, -60, -10], [16, 12, 12], c, O); P.oval(-1, 22, 25, 27, c, { ink: 0 }); if (!w) { P.g.save(); P.g.globalAlpha *= 0.6; P.oval(0, 24, 22, 24, 'sage', { ink: 0 }); for (const [a, b] of [[-36, -60], [-11, -84], [15, -82], [41, -60], [-59, -8]]) P.oval(a, b, 6, 7, 'sage', { ink: 0 }); P.g.restore(); } }); if (w && qw > 0) P.letters(w, x - sd, y + 52, w === 'OFF' ? 46 : 36, 'cream', { write: qw, tilt: 0.04 * sd }); };
+      // one, right where your finger is…
+      const one = seg(q, 0.36, 0.44), gone = ease(seg(q, 0.7, 0.76)); punched(P, G[0], G[1] + 104, 62, one, gone < 1 ? () => palm(G[0], G[1] + (1 - pop(one)) * 210 + gone * 230, 1) : null, { seed: 3 });
+      // …then both of them.
+      for (const [x, sd, w, i] of [[94, -1, P.flip < 0 ? 'OFF' : 'HANDS', 0], [306, 1, P.flip < 0 ? 'HANDS' : 'OFF', 1]]) { const u2 = seg(q, 0.76 + i * 0.05, 0.84 + i * 0.05); punched(P, x, 676, 66, u2, () => palm(x, 566 + (1 - pop(u2)) * 220, sd, w, seg(k, 0.88, 0.97)), { seed: 7 + i * 4 }); }
       P.letters(v.word || 'COUNT\nTO TEN.', 200, 176, 104, 'cream', { by: 'shadow', write: seg(k, 0.44, 0.7), edge: 15, weight: 900, lead: 0.88 });
     },
   },

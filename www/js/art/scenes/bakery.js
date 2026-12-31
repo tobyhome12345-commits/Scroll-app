@@ -1,8 +1,10 @@
 // Pell's bakery: window on the left, shelves on the right, him in the middle.
-import { lerp, rnd, seg, ease, out, poly, W, H, TAU } from '../ink.js';
+import { lerp, rnd, seg, ease, out, back, poly, W, H, TAU } from '../ink.js';
 import { pell, hand, soup, shadow, pigeon } from '../cast.js';
 import { loaf, steam, lamp, windowBox, roofs, sign } from '../props.js';
 import { hid, blip, faded } from '../odd.js';
+import { shift } from '../paper.js';
+import { held } from '../rips.js';
 const S = Math.sin;
 
 function room(P, o) {
@@ -57,9 +59,13 @@ export default {
     live(P, t, v, o) { const C = P.C, wk = v.wake || 0; pell(P, 232, 470, 0.96, { t, mood: 'proud', tilt: 0.05, armsFront: br => { for (const k of [-1, 1]) P.limb([k * 86, 6, k * 118, 62, k * 72, 112], [54, 46, 38], 'red', { shade: 8, cut: true, ink: 3.4 }); for (const k of [-1, 1]) hand(P, k * 56, 116 + S(t * 5) * 4 * k, k > 0 ? 2.4 : 0.7, C.skinP, 'fist', 1.5); P.shape('-58,128 -50,108 0,98 52,108 60,128 0,136', C.t('gold', 0.55), { shade: 5 }); } }); table(P); flour(P, wk, t, o); if (o.odd === 'breath') sack(P, o, 0.5 + 0.5 * S(t * 1.5)); },
     fg() {},
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.04, 0.3)); St.pic(P, 'bg'); pell(P, 232, 470 + z * 60, 0.96 + z * 0.1, { t: 0.4, eyes: 0, mood: 'proud' }); P.wash('ink', 0.35 * z); P.g.save(); P.g.translate(200, 700); P.g.scale(1 + z * 0.1, 1 + z * 0.75); P.g.translate(-200, -700); table(P, 1); P.g.restore();
-      const y = 700 - z * 208; const fl = [18, y, 90, y - 26, 220, y - 32, 340, y - 22, 388, y + 16, 380, y + 130, 300, y + 168, 120, y + 172, 24, y + 140]; P.flat(fl, 'white', 0.96); for (let i = 0; i < 26; i++) P.dot(16 + rnd(i) * 370, y - 34 + rnd(i * 3) * 216, 1 + rnd(i) * 2, 'white');
-      const T = [['I SAID “ONE MINUTE.”', y + 44, 42], ['I NEVER STOPPED.', y + 108, 52]]; let write = seg(k, 0.32, 0.92), tip = null; T.forEach(([s, yy, z2], i) => { const w = seg(write, i * 0.52, i * 0.52 + 0.48); P.letters(s, 200, yy, z2, C.t('brown', -0.1), { write: w }); if (w > 0 && w < 1) tip = [lerp(52, 352, w), yy - 14]; }); if (k > 0.26) { const q = tip || (k < 0.4 ? [50, y + 30] : [lerp(330, 500, seg(k, 0.92, 0.99)), y + 108 + 46 * seg(k, 0.92, 0.99)]); const a = '#17151f', X = q[0] + 6, Y = q[1] + S(t * 16) * 3; P.limb([440, y - 260, X + 86, Y - 120, X + 22, Y - 34], [46, 34, 24], a, { ink: 0 }); P.at(X + 14, Y - 18, 1.7, 2.1, () => hand(P, 0, 0, 0, a, 'point', 1)); }
+      // The whole worktop tips up on a crease, right in front of you. And something writes in the flour.
+      const C = P.C, q = held(P, k, 4, 12), u = seg(q, 0.05, 0.32), tip = u >= 1 ? 1 : back(u), B = P.low || H, hinge = 596; St.pic(P, 'bg'); P.wash('ink', 0.35 * Math.min(1, tip)); pell(P, 232, 470 - tip * 46, 0.96 + tip * 0.06, { t: 0.4, eyes: tip > 0.5 ? 1 : 0, mood: tip > 0.5 ? 'o' : 'proud', look: [-1, 5] });
+      const top = lerp(hinge, 400, tip), y = 496, sheet = poly(18 - 34 * tip, top, 382 + 34 * tip, top - 4, 430, 930, -30, 930); P.flat(shift(sheet, 0, -10 - tip * 14), '#17111c', 0.4); P.shape(sheet, 'wood', { ink: 5 }); for (let i = 0; i < 5; i++) P.stroke([-20, top + 40 + i * lerp(60, 98, tip), 420, top + 34 + i * lerp(60, 98, tip)], 2.4, C.t('wood', -0.25)); P.shape(poly(18 - 34 * tip, top, 382 + 34 * tip, top - 4, 384 + 34 * tip, top + 16, 16 - 34 * tip, top + 20), C.t('wood', 0.3), { ink: 4 });
+      const fz = lerp(0.3, 1, tip); P.at(0, lerp(648, y + 66, tip), [1, fz], 0, () => P.at(0, -(y + 66), 1, 0, () => { P.flat([22, y + 6, 90, y - 26, 220, y - 32, 340, y - 22, 392, y + 22, 384, y + 136, 300, y + 172, 120, y + 176, 28, y + 146], '#17111c', 0.22); P.shape([18, y, 90, y - 32, 220, y - 38, 340, y - 28, 388, y + 16, 380, y + 130, 300, y + 168, 120, y + 172, 24, y + 140], 'white', { ink: 0, shade: 6 }); for (let i = 0; i < 26; i++) P.dot(16 + rnd(i) * 370, y - 34 + rnd(i * 3) * 216, 1 + rnd(i) * 2, 'white'); }));
+      // everything that was standing on it slides off
+      const s = seg(q, 0.08, 0.34); if (s < 1) { P.at(355 + s * 20, 694 + s * s * 420, 1.05, s * 1.6, () => { P.shape('-33,-4 -39,-54 -17,-74 17,-72 39,-52 33,0', 'cream', { shade: 8 }); P.letters('FLOUR', 0, -26, 18, 'red', { weight: 900 }); }); } const pf = seg(k, 0.1, 0.4); if (pf > 0 && pf < 1) for (let i = 0; i < 16; i++) { const a = rnd(i) * TAU, r = 60 + pf * (120 + rnd(i * 3) * 160); P.oval(200 + Math.cos(a) * r, 560 + S(a) * r * 0.6 + pf * pf * 120, 24 * (1 - pf), 19 * (1 - pf), 'white', { ink: 0 }); }
+      const T = [['I SAID “ONE MINUTE.”', y + 44, 42], ['I NEVER STOPPED.', y + 108, 52]]; let write = seg(k, 0.34, 0.92), at = null; T.forEach(([s, yy, z2], i) => { const w = seg(write, i * 0.52, i * 0.52 + 0.48); P.letters(s, 200, yy + 2, z2, C.t('cream', -0.12), { write: w }); P.letters(s, 200, yy, z2, C.t('brown', -0.1), { write: w }); if (w > 0 && w < 1) at = [lerp(52, 352, w), yy - 14]; }); if (k > 0.28) { const p = at || (k < 0.42 ? [50, y + 30] : [lerp(330, 500, seg(k, 0.92, 0.99)), y + 108 + 46 * seg(k, 0.92, 0.99)]); const a = '#17151f', X = p[0] + 6 + (1 - ease(seg(k, 0.28, 0.34))) * 420, Y = p[1] + S(t * 16) * 3, arm = (c, o) => { P.limb([440 + X - p[0], y - 260, X + 86, Y - 120, X + 22, Y - 34], o ? [60, 48, 38] : [46, 34, 24], c, { ink: 0 }); P.at(X + 14, Y - 18, 1.7, 2.1, () => hand(P, 0, 0, 0, a, 'point', 1)); }; arm('white', 1); arm(a, 0); }
     },
   },
   // He looked down for one second.

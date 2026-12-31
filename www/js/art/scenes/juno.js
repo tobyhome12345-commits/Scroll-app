@@ -1,10 +1,11 @@
 // Juno's kitchen. It is always ten past four.
 import { lerp, rnd, seg, ease, out, clamp01, back, poly, mix, W, H, TAU } from '../ink.js';
-import { juno, hand, shadow, soup, dez, pell, nana } from '../cast.js';
+import { juno, hand, shadow, soup, dez, pell, nana, furry } from '../cast.js';
 import { cloud, mug, gerald, clock, windowBox, rain, steam, roofs, sign, lamp, phone, loaf } from '../props.js';
 import { hid, blip, faded } from '../odd.js';
 import { you } from './feed.js';
 import { byLemon } from './found.js';
+import { held as hold } from '../rips.js';
 const fakeMe = P => you(P, 0, 8, 0.8, 0.4, { noArm: 1, look: [0, 0] });
 const S = Math.sin;
 
@@ -121,8 +122,11 @@ const K = {
         P.oval(-11, -52, 4, 5.4, 'ink', { ink: 0 }); P.oval(12, -52, 4, 5.4, 'ink', { ink: 0 }); P.stroke('-10,-36 1,-30 13,-37', 2.8); for (const q of [-20, -16, 19]) P.dot(q, -42 + (q % 3), 1.5, 'red'); P.shape('16,-48 27,-45 25,-38 14,-41', C.t('pink', 0.45), { ink: 1.6 });
         P.dark(i % 2 ? poly(-84, -14, 0, -20, 0, 120, -52, 116) : poly(0, -20, 84, -14, 52, 116, 0, 120), 0.13);
       });
-      const rows = [[330, 0.8, 0.16], [500, 1.0, 0.3], [690, 1.25, 0.44]]; for (const [y, s, at] of rows) { const u = seg(k, at, at + 0.34), w = 152 * s; for (let i = 3; i >= 0; i--) for (const d of i ? [-1, 1] : [1]) { const f = out(seg(u, i * 0.2, i * 0.2 + 0.4)); if (f > 0.02 && u > 0) doll(200 + d * i * w - (i ? d * w * (1 - f) / 2 : 0), y + (i % 2 ? 4 : 0) + S(t * 1.6 + i + y) * 2, s, i ? Math.max(0.04, f) : 1, i); } }
-      if (k < 0.2) { P.g.save(); P.g.globalAlpha *= 1 - seg(k, 0.1, 0.2); cutout(P, 176, 520, 1.3, { stick: false }); P.g.restore(); }
+      // One thick little packet of paper. Somebody takes hold of both ends, and pulls.
+      const q = hold(P, k, 4, 12), K = 1.9, pics = [0, 1].map(i => St.keep('doll' + i, Q => { const was = P; P = Q; try { doll(200, 444, K, 1, i); } finally { P = was; } })), panel = (x, y, s, f, i, kn) => { const g = P.g, w = 152 * s, sk = (1 - f) * 0.5 * (i % 2 ? -1 : 1); g.save(); g.transform(f, sk * 26 / Math.max(20, w), 0, 1, x, y + sk * -2); g.scale(s / K, s / K); g.translate(-200, -444); St.put(P, pics[i % 2]); g.restore(); };
+      for (const [y, s, at] of [[330, 0.8, 0.38], [500, 1, 0.06], [690, 1.25, 0.46]]) { const u = seg(q, at, at + (y === 500 ? 0.36 : 0.26)); if (u <= 0) continue; const f = Math.max(0.05, S(ease(u) * Math.PI / 2)), w = 152 * s * f, bob = P.still ? 0 : S(t * 1.6 + y) * 2; for (let i = 3; i >= 0; i--) for (const d of i ? [-1, 1] : [1]) panel(200 + d * i * w, y + (i % 2 ? 4 : 0) + bob, s, f, i, 0);
+        if (u < 1) for (const d of [-1, 1]) { const X = 200 + d * (3 * w + 70 * s * f + 12); furry(P, [X + d * 220, y + 40, X + d * 110, y + 20, X + d * 16, y + 4], [44, 38, 32], C.t('gold', 0.2), { ink: 3.8, shade: 6, tufts: 5 }); P.at(X, y + 2, [d, 1], 0, () => { P.oval(0, 0, 24, 21, C.t('gold', 0.24), { ink: 3.4, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-15, j * 10, 4.4, C.t('red', 0.25)); }); } }
+      if (q < 0.06) cutout(P, 176, 520, 1.3, { stick: false });
       const w = seg(k, 0.76, 0.96); if (w > 0) { P.letters(v.word || 'THE FEED\nIS JUNO?', 200, 142, 64, 'cream', { by: 'me', write: w, edge: 7 }); }
     },
   },

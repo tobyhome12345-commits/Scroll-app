@@ -1,10 +1,13 @@
 // Junos. Most of them are cardboard.
-import { lerp, rnd, seg, ease, out, back, clamp01, poly, TAU } from '../ink.js';
+import { lerp, rnd, seg, ease, out, back, back as pop, clamp01, poly, TAU } from '../ink.js';
 import { juno, hand, shadow, mo, seagull, dez, furry } from '../cast.js';
 import { gerald } from '../props.js';
 import { cutout, junoBack, warm } from './juno.js';
 import { you } from './feed.js';
 import { lemon } from './found.js';
+import { card as ply } from '../paper.js';
+import { held } from '../rips.js';
+import { boing } from '../folds.js';
 const S = Math.sin;
 const AT = Array.from({ length: 9 }, (_, i) => [72 + (i % 3) * 128, 262 + Math.floor(i / 3) * 158]);
 // A proper crack: wide where it starts, thin where it stops, with a torn white edge.
@@ -77,9 +80,11 @@ export default {
     fg() {},
     // From outside: she did come.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, u = seg(k, 0.06, 0.36), kn = k > 0.4 ? Math.pow(Math.max(0, S(t * 5)), 4) : 0; St.pic(P, 'bg'); if (u < 1) [[150, 290, -0.08, 'NOT\nHERE!!'], [262, 366, 0.07, 'NOBODY’S\nKNOCKING!!'], [134, 552, 0.04, 'KEEP\nSCROLLING!!']].forEach(([x, y, a, w], i) => { const q = clamp01(u * 1.6 - i * 0.22); flyer(P, x + q * (i % 2 ? 190 : -170), y + q * q * 620, a + q * (i % 2 ? 2 : -2), 1, w, t); });
-      const inn = ease(seg(k, 0.26, 0.5)); P.at(200, lerp(1080, 640, inn), 1.35, 0, () => { junoBack(P, 0, 0, 1, t, {}); P.limb([-68, 62, -108, 26, -64, -76 - kn * 12], [40, 36, 30], 'gold', { shade: 7, ink: 3.4 }); hand(P, -60, -94 - kn * 12, -1.7, C.skinJ, 'fist', 1.2); }); if (kn > 0.4) for (const [x, y, a] of [[70, 480, -0.5], [92, 452, -1.1], [128, 440, -1.6]]) P.stroke([x, y, x + Math.cos(a - 1.2) * 24, y + S(a - 1.2) * 24], 6, 'cream', { flat: true });
-      const w = seg(k, 0.52, 0.62); if (w > 0) bubble(P, 206, 190, 320, 136, 'LEMON?!\nYou in there?', 60, { s: back(w), z: 54 }); 
+      // Rip. Rip. Rip. Somebody's tearing them down… from the other side.
+      const C = P.C, q = held(P, k, 4, 12), kn = k > 0.5 ? Math.pow(Math.max(0, S(t * 5)), 4) : 0; St.pic(P, 'bg');
+      [[150, 290, -0.08, 'NOT\nHERE!!'], [262, 366, 0.07, 'NOBODY’S\nKNOCKING!!'], [134, 552, 0.04, 'KEEP\nSCROLLING!!']].forEach(([x, y, a, w], i) => { const u = seg(q, 0.05 + i * 0.09, 0.27 + i * 0.09), r = Math.min(1, u * 3.2); if (u >= 1) return; const zig = Array.from({ length: 9 }, (_, j) => [(j % 2 ? 9 : -8) + (rnd(i * 9 + j) - 0.5) * 12 + 10, -100 + j * 26, true]); if (u <= 0) return flyer(P, x, y, a, 1, w, t); for (const s of [-1, 1]) { const f = Math.max(0, u - 0.24) / 0.76; P.at(x + s * (r * 12 + f * 90), y + f * f * 720 - r * 4, 1, a + s * (r * 0.09 + f * 1.5), () => { const side = [...zig.map(([X, Y]) => [X - s * 2, Y, true]), [s * 110, 110, true], [s * 110, -110, true]]; P.clip(side, () => flyer(P, 0, 0, 0, 1, w, t)); P.stroke(zig.map(([X, Y]) => [X + s * 1.5, Math.max(-90, Math.min(94, Y)), true]), 7, 'white', { flat: true }); }); } });
+      const inn = pop(seg(q, 0.34, 0.54)); if (inn > 0) { P.at(200, lerp(1080, 640, inn), 1.35, S(inn * 5) * 0.05 * (1 - Math.min(1, inn)), () => { junoBack(P, 0, 0, 1, t, {}); P.limb([-68, 62, -108, 26, -64, -76 - kn * 12], [40, 36, 30], 'gold', { shade: 7, ink: 3.4 }); hand(P, -60, -94 - kn * 12, -1.7, C.skinJ, 'fist', 1.2); }); if (kn > 0.4) for (const [x, y, a] of [[70, 480, -0.5], [92, 452, -1.1], [128, 440, -1.6]]) P.stroke([x, y, x + Math.cos(a - 1.2) * 24, y + S(a - 1.2) * 24], 6, 'cream', { flat: true }); }
+      const w = seg(k, 0.56, 0.66); if (w > 0) bubble(P, 206, 190, 320, 136, 'LEMON?!\nYou in there?', 60, { s: pop(w), z: 54 }); 
     },
   },
   // Nine of them. One of them's holding very still on purpose.
@@ -144,11 +149,15 @@ export default {
     fg() {},
     // One feed, two people. It can't let go of one without the other.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.06, 0.34)), sq = S(t * 2.6); St.pic(P, 'bg'); P.wash('navy', 0.55 * z); P.light('200,240 420,480 330,760 70,760 -20,480', 0.14, C.t('gold', 0.5)); const y = lerp(960, 566, z);
-      mo(P, 200, y + 40, 1.5, { t, noArms: 1, want: 0.2, look: [S(t * 1.4) * 8, 2] });
-      juno(P, lerp(-80, 84, z), 566, 1.12, { t, mood: k > 0.42 ? 'sad' : 'o', eyes: 1, look: [3, 1], tilt: 0.05 }); you(P, lerp(480, 318, z), 596, 0.92, t, { empty: 1, noArm: 1, sad: 1, look: [-2.4, 0] });
-      const g = ease(seg(k, 0.3, 0.5)); if (g > 0) for (const s of [-1, 1]) { const X = lerp(20, 166, g) - sq * 3; furry(P, [200 + s * 40, 700, 200 + s * 100, 712, 200 + s * X, 672], [52, 48, 40], C.t('gold', 0.2), { ink: 4, shade: 7, tufts: 5, fur: 17 }); P.at(200 + s * X, 668, [s, 1], 0, () => { P.oval(0, 0, 28, 25, C.t('gold', 0.24), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(18, j * 12, 5, C.t('red', 0.25)); }); }
-      const w = seg(k, 0.54, 0.84); if (w > 0) P.letters(v.word || 'GET US\nBOTH OUT!', 200, 166, 92, 'cream', { by: 'juno', write: w, edge: 14, weight: 900, lead: 0.88 });
+      // A jack-in-the-box. The feed springs up out of a phone-shaped box, and it's got hold of both of us.
+      const C = P.C, q = held(P, k, 4, 12), pop = seg(q, 0.12, 0.46), bob = pop >= 1 && !P.still ? S(t * 3.4) * 8 : 0, y = lerp(960, 540, pop <= 0 ? 0 : pop >= 1 ? 1 : P.still ? ease(pop) : 1 - Math.exp(-5 * pop) * Math.cos(13 * pop)) + bob, sway = P.still ? 0 : S(t * 2.6) * 9; St.pic(P, 'bg'); P.wash('navy', 0.55 * ease(seg(k, 0.02, 0.2))); P.light('200,240 420,480 330,760 70,760 -20,480', 0.14, C.t('gold', 0.5));
+      const sides = [[-1, u => juno(P, 84, 566, 1.12, { t, mood: u > 0.42 ? 'sad' : 'o', eyes: 1, look: [3, 1], tilt: 0.05 })], [1, () => you(P, 318, 596, 0.92, t, { empty: 1, noArm: 1, sad: 1, look: [-2.4, 0] })]];
+      // the lid flies open, then boing
+      const lid = back(seg(q, 0.06, 0.18)), box = seg(q, 0, 0.08); P.at(0, (1 - box) * 260, 1, 0, () => P.at(200, 716, [1, lerp(-0.12, 1, lid)], 0, () => { ply(P, poly(-104, -96, 104, -96, 112, 0, -112, 0), C.t('red', lid > 0.5 ? -0.25 : 0), { t: 4, ink: 4 }); })); if (pop > 0) { boing(P, 200 + sway * 0.2, 800, 200 + sway, y - 10, 104, ['red', 'cream'], { n: 9, bend: sway * 0.6 }); P.clip(poly(-60, -60, 460, -60, 460, pop < 0.3 ? 730 : 930, -60, pop < 0.3 ? 730 : 930), () => mo(P, 200 + sway, y, 1.42, { t, noArms: 1, want: 0.2, look: [S(t * 1.4) * 8, 2] })); }
+      sides.forEach(([s, draw], i) => { const u = ease(seg(q, 0.3 + i * 0.05, 0.5 + i * 0.05)); if (u > 0) P.at(s * (1 - u) * 260, 0, 1, 0, () => { P.limb([s < 0 ? 84 : 318, 620, s < 0 ? 84 : 318, 900], [15, 15], C.t('wood', 0.15), { ink: 3.2 }); draw(k); }); });
+      P.at(0, (1 - box) * 260, 1, 0, () => { ply(P, poly(84, 716, 316, 714, 306, 920, 94, 920), 'red', { t: 5, lift: 10, ink: 4.4 }); P.flat(poly(94, 742, 306, 740, 305, 752, 95, 754), 'cream', 0.9); P.letters('WIND ME UP', 200, 806, 38, 'cream', { weight: 900 }); });
+      const g = ease(seg(q, 0.48, 0.62)); if (g > 0) for (const s of [-1, 1]) { const X = lerp(20, 166, g) - bob * 0.4; furry(P, [200 + s * 40 + sway, y + 128, 200 + s * 100, 706, 200 + s * X, 672], [52, 48, 40], C.t('gold', 0.2), { ink: 4, shade: 7, tufts: 5, fur: 17 }); P.at(200 + s * X, 668, [s, 1], 0, () => { P.oval(0, 0, 28, 25, C.t('gold', 0.24), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(18, j * 12, 5, C.t('red', 0.25)); }); }
+      const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'GET US\nBOTH OUT!', 200, 166, 92, 'cream', { by: 'juno', write: w, edge: 14, weight: 900, lead: 0.88 });
     },
   },
   // How everybody ended up. o.who, o.out. Seen from about y=150 to y=690.
