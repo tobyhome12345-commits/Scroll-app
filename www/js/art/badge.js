@@ -7,10 +7,11 @@ const S = Math.sin, cos = Math.cos;
 
 // A ragged hole. grow: 1 = as designed. Points go round clockwise from the right.
 export const ragged = (x, y, rx, ry, n, sd, amp = 0.13) => Array.from({ length: n }, (_, i) => { const a = i / n * TAU, q = 1 + (rnd(sd + i * 3) - 0.5) * amp * 2 + (i % 2 ? amp * 0.55 : -amp * 0.55); return [x + cos(a) * rx * q, y + S(a) * ry * q, true]; });
+// (No colour: just the torn edge, with nothing round it.)
 // The paper it was torn out of: a sheet with the hole missing from it, a white torn edge, and a shadow falling inside.
 export function sheet(P, hole, color, o = {}) {
   const g = P.g, cut = (d, dy, f, a = 1) => { g.save(); g.globalAlpha *= a; g.beginPath(); g.rect(-900, -1400, 2300, 3300); d.forEach(([x, y], i) => i ? g.lineTo(x, y + dy) : g.moveTo(x, y + dy)); g.closePath(); g.fillStyle = f; g.fill('evenodd'); g.restore(); }, c = hole.reduce((a, p) => [a[0] + p[0] / hole.length, a[1] + p[1] / hole.length], [0, 0]), out = (k, j = 0) => hole.map(([x, y], i) => { const dx = x - c[0], dy = y - c[1], l = Math.hypot(dx, dy), q = 1 + (k + j * rnd(i * 5 + 2)) / l; return [c[0] + dx * q, c[1] + dy * q, true]; });
-  if (!o.bare) cut(hole, 13, '#17111c', 0.34); cut(hole, 0, '#fff8ea'); P.stroke([...hole.flatMap(p => p.slice(0, 2)), hole[0][0], hole[0][1]], o.ink || 5, 'ink'); cut(out(o.rim || 7, (o.rim || 7) * 0.7), 0, P.C[color] || color);
+  if (color) cut(hole, 13, '#17111c', 0.34); cut(hole, 0, '#fff8ea'); P.stroke([...hole.flatMap(p => p.slice(0, 2)), hole[0][0], hole[0][1]], o.ink || 5, 'ink'); if (!color) g.globalCompositeOperation = 'destination-out'; cut(out(o.rim || 7, (o.rim || 7) * 0.7), 0, P.C[color] || color || '#000'); g.globalCompositeOperation = 'source-over';
 }
 // Bits of the hole's edge, bent back towards you.
 export const flaps = (P, hole, pick, l, col = 'cream') => { const c = hole.reduce((a, p) => [a[0] + p[0] / hole.length, a[1] + p[1] / hole.length], [0, 0]); for (const i of pick) { const a = hole[i % hole.length], b = hole[(i + 2) % hole.length], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], dx = m[0] - c[0], dy = m[1] - c[1], q = Math.hypot(dx, dy) || 1, L = l * (0.75 + rnd(i * 7) * 0.6), d = [a, [m[0] + dx / q * L + dy / q * L * 0.2, m[1] + dy / q * L - dx / q * L * 0.2, true], b]; P.flat(shift(d, 5, 9), '#17111c', 0.3); P.shape(d, P.C.t(col, i % 3 ? 0.35 : 0.1), { ink: 4, shade: 4 }); } };
@@ -42,7 +43,7 @@ export function opening(P, k, o = {}) {
   P.g.save(); P.g.beginPath(); H.forEach(([x, y], i) => i ? P.g.lineTo(x, y) : P.g.moveTo(x, y)); P.g.closePath(); P.g.clip();
   // the bright sheet behind drops away, and whoever it was goes with it
   if (fall < 1) P.at(216, 216 + fall * fall * 420, 1, fall * 0.4, () => P.at(-216, -216, 1, 0, () => { P.flat(poly(20, 20, 412, 20, 412, 412, 20, 412), 'gold'); P.brush(null, C.t('gold', 0.35), { n: 22, len: 160, w: 13, alpha: 0.5, seed: 5, box: [90, 90, 250, 250], bend: 8 }); })); if (duck < 1) P.at(-26, 26, 1, 0, () => who(P, C.t('navy', -0.35), { duck, blink: o.blink, look: k > 0 ? [0, -8] : [-3, 3] }));
-  P.g.restore(); sheet(P, H, NIGHT, { rim: 5 + e * 9, ink: 5 }); flaps(P, H, [2, 6, 11, 14, 17, 20, 23], 24 + e * 60, 'navy'); if (duck < 0.5) fingers(P, 322, 236, 0.16, C.t('navy', -0.3), 0.94);
+  P.g.restore(); sheet(P, H, o.clear ? null : NIGHT, { rim: 5 + e * 9, ink: 5 }); flaps(P, H, [2, 6, 11, 14, 17, 20, 23], 24 + e * 60, 'navy'); if (duck < 0.5) fingers(P, 322, 236, 0.16, C.t('navy', -0.3), 0.94);
   if (k < 0.62) { const u = clamp01(k * 1.7 - 0.05); P.at(148 - u * 60, 256 + u * u * 520, 0.86, -u * 1.7, () => P.at(-192, -222, 1, 0, () => arrow(P, { lift: 0 }))); }
 }
 // For themed icons: one colour, so it's just holes.

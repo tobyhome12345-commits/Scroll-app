@@ -18,7 +18,11 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 .pic, .pic canvas, .tear { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .pic .fg { height: 110%; } .pic, .slot { overflow: hidden; }
 /* the cut edge of the card, and its shadow on the next one in the pile */
-.lip { position: absolute; left: 0; right: 0; top: 100%; height: 11vw; max-height: 48px; margin-top: -1px; background: var(--lip) 50% 0 / 100% 100% no-repeat; pointer-events: none; }
+.lip { position: absolute; left: 0; right: 0; top: 100%; height: 11vw; max-height: 48px; margin-top: -1px; background: var(--lip1) 50% 0 / 100% 100% no-repeat; pointer-events: none; } .act2 .lip { background-image: var(--lip2); } .act3 .lip { background-image: var(--lip3); } .act4 .lip { background-image: var(--lip4); }
+/* something hanging on to the back of it (ui/lurk.js) */
+.sheet.dangle { position: absolute; left: 0; top: 100%; z-index: -1; pointer-events: none; }
+/* captions: corners curl, and they won't stay straight */
+.label { position: relative; } .act2 .label::after, .act3 .label::after, .act4 .label::after { content: ''; position: absolute; right: -14px; bottom: -14px; width: 32px; height: 32px; background: var(--curl2) center / 100% 100%; pointer-events: none; } .act3 .label::after { background-image: var(--curl3); } .act4 .label::after { background-image: var(--curl4); } .act2 .label { --z: 15px; } .act3 .label { --z: 21px; } .act4 .label { --z: 26px; } :is(.act2, .act3, .act4) .label { clip-path: polygon(-30px -50px, calc(100% + 40px) -50px, calc(100% + 40px) calc(100% - var(--z) - 42px), calc(100% - var(--z) - 32px) calc(100% + 30px), -30px calc(100% + 30px)); } body.tidy .label::after { display: none; } body.tidy #app .label { clip-path: none; }
 #feed { overflow: hidden; isolation: isolate; } #edge { position: absolute; inset: 0; pointer-events: none; } .edge { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .chomp { position: absolute; left: 0; top: 0; }
 .tear { pointer-events: none; transition: opacity .22s; }
 .foot { position: absolute; left: 12px; right: 12px; bottom: calc(14px + var(--bottom)); transition: opacity .3s; }
@@ -222,7 +226,7 @@ button.quiet { border-image-source: var(--btn-stone); } button.hot { border-imag
 #panel h2 { font: 900 40px/1 Londrina; margin: 0 0 4px 12px; transform: rotate(-1.4deg); transform-origin: 0 100%; } #panel h3.sub { font: 900 21px/1 Londrina; margin: 9px 0 3px; letter-spacing: .2px; } #panel h3.sub small { font: 500 14.5px/1 'Shantell Sans'; color: #6d5d54; margin-left: 9px; }
 #panel .opt { font-weight: 700; font-size: 19px; line-height: 1.3; padding: 6px 2px 4px; }
 .foot0 { flex: none; display: flex; gap: 10px; padding: 4px 18px 13px; } .foot0 button { margin: 0 !important; flex: 1; }
-.toy { position: relative; display: block; width: 100%; } .toy canvas { position: absolute; display: block; outline: none; } button.toy { border: 0; border-image: none; background: none; padding: 0; margin: 0; } button.toy:active { transform: none; } button.toy + button.toy { margin: 0; }
+.toy { position: relative; display: block; width: 100%; } .toy.snoop { position: absolute; right: 34px; bottom: calc(100% - 9px); width: 120px; pointer-events: none; } .toy canvas { position: absolute; display: block; outline: none; } button.toy { border: 0; border-image: none; background: none; padding: 0; margin: 0; } button.toy:active { transform: none; } button.toy + button.toy { margin: 0; }
 .hush0 { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .three { display: flex; gap: 9px; margin: 9px 0 0; } .one0 { flex: 1 1 0; min-width: 0; text-align: center; } .one0 span { display: block; font: 900 17px/.95 Londrina; margin-top: 4px; white-space: pre-line; letter-spacing: .1px; min-height: 32px; }
 .shelf0 { display: flex; gap: 4px; margin: 0 -7px; padding-top: 11px; } .shelf0 .sleeve { flex: 1 1 0; min-width: 0; width: auto; } .tunes { position: relative; } .tunes p { font: 500 15.5px/1.2 'Shantell Sans'; color: #5e5049; text-align: center; margin: 3px 0 0; }

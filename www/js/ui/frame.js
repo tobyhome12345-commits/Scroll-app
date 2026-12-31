@@ -62,5 +62,12 @@ export class Frame {
     this.was = 0; requestAnimationFrame(step);
   }
 }
-// The cut edge along the bottom of every post, and the shadow it throws on the one underneath.
-export const lipArt = (P, w) => { const C = P.C, d = [[-6, -8, true], [w + 6, -8, true]]; for (let i = 0; i <= 14; i++) d.push([w + 6 - (w + 12) * i / 14, 6 + (rnd(i * 3 + 1) - 0.5) * 3.4, false]); d[2][2] = d[16][2] = true; for (const k of [30, 23, 17, 12, 8]) P.flat(d.map(p => [p[0], p[1] < 0 ? p[1] : p[1] + k, p[2]]), '#120d16', 0.15); P.shape(d.map(p => [p[0], p[1] < 0 ? p[1] : p[1] + 4.5, p[2]]), C.t('cream', -0.32), { ink: 3 }); P.shape(d, C.t('cream', 0.3), { ink: 2.6 }); };
+// The bottom edge of every post, and the shadow it throws on the one underneath.
+// a 1..4: cut with a ruler … cut in a hurry … ripped … ripped, and stuck back with tape.
+export const lipArt = (P, w, a = 1) => {
+  const C = P.C, n = [0, 14, 20, 30, 34][a], amp = [0, 3.4, 5, 8, 12][a], base = [0, 6, 7, 8, 10][a], sharp = a > 2, d = [[-6, -8, true], [w + 6, -8, true]]; for (let i = 0; i <= n; i++) { const big = a > 2 && i % 7 === 3 ? amp * 0.8 : 0; d.push([w + 6 - (w + 12) * i / n, base + (rnd(i * 3 + a) - 0.5) * amp + (sharp ? (i % 2 ? 2 : -2) : 0) + big, sharp]); } d[2][2] = d[n + 2][2] = true;
+  const down = k => d.map(p => [p[0], p[1] < 0 ? p[1] : p[1] + k, p[2]]); for (const k of [26, 20, 14, 10, 6]) P.flat(down(k - (a > 2 ? 4 : 0)), '#120d16', 0.15);
+  if (a < 3) { P.shape(down(4.5), C.t('cream', -0.32), { ink: 3 }); P.shape(d, C.t('cream', 0.3 - a * 0.08), { ink: 2.6 }); return; }
+  P.shape(down(1), '#fff8ea', { ink: 2.6 }); P.flat(d.map((p, i) => [p[0], p[1] < 0 ? p[1] : p[1] - 5 - rnd(i * 5) * 3, p[2]]), C.t('cream', a > 3 ? -0.3 : -0.12));
+  for (const [x, l, c, r] of a > 3 ? [[134, 26, 'cream', 1.4], [264, 30, 'pink', 1.75]] : [[264, 24, 'cream', 1.45]]) tape(P, x, 9, l, r, { h: 11, color: c });
+};

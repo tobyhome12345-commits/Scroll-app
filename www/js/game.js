@@ -14,6 +14,7 @@ import { Calendar, Pop } from './ui/hud.js';
 import { makePlay } from './play/index.js';
 import { makeView } from './ui/distractview.js';
 import { logo } from './ui/skins.js';
+import { Dangle } from './ui/lurk.js';
 import { Frame } from './ui/frame.js';
 import { music } from './music/index.js';
 import { sound } from './audio.js';
@@ -27,7 +28,7 @@ export class Game {
   // hooks: menu(), notes(), debug(), ended(kind)
   constructor(posts, hooks) {
     this.posts = posts; this.hooks = hooks; this.root = $('#feed'); this.over = $('#over'); this.ringEl = $('#ring'); this.ringI = $('#ring i'); this.ringB = $('#ring b'); this.ringA = $('#ring u'); this.ringS = $('#ring em'); this.ringT = $('#ring span');
-    this.ghost = $('#ghost'); this.markEl = $('#mark'); this.mark = $('#mark canvas'); this.peek = $('#peek'); this.strikeEl = $('#strikes'); this.tipEl = $('#tip'); this.begEl = $('#beg'); this.toastEl = $('#toast'); this.stripEl = $('#strip'); this.bookEl = $('#book'); this.today = new Calendar($('#today')); this.mo = new Pop($('#mo')); this.edge = new Frame($('#edge'));
+    this.ghost = $('#ghost'); this.markEl = $('#mark'); this.mark = $('#mark canvas'); this.peek = $('#peek'); this.strikeEl = $('#strikes'); this.tipEl = $('#tip'); this.begEl = $('#beg'); this.toastEl = $('#toast'); this.stripEl = $('#strip'); this.bookEl = $('#book'); this.today = new Calendar($('#today')); this.mo = new Pop($('#mo')); this.edge = new Frame($('#edge')); this.dangle = new Dangle(this);
     this.cards = [0, 1, 2, 3].map(() => new Card(this.root)); this.views = []; this.calm = false;
     this.rng = new Rng((Date.now() & 0xffff) + 1); this.time = 0; this.last = 0; this.paused = false; this.scale = null; this.slow = 0; this.log = []; this.ended = true;
     this.scroller = new Scroller({ canGo: i => i >= 0 && !this.ended && this.feed.ensure(i), target: (i, from) => this.onTarget(i, from), land: i => this.onLand(i), pass: i => { this.feed.ensure(i); this.arrived = i; this.since = 0; sound.pass(); }, dragStart: () => { this.idle = 0; } });
@@ -151,10 +152,12 @@ export class Game {
     if (left > 0) { this.say('nope.', 1.1); if (!free && !this.told.strike) { this.told.strike = 1; setTimeout(() => this.toast(`that cost you a strike. ${left} left`, 2400), odd ? 2500 : 1500); } else if (n % 3 === 0) this.muse('slip'); return true; }
     if (!odd) this.toastEl.classList.remove('on'); this.say('mine now.', 2.4); this.scroller.locked = true; this.scroller.grab = null; if (e.mode === 'death') this.fall(); else this.drift(); return false;
   }
+  // The further in, the less anybody's looking after the paper. (style.css, .act0 … .act4)
+  worn(a) { if (this.wear === a) return; this.wear = a; const c = $('#app').classList; for (let i = 0; i < 5; i++) c.toggle('act' + i, i === a); for (const q of this.cards) q.slip = document.body.classList.contains('tidy') || this.calm ? 0 : [0, 0, 0.5, 1.1, 1.8][a]; if (this.markW === 'more.') this.name('more.'); }
   showStrikes(hurt) {
     const F = this.feed, e = this.entry, n = !F.safe(e) && e.kind !== 'finale' ? F.rules.strikes : 0; if (n && !F.run && !this.told.tries && e.kind === 'normal') { this.told.tries = 1; setTimeout(() => this.entry === e && this.toast(n > 1 ? `${n} strikes. a wrong guess loses one` : 'one strike. don’t guess wrong', 3400), 1500); }
     const el = this.strikeEl, key = n + '/' + F.strikes; if (this.strikeK !== key) { this.strikeK = key; el.textContent = ''; for (let i = 0; i < n; i++) { const s = document.createElement('i'); if (i >= F.strikes) s.className = 'x' + (hurt && i === F.strikes ? ' now' : ''); el.append(s); } }
-    el.classList.toggle('on', n > 0); if (n) this.bitten = n - F.strikes; this.edge.set({ act: e.act || 0, gone: n ? n - F.strikes : this.bitten || 0, death: F.mode === 'death', neat: document.body.classList.contains('tidy') }, hurt);
+    el.classList.toggle('on', n > 0); if (n) this.bitten = n - F.strikes; this.worn(e.act || 0); this.edge.set({ act: e.act || 0, gone: n ? n - F.strikes : this.bitten || 0, death: F.mode === 'death', neat: document.body.classList.contains('tidy') }, hurt);
   }
   // Out of strikes. The feed drags you through some rubbish of its own.
   drift() { music.lost(); const e = this.entry, i = this.scroller.index; this.note('drift', e.id); this.unplay(); this.feed.drag(e, i); this.redraw(e); this.haul = { t: -0.75, left: cfg.search.drift }; this.scroller.locked = true; this.shout('OUT OF STRIKES', 1.6); }
@@ -209,7 +212,7 @@ export class Game {
   equip(c) { if (c.play) { c.play.end(); c.play = null; } const e = c.entry; if (this.wants(e)) c.play = makePlay(this, e, this.feed.enc(e), c); }
   unplay() { const p = this.play; this.play = null; this.mine = this.also = null; if (p) { if (p.wasLocked) this.scroller.locked = false; if (p.stop) p.stop(); if (p.mus && music.state === 'panic') music.to('calm', { at: 'bar' }); p.mus = null; } }
   // The feed's own logo reacts. It's the closest thing it has to a face.
-  name(w, hot) { this.markW = w; logo(this.mark, w, hot, this.feed && !this.ended && this.entry ? this.wrongOf(this.entry) : 0); }
+  name(w, hot) { this.markW = w; logo(this.mark, w, hot, document.body.classList.contains('tidy') ? 0 : this.wear || 0); }
   say(word, secs = 1.6) { this.said = this.time + secs; this.name(word, true); }
   // Tips, the feed's pop-up, big shouts and little messages all want the top of the screen. They queue: each sits under the one before.
   stack() {
@@ -307,7 +310,7 @@ export class Game {
       const pl = this.play; sc.update(Math.min(0.1, real)); if (pl && this.play === pl && !this.haul) { pl.tick(dt); if (this.play === pl && pl.locked !== !!pl.wasLocked) { pl.wasLocked = pl.locked; if (!(this.hold && this.hold.right)) sc.locked = pl.locked; } } this.updateHold(dt); this.updateHaul(dt); st.update(dt, { down: !!f, x: f ? f.x / this.W : 0, y: f ? f.y / this.H : 0 }, sc.moving);
       if (this.stay.gripping || this.stay.state === 'beg') { const side = this.stay.opts && this.stay.opts.axis === 'x'; this.sideways(side ? st.fight.shown : 0); sc.pos = sc.index + (side ? 0 : st.fight.shown); st.fight.wasDanger = st.fight.held ? 0 : st.fight.danger; } else this.straighten(dt);
       if (!this.ended) { this.idle = f || !st.still && st.state !== 'revealed' ? 0 : this.idle + dt; this.feed.stats.time += dt; this.feel(dt); this.begging(dt); this.chatter(dt); this.hint(this.haul || sc.moving && sc.mode !== 'free' || !this.play ? '' : this.play.tip()); }
-      if (!this.ended) { this.layout(); this.draw(dt); this.hud(dt, this.touch.lead); }
+      if (!this.ended) { this.layout(); this.dangle.frame(dt); this.draw(dt); this.hud(dt, this.touch.lead); }
     }
     // A cat purring, a toaster, the sea. Only while everything's calm.
     if (!this.ended && this.entry && this.entry.kind !== 'card') { const q = !this.scroller.moving && !this.haul && !this.entry.revealed && this.stay.state === 'calm'; if (this.entry !== this.placeE) { this.placeE = this.entry; this.placeT = 1.3; } else if (q && (this.placeT -= dt) < 0) { this.placeT = cfg.sound.places * (0.8 + Math.random() * 0.6); sound.place((this.post(this.entry).art || {}).scene); } }

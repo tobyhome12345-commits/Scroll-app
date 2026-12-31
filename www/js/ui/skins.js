@@ -4,6 +4,7 @@ import { Ink, poly, rnd, TAU } from '../art/ink.js';
 import { hand } from '../art/cast.js';
 import { lipArt } from './frame.js';
 import { scraps } from './papers.js';
+import { tape } from '../art/paper.js';
 
 const S = Math.sin;
 export function sheet(w, h, k, fn) { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); fn(new Ink(g, 0), g); return c; }
@@ -62,12 +63,19 @@ export function skins() {
     P.g.scale(0.5, 0.5); P.fill(C.t('pink', 0.36)); for (let r = 0; r < 10; r++) for (let c = 0; c < 6; c++) P.at(c * 78 + (r % 2) * 39 - 14, r * 66 + 20, 0.5, 0, () => P.shape(poly(0, -24, 24, 2, 10, 2, 10, 22, -10, 22, -10, 2, -24, 2), C.t('pink', 0.24), { ink: 0 }));
     P.light('200,40! 420,640! -20,640!', 0.3, 'white'); P.shape('-20,592! 420,586! 420,900! -20,900!', C.t('red', 0.12), { ink: 4.4 }); for (let i = -3; i < 9; i++) P.stroke([200 + (i - 2.5) * 44, 590, 200 + (i - 2.5) * 120, 890], 2.4, C.t('red', -0.2)); P.shape('-20,574! 420,568! 420,590! -20,596!', C.t('cream', -0.05), { ink: 3.6 }); P.dark('60,632 200,612 340,630 330,662 200,674 70,660', 0.22);
   }));
-  set('lip', pic(400, 44, 2, P => { P.at(0, 1, 1, 0, () => lipArt(P, 400)); }));
+  for (const a of [1, 2, 3, 4]) set('lip' + a, pic(400, 44, 2, P => { P.at(0, 1, 1, 0, () => lipArt(P, 400, a)); }));
+  // A corner that's started to curl up.
+  for (const [n, z] of [['curl2', 20], ['curl3', 27], ['curl4', 33]]) set(n, pic(40, 40, 3, P => { P.boil = 0; P.flat(poly(40 - z * 1.12, 40, 40, 40 - z * 1.12, 40, 40), '#17111c', 0.3); const d = [[40 - z, 39, true], [40 - z * 0.92, 40 - z * 0.92 + 2, false], [40 - z * 0.72, 40 - z * 0.72, true], [40 - z * 0.92 + 2, 40 - z * 0.92, false], [39, 40 - z, true]]; P.shape(d, C.t('cream', -0.12), { ink: 2.4, shade: 2 }); }));
   set('paper', pic(200, 200, 1, P => { P.fill('cream'); P.brush(null, C.t('cream', -0.06), { n: 22, len: 80, w: 10, alpha: 0.6, seed: 3, box: [0, 0, 200, 200] }); }));
 }
 
 // The feed's logo, or whatever it feels like saying instead.
-export function logo(canvas, word, hot, wrong = 0) { const k = 3, w = 170, h = 50; if (canvas.width !== w * k) { canvas.width = w * k; canvas.height = h * k; } const g = canvas.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.setTransform(k, 0, 0, k, 0, 0); const P = new Ink(g, 0); P.letters(word, 85, 36, word.length > 9 ? 27 : 34, hot ? 'gold' : 'cream', { edge: 6, weight: 900, tilt: wrong ? (rnd(word.length + wrong * 9) - 0.5) * 0.24 * wrong : 0 }); }
+// (wear 0..4: by the end it's hanging off, and somebody's had a go at it with tape.)
+const LOGO = [null, null, { 2: [0, 3, 0.1] }, { 1: [0, 3, -0.12], 2: [0, 5, 0.2], 4: [3, 3, 0] }, { 0: [-7, 0, -0.1], 1: [-3, 3, 0.12], 2: [4, 8, 0.36], 3: [7, -1, -0.12], 4: [10, 5, 0] }];
+export function logo(canvas, word, hot, wear = 0) { const k = 3, w = 170, h = 50; if (canvas.width !== w * k) { canvas.width = w * k; canvas.height = h * k; } const g = canvas.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.setTransform(k, 0, 0, k, 0, 0); const P = new Ink(g, 0), M = word === 'more.' && LOGO[wear], z = word.length > 9 ? 27 : 34, o = { edge: 6, weight: 900 }; if (!M) { P.letters(word, 85, 36, z, hot ? 'gold' : 'cream', o); return; }
+  g.font = `900 ${z}px "Londrina Solid"`; let x = 85 - g.measureText(word).width / 2; [...word].forEach((c, i) => { const w = g.measureText(c).width, [dx, dy, a] = M[i] || [0, 0, 0]; P.at(x + w / 2 + dx, 24 + dy, 1, a, () => P.letters(c, 0, 12, z, hot ? 'gold' : 'cream', o)); x += w; });
+  if (wear > 3) { tape(P, 88, 11, 26, -0.35, { h: 8, color: 'pink' }); tape(P, 118, 9, 20, 0.3, { h: 7 }); } else if (wear > 2) tape(P, 88, 11, 22, -0.3, { h: 7 });
+}
 
 // The front page (the feed's cover) tearing as you hold on. k = 0..1.
 const TEARS = [[0, 210, 0.25], [400, 330, 2.95], [400, 640, 3.6], [0, 560, -0.35], [150, -10, 1.35], [268, 900, -1.75], [0, 372, 0.1], [400, 170, 2.6], [90, 900, -1.2]];

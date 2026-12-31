@@ -1,4 +1,5 @@
 // Settings (three dots) and the hidden debug panel (tap "more." 5 times).
+import { Snoop } from './lurk.js';
 import { cfg, spec, setValue, resetValues, tweaks } from '../config.js';
 import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
@@ -92,7 +93,7 @@ export class Settings {
   // Pick any part you've already reached.
   chapters(list) {
     this.toys = []; const k = list.map((c, i) => this.toy(new Shelf(i, c, () => { sound.tap(); this.close(); c.go(); }, this.neat)).box);
-    this.sheet('chap', el('h2', { textContent: 'Chapters' }), ...k, this.foot(this.button('Back', () => this.close(), 'quiet')));
+    this.sheet('chap', el('h2', { textContent: 'Chapters' }), ...k, this.foot(this.button('Back', () => this.close(), 'quiet'))); if (!this.neat) this.hinge.prepend(this.toy(new Snoop(list.filter(c => !c.locked).length - 1)).box);
   }
   ask(title, note, yes, fn) { this.sheet('tell', el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.foot(this.button('No, go back', () => this.close(), 'quiet'), this.button(yes, () => { this.close(); fn(); }, 'hot'))); }
   close(leaving) {
