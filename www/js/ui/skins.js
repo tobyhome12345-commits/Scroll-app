@@ -40,7 +40,7 @@ export function skins() {
   set('btn-gold', btn('gold')); set('btn-red', btn('red')); set('btn-stone', btn(C.t('cream', -0.16))); set('btn-teal', btn('teal'));
   set('heart', pic(84, 84, 3, P => P.at(42, 41, 1, -0.05, () => drawHeart(P, false)))); set('heart-on', pic(84, 84, 3, P => P.at(42, 41, 1, -0.05, () => drawHeart(P, true))));
   set('stamp', pic(84, 84, 3, P => P.at(42, 42, 1, -0.1, () => stampHeart(P)))); scraps(set); bits(set);
-  set('dots', pic(54, 50, 3, P => { for (const [x, y, r] of [[11, 26, 5.4], [27, 24, 5.8], [43, 26, 5.2]]) P.oval(x, y, r, r * 1.05, 'cream', { ink: 3.4 }); }));
+  set('dots', pic(72, 50, 3, P => { const d = [[17, 13, true], [80, 11, true], [80, 37, true], [18, 36, true], [9, 30, true], [8, 19, true]]; P.flat(d.map(([x, y, c]) => [x + 1, y + 5, c]), '#17111c', 0.3); P.shape(d, 'gold', { ink: 3.4, shade: [0, 5] }); P.stroke([19, 17, 70, 15], 1.8, C.t('gold', 0.5), { flat: true }); for (const [x, y] of [[19, 25], [30, 24], [41, 25]]) { P.oval(x, y, 3.8, 4, 'ink', { ink: 0 }); P.stroke([x - 3, y + 4, x, y + 5, x + 3, y + 4], 1.4, C.t('gold', 0.6), { flat: true }); } }));
   // Strikes: paper counters, and the feed's scribble through them.
   const scrib = (P, r, w) => { P.stroke([-r, -r * 0.9, -r * 0.1, 0, r * 0.95, r], w, 'red', { flat: true }); P.stroke([r * 0.9, -r, 0, r * 0.1, -r * 0.9, r * 0.95], w, 'red', { flat: true }); };
   set('strike', pic(40, 40, 3, P => P.at(20, 20, 1, 0, () => { P.oval(0, 0, 13.5, 13.5, 'cream', { ink: 4, shade: 4 }); P.dot(0, 0, 4, 'red'); }))); set('strike-x', pic(40, 40, 3, P => P.at(20, 20, 1, 0, () => { P.oval(0, 0, 12.5, 12.5, C.t('navy', -0.3), { ink: 4 }); scrib(P, 9, 5); })));

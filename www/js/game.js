@@ -76,7 +76,7 @@ export class Game {
 
   // ── fingers ──────────────────────────────────────────
   fingerDown(f) {
-    sound.unlock(); if (this.ended) return; this.idle = 0; this.downTarget = f.target; const s = this.stay;
+    sound.unlock(); if (this.ended) return; const b = f.target && f.target.closest && f.target.closest('#hud [data-tap]'); if (b) { this.unpoke(); this.poked = b; b.classList.add('poke'); } this.idle = 0; this.downTarget = f.target; const s = this.stay;
     if (s.gripping) {
       if (this.pokeAt(f)) f.poke = true; s.press(f.y / this.H, f.x / this.W); const deep = Math.min(1, Math.abs(s.fight.caught) / 0.25); sound.grab(deep); if (s.fight.wasDanger > 0.35 && !s.def) { this.say('hey!', 1.1); sound.save(); haptics.send([30, 40, 60], [1, 0, .8]); } haptics.thud(0.4 + 0.5 * deep, 20 + 30 * deep); this.catchT = this.time; return;
     }
@@ -88,7 +88,9 @@ export class Game {
   keep(f) { this.mine = f; this.also = null; this.scroller.grab = null; this.hold = null; if (this.scroller.mode === 'drag') this.scroller.go(this.scroller.index); }
   release(f) { this.mine = this.also = null; if (!this.scroller.locked) { this.scroller.take(f); this.idle = 0; } }
   fingerMove(f) { if (this.mine === f) { if (this.play) this.play.move(f); return; } if (this.also === f && this.play) { this.play.move(f); if (this.mine === f) return; } const h = this.hold; if (h && !h.done && (this.scroller.grab && this.scroller.grab.moved || Math.hypot(f.x - h.x, f.y - h.y) > cfg.search.wobble)) this.hold = null; if (!this.stay.gripping && !this.ended) this.scroller.move(f); }
+  unpoke() { if (this.poked) this.poked.classList.remove('poke'); this.poked = null; }
   fingerUp(f, cancelled) {
+    this.unpoke();
     if (this.ended) return; const pl = this.play, held = this.hold && this.hold.t > cfg.search.ringAfter + 0.1; if (this.hold && this.hold.play && pl && pl.unpress) pl.unpress(); this.hold = null; if (this.mine === f) { this.mine = null; if (pl) pl.up(f, cancelled); return; } if (this.also === f) { this.also = null; if (pl) pl.up(f, cancelled); }
     const s = this.stay, moved = Math.abs(f.y - f.y0) > cfg.scroll.touchSlop || Math.abs(f.x - f.x0) > 14, quick = (f.tUp || 0) - f.t0 < 380;
     if (s.gripping) { const side = s.opts.axis === 'x'; s.lift(cancelled || side ? 0 : -releaseVelocity(f) / this.H, side ? 0 : (f.y0 - f.y) / this.H); if (s.gripping) sound.slip(); return; }
