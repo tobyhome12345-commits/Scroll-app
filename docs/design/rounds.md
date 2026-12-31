@@ -693,3 +693,8 @@ transitions. *Tidy menus* keeps every screen's own look with fewer bits lying ab
 
 **Rule that never bends:** nothing about the paper gives a puzzle away. Every post gets
 the same treatment until you've found the answer.
+
+**Menus have to fit (0.12.1):** a real phone showed Settings with the difficulty's name
+stuck behind the Done button. Menus now measure themselves and fold up tighter until
+everything shows, and `tests/play/fits.mjs` opens every menu on 12 phone sizes, with
+their cutouts and gesture bars, to make sure it stays that way.
