@@ -71,6 +71,32 @@ export function byLemon(P, t, hole) {
 const CROWD = [[24, 262], [92, 196], [166, 166], [238, 168], [310, 198], [376, 266], [58, 372], [130, 312], [202, 290], [272, 314], [344, 376]];
 // A rip in the glass, with its edges bent back. where: -1 the far edge, 1 the near one.
 const slit = (P, x, y, rx, ry, n, where, sd = 1) => { if (where < 0) P.oval(x, y, rx, ry, '#120e18', { ink: 3 }); for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n, um = (u0 + u1) / 2, at = u => [x - Math.cos(u * Math.PI) * rx, y + where * S(u * Math.PI) * ry, true], l = (13 + rnd(sd + i * 3) * 15), m = at(um), d = [at(u0), [m[0] - Math.cos(um * Math.PI) * l * 0.8, m[1] + where * (l * 0.9 + 3), true], at(u1)]; P.flat(shift(d, 3, 6), '#17111c', 0.25); P.shape(d, i % 2 ? 'white' : P.C.t('gold', 0.55), { ink: 2.6 }); } };
+const NIGHT = ['navy', 'teal', 'navy', 'sage'];
+function nightQuilt(P) {
+  // Pinwheels, in the colours of three in the morning. One of the stars is a proper one.
+  const C = P.C, D = 104; P.fill(C.t('navy', -0.2)); for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) { const x = c * D - 6, y = r * D - 24, m = D / 2, T = (n, d) => C.t(NIGHT[n % 4], NIGHT[n % 4] === 'sage' ? d - 0.24 : d), a = T(r * 3 + c, -0.48), b = T(r + c * 2 + 1, -0.3), star = rnd(r * 7 + c * 3) > 0.7; P.at(x + m, y + m, 1, 0, () => {
+    if (star) { P.flat(poly(-m, -m, m, -m, m, m, -m, m), C.t('navy', -0.34)); const q = []; for (let i = 0; i < 10; i++) { const A = -Math.PI / 2 + i * TAU / 10, R = i % 2 ? 17 : 40; q.push([Math.cos(A) * R, S(A) * R, true]); } P.shape(q, C.t('gold', -0.34), { ink: 2.4 }); }
+    else for (let i = 0; i < 4; i++) P.at(0, 0, 1, i * Math.PI / 2, () => { P.flat(poly(0, 0, 0, -m, m, -m), a); P.flat(poly(0, 0, m, -m, m, 0), b); P.stroke([0, 0, m, -m], 1.5, C.t('navy', -0.5)); P.stroke([0, 0, 0, -m], 1.5, C.t('navy', -0.5)); });
+    P.stroke([[-m, -m, true], [m, -m, true], [m, m, true], [-m, m, true], [-m, -m, true]], 2.2, C.t('navy', -0.55)); for (let i = -4; i < 5; i++) for (const [X, Y, d] of [[i * 11, -m + 6, 0], [i * 11, m - 6, 0], [-m + 6, i * 11, 1], [m - 6, i * 11, 1]]) P.stroke(d ? [X, Y - 3, X, Y + 3] : [X - 3, Y, X + 3, Y], 1.6, C.t('sage', -0.3), { flat: true }); }); }
+}
+function coatQuilt(P) {
+  // Raincoat yellow, mostly. Lemons and gulls on it. (She made him keep the gulls.)
+  const C = P.C, D = 104, dim = -0.42; P.fill(C.t('gold', dim)); for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) { const x = c * D - 6, y = r * D - 24, m = D / 2, n = (r * 3 + c * 2) % 5; P.at(x + m, y + m, 1, 0, () => {
+    P.flat(poly(-m, -m, m, -m, m, m, -m, m), [C.t('gold', dim), C.t('red', -0.46), C.t('gold', -0.5), C.t('pink', -0.5), C.t('teal', -0.42)][n]);
+    if (n === 0) for (let i = -3; i < 4; i++) P.stroke([i * 15, -m, i * 15, m], 3, C.t('gold', -0.3), { flat: true });
+    if (n === 1) { P.shape('-30,4 -20,-14 0,-22 22,-14 32,2 22,18 0,24 -20,18', C.t('gold', -0.16), { ink: 2.4, shade: [2, 4] }); P.shape('2,-22 10,-36 26,-34 18,-22', C.t('teal', -0.3), { ink: 2 }); }
+    if (n === 2) for (let i = 0; i < 9; i++) P.dot((i % 3 - 1) * 28, (Math.floor(i / 3) - 1) * 28, 5, C.t('cream', -0.42));
+    if (n === 3) { P.stroke([-32, 0, -16, -16, 0, 2, 16, -16, 32, 0], 6, C.t('cream', -0.2)); P.dot(0, 5, 4.4, C.t('cream', -0.2)); }
+    if (n === 4) { P.oval(0, 0, 22, 22, C.t('gold', -0.24), { ink: 2.4, shade: [1, 3] }); for (const [X, Y] of [[-6, -6], [6, -6], [-6, 6], [6, 6]]) P.dot(X, Y, 3, C.t('gold', -0.62)); }
+    P.stroke([[-m, -m, true], [m, -m, true], [m, m, true], [-m, m, true], [-m, -m, true]], 2.2, C.t('brown', -0.5)); for (let i = -4; i < 5; i++) for (const [X, Y, d] of [[i * 11, -m + 6, 0], [i * 11, m - 6, 0], [-m + 6, i * 11, 1], [m - 6, i * 11, 1]]) P.stroke(d ? [X, Y - 3, X, Y + 3] : [X - 3, Y, X + 3, Y], 1.6, C.t('cream', -0.3), { flat: true }); }); }
+}
+// What flies out with the hands: black glass, feathers, or a whole sunrise.
+function burstOut(P, t, who) {
+  const C = P.C, tk = P.still ? 0 : Math.floor(t * 3) % 2, spot = (a, r) => [200 + Math.cos(a) * r, 540 + S(a) * r * 1.3];
+  if (who === 'shadow') { for (let i = 0; i < 13; i++) { const a = -Math.PI / 2 + (i - 6) * 0.215, r = 178 + (i % 3) * 40 + (tk === i % 2 ? 9 : 0), [x, y] = spot(a, r), z = 0.8 + rnd(i) * 0.7; P.at(x, y, z, a + 1.57 + (rnd(i + 4) - 0.5) * 0.9, () => { P.shape([[-13, 22, true], [-4 - rnd(i) * 8, -10, true], [6, -34, true], [15, 4, true], [4, 26, true]], i % 4 === 1 ? C.t('sage', 0.1) : 'ink', { ink: 3, line: i % 4 === 1 ? 'ink' : 'sage' }); }); } return; }
+  if (who === 'juno') { for (let i = 0; i < 11; i++) { const a = -Math.PI / 2 + (i - 5) * 0.25, r = 186 + (i % 2) * 56 + (tk === i % 2 ? 10 : 0), [x, y] = spot(a, r); P.at(x, y, 1 + (i % 3) * 0.14, a + 1.57 + S(t * 1.7 + i) * 0.16 * (P.still ? 0 : 1), () => { if (i % 3 === 1) { P.oval(0, 0, 22, 22, 'gold', { ink: 3.4 }); P.oval(0, 0, 16.5, 16.5, C.t('gold', 0.6), { ink: 0 }); for (let j = 0; j < 6; j++) P.stroke([0, 0, Math.cos(j * TAU / 6) * 15, S(j * TAU / 6) * 15], 2.4, 'gold', { flat: true }); } else { P.shape([[0, 34], [-12, 14], [-10, -14], [0, -34, true], [11, -12], [11, 16]], 'white', { ink: 3, shade: [3, 2] }); P.stroke([0, 42, 0, -20], 2.2); P.stroke([1, 8, 10, 0], 1.8); P.stroke([0, -4, -9, -10], 1.8); } }); } return; }
+  for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.29, r = 176 + (i % 2) * 26 + (tk === i % 2 ? 9 : 0), R = r + 74 + (i % 2) * 34; P.shape([spot(a - 0.07, r).concat(true), spot(a, R).concat(true), spot(a + 0.07, r).concat(true)], i % 2 ? 'red' : 'gold', { ink: 3 }); if (i % 2 === 0) { const [x, y] = spot(a, R + 34); P.at(x, y, 1, a + t * (P.still ? 0 : 0.3), () => P.shape(poly(-9, -9, 9, -9, 9, 9, -9, 9), ['teal', 'cream', 'pink'][i / 2 % 3], { ink: 2.6 })); } }
+}
 function crowd(P, t, v, o) {
   const C = P.C, k = v.k === undefined ? 0.4 : v.k, J = o.lost === 'juno', down = ease(seg(k, 0.62, 1)) * 470, g = P.g;
   phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); }); slit(P, 200, 646, 94, 20, 9, -1, 4); g.save(); g.beginPath(); g.rect(-60, -80, 520, 726); g.moveTo(292, 646); g.ellipse(200, 646, 92, 20, 0, 0, TAU); g.clip();
@@ -102,11 +128,12 @@ function snapped(P, t, v, o) {
 export default {
   // The very end: two hands, coming up out of the phone. o.grab: 'shadow' | 'juno' | 'both'
   hands: {
-    bg(P) { const C = P.C; P.fill(C.t('navy', -0.12)); for (let r = 0; r < 9; r++) for (let c = 0; c < 5; c++) { const x = c * 92 - 30 + (r % 2) * 14, y = r * 104 - 20; P.flat(poly(x, y, x + 88, y + 4, x + 90, y + 100, x + 2, y + 98), C.t(['red', 'navy', 'teal', 'gold', 'pink'][(r * 2 + c) % 5], -0.5), 0.55); P.stroke([x + 90, y, x + 91, y + 104], 1.6, C.t('navy', -0.4)); } },
+    // Three endings, three blankets. (The best one's both of them, sewn together.)
+    bg(P, o) { const w = o.lost === 'juno' || o.grab === 'shadow' ? 'night' : o.grab === 'both' ? 'both' : 'coat'; if (w !== 'coat') nightQuilt(P); if (w === 'coat') coatQuilt(P); else if (w === 'both') { P.clip([[200, -40, true], [440, -40, true], [440, 930, true], [200, 930, true]], () => coatQuilt(P)); P.dark(poly(196, -40, 214, -40, 214, 930, 196, 930), 0.3); P.stroke([200, -40, 201, 440, 199, 930], 4); stitches(P, [200, -30, 200, 920], { color: 'red', gap: 30, len: 17 }); } },
     live(P, t, v, o) {
       if (o.lost) return crowd(P, t, v, o); const C = P.C, k = v.k === undefined ? 1 : v.k, up = back(seg(k, 0.02, 0.16)), up2 = back(seg(k, 0.07, 0.22)), G = ease(seg(k, 0.24, 0.32)), pull = ease(seg(k, 0.36, 0.9)) * 26, w = S(t * 2.2) * 5, both = o.grab === 'both', mineS = both || o.grab === 'shadow', mineJ = both || o.grab === 'juno';
       phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); for (let i = 0; i < 4; i++) { const u = (t * 0.35 + i / 4) % 1; Q.oval(0, 0, 14 + u * 90, 20 + u * 130, null, { ink: 5 * (1 - u), line: 'gold' }); } });
-      const tk = P.still ? 0 : Math.floor(t * 3) % 2; for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.29, r = 176 + (i % 2) * 26 + (tk === i % 2 ? 9 : 0), R = r + 74 + (i % 2) * 34; P.shape([[200 + Math.cos(a - 0.07) * r, 540 + S(a - 0.07) * r * 1.3, true], [200 + Math.cos(a) * R, 540 + S(a) * R * 1.3, true], [200 + Math.cos(a + 0.07) * r, 540 + S(a + 0.07) * r * 1.3, true]], i % 2 ? 'red' : 'gold', { ink: 3 }); }
+      burstOut(P, t, o.grab);
       const lost = (u, yes) => yes ? 0 : ease(seg(k, 0.5, 0.95)) * 210, sy = lerp(640, 330, up) - (mineS ? pull : -lost(k, 0)) + w, jy = lerp(640, 316, up2) - (mineJ ? pull : -lost(k, 0)) - w, clip = (x, f) => { P.g.save(); P.g.beginPath(); P.g.rect(-60, -80, 520, 728); P.g.moveTo(200, 646); P.g.ellipse(158, 646, 42, 17, 0, 0, TAU); P.g.moveTo(286, 646); P.g.ellipse(242, 646, 44, 17, 0, 0, TAU); P.g.clip(); f(); P.g.restore(); };
       const rip = back(seg(k, 0, 0.06)); if (rip > 0) { slit(P, 158, 646, 43 * rip, 17, 5, -1, 2); slit(P, 242, 646, 45 * rip, 17, 5, -1, 5); }
       clip(0, () => {
