@@ -11,7 +11,7 @@ import { Shelf, CutLetters } from './shelf.js';
 import { el } from './toy.js';
 import { unfold, turn, putAway, rattle, backing, hang, swing, unhook, flip } from './motion.js';
 import { card, ripped, pin, sheetPts, tape, pencil, stitches } from '../art/paper.js';
-import { poly } from '../art/ink.js';
+import { poly, mix } from '../art/ink.js';
 import { mo } from '../art/cast.js';
 import { CARDS, ORDER } from '../art/endcards.js';
 import { music } from '../music/index.js';
@@ -35,7 +35,11 @@ const sheetArt = (kind, neat) => (P, w, h) => {
   // A letter, by air mail. Guess who's on the stamp.
   if (kind === 'tell') { card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 5, lift: 10, ink: 3.6 }); const n = Math.round(w / 21); for (const y of [7, h - 15]) for (let i = 0; i < n; i++) P.flat([[6 + i * (w - 12) / n, y + 8, true], [12 + i * (w - 12) / n, y, true], [19 + i * (w - 12) / n, y, true], [13 + i * (w - 12) / n, y + 8, true]], i % 2 ? 'teal' : 'red'); P.at(w - 50, 60, 1, 0.07, () => { const d = [[-27, -31, true], [27, -31, true], [27, 31, true], [-27, 31, true]]; card(P, d, 'white', { t: 2, lift: 3, ink: 2.4 }); P.clip(poly(-22, -26, 22, -26, 22, 26, -22, 26), () => { P.flat(poly(-22, -26, 22, -26, 22, 26, -22, 26), 'teal'); mo(P, 0, 32, 0.24, { t: 1, look: [-7, 4], eyes: 1, noArms: true, still: true }); }); P.pen(P.line(poly(-22, -26, 22, -26, 22, 26, -22, 26), true), 2); }); const g = P.g; g.save(); g.globalAlpha *= 0.4; for (const r of [15, 21]) P.pen(P.line(Array.from({ length: 12 }, (_, i) => [w - 84 + Math.cos(i / 12 * 6.283) * r, 78 + Math.sin(i / 12 * 6.283) * r]), true), 1.8); g.restore(); return; }
   // The album: a dark page, with corners to hold the big one.
-  if (kind === 'cards') { card(P, sheetPts(0, 0, w, h, { seed: 9 }), P.C.t('navy', -0.35), { t: 7, lift: 10, ink: 3.6, core: 'red' }); if (!neat) { const g = P.g; g.save(); g.globalAlpha *= 0.5; stitches(P, [16, 16, 16, h - 16], { color: 'gold', gap: 17, len: 6 }); g.restore(); } return; }
+  if (kind === 'cards') { const C = P.C; if (neat) { card(P, sheetPts(0, 0, w, h, { seed: 9 }), C.t('navy', -0.35), { t: 7, lift: 10, ink: 3.6, core: 'red' }); return; }
+    // The cover, then all the other pages, then this one: black sugar paper, held in by two brass rings.
+    card(P, sheetPts(-7, -7, w + 14, h + 14, { seed: 5 }), C.t('red', -0.06), { t: 6, lift: 12, ink: 4 }); P.stroke([[2, -2, true], [w - 2, -3, true]], 2, C.t('red', 0.3), { flat: true }); for (const [i, c] of [[2, C.t('navy', 0.12)], [1, C.t('navy', -0.12)]]) P.shape(sheetPts(2 + i, 2 + i * 2, w - 3 + i * 1.5, h - 5 + i, { seed: 6 + i }), c, { ink: 2.6 });
+    const p = sheetPts(1, 1, w - 4, h - 7, { seed: 9 }), black = mix(C.navy, '#17111c', 0.62); P.shape(p, black, { ink: 3.4 }); P.clip(p, () => { for (let i = 0; i < 150; i++) P.dot((i * 71.3) % w, (i * 127.7) % h, 0.7 + (i % 3) * 0.3, i % 2 ? C.t('navy', 0.16) : C.t('navy', -0.1)); P.flat(poly(0, 0, 21, 0, 21, h, 0, h), '#17111c', 0.3); });
+    for (const y of [h * 0.17, h * 0.83]) { P.oval(18, y, 5.5, 5.5, '#17111c', { ink: 2 }); P.stroke([-13, y - 3, -6, y - 12, 8, y - 11, 18, y - 1], 7.4); P.stroke([-13, y - 3, -6, y - 12, 8, y - 11, 18, y - 1], 3.8, 'gold', { flat: true }); } return; }
   P.at(w / 2, h / 2, 1, 0.018, () => card(P, sheetPts(-w / 2 + 2, -h / 2 + 4, w - 4, h - 2, { seed: 4 }), P.C.t(col, -0.04), { t: 5, lift: 12, ink: 3.4 }));
   card(P, sheetPts(0, 0, w, h, { seed: 9 }), 'cream', { t: 5, lift: 5, ink: 3.6 }); pencil(P, [14, 62, w * 0.55, 60, w - 14, 62], 1.4, 0.3); pencil(P, [w - 22, 14, w - 23, h * 0.5, w - 22, h - 14], 1.2, 0.2); tape(P, 26, 6, 66, -0.42, { h: 20 }); tape(P, w - 28, 8, 62, 0.5, { h: 20, color: P.C.t('red', 0.35) });
 };
@@ -97,8 +101,9 @@ export class Settings {
   tell(title, note) { this.sheet('tell', el('h2', { textContent: title }), el('div', { className: 'opt', textContent: note }), this.foot(this.button('Nice', () => this.close(), 'hot'))); }
   // The ending cards, out of their album. c: which one's on top.
   gallery(got, c) {
-    this.toys = []; const has = !!got[c], I = CARDS[c], big = this.toy(new CardToy(c, has)), n = ORDER.filter(k => got[k]).length, row = el('div', { className: 'album' }, ...ORDER.map((k, i) => { const t = this.toy(new CardToy(k, !!got[k], true)); t.box.onclick = () => { if (k === c) return; sound.page(i); haptics.tick(0.35); this.quietly = true; this.gallery(got, k); this.quietly = false; }; t.box.setAttribute('aria-label', got[k] ? CARDS[k].name : 'Not found yet'); if (k === c) t.box.classList.add('on'); return t.box; }));
-    this.sheet('cards', big.box, el('h2', { textContent: has ? I.name : 'Not yet' }), el('p', { textContent: has ? I.by : 'There’s another way out.' }), row, this.foot(this.button(n + ' of 4 found. Back', () => this.close())));
+    this.toys = []; const has = !!got[c], I = CARDS[c], big = this.toy(Object.assign(new CardToy(c, has), { neat: this.neat })), n = ORDER.filter(k => got[k]).length, row = el('div', { className: 'album', ariaLabel: n + ' of 4 found' }, ...ORDER.map((k, i) => { const t = this.toy(new CardToy(k, !!got[k], true)); t.box.onclick = () => { if (k === c) return; sound.page(i); haptics.tick(0.35); this.quietly = true; this.gallery(got, k); this.quietly = false; }; t.box.setAttribute('aria-label', got[k] ? CARDS[k].name : 'Not found yet'); if (k === c) t.box.classList.add('on'); return t.box; }));
+    this.sheet('cards', big.box, el('h2', { textContent: has ? I.name : 'Not yet' }), el('p', { textContent: has ? I.by : 'There’s another way out.' }), row, this.foot(this.button('Back', () => this.close())));
+    row.append(el('b', { textContent: n + ' of 4 ways out' }));
   }
   // Pick any part you've already reached.
   chapters(list) {
