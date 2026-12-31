@@ -1,17 +1,15 @@
 // The tutorial's five reveals. Each one takes an ordinary post apart in its own
 // way. (Level 1's reveals are drawn by the posts themselves.)
 // art.at = [x, y, size] where the shadow was standing. v.word = the word.
-import { lerp, rnd, seg, ease, out, back, clamp01, poly, W, H, TAU, sketch } from './ink.js';
-import { shadow, mo, pell, nana, dez, soup } from './cast.js';
-import { cloud } from './props.js';
-import { putdown } from './moments.js';
+import { lerp, rnd, seg, ease, out, back, clamp01, poly, H, sketch } from './ink.js';
+import { shadow, mo, pell, nana, dez } from './cast.js';
+import { nextweek, putdown } from './moments.js';
+import { theirs } from './quirks.js';
 import { card, cutout, spring } from './paper.js';
 import { held } from './rips.js';
-import { outline, piece, rolled, concertina, boing, tiles } from './folds.js';
+import { outline, piece, rolled, tiles } from './folds.js';
 const S = Math.sin, DARK = '#15131f';
 const word = (P, v, k, y, size, o = {}) => { const L = (v.word || '').split('\n'); P.letters(v.word || '', 200, y - (L.length - 1) * size * 0.42, size, o.color || 'cream', Object.assign({ write: k, edge: 9, lead: 0.92, weight: 900 }, o)); };
-
-const leaf = (P, x, y, s, a, [d, n, m], head, col, foot) => P.at(x, y, s, a, () => { const C = P.C; P.dark(poly(-78, -96, 92, -100, 96, 118, -74, 122), 0.34); for (const k of [2, 1]) P.shape(poly(-84 + k * 3, -100 + k * 5, 84 + k * 3, -102 + k * 5, 84 + k * 3, 108 + k * 5, -84 + k * 3, 110 + k * 5), C.t('cream', -0.08 * k), { ink: 3 }); P.shape(poly(-84, -104, 84, -106, 85, 106, -84, 108), 'white', { ink: 4.4 }); P.shape(poly(-84, -104, 84, -106, 84, -54, -84, -52), col, { ink: 3.6 }); P.letters(d, 0, -68, 40, 'cream', { neat: true }); P.letters(n, 0, 58, 122, 'ink', { weight: 900, neat: true }); P.letters(m, 0, 92, 32, C.t(col, -0.05), { neat: true }); for (const i of [-1, 1]) P.limb([i * 44, -122, i * 44, -92], [8, 8], 'stone', { ink: 2.6 }); P.letters(head, 0, -136, 38, 'cream', { edge: 9, weight: 900 }); if (foot) P.letters(foot, 0, 146, 32, 'gold', { edge: 8, weight: 900 }); });
 
 // Paper scissors. open: 0..1
 const scissors = (P, x, y, s, open) => P.at(x, y, s, Math.PI / 2 + 0.2, () => { for (const d of [-1, 1]) P.at(0, 0, 1, d * (0.08 + open * 0.34), () => { P.shape([[-4, -4, true], [-52, -3 * d - 1, true], [-50, 3, true], [2, 6, true]], P.C.t('stone', 0.35), { ink: 2.6 }); P.oval(22, d * 7, 15, 10, 'red', { ink: 2.8, shade: 3 }); P.oval(22, d * 7, 8, 4.6, P.C.t('ink', 0.05), { ink: 1.8 }); }); P.oval(0, 0, 4, 4, 'gold', { ink: 2 }); });
@@ -33,14 +31,8 @@ const LOOT = [
 ];
 
 export const styles = {
-  // Two calendars. They don't agree. (v.today, v.then: 'WED 6 JAN', and so on)
-  dates: {
-    draw(P, t, k, v, o, St) {
-      const C = P.C, T = (v.today || 'WED 6 JAN').split(' '), N = (v.then || 'WED 13 JAN').split(' '), z = ease(seg(k, 0, 0.16)); St.whole(P, t, {}); P.wash('ink', 0.62 * z); leaf(P, lerp(-140, 106, back(seg(k, 0.04, 0.2))), 380, 1, -0.05, T, 'TODAY', 'teal'); if (k < 0.3) return; const n = 7, q = seg(k, 0.32, 0.66), i = Math.min(n, Math.floor(q * (n + 1))), f = (q * (n + 1)) % 1;
-      const day = j => { const D = new Date(2000, 0, 1); return [N[0], String(((+T[1] + j - 1) % 31) + 1), T[2]]; }; leaf(P, lerp(560, 294, back(seg(k, 0.26, 0.38))), 392, 1, 0.05, i >= n ? N : [['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][(['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].indexOf(T[0]) + i) % 7], day(i)[1], N[2]], 'THIS POST', 'red', k > 0.66 ? '7 DAYS AWAY!' : '');
-      if (i < n && q > 0) P.at(294 + f * 90, 392 + f * f * 420, 1, f * 2, () => P.shape(poly(-84, -104, 84, -106, 85, 106, -84, 108), 'white', { ink: 4 })); const w = seg(k, 0.68, 0.92); if (w > 0) P.letters(v.word || 'IT HASN’T\nHAPPENED YET', 200, 146, 68, 'cream', { write: w, edge: 12, weight: 900, lead: 0.9 });
-    },
-  },
+  // A page off a calendar, and it isn't today's. (v.today, v.then: 'WED 6 JAN', and so on)
+  dates: { draw: nextweek },
   // Caught, with a boxful of other people's names.
   busted: {
     draw(P, t, k, v, o, St) {

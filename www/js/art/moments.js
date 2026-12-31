@@ -1,6 +1,6 @@
-// Three reveals that used to look too much like each other. One's seen from the
-// ceiling, one's a pop-up garden, and one's written on a steamed-up window.
-import { lerp, rnd, seg, ease, clamp01, poly, TAU } from './ink.js';
+// Four big ones. A page off a calendar, a table seen from the ceiling, a garden
+// that pops up, and a message on a steamed-up window.
+import { lerp, rnd, seg, ease, back, clamp01, poly, mix, TAU } from './ink.js';
 import { hand, shadow, pell, nana, dez, soup } from './cast.js';
 import { card, spring, under, shift } from './paper.js';
 import { theirs } from './quirks.js';
@@ -80,9 +80,9 @@ export function gotout(P, t, k, v, o, St, party) {
   [[372, 596, 236, 40, 'gold', 0.14], [300, 560, 176, 30, C.t('red', 0.1), 0.18], [138, 566, 192, 33, C.t('pink', 0.05), 0.27], [34, 604, 250, 42, 'gold', 0.33]].forEach(([x, y, h, r, c, a], i) => pops(P, x, y, at(a), () => bigflower(P, h, r, c, T, i), i % 2 ? 0.4 : -0.4));
   pops(P, 238, 424, at(0.44, 0.12), () => soup(P, 0, 0, 0.44, { t: T, pose: 'loaf', look: [0, 2] }));
   pops(P, 0, 640, at(0.2, 0.14), () => P.at(0, -640, 1, 0, () => St.put(P, St.keep('grass0', Q => ground(Q, 0)))), 0);
-  const who = [[322, 648, 0.7, dez, { mood: 'grin' }, [58, 46, [26, 96], [21, 18, 15], C.skinD, C.skinD, 1.15], 0.3], [80, 656, 0.7, pell, { mood: 'proud' }, [84, -8, [16, 104], [44, 36, 28], 'red', C.skinP, 1.7], 0.37], [200, 700, 0.94, nana, { mood: 'smile' }, [52, 42, [24, 92], [31, 27, 22], 'teal', C.skinN, 1.15], 0.43]];
+  const who = [[322, 648, 0.7, dez, { mood: 'grin' }, [58, 46, [26, 96], [21, 18, 15], C.skinD, C.skinD, 1.15], 0.34], [80, 656, 0.7, pell, { mood: 'proud' }, [84, -8, [16, 104], [44, 36, 28], 'red', C.skinP, 1.7], 0.39], [200, 700, 0.94, nana, { mood: 'smile' }, [52, 42, [24, 92], [31, 27, 22], 'teal', C.skinN, 1.15], 0.44]];
   who.forEach(([x, y, s, f, p, [sx, sy, up, ws, c, skin, z], a], i) => { const u = at(a, 0.2); if (u <= 0) return; const hop = P.still ? 0 : u >= 1 ? Math.abs(S(t * 3.4 + i * 1.1)) : 0, low = P.still ? 0 : u >= 1 ? Math.max(0, 1 - hop * 5) * 0.05 : 0, Y = y + (P.still ? 300 * (1 - ease(u)) : u < 1 ? 330 * Math.pow(1 - u, 2) - S(u * Math.PI) * 90 : -hop * 26); P.g.save(); P.g.globalAlpha *= Math.min(1, u * 2) * (1 - hop * 0.4); P.oval(x, y + 118 * s, 74 * s * (1 - hop * 0.2), 15 * s, 'rgba(23,17,28,.3)', { ink: 0 }); P.g.restore(); P.at(x, Y + 100 * s, [1 + low, 1 - low], P.still ? 0 : S(t * 3.4 + i * 1.1) * 0.03, () => P.at(0, -100 * s, 1, 0, () => f(P, 0, 0, s, Object.assign({ t: T + i, armsFront: cheer(P, T, i, sx, sy, up, ws, c, skin, z) }, p)))); });
-  pops(P, 0, 760, at(0.26, 0.14), () => P.at(0, -760, 1, 0, () => St.put(P, St.keep('grass1', Q => ground(Q, 1)))), 0);
+  pops(P, 0, 760, at(0.2, 0.13), () => P.at(0, -760, 1, 0, () => St.put(P, St.keep('grass1', Q => ground(Q, 1)))), 0);
   if (!P.still && k > 0.55) for (let i = 0; i < 2; i++) { const a = t * (1.1 + i * 0.3) + i * 3; bee(P, [330, 70][i] + S(a) * 40, [330, 372][i] + S(a * 2.1) * 16, t, cos(a) > 0 ? 1 : -1); }
   party(); const w = seg(k, 0.56, 0.84); if (w > 0) P.letters(v.word || 'THEY\nGOT OUT!', 200, 172, 108, 'cream', { by: 'me', write: w, edge: 15, weight: 900, lead: 0.88 });
 }
@@ -118,4 +118,35 @@ function steam(P, t, k, text, St, under0) {
     if (tip && sm < 1) { const [x, y] = tip, lift = wr <= 0 ? 1 : 0; P.limb([lerp(x, 210, 0.7) + 60, 690, lerp(x, 210, 0.3) + 34, (y + 690) / 2 + 20, x + 7, y + 52], [58, 44, 27], DARK, { ink: 3, line: C.t('sage', 0.1) }); hand(P, x + 5, y + 36 + lift * 20, -Math.PI / 2 - 0.12, DARK, 'point', 1.4); }
   });
   if (wr > 0) P.letters('LEMON', 200, 178, 96, 'cream', { by: 'shadow', alpha: 0, write: wr, weight: 900 });
+}
+
+// ── IT HASN'T HAPPENED YET ───────────────────────────────
+// The post's a page off somebody's calendar. And it isn't today's page.
+const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], LONG = { JAN: 31, FEB: 28, MAR: 31, APR: 30, MAY: 31, JUN: 30, JUL: 31, AUG: 31, SEP: 30, OCT: 31, NOV: 30, DEC: 31 };
+const later = ([w, d, m], j) => { const D = +d + j, L = LONG[m] || 31; return [DAYS[(DAYS.indexOf(w) + j) % 7], String(D > L ? D - L : D)]; };
+const rings = (P, w, y) => { for (const x of [-w, w]) { P.oval(x, y + 9, 5, 5, '#17111c', { ink: 1.5 }); P.limb([x - 1, y - 13, x + 5, y - 2, x, y + 9], [7, 7, 7], P.C.t('stone', 0.25), { ink: 2.6 }); } };
+const stack = (P, x0, y0, x1, y1, n, step) => { P.flat(shift(poly(x0, y0, x1, y0, x1, y1, x0, y1), step * 1.6, step * n + step * 2.6), '#17111c', 0.34); for (let i = n; i > 0; i--) P.shape(poly(x0 + i, y0 + i * step, x1 + i * 1.4, y0 + i * step - 1, x1 + i * 1.4, y1 + i * step, x0 + i, y1 + i * step + 1), P.C.t('cream', -0.07 * i), { ink: 2.6 }); };
+// Day on one side, night on the other. It goes round once.
+function dial(P, a) {
+  const C = P.C, half = (s, r) => { const d = [[-r, 0, true]]; for (let i = 1; i < 20; i++) d.push([-r * cos(i / 20 * Math.PI), s * S(i / 20 * Math.PI) * r]); d.push([r, 0, true]); return d; }; P.fill(C.t('sage', 0.3)); P.at(200, 520, 1, a, () => {
+    P.shape(half(-1, 760), C.t('sage', 0.34), { ink: 0 }); P.shape(half(1, 760), C.t('navy', 0.08), { ink: 0 }); for (const [s, c, r] of [[-1, C.t('gold', 0.55), 470], [-1, C.t('gold', 0.32), 400], [1, C.t('navy', -0.12), 470], [1, C.t('navy', -0.3), 400]]) { const d = [[-r, 0, true]]; for (let i = 1; i < 40; i++) { const q = i / 40 * Math.PI, R = r + (i % 2 ? 13 : -5); d.push([-R * cos(q), s * S(q) * R, i % 2 === 0]); } d.push([r, 0, true]); P.shape(d, c, { ink: 2.6 }); }
+    P.stroke([[-760, 0, true], [760, 0, true]], 3); for (let i = 0; i < 22; i++) { const q = 0.18 + rnd(i) * 2.78, r = 420 + rnd(i * 3 + 1) * 210; P.dot(cos(q) * r, S(q) * r, 2 + rnd(i * 5) * 2.4, C.t('gold', 0.4)); }
+    P.at(0, -416, 1, 0, () => { const d = []; for (let i = 0; i < 28; i++) { const q = i / 28 * TAU, r = i % 2 ? 44 : 62; d.push([cos(q) * r, S(q) * r, true]); } P.shape(d, C.t('red', 0.05), { ink: 3 }); P.oval(0, 0, 40, 40, 'gold', { ink: 3 }); }); P.at(0, 416, 1, Math.PI, () => { P.oval(0, 0, 46, 46, 'cream', { ink: 3 }); for (const [x, y, r] of [[-14, -12, 9], [16, 6, 7], [-6, 20, 6]]) P.oval(x, y, r, r, C.t('cream', -0.14), { ink: 0 }); });
+  });
+}
+export function nextweek(P, t, k, v, o, St) {
+  const C = P.C, q = held(P, k, 3.6, 14), T = (v.today || 'WED 6 JAN').split(' '), N = (v.then || 'WED 13 JAN').split(' '), turn = P.still ? 1 : ease(seg(k, 0.28, 0.68)), z = ease(seg(q, 0.02, 0.2)), low = (P.low || 888) < 860, sag = low ? 26 : 84, sway = P.still || k < 1 ? 0 : S(t * 1.3) * 0.012; dial(P, turn * TAU - 0.12 + sway * 2);
+  // a string, from today to then, with the days in between on it
+  const at = u => low ? [lerp(26, 224, u), 562 + S(u * Math.PI) * sag] : [lerp(58, 344, u), 572 + S(u * Math.PI) * sag], len = seg(q, 0.28, 0.6); if (len > 0) { const d = []; for (let i = 0; i <= 14 * len; i++) d.push(at(i / 14)); if (d.length > 1) { P.stroke(d.map(([x, y]) => [x + 3, y + 7]), 3, 'rgba(23,17,28,.3)', { flat: true }); P.stroke(d, 3.4, 'ink', { flat: true }); P.stroke(d, 1.6, 'cream', { flat: true }); } }
+  for (let j = 1; j < 7; j++) { const u = P.still ? ease(seg(q, 0.32, 0.4)) : spring(seg(q, 0.33 + j * 0.043, 0.41 + j * 0.043), 5); if (u <= 0.02) continue; const [x, y] = at((j - 0.05) / 6.9), [w, n] = later(T, j); P.at(x, y, low ? [0.76, 0.76 * u] : [1, u], (rnd(j * 3) - 0.5) * 0.16 + (P.still ? 0 : S(t * 2 + j) * 0.05), () => { const b = poly(-21, -2, 21, -3, 22, 48, -21, 49); P.flat(shift(b, 4, 6), '#17111c', 0.32); P.shape(b, 'white', { ink: 3 }); P.shape(poly(-21, -2, 21, -3, 21, 13, -21, 14), mix(C.teal, C.red, j / 7), { ink: 2.4 }); P.letters(w, 0, 11, 13.5, 'cream', { neat: true, weight: 900 }); P.letters(n, 0, 42, 30, 'ink', { neat: true, weight: 900 }); P.shape(poly(-4, -10, 4, -10, 3, 8, -3, 8), 'gold', { ink: 2 }); }); }
+  // today
+  const inn = back(seg(q, 0.14, 0.27)); if (inn > 0) P.at(lerp(-150, 102, inn), 434, 1, -0.06 - sway, () => { stack(P, -84, -104, 84, 106, 4, 4); P.shape(poly(-84, -104, 84, -106, 85, 106, -84, 108), 'white', { ink: 4.2 }); P.shape(poly(-84, -104, 84, -106, 84, -52, -84, -50), 'teal', { ink: 3.6 }); P.letters(T[0], 0, -62, 46, 'cream', { neat: true, weight: 900 }); P.letters(T[1], 0, 52, 122, 'ink', { neat: true, weight: 900 }); P.letters(T[2], 0, 94, 38, C.t('teal', -0.1), { neat: true, weight: 900 }); rings(P, 48, -106); P.letters('TODAY', 0, -130, 38, 'cream', { edge: 10, weight: 900 }); });
+  // this post: it shrinks till you can see what it's printed on
+  const s = lerp(1, 0.4, z), pic = St.keep('all', Q => St.whole(Q, 1, {})), y0 = lerp(-60, 146, z), y1 = lerp(960, 470, z), cy = 420; P.at(lerp(200, 294, z), lerp(420, 446, z), s, (P.still ? 0.05 : 0.05 + (1 - z) * S(z * 9) * 0.05) * z + sway, () => P.at(-200, -cy, 1, 0, () => {
+    const L = lerp(-60, -20, z), R = 400 - L, top = y0 - 118 * z, bot = Math.max(y1 + 262 * z, z > 0.02 ? y1 + 250 : 0); if (z > 0.02) { stack(P, L, top, R, bot, 3, 11); P.shape(poly(L, top, R, top - 4, R + 2, bot, L, bot + 4), 'white', { ink: 9 }); P.shape(poly(L, top, R, top - 4, R, y0 - 12, L, y0 - 9), 'red', { ink: 8 }); P.letters(N[0], 200, y0 - 30, 104, 'cream', { neat: true, weight: 900 }); }
+    P.clip(poly(L + 26 * z, y0 + 8 * z, R - 26 * z, y0 + 6 * z, R - 26 * z, y1, L + 26 * z, y1), () => St.put(P, pic)); if (z > 0.02) { P.pen(P.line(poly(L + 26, y0 + 8, R - 26, y0 + 6, R - 26, y1, L + 26, y1), true), 7); P.letters(N[1], N[1].length > 1 ? 132 : 122, y1 + 212, 246, 'ink', { neat: true, weight: 900 }); P.letters(N[2], 298, y1 + 184, 112, C.t('red', -0.08), { neat: true, weight: 900 }); P.at(200, top, 2.5, 0, () => rings(P, 50, 0)); }
+    if (z > 0.9) P.letters('THIS POST', 200, top - 52, 92, 'cream', { edge: 24, weight: 900 });
+  }));
+  const away = P.still ? seg(q, 0.66, 0.7) : [0, 1.5, 1.14, 0.95, 1][Math.floor(seg(q, 0.66, 0.74) * 4)]; if (away > 0) P.at(low ? 306 : 296, low ? 582 : 592, away, -0.07, () => { const d = [[-82, -20, true], [80, -22, true], [72, -11, true], [82, 0, true], [73, 11, true], [82, 21, true], [-82, 22, true], [-73, 11, true], [-83, 1, true], [-74, -9, true]]; P.flat(shift(d, 4, 7 + (away - 1) * 30), '#17111c', 0.34); P.shape(d, 'gold', { ink: 3.6 }); P.letters('7 DAYS AWAY!', 0, 11, 31, 'ink', { neat: true, weight: 900 }); });
+  const w = seg(k, 0.68, 0.92); if (w > 0) P.letters(v.word || 'IT HASN’T\nHAPPENED YET', 200, 142, 66, 'cream', { write: w, edge: 12, weight: 900, lead: 0.9 });
 }

@@ -51,7 +51,11 @@ export class Stage {
     const g = this.live.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, this.w, this.h);
     const P = this.ink(this.live), D = this.def; P.still = !!(v.still || v.calm); P.boil = P.still ? 0 : Math.floor(t * 5) % 3; P.pose = Math.floor(t * 8); P.K = this.f.k; P.prod = v.prod;
     const reveal = v.r > 0 && (D.reveal || this.style && this.style.draw); this.fg.style.visibility = reveal ? 'hidden' : '';
-    if (reveal) (D.reveal ? D : this.style)[D.reveal ? 'reveal' : 'draw'](P, t, v.r, v, this.art, this); else { if (D.live) D.live(P, t, v, this.art, this); this.quirk('live', P, this.art, t); if (this.art.late) { this.late(this.live); if (this.art.late === 'rain') rain(P, t, { n: 54, a: 0.6, w: 2.2, len: 30 }); } }
+    if (reveal) {
+      // Reduced flashing: nothing swoops. The answer just soaks through the post, slowly.
+      const soft = v.calm && v.r < 1; (D.reveal ? D : this.style)[D.reveal ? 'reveal' : 'draw'](P, t, soft ? 1 : v.r, v, this.art, this);
+      if (soft) { const was = this.keep('was', Q => this.whole(Q, t, { ...v, r: 0 })), a = 1 - Math.min(1, Math.max(0, (v.r - 0.1) / 0.6)); if (a > 0) { P.g.save(); P.g.globalAlpha = a * a * (3 - 2 * a); this.put(P, was); P.g.restore(); } }
+    } else { if (D.live) D.live(P, t, v, this.art, this); this.quirk('live', P, this.art, t); if (this.art.late) { this.late(this.live); if (this.art.late === 'rain') rain(P, t, { n: 54, a: 0.6, w: 2.2, len: 30 }); } }
     P.prod = null; if (v.paint) v.paint(P, t, v, this);   // whatever an encounter puts on top
   }
   // Everything as it normally looks, in one go.
