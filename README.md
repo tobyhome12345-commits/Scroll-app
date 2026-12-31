@@ -1,6 +1,6 @@
 # Don't Scroll *(working title)*
 
-### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/main/download/dont-scroll.apk) (version 0.10.0)
+### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/main/download/dont-scroll.apk) (version 0.11.0)
 
 Open that link on an Android phone (7.0 or newer), tap the file, and allow installs from your browser if it asks. New versions install right over the old one.
 
@@ -11,6 +11,8 @@ You find a phone on a bench by the sea. It's got one app on it, and the app's al
 Whose phone is it? What's that shadow doing in the pictures? What's up with your friend Juno? And why does the app get so *upset* whenever you stop scrolling?
 
 A short opening, a tutorial, then one full level: **Next Week**. Four acts, four big questions, eight secret clues, three endings, about 20 minutes. Play it again and it changes: different order, different details, different comments. And your room on the title screen remembers who you saved, and who you didn't.
+
+The whole thing is made of paper: cut out, folded, taped, torn and drawn by hand. It starts off neat and bright. It doesn't stay that way.
 
 ### Things you'll do
 
@@ -55,7 +57,7 @@ Fully offline. No ads, no accounts, no tracking, no internet permission.
 - What you **like** and where you **stop** changes whose story you see more of.
 - Scroll past something you don't fancy and it asks once more, then leaves you alone.
 - **Chapters** on the title screen: go back to any act you've reached, or just for the clues you missed. It saves as you go.
-- **•••** top right: music, music style, sound effects, vibration, reduced flashing, back to the title screen.
+- **•••** top right: music, music style, sound effects, vibration, reduced flashing, tidy menus, back to the title screen.
 - **Secret debug panel**: tap the **more.** logo 5 times quickly. Change every feel value live, or jump to any post.
 
 ## Change it

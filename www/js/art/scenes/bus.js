@@ -1,4 +1,5 @@
 // The last 47: what the driver sees.
+import { steamed } from '../moments.js';
 import { lerp, rnd, seg, ease, out, clamp01, W, H } from '../ink.js';
 import { shadow, hand } from '../cast.js';
 import { rain, roofs, sign } from '../props.js';
@@ -56,21 +57,12 @@ export default {
     // Every pass of the wiper wipes away a bit more of what the feed painted.
     under(P, o) { street(P, Object.assign({}, o, { off: true })); P.light('-40,900! 60,560 200,512 340,560 440,900!', 0.2, P.C.t('gold', 0.3)); },
     reveal(P, t, k, v, o, S_) {
-      const C = P.C, g = P.g, a1 = seg(k, 0.02, 0.24), a2 = seg(k, 0.3, 0.5), a3 = seg(k, 0.56, 0.76); let A = L;
-      if (k < 0.24) A = lerp(L, R, ease(a1)); else if (k < 0.3) A = R; else if (k < 0.5) A = lerp(R, L, ease(a2)); else if (k < 0.56) A = L; else if (k < 0.76) A = lerp(L, R, ease(a3)); else A = R;
-      const near = [[206, 512, 0.62], [204, 640, 1.18], [122, 712, 1.1]], who = i => { const [x, y, s] = near[i]; shadow(P, x, y, s, { t: t, wake: 1, solid: 0.97, wave: i === 2 ? 1 : 0, color: '#16141f' }); if (i === 2) smiley(P, seg(k, 0.62, 0.8), t); };
-      const still = i => { S_.pic(P, 'under'); if (i > 0) P.wash('ink', 0.1 * i); who(i); rainStill(P, i); };
-      S_.pic(P, 'bg'); shadow(P, 206, 512, 0.62, { t, wake: 1, solid: 0.8, color: C.t('navy', -0.5) }); rainStill(P, 0);
-      if (k > 0.02) { a1 < 1 ? P.clip(swept(L, A), () => still(0)) : still(0); } if (k > 0.3) { a2 < 1 ? P.clip(swept(A, R), () => still(1)) : still(1); } if (k > 0.56) { a3 < 1 ? P.clip(swept(L, A), () => still(2)) : still(2); }
-      if (k > 0.76) { const w = seg(k, 0.78, 0.96); P.flat('14,110 200,96 386,110 396,330 372,356 200,318 30,356 4,300', C.t('sage', 0.3), 0.16 * w); P.letters(v.word || 'FOLLOW\nME', 200, 178, 96, 'cream', { by: 'shadow', write: w, edge: 14, weight: 900, lead: 0.86 }); }
-      if (k < 0.8) wiper(P, A); S_.pic(P, 'fg');
+      const C = P.C, a1 = seg(k, 0.02, 0.24), a2 = seg(k, 0.3, 0.48), A = k < 0.24 ? lerp(L, R, ease(a1)) : k < 0.3 ? R : k < 0.48 ? lerp(R, L, ease(a2)) : L;
+      const near = [[206, 512, 0.62], [204, 640, 1.18]], who = i => { const [x, y, s] = near[i]; shadow(P, x, y, s, { t, wake: 1, solid: 0.97, color: '#16141f' }); }, still = i => { S_.pic(P, 'under'); if (i > 0) P.wash('ink', 0.1); who(i); rainStill(P, i); };
+      if (k < 0.48) { S_.pic(P, 'bg'); shadow(P, 206, 512, 0.62, { t, wake: 1, solid: 0.8, color: C.t('navy', -0.5) }); rainStill(P, 0); if (k > 0.02) { a1 < 1 ? P.clip(swept(L, A), () => still(0)) : still(0); } }
+      if (k > 0.3) { a2 < 1 ? P.clip(swept(A, R), () => still(1)) : still(1); }
+      if (k < 0.52) wiper(P, A); steamed(P, t, k, v.word || 'HI\nLEMON!', S_, () => S_.pic(P, 'under')); S_.pic(P, 'fg');
     },
   },
 };
-// It breathes on the glass, and draws on it with one finger. (See? Not scary.)
-function smiley(P, k, t) {
-  const C = P.C, w = C.t('cream', 0.1), q = (a, b) => clamp01((k - a) / (b - a)); if (k <= 0) return; P.g.save(); P.g.globalAlpha *= Math.min(1, k * 5); P.light('206,380 232,316 300,296 368,320 388,390 376,520 330,566 262,560 214,500', 0.34, C.t('sage', 0.5)); P.g.restore();
-  const arc = (x, y, r, a, b, u, n = 18) => { const p = []; for (let i = 0; i <= n * u; i++) { const z = lerp(a, b, i / n); p.push(x + Math.cos(z) * r, y + S(z) * r * 1.04); } if (p.length > 3) { P.stroke(p, 15, C.t('navy', -0.35), { flat: true }); P.stroke(p, 9, w, { flat: true }); } };
-  const x = 298, y = 392; arc(x, y, 58, -1.6, 4.78, q(0, 0.4)); if (k > 0.42) for (const d of [-20, 20]) { P.dot(x + d, y - 14, 8.4, C.t('navy', -0.35)); P.dot(x + d, y - 14, 5.6, w); } arc(x, y - 2, 32, 0.35, 2.8, q(0.5, 0.7), 10);
-}
 function rainStill(P, i) { rain(P, 0.37 + i * 0.1, { n: i > 1 ? 26 : 46, box: i > 1 ? [0, 300, 400, 340] : [0, 30, 400, 610], len: 7, w: 3, slant: 0.02, a: 0.5 }); }

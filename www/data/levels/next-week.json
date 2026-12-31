@@ -93,7 +93,7 @@
     "There’s one app on it, and it’s already open."
    ],
    "art": {
-    "scene": "act-quilt",
+    "scene": "act-map",
     "n": 1
    },
    "slots": [
@@ -109,6 +109,20 @@
     "date",
     "board",
     "nana"
+   ],
+   "guesses": [
+    [
+     "somebody’s holiday photos?",
+     ""
+    ],
+    [
+     "just a normal app?",
+     "date"
+    ],
+    [
+     "a game?",
+     "*"
+    ]
    ]
   },
   {
@@ -132,7 +146,7 @@
     }
    ],
    "art": {
-    "scene": "act-quilt",
+    "scene": "act-book",
     "n": 1
    },
    "slots": [
@@ -161,6 +175,20 @@
    "told": [
     "bench",
     "mirror"
+   ],
+   "guesses": [
+    [
+     "a pirate’s?",
+     ""
+    ],
+    [
+     "Dez’s? he drops everything",
+     "bench"
+    ],
+    [
+     "Nana Bo’s?",
+     "*"
+    ]
    ]
   },
   {
@@ -180,7 +208,7 @@
     "Two whole days of scrolling! My hand’s gone a funny colour."
    ],
    "art": {
-    "scene": "act-quilt",
+    "scene": "act-theatre",
     "n": 2
    },
    "slots": [
@@ -211,6 +239,20 @@
     "street",
     "moons",
     "shake"
+   ],
+   "guesses": [
+    [
+     "a very tall cat?",
+     ""
+    ],
+    [
+     "a ghost?",
+     "street"
+    ],
+    [
+     "somebody’s coat?",
+     "*"
+    ]
    ]
   },
   {
@@ -226,7 +268,7 @@
     "And Juno says she LOVES gulls now. She HATES gulls!"
    ],
    "art": {
-    "scene": "act-quilt",
+    "scene": "act-doll",
     "n": 3
    },
    "slots": [
@@ -261,6 +303,20 @@
    "told": [
     "kitchens",
     "gulls"
+   ],
+   "guesses": [
+    [
+     "is she cross with me?",
+     ""
+    ],
+    [
+     "did a gull write it?",
+     "kitchens"
+    ],
+    [
+     "is she joking?",
+     "*"
+    ]
    ]
   },
   {
@@ -276,7 +332,7 @@
     "{day} is TOMORROW. That’s when it pulls me in."
    ],
    "art": {
-    "scene": "act-quilt",
+    "scene": "act-tunnel",
     "n": 4
    },
    "slots": [
@@ -301,7 +357,21 @@
     "!bed",
     "friend"
    ],
-   "told": []
+   "told": [],
+   "guesses": [
+    [
+     "scroll FASTER?",
+     ""
+    ],
+    [
+     "shake it?",
+     ""
+    ],
+    [
+     "ask it nicely?",
+     "bed"
+    ]
+   ]
   }
  ],
  "encounters": {
@@ -340,13 +410,14 @@
      "kind": "sticker",
      "at": [
       200,
-      470
+      464
      ],
      "size": [
-      196,
-      84
+      190,
+      68
      ],
      "text": "NOTHING HERE!",
+     "cut": "zig",
      "color": "gold",
      "tilt": -0.06,
      "hides": 1,
@@ -575,6 +646,7 @@
        82
       ],
       "text": "NO CALLS!!",
+      "cut": "zig",
       "color": "red",
       "tilt": 0.05,
       "hides": 1,
@@ -591,6 +663,7 @@
        70
       ],
       "text": "BORING",
+      "cut": "flag",
       "color": "teal",
       "tilt": -0.05,
       "face": false,
@@ -607,6 +680,7 @@
        74
       ],
       "text": "SWIPE!",
+      "cut": "wavy",
       "color": "gold",
       "tilt": 0.04,
       "face": false,
@@ -623,6 +697,7 @@
        66
       ],
       "text": "hi!!",
+      "cut": "talk",
       "color": "navy",
       "tilt": -0.03,
       "face": false,
@@ -641,6 +716,7 @@
        82
       ],
       "text": "NOTHING!!",
+      "cut": "zig",
       "color": "gold",
       "tilt": 0.05,
       "hides": 1,
@@ -657,6 +733,7 @@
        70
       ],
       "text": "SHH!",
+      "cut": "flag",
       "color": "red",
       "tilt": -0.05,
       "face": false,
@@ -673,6 +750,7 @@
        74
       ],
       "text": "LOOK UP!",
+      "cut": "talk",
       "color": "teal",
       "tilt": 0.04,
       "face": false,
@@ -689,6 +767,7 @@
        66
       ],
       "text": "hi!!",
+      "cut": "talk",
       "color": "navy",
       "tilt": -0.03,
       "face": false,
@@ -1597,6 +1676,7 @@
        90
       ],
       "text": "JAM",
+      "cut": "wavy",
       "color": "red",
       "tilt": 0.05,
       "say": "a jar of sun. for photos",
@@ -1613,6 +1693,7 @@
        90
       ],
       "text": "MORE JAM",
+      "cut": "zig",
       "color": "gold",
       "tilt": -0.05,
       "say": "a jar of steam. for mugs",
@@ -1629,6 +1710,7 @@
        80
       ],
       "text": "CLOCKS",
+      "cut": "talk",
       "color": "navy",
       "tilt": 0.04,
       "say": "they all say ten past four",
@@ -2057,7 +2139,7 @@
    "type": "comment",
    "post": "b-comment",
    "fact": "The feed always tells me to keep going.",
-   "style": "busted",
+   "style": "typing",
    "word": "THAT’S\nTHE FEED!",
    "time": 2.6,
    "top": 17,
@@ -2143,7 +2225,7 @@
    "type": "behind",
    "post": "b-behind",
    "fact": "If the feed covers something up, it’s worth a look.",
-   "style": "busted",
+   "style": "coat",
    "word": "THE FEED\nHID IT!",
    "simple": 1,
    "time": 2.6,

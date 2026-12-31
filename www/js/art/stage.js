@@ -47,15 +47,25 @@ export class Stage {
   take(o) { o.finish(); for (const w of ['bg', 'fg']) { const g = this[w].getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this[w].width, this[w].height); g.drawImage(o[w], 0, 0, this[w].width, this[w].height); } this.f = o.f; this.done = 0; this.jobs = this.jobs.filter(j => j === 'under'); this.ready = true; }
   // v: {wake, reach, r (reveal 0..1), grip:[x,y]}
   paint(t, v = {}) {
-    this.raw = false; while (!this.ready) this.work(); if (v.r > 0 && this.jobs.length) this.finish();
+    this.raw = false; while (!this.ready) this.work(); if ((v.r > 0 || this.def.deep) && this.jobs.length) this.finish();
     const g = this.live.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, this.w, this.h);
-    const P = this.ink(this.live), D = this.def; P.boil = v.still || v.calm ? 0 : Math.floor(t * 5) % 3; P.K = this.f.k; P.prod = v.prod;
+    const P = this.ink(this.live), D = this.def; P.still = !!(v.still || v.calm); P.boil = P.still ? 0 : Math.floor(t * 5) % 3; P.pose = Math.floor(t * 8); P.K = this.f.k; P.prod = v.prod;
     const reveal = v.r > 0 && (D.reveal || this.style && this.style.draw); this.fg.style.visibility = reveal ? 'hidden' : '';
-    if (reveal) (D.reveal ? D : this.style)[D.reveal ? 'reveal' : 'draw'](P, t, v.r, v, this.art, this); else { if (D.live) D.live(P, t, v, this.art, this); this.quirk('live', P, this.art, t); if (this.art.late) { this.late(this.live); if (this.art.late === 'rain') rain(P, t, { n: 54, a: 0.6, w: 2.2, len: 30 }); } }
+    if (reveal) {
+      // Reduced flashing: nothing swoops. The answer just soaks through the post, slowly.
+      const soft = v.calm && v.r < 1; (D.reveal ? D : this.style)[D.reveal ? 'reveal' : 'draw'](P, t, soft ? 1 : v.r, v, this.art, this);
+      if (soft) { const was = this.keep('was', Q => this.whole(Q, t, { ...v, r: 0 })), a = 1 - Math.min(1, Math.max(0, (v.r - 0.1) / 0.6)); if (a > 0) { P.g.save(); P.g.globalAlpha = a * a * (3 - 2 * a); this.put(P, was); P.g.restore(); } }
+    } else { if (D.live) D.live(P, t, v, this.art, this); this.quirk('live', P, this.art, t); if (this.art.late) { this.late(this.live); if (this.art.late === 'rain') rain(P, t, { n: 54, a: 0.6, w: 2.2, len: 30 }); } }
     P.prod = null; if (v.paint) v.paint(P, t, v, this);   // whatever an encounter puts on top
   }
   // Everything as it normally looks, in one go.
   whole(P, t, v = {}) { this.pic(P, 'bg'); if (this.def.live) this.def.live(P, t, v, this.art, this); this.pic(P, 'fg'); }
+  // A picture of anything, drawn once and kept while this post is up. put() draws it in scene coordinates.
+  keep(name, fn) { const m = this.memo.kept || (this.memo.kept = {}); if (!m[name] || m[name].width !== this.w || m[name].height !== this.h) { const c = m[name] = canvas(this.w, this.h), f = this.f; fn(this.ink(c)); this.f = f; } return m[name]; }
+  put(P, c, dx = 0, dy = 0) { const g = P.g, f = this.f, fl = this.art.flip; g.save(); if (fl) { g.translate(W, 0); g.scale(-1, 1); } g.drawImage(c, -f.dx / f.k + (fl ? -dx : dx), -f.dy / f.k + dy, c.width / f.k, c.height / f.k); g.restore(); }
+  top(P) { return Math.floor(P.top); }
+  // One thin strip of a kept picture, where it belongs.
+  strip(P, c, y0, y1) { const g = P.g, f = this.f, fl = this.art.flip, a = Math.max(0, y0 * f.k + f.dy), b = Math.min(c.height, y1 * f.k + f.dy); if (b - a < 0.5) return; g.save(); if (fl) { g.translate(W, 0); g.scale(-1, 1); } g.drawImage(c, 0, a, c.width, b - a, -f.dx / f.k, (a - f.dy) / f.k, c.width / f.k, (b - a) / f.k); g.restore(); }
   // Pictures of the finished sheets, for reveals. Drawn in scene coordinates.
   pic(P, which, dx = 0, dy = 0) { const c = this[which], g = P.g, f = this.f; if (!c) return; const fl = this.art.flip; g.save(); if (fl) { g.translate(W, 0); g.scale(-1, 1); } g.drawImage(c, -f.dx / f.k + (fl ? -dx : dx), -f.dy / f.k + dy, c.width / f.k, c.height / f.k); g.restore(); }
 }

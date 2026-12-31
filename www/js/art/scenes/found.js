@@ -3,6 +3,11 @@
 import { mix, lerp, rnd, seg, ease, out, back, clamp01, poly, TAU } from '../ink.js';
 import { juno, hand, shadow, mo, furry, seagull as gull } from '../cast.js';
 import { cloud, rain, phone, sign, roofs, mug } from '../props.js';
+import { card, cutout, crease, stitches, under, shift } from '../paper.js';
+import { held, tag } from '../rips.js';
+import { piece } from '../folds.js';
+import { words } from '../words.js';
+import * as toy from './toypier.js';
 const S = Math.sin;
 
 // The lemon. If you see this, it's yours.
@@ -65,12 +70,40 @@ export function byLemon(P, t, hole) {
 // The photo from that afternoon. o.maker: [x, y, size, darkness] of whoever took it.
 // Everybody's hand at once, all the same. Which one's the real one? You needed the clues.
 const CROWD = [[24, 262], [92, 196], [166, 166], [238, 168], [310, 198], [376, 266], [58, 372], [130, 312], [202, 290], [272, 314], [344, 376]];
+// A rip in the glass, with its edges bent back. where: -1 the far edge, 1 the near one.
+const slit = (P, x, y, rx, ry, n, where, sd = 1) => { if (where < 0) P.oval(x, y, rx, ry, '#120e18', { ink: 3 }); for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n, um = (u0 + u1) / 2, at = u => [x - Math.cos(u * Math.PI) * rx, y + where * S(u * Math.PI) * ry, true], l = (13 + rnd(sd + i * 3) * 15), m = at(um), d = [at(u0), [m[0] - Math.cos(um * Math.PI) * l * 0.8, m[1] + where * (l * 0.9 + 3), true], at(u1)]; P.flat(shift(d, 3, 6), '#17111c', 0.25); P.shape(d, i % 2 ? 'white' : P.C.t('gold', 0.55), { ink: 2.6 }); } };
+const NIGHT = ['navy', 'teal', 'navy', 'sage'];
+function nightQuilt(P) {
+  // Pinwheels, in the colours of three in the morning. One of the stars is a proper one.
+  const C = P.C, D = 104; P.fill(C.t('navy', -0.2)); for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) { const x = c * D - 6, y = r * D - 24, m = D / 2, T = (n, d) => C.t(NIGHT[n % 4], NIGHT[n % 4] === 'sage' ? d - 0.24 : d), a = T(r * 3 + c, -0.48), b = T(r + c * 2 + 1, -0.3), star = rnd(r * 7 + c * 3) > 0.7; P.at(x + m, y + m, 1, 0, () => {
+    if (star) { P.flat(poly(-m, -m, m, -m, m, m, -m, m), C.t('navy', -0.34)); const q = []; for (let i = 0; i < 10; i++) { const A = -Math.PI / 2 + i * TAU / 10, R = i % 2 ? 17 : 40; q.push([Math.cos(A) * R, S(A) * R, true]); } P.shape(q, C.t('gold', -0.34), { ink: 2.4 }); }
+    else for (let i = 0; i < 4; i++) P.at(0, 0, 1, i * Math.PI / 2, () => { P.flat(poly(0, 0, 0, -m, m, -m), a); P.flat(poly(0, 0, m, -m, m, 0), b); P.stroke([0, 0, m, -m], 1.5, C.t('navy', -0.5)); P.stroke([0, 0, 0, -m], 1.5, C.t('navy', -0.5)); });
+    P.stroke([[-m, -m, true], [m, -m, true], [m, m, true], [-m, m, true], [-m, -m, true]], 2.2, C.t('navy', -0.55)); for (let i = -4; i < 5; i++) for (const [X, Y, d] of [[i * 11, -m + 6, 0], [i * 11, m - 6, 0], [-m + 6, i * 11, 1], [m - 6, i * 11, 1]]) P.stroke(d ? [X, Y - 3, X, Y + 3] : [X - 3, Y, X + 3, Y], 1.6, C.t('sage', -0.3), { flat: true }); }); }
+}
+function coatQuilt(P) {
+  // Raincoat yellow, mostly. Lemons and gulls on it. (She made him keep the gulls.)
+  const C = P.C, D = 104, dim = -0.42; P.fill(C.t('gold', dim)); for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) { const x = c * D - 6, y = r * D - 24, m = D / 2, n = (r * 3 + c * 2) % 5; P.at(x + m, y + m, 1, 0, () => {
+    P.flat(poly(-m, -m, m, -m, m, m, -m, m), [C.t('gold', dim), C.t('red', -0.46), C.t('gold', -0.5), C.t('pink', -0.5), C.t('teal', -0.42)][n]);
+    if (n === 0) for (let i = -3; i < 4; i++) P.stroke([i * 15, -m, i * 15, m], 3, C.t('gold', -0.3), { flat: true });
+    if (n === 1) { P.shape('-30,4 -20,-14 0,-22 22,-14 32,2 22,18 0,24 -20,18', C.t('gold', -0.16), { ink: 2.4, shade: [2, 4] }); P.shape('2,-22 10,-36 26,-34 18,-22', C.t('teal', -0.3), { ink: 2 }); }
+    if (n === 2) for (let i = 0; i < 9; i++) P.dot((i % 3 - 1) * 28, (Math.floor(i / 3) - 1) * 28, 5, C.t('cream', -0.42));
+    if (n === 3) { P.stroke([-32, 0, -16, -16, 0, 2, 16, -16, 32, 0], 6, C.t('cream', -0.2)); P.dot(0, 5, 4.4, C.t('cream', -0.2)); }
+    if (n === 4) { P.oval(0, 0, 22, 22, C.t('gold', -0.24), { ink: 2.4, shade: [1, 3] }); for (const [X, Y] of [[-6, -6], [6, -6], [-6, 6], [6, 6]]) P.dot(X, Y, 3, C.t('gold', -0.62)); }
+    P.stroke([[-m, -m, true], [m, -m, true], [m, m, true], [-m, m, true], [-m, -m, true]], 2.2, C.t('brown', -0.5)); for (let i = -4; i < 5; i++) for (const [X, Y, d] of [[i * 11, -m + 6, 0], [i * 11, m - 6, 0], [-m + 6, i * 11, 1], [m - 6, i * 11, 1]]) P.stroke(d ? [X, Y - 3, X, Y + 3] : [X - 3, Y, X + 3, Y], 1.6, C.t('cream', -0.3), { flat: true }); }); }
+}
+// What flies out with the hands: black glass, feathers, or a whole sunrise.
+function burstOut(P, t, who) {
+  const C = P.C, tk = P.still ? 0 : Math.floor(t * 3) % 2, spot = (a, r) => [200 + Math.cos(a) * r, 540 + S(a) * r * 1.3];
+  if (who === 'shadow') { for (let i = 0; i < 13; i++) { const a = -Math.PI / 2 + (i - 6) * 0.215, r = 178 + (i % 3) * 40 + (tk === i % 2 ? 9 : 0), [x, y] = spot(a, r), z = 0.8 + rnd(i) * 0.7; P.at(x, y, z, a + 1.57 + (rnd(i + 4) - 0.5) * 0.9, () => { P.shape([[-13, 22, true], [-4 - rnd(i) * 8, -10, true], [6, -34, true], [15, 4, true], [4, 26, true]], i % 4 === 1 ? C.t('sage', 0.1) : 'ink', { ink: 3, line: i % 4 === 1 ? 'ink' : 'sage' }); }); } return; }
+  if (who === 'juno') { for (let i = 0; i < 11; i++) { const a = -Math.PI / 2 + (i - 5) * 0.25, r = 186 + (i % 2) * 56 + (tk === i % 2 ? 10 : 0), [x, y] = spot(a, r); P.at(x, y, 1 + (i % 3) * 0.14, a + 1.57 + S(t * 1.7 + i) * 0.16 * (P.still ? 0 : 1), () => { if (i % 3 === 1) { P.oval(0, 0, 22, 22, 'gold', { ink: 3.4 }); P.oval(0, 0, 16.5, 16.5, C.t('gold', 0.6), { ink: 0 }); for (let j = 0; j < 6; j++) P.stroke([0, 0, Math.cos(j * TAU / 6) * 15, S(j * TAU / 6) * 15], 2.4, 'gold', { flat: true }); } else { P.shape([[0, 34], [-12, 14], [-10, -14], [0, -34, true], [11, -12], [11, 16]], 'white', { ink: 3, shade: [3, 2] }); P.stroke([0, 42, 0, -20], 2.2); P.stroke([1, 8, 10, 0], 1.8); P.stroke([0, -4, -9, -10], 1.8); } }); } return; }
+  for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.29, r = 176 + (i % 2) * 26 + (tk === i % 2 ? 9 : 0), R = r + 74 + (i % 2) * 34; P.shape([spot(a - 0.07, r).concat(true), spot(a, R).concat(true), spot(a + 0.07, r).concat(true)], i % 2 ? 'red' : 'gold', { ink: 3 }); if (i % 2 === 0) { const [x, y] = spot(a, R + 34); P.at(x, y, 1, a + t * (P.still ? 0 : 0.3), () => P.shape(poly(-9, -9, 9, -9, 9, 9, -9, 9), ['teal', 'cream', 'pink'][i / 2 % 3], { ink: 2.6 })); } }
+}
 function crowd(P, t, v, o) {
   const C = P.C, k = v.k === undefined ? 0.4 : v.k, J = o.lost === 'juno', down = ease(seg(k, 0.62, 1)) * 470, g = P.g;
-  phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); }); g.save(); g.beginPath(); g.rect(-60, -80, 520, 726); g.moveTo(292, 646); g.ellipse(200, 646, 92, 20, 0, 0, TAU); g.clip();
+  phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); }); slit(P, 200, 646, 94, 20, 9, -1, 4); g.save(); g.beginPath(); g.rect(-60, -80, 520, 726); g.moveTo(292, 646); g.ellipse(200, 646, 92, 20, 0, 0, TAU); g.clip();
   CROWD.forEach(([x, y], i) => { const up = back(seg(k, 0.01 + rnd(i) * 0.06, 0.14 + rnd(i) * 0.08)), w = S(t * 2.4 + i * 1.7) * 7, Y = lerp(760, y, up) + down + S(t * 3 + i) * 5, a = (x - 200) / 420, far = i < 6; if (Y > 700) return; const c = J ? C.t('gold', far ? -0.16 : 0) : C.t('navy', far ? -0.62 : -0.5);
     P.limb([200 + (x - 200) * 0.3, 720, 200 + (x - 200) * 0.62 + w * 0.4, lerp(720, Y + 60, 0.62), x + w, Y + 44], far ? [44, 38, 32] : [52, 46, 37], c, J ? { shade: 7, ink: 3.8 } : { ink: 4, line: 'sage' }); hand(P, x + w, Y + 14, -Math.PI / 2 + a + w * 0.012, J ? C.skinJ : C.t('sage', far ? -0.42 : -0.3), 'open', far ? 1.4 : 1.72); });
-  g.restore();
+  g.restore(); slit(P, 200, 646, 94, 20, 9, 1, 9);
   // You, reaching. Not knowing.
   for (const s of [-1, 1]) { const u = ease(seg(k, 0.1, 0.3)), x = 200 + s * lerp(260, 164, u) + S(t * 1.8 + s) * 6, y = lerp(800, 560, u) + S(t * 2.1 + s * 2) * 8; P.limb([200 + s * 290, 860, 200 + s * 214, 700, x, y + 34], [84, 68, 52], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, x, y, -Math.PI / 2 - s * 0.45, C.skinP, 'open', 1.95); }
 }
@@ -96,29 +129,30 @@ function snapped(P, t, v, o) {
 export default {
   // The very end: two hands, coming up out of the phone. o.grab: 'shadow' | 'juno' | 'both'
   hands: {
-    bg(P) { const C = P.C; P.fill(C.t('navy', -0.12)); for (let r = 0; r < 9; r++) for (let c = 0; c < 5; c++) { const x = c * 92 - 30 + (r % 2) * 14, y = r * 104 - 20; P.flat(poly(x, y, x + 88, y + 4, x + 90, y + 100, x + 2, y + 98), C.t(['red', 'navy', 'teal', 'gold', 'pink'][(r * 2 + c) % 5], -0.5), 0.55); P.stroke([x + 90, y, x + 91, y + 104], 1.6, C.t('navy', -0.4)); } },
+    // Three endings, three blankets. (The best one's both of them, sewn together.)
+    bg(P, o) { const w = o.lost === 'juno' || o.grab === 'shadow' ? 'night' : o.grab === 'both' ? 'both' : 'coat'; if (w !== 'coat') nightQuilt(P); if (w === 'coat') coatQuilt(P); else if (w === 'both') { P.clip([[200, -40, true], [440, -40, true], [440, 930, true], [200, 930, true]], () => coatQuilt(P)); P.dark(poly(196, -40, 214, -40, 214, 930, 196, 930), 0.3); P.stroke([200, -40, 201, 440, 199, 930], 4); stitches(P, [200, -30, 200, 920], { color: 'red', gap: 30, len: 17 }); } },
     live(P, t, v, o) {
       if (o.lost) return crowd(P, t, v, o); const C = P.C, k = v.k === undefined ? 1 : v.k, up = back(seg(k, 0.02, 0.16)), up2 = back(seg(k, 0.07, 0.22)), G = ease(seg(k, 0.24, 0.32)), pull = ease(seg(k, 0.36, 0.9)) * 26, w = S(t * 2.2) * 5, both = o.grab === 'both', mineS = both || o.grab === 'shadow', mineJ = both || o.grab === 'juno';
       phoneFront(P, 200, 560, 1.3, 0.03, Q => { Q.fill(Q.C.t('gold', 0.72)); for (let i = 0; i < 4; i++) { const u = (t * 0.35 + i / 4) % 1; Q.oval(0, 0, 14 + u * 90, 20 + u * 130, null, { ink: 5 * (1 - u), line: 'gold' }); } });
-      for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.27, r = 300 + S(t * 3 + i) * 12; P.g.save(); P.g.globalAlpha *= 0.13; P.flat([200 + Math.cos(a - 0.05) * 90, 540 + S(a - 0.05) * 90, 200 + Math.cos(a - 0.07) * (r + 420), 540 + S(a - 0.07) * (r + 420), 200 + Math.cos(a + 0.07) * (r + 420), 540 + S(a + 0.07) * (r + 420), 200 + Math.cos(a + 0.05) * 90, 540 + S(a + 0.05) * 90], 'gold'); P.g.restore(); }
+      burstOut(P, t, o.grab);
       const lost = (u, yes) => yes ? 0 : ease(seg(k, 0.5, 0.95)) * 210, sy = lerp(640, 330, up) - (mineS ? pull : -lost(k, 0)) + w, jy = lerp(640, 316, up2) - (mineJ ? pull : -lost(k, 0)) - w, clip = (x, f) => { P.g.save(); P.g.beginPath(); P.g.rect(-60, -80, 520, 728); P.g.moveTo(200, 646); P.g.ellipse(158, 646, 42, 17, 0, 0, TAU); P.g.moveTo(286, 646); P.g.ellipse(242, 646, 44, 17, 0, 0, TAU); P.g.clip(); f(); P.g.restore(); };
-      for (const [x, u0] of [[158, 0], [242, 0.4]]) for (let i = 0; i < 3; i++) { const u = (t * 0.6 + u0 + i / 3) % 1; P.g.save(); P.g.globalAlpha *= 1 - u; P.oval(x, 648, 40 + u * 34, 15 + u * 15, null, { ink: 4, line: 'red' }); P.g.restore(); }
+      const rip = back(seg(k, 0, 0.06)); if (rip > 0) { slit(P, 158, 646, 43 * rip, 17, 5, -1, 2); slit(P, 242, 646, 45 * rip, 17, 5, -1, 5); }
       clip(0, () => {
         P.limb([166, 700, 150, lerp(690, 520, up), 118, sy + 40], [62, 54, 44], C.t('navy', -0.5), { ink: 5, line: 'sage' }); hand(P, 112, sy + 6, -1.75, C.t('sage', -0.3), 'open', 2.1);
         P.limb([234, 700, 252, lerp(690, 510, up2), 284, jy + 44], [66, 58, 48], 'gold', { shade: 9, ink: 4 }); hand(P, 290, jy + 6, -1.4, C.skinJ, 'open', 2.1);
-      });
+      }); if (rip > 0) { slit(P, 158, 646, 43 * rip, 17, 5, 1, 7); slit(P, 242, 646, 45 * rip, 17, 5, 1, 11); }
       if (G > 0) { const arm = (x, y, sx) => { const X = lerp(sx < 0 ? -90 : 490, x, G), Y = lerp(760, y, G); P.limb([sx < 0 ? -70 : 470, 860, sx < 0 ? 4 : 396, lerp(860, 560, G), X - sx * -26, Y + 42], [84, 70, 54], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, X, Y, sx < 0 ? -0.75 : -2.4, C.skinP, 'hold', 2.2); }; if (mineS) arm(112, sy + 58, -1); if (mineJ) arm(292, jy + 58, 1); if (!both) { const x = mineS ? 146 : 256, y = (mineS ? sy : jy) + 84; const sx = mineS ? -1 : 1; P.limb([sx > 0 ? 470 : -70, 900, sx > 0 ? 404 : -4, lerp(900, 690, G), lerp(sx > 0 ? 470 : -70, x + sx * 26, G), lerp(800, y + 30, G)], [84, 68, 54], C.t('navy', 0.1), { shade: 10, ink: 4.4 }); hand(P, lerp(sx > 0 ? 470 : -70, x, G), lerp(800, y, G), sx > 0 ? -2.5 : -0.65, C.skinP, 'hold', 2.2); } }
     },
     fg() {},
   },
   // Before all this. v.step says which bit we're up to.
   pier: {
-    bg(P, o) { boards(P, {}); },
-    live(P, t, v, o) {
-      if (o.photo) return snapped(P, t, v, o); const C = P.C, st = v.step || 'chip', k = v.k || 0, D = v.done ? v.doneT || 0 : 0, gone = st === 'phone', last = gone ? 1 : st === 'bye' ? 0.6 : 0; if (last) { P.wash('red', 0.1 * last); P.light('0,0! 400,0! 400,520! 0,520!', 0.12 * last, C.t('red', 0.4)); }
-      P.shape(poly(38, 352, 74, 350, 77, 560, 35, 562), C.t('brown', 0.1), { ink: 3.6, shade: 7 }); P.shape(poly(34, 344, 78, 342, 78, 358, 34, 360), C.t('brown', 0.3), { ink: 3.2 });
+    bg(P, o) { if (o.photo) boards(P, {}); else toy.backdrop(P); },
+    live(P, t, v, o, St) {
+      if (o.photo) return snapped(P, t, v, o); const C = P.C, st = v.step || 'chip', k = v.k || 0, D = v.done ? v.doneT || 0 : 0, gone = st === 'phone', last = gone ? 1 : st === 'bye' ? 0.6 : 0; toy.behind(P, t, v, St); if (last) P.flat('-40,506! 440,506! 440,960! -40,960!', C.t('red', 0.1), 0.16 * last);
       // the gull
-      const shoo = st === 'gull' && v.done ? ease(D / 0.9) : 0, here = st === 'chip' || st === 'snap' || st === 'gull'; if (here) { const hop = st === 'gull' ? Math.abs(S((v.hit || 0) * 6)) * 26 : 0; P.at(56 - shoo * 130, 350 - hop - shoo * 250, 1, shoo * -0.4, () => { gull(P, 0, 0, 0.86, st === 'gull' ? 1 + S(t * 5) * 0.4 : t, { fly: shoo > 0 || hop > 8 ? t : 0 }); }); }
+      const shoo = st === 'gull' && v.done ? ease(D / 0.9) : 0, here = st === 'chip' || st === 'snap' || st === 'gull'; if (here) { const hop = st === 'gull' ? Math.abs(S((v.hit || 0) * 6)) * 26 : 0; P.at(56 - shoo * 130, 350 - hop - shoo * 250, 1, shoo * -0.4, () => { toy.stick(P); gull(P, 0, 0, 0.86, st === 'gull' ? 1 + S(t * 5) * 0.4 : t, { fly: shoo > 0 || hop > 8 ? t : 0 }); }); }
+      card(P, poly(38, 352, 74, 350, 77, 560, 35, 562), C.t('brown', 0.1), { t: 5, lift: 9, ink: 3.6, shade: 7 }); card(P, poly(32, 342, 80, 340, 80, 358, 32, 360), C.t('brown', 0.3), { t: 4, lift: 6, ink: 3.2 }); toy.valance(P, t, v);
       if (!gone) {
         const out0 = st === 'bye' && v.done ? ease(clamp01((D - 0.1) / 1.2)) : 0, X = 206 - out0 * 420, scared = st === 'gull' && !v.done, talk = v.say ? Math.abs(S(t * 11)) : 0, mood = scared ? 'o' : st === 'snap' ? 'grin' : st === 'bye' ? 'smile' : talk > 0.5 ? 'grin' : 'smile', jit = scared ? S(t * 38) * 2 : 0, bye = st === 'bye';
         const armsFront = br => {
@@ -145,9 +179,16 @@ export default {
     fg() {},
     // (only the photo has one) It's a photo. Somebody was standing there to take it.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.04, 0.34)), a = lerp(0, -0.05, z), sh = Math.min(1, (P.top || 0) / 38), sc = lerp(1, 0.63 - 0.07 * sh, z), g = P.g; P.fill(C.t('brown', 0.2)); for (let i = 0; i < 8; i++) P.stroke([-10, 40 + i * 120, 410, 30 + i * 120], 3, 'ink', { flat: true }); g.save(); g.translate(200, lerp(444, 442 - 22 * sh, z)); g.rotate(a); g.scale(sc, sc); g.translate(-200, -lerp(444, 400, z)); P.dark(poly(-20, 60, 440, 56, 446, 850, -14, 856), 0.4); P.shape(poly(-34, 46, 434, 44, 436, 838, -32, 842), 'white', { ink: 5, shade: 8 }); P.clip(poly(-8, 74, 408, 72, 409, 730, -8, 732), () => { St.pic(P, 'bg'); snapped(P, 1, {}, Object.assign({}, o, { maker: [200, 640, 1, 0.62] })); }); P.shape(poly(-8, 74, 408, 72, 409, 730, -8, 732), null, { ink: 4 }); P.letters('ME, by L.', 200, 800, 56, 'ink', { tilt: -0.02 });
-      const c = seg(k, 0.36, 0.56); if (c > 0) { const pts = []; for (let i = 0; i <= 16 * c; i++) { const q = i / 16 * TAU * 1.04 - 1; pts.push(200 + Math.cos(q) * 128, 650 + S(q) * 78); } if (pts.length > 4) P.stroke(pts, 11, 'red', { flat: true }); } g.restore();
-      const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'I TOOK\nTHIS!', 200, 172, 104, 'cream', { by: 'me', write: w, edge: 15, weight: 900, lead: 0.88 });
+      // It's a photo. It flips over in the air, lands, and gets stuck down in an album. Somebody was standing there to take it.
+      const C = P.C, q = held(P, k, 4, 12), z = ease(seg(q, 0.03, 0.4)), a = lerp(0, -0.05, z), sh = Math.min(1, (P.top || 0) / 38), sc = lerp(1, 0.63 - 0.07 * sh, z), g = P.g, turn = P.still ? 1 : Math.cos(seg(q, 0.06, 0.36) * Math.PI * 2), lift = P.still ? 0 : S(seg(q, 0.04, 0.4) * Math.PI);
+      P.fill(C.t('navy', -0.12)); for (let i = 0; i < 70; i++) P.dot(rnd(i) * 400, rnd(i * 3) * 888, 1 + rnd(i * 7), C.t('navy', 0.16)); stitches(P, [18, -20, 18, 910], { color: 'gold', gap: 24, len: 8 }); stitches(P, [382, -20, 382, 910], { color: 'gold', gap: 24, len: 8 });
+      g.save(); g.translate(200, lerp(444, 442 - 22 * sh, z) - lift * 40); g.rotate(a + lift * 0.12); g.scale(sc * (Math.abs(turn) < 0.04 ? 0.04 : Math.abs(turn)), sc); g.translate(-200, -lerp(444, 400, z)); const F = poly(-34, 46, 434, 44, 436, 838, -32, 842); under(P, F, 14 + lift * 60, 0.4); P.shape(F, 'white', { ink: 5, shade: 8 });
+      if (turn < 0) { P.flat(poly(-34, 46, 434, 44, 436, 838, -32, 842), C.t('cream', -0.06)); for (const [x, y, s] of [[40, 120, 1], [360, 760, -1]]) P.at(x, y, 1, s * 0.6, () => P.flat(poly(-60, -18, 60, -18, 60, 18, -60, 18), C.t('gold', 0.3), 0.6)); P.pen(P.line(F, true), 5); }
+      else { P.clip(poly(-8, 74, 408, 72, 409, 730, -8, 732), () => { St.pic(P, 'bg'); snapped(P, 1, {}, Object.assign({}, o, { maker: [200, 640, 1, 0.62] })); }); P.shape(poly(-8, 74, 408, 72, 409, 730, -8, 732), null, { ink: 4 }); P.letters('ME, by L.', 200, 800, 56, 'ink', { tilt: -0.02 }); }
+      const c = seg(k, 0.52, 0.68); if (c > 0) { const pts = []; for (let i = 0; i <= 16 * c; i++) { const w = i / 16 * TAU * 1.04 - 1; pts.push(200 + Math.cos(w) * 128, 650 + S(w) * 78); } if (pts.length > 4) P.stroke(pts, 11, 'red', { flat: true }); }
+      // four little corners, one, two, three, four
+      [[-34, 46, 1, 1], [434, 44, -1, 1], [436, 838, -1, -1], [-32, 842, 1, -1]].forEach(([x, y, sx, sy], i) => { const u = seg(q, 0.4 + i * 0.035, 0.46 + i * 0.035); if (u > 0) P.at(x - sx * (12 + (1 - u) * 60), y - sy * (12 + (1 - u) * 60), [sx, sy], 0, () => card(P, [[0, 0, true], [86, 0, true], [0, 86, true]], 'red', { t: 0, lift: 5, ink: 5 })); }); g.restore();
+      const w = seg(k, 0.68, 0.9); if (w > 0) words(P, 'label', v.word || 'I TOOK\nTHIS!', 200, 164, 84, w, t, { by: 'me' });
     },
   },
   // Real Juno would be under the table by now.
@@ -173,10 +214,15 @@ export default {
     fg() {},
     // The name fills itself in as far as it dares.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.06, 0.4)), g = P.g, s = lerp(1, 1.6, z); g.save(); g.translate(200, 444); g.scale(s, s); g.translate(-200, -lerp(444, 494, z)); St.whole(P, t, {}); if (k > 0.24) { const c = seg(k, 0.24, 0.62); P.at(200, 492, 1, 0.01, () => P.stroke([-116, -6, -70, -30, 50, -32, 118, -8, 74, 11, -50, 15, -118, 0, -98, -18].slice(0, 2 * Math.max(2, Math.ceil(c * 8))), 7, 'red', { flat: true })); } g.restore();
-      const w = seg(k, 0.66, 0.9); if (w > 0) { P.letters('WHOSE IS IT?', 200, 664, 60, 'cream', { write: w, edge: 11, weight: 900 }); }
+      // Two notices drop off. The third one unfolds, twice, till it's bigger than the board.
+      const C = P.C, q = held(P, k, 4, 12), g = P.g; St.whole(P, t, {}); const all = St.keep('all', Q => St.pic(Q, 'bg'));
+      [[62, 238, 122, 118, 1, 0.02], [224, 238, 118, 104, -1, 0.1]].forEach(([x, y, w, h, s, at]) => { const u = seg(q, at, at + 0.3); if (u <= 0) return; P.flat(poly(x + 2, y, x + w - 4, y - 1, x + w - 3, y + h - 4, x + 2, y + h - 5), C.t('gold', 0.18)); P.dot(x + w / 2, y + 12, 2.6, C.t('brown', -0.2)); if (u < 1) P.at(x + w / 2 + s * S(u * 9) * 24, y + h / 2 + u * u * 700, 1, s * S(u * 7) * 0.6, () => P.at(-x - w / 2, -y - h / 2, 1, 0, () => piece(P, St, all, x, y, w, h))); });
+      const T = [76, 373, 250, 195], z = 1.5, up = back(seg(q, 0.2, 0.34)); if (up > 0) { P.wash('ink', 0.35 * Math.min(1, up)); const f1 = back(seg(q, 0.34, 0.46)), f2 = back(seg(q, 0.44, 0.56)), h3 = T[3] / 3, pan = (i, sy, from) => { P.at(0, from * h3, [1, Math.max(0.02, sy)], 0, () => P.at(-T[0] - T[2] / 2, -T[1] - h3 * (i === 0 ? 1 : i === 1 ? 1 : 2) - (i === 0 ? 0 : 0), 1, 0, () => { piece(P, St, all, T[0], T[1] + i * h3, T[2], h3 + 0.5); if (sy < 1) P.flat(poly(T[0], T[1] + i * h3, T[0] + T[2], T[1] + i * h3, T[0] + T[2], T[1] + i * h3 + h3, T[0], T[1] + i * h3 + h3), '#17111c', 0.4 * (1 - sy)); })); };
+        P.at(200, 452 + (1 - up) * 60, z * (0.7 + 0.3 * up), 0.012, () => { const y0 = -h3 / 2 - (f1 > 0 ? h3 * f1 : 0), y1 = h3 / 2 + h3 * f2, w = T[2] / 2; P.at(0, -h3 / 2, 1, 0, () => { under(P, poly(-w, y0 + h3 / 2, w, y0 + h3 / 2, w, y1 + h3 / 2, -w, y1 + h3 / 2), 12); pan(1, 1, 0); pan(0, f1, 0); pan(2, f2, 1); for (const [y, on] of [[0, f1], [h3, f2]]) if (on > 0.9) crease(P, -w, y, w, y, 0.55); P.pen(P.line(poly(-w, y0 + h3 / 2, w, y0 + h3 / 2, w, y1 + h3 / 2, -w, y1 + h3 / 2), true), 2.6);
+          const c = seg(k, 0.52, 0.68); if (c > 0) P.at(0, h3 / 2 + 19, 1, 0.01, () => P.stroke([-116, -6, -70, -30, 50, -32, 118, -8, 74, 11, -50, 15, -118, 0, -98, -18].slice(0, 2 * Math.max(2, Math.ceil(c * 8))), 6, 'red', { flat: true })); }); }); }
       // …and there's the paw that tore it off, still holding the bit with the name on.
-      const m = 1 - back(seg(k, 0.4, 0.58)); if (m < 1) { P.at(330 + m * 190, 356, 1, -0.16 + S(t * 2.4) * 0.05, () => { P.dark(poly(-34, -8, 38, -12, 40, 18, -30, 20), 0.3); P.shape('-42,-10 -26,-17 -8,-9 10,-17 30,-10 46,-13 42,14 20,9 4,17 -16,10 -36,15', 'cream', { ink: 3, shade: 4 }); P.stroke([-28, 2, -18, -5, -9, 5, 0, -4, 10, 3], 3, 'ink', { flat: true }); }); furry(P, [450 + m * 190, 300, 408 + m * 190, 322, 378 + m * 190, 346], [36, 32, 26], C.t('gold', 0.2), { ink: 3.4, shade: 5, tufts: 5 }); P.at(372 + m * 190, 350, 1, 0, () => { P.oval(0, 0, 21, 19, C.t('gold', 0.24), { ink: 3.4, shade: 4 }); for (const q of [-1, 0, 1]) P.dot(-13, q * 9, 4, C.t('red', 0.25)); }); }
+      const m = 1 - back(seg(k, 0.56, 0.7)); if (m < 1) P.at(0, 38, 1, 0, () => { P.at(330 + m * 190, 356, 1, -0.16 + S(t * 2.4) * 0.05, () => { P.dark(poly(-34, -8, 38, -12, 40, 18, -30, 20), 0.3); P.shape('-42,-10 -26,-17 -8,-9 10,-17 30,-10 46,-13 42,14 20,9 4,17 -16,10 -36,15', 'cream', { ink: 3, shade: 4 }); P.stroke([-28, 2, -18, -5, -9, 5, 0, -4, 10, 3], 3, 'ink', { flat: true }); }); furry(P, [450 + m * 190, 300, 408 + m * 190, 322, 378 + m * 190, 346], [36, 32, 26], C.t('gold', 0.2), { ink: 3.4, shade: 5, tufts: 5 }); P.at(372 + m * 190, 350, 1, 0, () => { P.oval(0, 0, 21, 19, C.t('gold', 0.24), { ink: 3.4, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-13, j * 9, 4, C.t('red', 0.25)); }); });
+      tag(P, 200, 650, -0.03, 'WHOSE IS IT?', seg(k, 0.74, 0.86), { size: 50, color: 'gold' });
     },
   },
   // Ten seconds of an empty bench. Except it isn't, at one point.
@@ -192,8 +238,13 @@ export default {
     },
     fg() {},
     reveal(P, t, k, v, o, St) {
-      const C = P.C, z = ease(seg(k, 0.04, 0.4)), g = P.g; g.save(); g.translate(200, 444); g.scale(1 + z * 0.3, 1 + z * 0.3); g.translate(-200 + z * 2, -lerp(444, 520 - (P.top || 0), z)); St.pic(P, 'bg'); shadow(P, lerp(128, 116, z), 716, 1.12, { t, solid: 0.92, wake: 1, lean: 0.1 * (1 - z), wave: seg(k, 0.5, 0.6) }); lying(P); g.restore();
-      P.letters('FOR YOU', 214, 190, 104, 'cream', { by: 'shadow', write: seg(k, 0.6, 0.86), edge: 14, weight: 900 }); const q = seg(k, 0.84, 0.94); if (q > 0) { P.stroke([318, 214, 356, 280, 330, lerp(290, 456, q)], 8, 'red', { flat: true }); if (q === 1) P.stroke([308, 436, 329, 462, 356, 442], 8, 'red', { flat: true }); }
+      // A pull-tab picture. Somebody pulls the tab, and it slides along to you with a present.
+      const C = P.C, q = held(P, k, 4, 12), z = ease(seg(q, 0.04, 0.42)), g = P.g, pose = (n, w) => St.keep('tab' + n, Q => cutout(Q, 40, 200, 340, 680, () => shadow(Q, 200, 850, 1.66, { t: 0, still: true, wake: 1, solid: 1, wave: w, color: '#17151f' }), { rim: 7, torn: true, lift: 8, seed: 3 })), wv = seg(q, 0.5, 0.6), pic = wv <= 0 ? pose(0, 0) : wv < 1 ? pose(1, 0.6) : Math.floor(t * 4) % 2 ? pose(2, 1) : pose(1, 0.6);
+      const zz = P.still ? 1 : Math.floor(z * 5) / 5; g.save(); g.translate(200, 444); g.scale(1 + zz * 0.3, 1 + zz * 0.3); g.translate(-200 + zz * 2, -lerp(444, 520 - (P.top || 0), zz)); St.pic(P, 'bg'); const sx = lerp(150, 116, seg(q, 0.1, 0.42)) + S(seg(q, 0.04, 0.12) * Math.PI) * 26, jog = z > 0 && z < 1 ? (Math.floor(q * 48) % 2 ? 0.035 : -0.03) : 0;
+      P.shape([[40, 716, false], [52, 710], [296, 708], [306, 714], [296, 721], [52, 723]], '#17111c', { ink: 2.6, line: C.t('cream', 0.1) }); lying(P); P.at(sx, 718, 1.12 / 1.66, jog, () => P.at(-200, -850, 1, 0, () => St.put(P, pic))); g.restore();
+      // the tab
+      const px = lerp(0, -92, seg(q, 0.06, 0.42)) + (P.still ? 0 : S(seg(q, 0.42, 0.5) * 9) * 3), ty = Math.min((P.low || H) - 190, 664); P.at(px, ty, 1, 0, () => { card(P, poly(384, -13, 520, -14, 520, 14, 384, 13), 'cream', { t: 3, lift: 6, ink: 3.4 }); for (let i = 0; i < 7; i++) P.stroke([398 + i * 17, -9, 398 + i * 17, 9], 2.2, 'red', { flat: true }); card(P, [[290, -25, false], [388, -26, false], [390, 26, false], [290, 25, false], [276, 0, false]], 'red', { t: 4, lift: 7, ink: 3.6 }); P.shape('284,0! 302,-15! 302,-6! 318,-6! 318,6! 302,6! 302,15!', 'cream', { ink: 0 }); P.letters('PULL', 352, 9, 27, 'cream', { weight: 900 }); });
+      words(P, 'gift', 'FOR YOU', 218, 150, 74, seg(k, 0.6, 0.84), t, { by: 'shadow' }); const a = seg(q, 0.82, 0.94); if (a > 0) P.at(322, lerp(120, 392, back(a)) + (a >= 1 && !P.still ? S(t * 5) * 6 : 0), 1, 0.34, () => card(P, '-15,-86! 15,-86! 15,-6! 36,-8! 0,40! -36,-8! -15,-6!', 'red', { t: 4, lift: 8, ink: 4 }));
     },
   },
   // Somebody else's phone, close up. It won't stop.
@@ -208,9 +259,10 @@ export default {
     live(P, t, v, o) { const b = t % 2.2 < 0.7 ? 1 : 0; if (b) for (const s of [-1, 1]) for (const i of [0, 1, 2]) { const x = 200 + s * (150 + i * 15); P.stroke([x, 372 - i * 16, x + s * 12, 430, x, 488 + i * 16], 5, C2(P, i), { flat: true }); } },
     fg() {},
     reveal(P, t, k, v, o, St) {
-      const C = P.C, n = Math.floor(17 * ease(seg(k, 0.06, 0.66))), jig = k < 0.68 ? S(t * 60) * 3 : 0; P.at(jig, 0, 1, 0, () => St.whole(P, t, {})); P.wash('ink', 0.45 * seg(k, 0, 0.2));
-      for (let i = 0; i < n; i++) { const x = 70 + (i % 3) * 130 + rnd(i) * 26 - 13, y = 150 + Math.floor(i / 3) * 92 + rnd(i * 3) * 18, a = (rnd(i * 7) - 0.5) * 0.3, p = i === n - 1 ? back(clamp01((17 * ease(seg(k, 0.06, 0.66))) % 1 * 2)) : 1; P.at(x, y, 0.62 * p, a, () => { P.shape('-98,-46 -88,-56 88,-58 98,-46 98,40 88,50 -30,50 -52,74 -58,50 -88,50 -98,40', i % 4 === 3 ? 'gold' : 'cream', { ink: 5, shade: 6, dark: 0.2 }); P.letters('JUNO', 0, -8, 44, 'red', { weight: 900 }); P.letters(['Where are you?', 'Pick up!', 'Hello?', 'It’s me!', 'You OK?', 'Call me.'][i % 6], 0, 28, 28, 'ink'); }); }
-      const w = seg(k, 0.68, 0.9); if (w > 0) { P.at(200, 420, 1.25 * back(seg(k, 0.68, 0.8)), -0.05, () => { P.shape('-140,-84 -124,-98 124,-100 140,-84 140,74 124,88 -20,88 -60,124 -62,88 -124,88 -140,74', 'white', { ink: 6, shade: 8, dark: 0.2 }); P.letters('WHERE\nARE YOU?', 0, -16, 66, 'red', { weight: 900, write: seg(k, 0.74, 0.92), lead: 0.95 }); }); }
+      // Seventeen notes get slapped on, one on top of another. The last one opens up like a card.
+      const C = P.C, m = 17 * ease(seg(k, 0.06, 0.62)), n = Math.floor(m), jig = k < 0.64 && !P.still ? S(t * 60) * 3 : 0; P.at(jig, 0, 1, 0, () => St.whole(P, t, {})); P.wash('ink', 0.45 * seg(k, 0, 0.2));
+      for (let i = 0; i < Math.min(17, n + 1); i++) { const x = 70 + (i % 3) * 130 + rnd(i) * 26 - 13, y = 150 + Math.floor(i / 3) * 92 + rnd(i * 3) * 18, a = (rnd(i * 7) - 0.5) * 0.36, u = i === n ? m % 1 : 1; if (u <= 0.02) continue; const f = u >= 1 || P.still ? 0 : 1 - Math.ceil(u * 3) / 3; P.at(x, y - f * 18, 0.62 * (1 + f * 0.8), a + f * 0.3, () => { card(P, '-98,-46 -88,-56 88,-58 98,-46 98,40 88,50 -30,50 -52,74 -58,50 -88,50 -98,40', ['cream', 'cream', 'gold', C.t('pink', 0.3)][i % 4], { ink: 5, t: 4, lift: 8 + f * 50 }); P.letters('JUNO', 0, -8, 44, 'red', { weight: 900 }); P.letters(['Where are you?', 'Pick up!', 'Hello?', 'It’s me!', 'You OK?', 'Call me.'][i % 6], 0, 28, 28, 'ink'); }); }
+      const b = seg(held(P, k, 4, 12), 0.64, 0.8); if (b > 0) P.at(200, 420, 1.25 * (0.8 + 0.2 * back(Math.min(1, b * 3))), -0.05, () => { const R = '0,-99 124,-100 140,-84 140,74 124,88 0,88', a = clamp01((b - 0.3) / 0.7) * Math.PI, c = Math.cos(a); P.flat('-6,-90 150,-92 156,104 -6,104', '#17111c', 0.3); card(P, R, 'white', { ink: 6, t: 5, lift: 12 }); if (c > 0) P.at(0, 0, [Math.max(0.03, c), 1], 0, () => { card(P, R, 'gold', { ink: 6, t: 5, lift: 4 }); P.letters('JUNO', 70, 14, 52, 'red', { weight: 900 }); }); else P.at(0, 0, [Math.min(-0.03, c), 1], 0, () => { P.shape('0,-99 124,-98 140,-84 140,74 124,88 64,88 60,124 20,88 0,88', 'white', { ink: 6 }); P.flat('0,-94! 26,-94! 26,84! 0,84!', '#17111c', 0.1 + 0.3 * (1 + c)); }); if (c < 0) { P.flat('0,-94! 22,-94! 22,84! 0,84!', '#17111c', 0.1); crease(P, 0, -96, 0, 86, 0.7); } if (k > 0.8) P.letters('WHERE\nARE YOU?', 0, -16, 66, 'red', { weight: 900, write: seg(k, 0.8, 0.94), lead: 0.95 }); });
     },
   },
   // Your own face, more or less, holding up a phone with something on the back.
@@ -234,7 +286,7 @@ export default {
     reveal(P, t, k, v, o, St) {
       const C = P.C, z = ease(seg(k, 0.02, 0.34)), g = P.g, s = lerp(1, 1.8, z); g.save(); g.translate(200, 420); g.scale(s, s); g.translate(-200, -lerp(420, 380, z)); St.pic(P, 'bg'); St.def.live(P, t, {}, o, St); g.restore();
       if (k > 0.3) { const q = seg(k, 0.3, 0.4); P.wash('ink', 0.12 * q); const pic = ease(seg(k, 0.32, 0.46)); P.at(lerp(-240, 104, pic), 566, 1, -0.09, () => { P.shape(poly(-92, -104, 92, -106, 94, 116, -90, 118), 'white', { ink: 4, shade: 6 }); const d = poly(-78, -90, 78, -92, 78, 66, -78, 68); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => { P.flat(poly(-80, 20, 80, 18, 80, 90, -80, 90), C.t('teal', 0.1)); juno(P, 8, 34, 0.86, { eyes: 1, t: 1, mood: 'grin', armsFront: () => lemon(P, 48, 14, 0.52, 0.1) }); }); P.letters('a lemon for a Lemon', 0, 100, 21, 'ink'); }); }
-      const w = seg(k, 0.5, 0.74); if (w > 0) P.letters('IT’S\nMINE.', 200, 196, 132, 'cream', { by: 'me', write: w, edge: 16, weight: 900, lead: 0.86 });
+      const w = seg(k, 0.5, 0.74); if (w > 0) words(P, 'slap', 'IT’S\nMINE.', 200, 190, 122, w, t, { by: 'me' });
     },
   },
 };

@@ -20,11 +20,11 @@ export class Message extends Talk {
   say(who, text, cls = '') { this.queue.push(() => { const d = el('div', 'msg ' + who + ' ' + cls, text); this.log.append(d); while (this.log.children.length > 4) this.log.firstChild.remove(); who === 'them' ? sound.voice('fake', text, { sly: this.level > 1 && cls !== 'lie' }) : sound.bip(true); this.wait = 0.55 + Math.min(1.1, text.length * 0.022); }); }
   offer() {
     const q = this.asks[0], L = [{ t: q.ask, k: 'ask' }]; if (this.level > 0) L.push({ t: q.leak, k: 'leak' }); L.push({ t: q.dull, k: 'dull' }); this.opts.textContent = '';
-    for (const o of shuffle(this.rng, L)) { const b = el('div', 'opt1', o.t); b.dataset.k = o.k; b.dataset.pick = 1; this.opts.append(b); } this.q = q; this.opts.classList.add('on'); this.ready = true;
+    for (const o of shuffle(this.rng, L)) { const b = el('div', 'opt1', o.t); b.dataset.k = o.k; b.dataset.pick = 1; this.opts.append(b); } this.q = q; this.opts.classList.remove('tore'); this.opts.classList.add('on'); this.ready = true;
   }
   down(f) { const b = f.target && f.target.closest && f.target.closest('.opt1'); if (!b || !this.ready || this.done) return false; this.b = b; this.f0 = [f.x, f.y]; b.classList.add('held'); return 'maybe'; }
   move(f) { if (this.b && Math.hypot(f.x - this.f0[0], f.y - this.f0[1]) > 14) { this.b.classList.remove('held'); this.b = null; } }
-  up(f) { const b = this.b; this.b = null; if (!b || !this.ready) return; b.classList.remove('held'); this.pick(b.dataset.k, b.textContent, f); }
+  up(f) { const b = this.b; this.b = null; if (!b || !this.ready) return; b.classList.remove('held'); b.classList.add('mine'); this.opts.classList.add('tore'); sound.paper0(); this.pick(b.dataset.k, b.textContent, f); }
   pick(k, text, f) {
     this.ready = false; this.opts.classList.remove('on'); haptics.tick(0.5); const q = this.q; this.say('me', text); this.got0 = true;
     if (k === 'ask') { this.say('them', q.lie, 'lie'); this.queue.push(() => { this.got1++; this.asks.shift(); this.flash = 0.8; sound.crack(this.got1); haptics.thud(0.5 + 0.15 * this.got1, 40); this.G.toast(q.why, 2300); this.wait = 1.5; if (this.got1 >= this.need) { this.got = true; this.say('them', this.enc.bust); this.queue.push(() => { this.wait = 0.9; }); this.queue.push(() => { this.box.classList.add('gone'); this.win([200, 430]); }); } else this.queue.push(() => this.offer()); }); return; }

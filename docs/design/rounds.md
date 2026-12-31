@@ -666,3 +666,29 @@ bad joins. `theory.py` finds notes that rub. `where.py` finds the main tune.
 | 6 | One harsh guitar and some loud ticking in Lo-fi. | Swapped and turned down. Nothing else came up that a player would notice, so that was the end. |
 
 **Not tested:** real phone speakers, real headphones, a real phone call, and human ears.
+
+## The paper style (from version 0.11.0)
+
+The whole game's a handmade paper world now. The difficulty slider was the bar:
+if a screen looked plain next to it, it got redone. Every screen has its own idea,
+so it doesn't all look the same. (**Spoilers below!**)
+
+| Round | The plainest things | What changed |
+|---|---|---|
+| First pass | Everything | Paper toolkit, Settings toys, the title room, five pop-up act breaks, the messy notebook, torn/folded/peeled reveals, ending scenes and cards, icon, splash, page turns, a world that falls apart act by act. |
+| 1 | The pier, the feed's six tricks, running out of strikes | A toy theatre on strings. A hamster wheel, a billboard, stretchy arms, a nightcap. Two folded arms that haul your post away. |
+| 2 | Puzzle controls: grey knobs, plain boxes, a two-way switch | A ship's wheel, a beach ball and a button on a thread. Speech balloons. Words pegged on strings. A sliding card that follows your finger. |
+| 3 | Pop-up messages, pier captions, date tags, the hints at the end | The feed leans in holding its own sign (and it gets chewed). Signs on sticks. Swing tags. Paper clouds. Posts knock apart when you prod them. |
+| 4 | The tug of war, the handshake, the empty sky on the clue page | Cords and clips that get nastier every act, stitches that pop one at a time, torn black paper closing in, somebody behind the mirror. A torn-paper shadow in a tunnel. One star for every clue. |
+| 5 | The very end just went dark. The feed's own posts all looked the same. Plain rectangle stickers. Two doors in empty rooms | Every finger the shadow counts, posts drop off the wall and the morning comes through the holes. Five different parties. A stage for the chat, with bulbs that pop. Stickers in proper shapes that curl as you peel. Planks, padlocks and a posh rope on the secret cupboard. |
+| 6 | Three answers shared one reveal, and the no-touching one was used twice. The menu button was three loose dots. All three story endings opened on the same blanket | A typewriter that types what the feed's thinking. A very tall coat with a stepladder in it. A cardboard face that falls flat, and a hand on tiptoe. A pull-tab with punched holes that slides out when you press it. A night quilt, a raincoat quilt, and both of them sewn together. |
+| 7 | Paused was Settings with a different word on it. Every comment was on the same three papers. Chat answers were gold menu buttons. The two-photo switch was a grey pill. The endings album was a plain blue page | A shop sign that drops in on chains and flips over when you tap its word. Everybody comments on their own kind of paper, real or not. Answers tear off a pad. Two little photos that shuffle under your finger, and a paper hand that shows you how. A black scrapbook where a white pen draws round each ending. |
+| 8 | Two calendars on a dark photo. “They got out” and “put it down” were the same picture twice. The shadow's hello was ordinary lettering. The clues page floated on a flat colour with plain text under it | The post shrinks onto next week's calendar page while a day and a night spin past and the week pegs itself to a string. A garden that pops up. A kitchen table seen from the ceiling, three phones slapped face down. It steams up the bus window and writes in it with a finger. A paper street, a garden path to the last button, and a notebook page with a slip for every note. With less flashing on, reveals now soak in slowly and nothing swoops |
+| 9 | Nearly every reveal had the same cream lettering. The typewriter and Juno's letter came out backwards when their post was drawn the other way round. Juno's real kitchen was four flat shapes. Her phone call sat on a big brown rectangle. “hold on” landed on top of the loading sign | Ten reveals with words made of something in the scene (`art/words.js`): washing on a line, a sign with bulbs, corrugated cardboard, label tape, a die-cut sticker, torn black strips, toy blocks, bitten letters, a gift tag, one word ripped down the middle. Writing is never backwards. Dirty plates, a crossed-off calendar and a lemon magnet. An operator's desk with a drawer for wrong numbers |
+| 10 | Ten more reveals still shared the same cream lettering. Mr Pell's closed shop was a grey shutter. Soup's hallway was a door and two coats. Swiping was a little slower than before the paper arrived | Ten more kinds of words (`art/words2.js`): a hedge with flowers, iced biscuits, little calendar doors, thumbprints, letters tiptoeing on tiny feet, a paper chain, a stack of copies, stitched felt, holes with a light behind them, chalk with a tally. An apron and hat on the hook, floury footprints, free bread and nosy pigeons. Fish wallpaper, a PLAN on the wall, scratch marks, a packed suitcase. The paper frame is four thin strips instead of one huge sheet, and empty sheets stay hidden. Undone: the little doors first covered the shadow's eyes, so it now peeks out from under them |
+
+**Two switches:** *Less flashing* turns off the choppy movement, the tilt and the big
+transitions. *Tidy menus* keeps every screen's own look with fewer bits lying about.
+
+**Rule that never bends:** nothing about the paper gives a puzzle away. Every post gets
+the same treatment until you've found the answer.

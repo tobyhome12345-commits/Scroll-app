@@ -4,7 +4,7 @@ import { cfg } from '../config.js';
 import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { Play, clamp } from './base.js';
-import { cover, peep, scrap } from '../art/covers.js';
+import { cover, gunk, peep, scrap } from '../art/covers.js';
 import { lerp, ease } from '../art/ink.js';
 const S = Math.sin;
 
@@ -49,7 +49,7 @@ export class Behind extends Play {
   }
   tip() { if (this.ask && this.got && !this.done) return this.enc.ask || 'That’s it! Hold what the feed was hiding.'; return super.tip(); }
   look(v) {
-    v.bits = this.bits; v.paint = (P, t) => { if (this.done && this.G.stay.state === 'turn') return; for (const b of this.bits) if (b.under === 'text') scrap(P, b, t); if (this.pop > 0) peep(P, this.popAt.at[0], this.popAt.at[1] + 30, t, Math.min(1, (1.3 - this.pop) * 5, this.pop * 5)); for (const i of this.order) this.piece(P, this.bits[i], t); };
+    v.bits = this.bits; v.paint = (P, t) => { if (this.done && this.G.stay.state === 'turn') return; for (const b of this.bits) { if (b.under === 'text') scrap(P, b, t); if (b.off && b.kind === 'sticker') gunk(P, b); } if (this.pop > 0) peep(P, this.popAt.at[0], this.popAt.at[1] + 30, t, Math.min(1, (1.3 - this.pop) * 5, this.pop * 5)); for (const i of this.order) this.piece(P, this.bits[i], t); };
   }
   piece(P, b, t) { if (b.off && b.away > 0.9) return; const d = Math.min(1.4, this.pulled(b)), k = b.slap ? 1 + 0.25 * b.slap : 1 + 0.05 * b.lift + 0.06 * S(b.hop * 12) * b.hop, nag = !b.held && !b.off && this.isNew && this.t > 2.5 && !this.got ? S(Math.max(0, S(this.t * 1.1 + b.i)) * 9) * 0.02 : 0; P.at(b.at[0] + b.x, b.at[1] + b.y, k, (b.tilt || 0) + b.r + nag + (b.held ? clamp((b.x * b.gy * -1 + b.y * b.gx) * 0.00006, -0.25, 0.25) : 0), () => cover(P, b, t, { peel: b.off ? 1 : b.held ? d : 0, dx: b.x, dy: b.y, lift: b.off ? 1 : b.lift })); }
 }
