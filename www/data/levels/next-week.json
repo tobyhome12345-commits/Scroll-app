@@ -109,6 +109,20 @@
     "date",
     "board",
     "nana"
+   ],
+   "guesses": [
+    [
+     "somebody’s holiday photos?",
+     ""
+    ],
+    [
+     "just a normal app?",
+     "date"
+    ],
+    [
+     "a game?",
+     "*"
+    ]
    ]
   },
   {
@@ -161,6 +175,20 @@
    "told": [
     "bench",
     "mirror"
+   ],
+   "guesses": [
+    [
+     "a pirate’s?",
+     ""
+    ],
+    [
+     "Dez’s? he drops everything",
+     "bench"
+    ],
+    [
+     "Nana Bo’s?",
+     "*"
+    ]
    ]
   },
   {
@@ -211,6 +239,20 @@
     "street",
     "moons",
     "shake"
+   ],
+   "guesses": [
+    [
+     "a very tall cat?",
+     ""
+    ],
+    [
+     "a ghost?",
+     "street"
+    ],
+    [
+     "somebody’s coat?",
+     "*"
+    ]
    ]
   },
   {
@@ -261,6 +303,20 @@
    "told": [
     "kitchens",
     "gulls"
+   ],
+   "guesses": [
+    [
+     "is she cross with me?",
+     ""
+    ],
+    [
+     "did a gull write it?",
+     "kitchens"
+    ],
+    [
+     "is she joking?",
+     "*"
+    ]
    ]
   },
   {
@@ -301,7 +357,21 @@
     "!bed",
     "friend"
    ],
-   "told": []
+   "told": [],
+   "guesses": [
+    [
+     "scroll FASTER?",
+     ""
+    ],
+    [
+     "shake it?",
+     ""
+    ],
+    [
+     "ask it nicely?",
+     "bed"
+    ]
+   ]
   }
  ],
  "encounters": {
