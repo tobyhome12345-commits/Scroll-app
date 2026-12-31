@@ -14,6 +14,7 @@ import { Intro } from './intro.js';
 import { skins } from './ui/skins.js';
 import { Title } from './ui/title.js';
 import { Turns } from './ui/turns.js';
+import { boot as wake } from './ui/boot.js';
 import { Notes } from './ui/notes.js';
 import { Settings, Debug } from './ui/panels.js';
 import { showRecap, hideEnd, Ending } from './ui/ending.js';
@@ -86,11 +87,12 @@ class App {
 const halve = s => { const o = {}; for (const k in s || {}) o[k] = s[k] / 2; return o; };
 
 async function boot() {
+  const open = wake();
   loadTweaks(); const news = save.upgrade(); const [posts, names, hunts] = await Promise.all([json('data/posts.json').then(inherit), json('data/levels/index.json'), json('data/hunts.json')]), levels = {}; for (const n of names) levels[n] = await json(`data/levels/${n}.json`); Object.assign(levels[ID], hunts);
   await Promise.all(['400 20px "Londrina Solid"', '900 20px "Londrina Solid"', '900 20px Londrina', '500 20px "Shantell Sans"', '700 20px "Shantell Sans"'].map(f => document.fonts.load(f))).catch(() => {}); skins();
   const app = new App(posts, levels), game = app.game; ears.app = app; app.home(news); ears.start();
   const hidden = () => { if (document.hidden) game.pause(); else if (game.paused) { game.resume(); ears.start(); } }; document.addEventListener('visibilitychange', hidden); window.addEventListener('pagehide', () => game.pause()); window.addEventListener('pageshow', hidden);
   window.addEventListener('pointerdown', () => { if (!app.settings.open) ears.unhush(); sound.unlock(); }, true); window.onAndroidBack = () => app.back(); window.addEventListener('resize', () => { app.title.fit(); for (const x of [app.cut && app.cut.scene, app.intro && app.intro.scene]) if (x) x.fit(); });
-  const loop = now => { requestAnimationFrame(loop); app.frame(now); }; requestAnimationFrame(loop); window.game = game; window.app = app; warm(); window.ready = true;
+  const loop = now => { requestAnimationFrame(loop); app.frame(now); }; requestAnimationFrame(loop); window.game = game; window.app = app; warm(); window.ready = true; requestAnimationFrame(() => requestAnimationFrame(open));
 }
 boot();

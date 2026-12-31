@@ -6,6 +6,8 @@
 @font-face { font-family: 'Shantell Sans'; font-weight: 700; src: url(../fonts/shantell-sans-latin-700-normal.woff2) format('woff2'); }
 :root { --zoom: 1; --top: calc(env(safe-area-inset-top, 0px) / var(--zoom)); --bottom: calc(env(safe-area-inset-bottom, 0px) / var(--zoom)); --ink: #201a20; --cream: #f8ecd2; --red: #e2552d; --gold: #f0ad38; --teal: #23897f; --navy: #21385a; --dim: #b8a992; }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* The same picture Android shows while it's starting, so there's no join. (ui/boot.js) */
+#boot { position: fixed; inset: 0; z-index: 99; background: #22384f; pointer-events: none; transition: opacity .28s; } #boot img { position: absolute; left: 50%; top: 50%; width: 288px; height: 288px; margin: -144px; } #boot canvas { position: absolute; inset: 0; width: 100%; height: 100%; } #boot.live { background: none; } #boot.live img { display: none; } #boot.gone { opacity: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--ink); overscroll-behavior: none; }
 body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--ink); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 #app { position: fixed; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; touch-action: none; }
