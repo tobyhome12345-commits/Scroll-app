@@ -1,6 +1,6 @@
 # Don't Scroll *(working title)*
 
-### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/main/download/dont-scroll.apk) (version 0.12.1)
+### 📲 [Download the latest APK](https://github.com/tobyhome12345-commits/Scroll-app/raw/main/download/dont-scroll.apk) (version 0.12.2)
 
 Open that link on an Android phone (7.0 or newer), tap the file, and allow installs from your browser if it asks. New versions install right over the old one.
 
@@ -40,7 +40,7 @@ Every difficulty has its own track in every style, all original, and the music r
 <!-- styles -->
 
 - **Music Box**: little bells and paper
-- **Lo-fi**: warm, dusty and half asleep
+- **Lo-fi**: warm, wobbly and half asleep
 - **Synth**: humming wires in the dark
 - **Chiptune**: a tiny game that knows too much
 
