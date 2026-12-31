@@ -11,6 +11,10 @@ for (const s of STYLES) {
       if (MODES.includes(m)) { assert.ok(secs >= 90, `${s}-${m} is only ${secs.toFixed(0)} s`); for (const l of ['calm', 'sus', 'panic', 'reveal', 'beg']) assert.ok(L.has(l), `${s}-${m} has no ${l}`); }
     }
   });
+  test(`${s}: every drum on the sheet is in the box`, () => {
+    for (const m of [...MODES, ...REST]) { const d = J(`data/music/${s}-${m}.json`); for (const q of d.parts) if (d.ch[q.c].i === 'drums') for (const x of notes(q)) assert.ok(pack.drums[pack.names[x[1]]], `${s}-${m} wants drum ${x[1]}`); }
+    assert.ok(!pack.names.includes('dust'), 'the record crackle is back, and nobody liked it');
+  });
   test(`${s}: nobody's notes are cut off, and nobody plays after the end`, () => {
     for (const m of [...MODES, ...REST]) {
       const d = J(`data/music/${s}-${m}.json`); let n = 0, tiny = 0;

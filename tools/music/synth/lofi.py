@@ -59,12 +59,9 @@ def _(R): f = R.uniform(.98, 1.02); y = sweep(210 * f, 112 * f, 26, .45) * np.ex
 def _(R): y = modal(2050 * R.uniform(.98, 1.02), [(1, 1, .03), (1.7, .5, .02)], .06, R); put(y, click(R, .004, (1800, 7000)), 0, .5); return fade(lp(y, 6000, 1), .0004, .02)
 @drum('tock', 3)
 def _(R): y = modal(1240 * R.uniform(.98, 1.02), [(1, 1, .04), (1.7, .5, .025)], .08, R); put(y, click(R, .004, (1200, 5000)), 0, .5); return fade(lp(y, 5000, 1), .0004, .02)
-@drum('dust', 6)
-def _(R):            # the crackle of a record nobody's cleaned
-    y = lp(noise(1.1, R), 5200) * .006
-    for _ in range(int(R.integers(9, 17))): put(y, click(R, R.uniform(.0008, .004), (900, 5200)), R.uniform(0, 1.05), R.uniform(.08, 1) ** 2)
-    for a in (.12, .27): put(y, click(R, .002, (900, 5200)), a + R.uniform(-.03, .03), .3)
-    return fade(np.tanh(y * 11) / 11, .1, .1)            # …but no pop's allowed to make anybody jump
+# There used to be 'dust' here too, the crackle of an old record, on every single beat. A player couldn't stand it, so it's gone.
+# It's still written in the tracks, because its turn has to go by: that way nobody else's timing changes.
+GONE = ('dust',)
 @drum('spin', 2)
 def _(R): t = T(.42); f = 210 + 620 * np.sin(np.pi * np.clip(t / .42, 0, 1)) ** 1.6; y = sum(np.sin(2 * np.pi * np.cumsum(f * r) / SR) * a for r, a in ((1, 1), (2, .5), (3.02, .3))) * (.6 + .4 * np.interp(t, np.linspace(0, .42, 60), R.normal(0, 1, 60))) + bp(noise(.42, R), 900, 4000) * .5; return tape(fade(y * np.sin(np.pi * t / .42) ** .7, .01, .05), 4200, 1.4)     # a thumb on the record
 @drum('boom', 2)

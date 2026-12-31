@@ -40,7 +40,7 @@ Every difficulty has its own track in every style, all original, and the music r
 <!-- styles -->
 
 - **Music Box**: little bells and paper
-- **Lo-fi**: warm, dusty and half asleep
+- **Lo-fi**: warm, wobbly and half asleep
 - **Synth**: humming wires in the dark
 - **Chiptune**: a tiny game that knows too much
 

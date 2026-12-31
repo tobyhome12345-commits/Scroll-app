@@ -8,7 +8,7 @@ TRIM = os.path.join(HERE, 'trims.json')
 class Piece:
     def __init__(s, id, name, key, bpm, bar=4, swing=0, swung=.5, once=False, wet=.5, wow=None, echo=None, seed=None, loose=1.0, pulse=None):
         s.id, s.name, s.key, s.bpm, s.bar, s.swing, s.swung, s.once, s.wet, s.wow, s.echo, s.loose = id, name, key, bpm, bar, swing, swung, once, wet, wow, echo, loose
-        s.pulse = pulse; s.style = id.split('-')[0]; score.SMART[0] = s.style != 'box'; s.names = list(importlib.import_module('synth.' + s.style).DRUMS); s.chs, s.idx, s.parts, s.secs, s.bars, s.size, s.hook = [], {}, [], [], [], {}, 0; s.total = 0; s.kind = 'mel'; s.R = np.random.default_rng([ord(c) for c in id] + [seed or 1]); s.where = {}; s.keys = []; s.marks = []
+        s.pulse = pulse; s.style = id.split('-')[0]; score.SMART[0] = s.style != 'box'; band = importlib.import_module('synth.' + s.style); s.names = list(band.DRUMS); s.gone = getattr(band, 'GONE', ()); s.chs, s.idx, s.parts, s.secs, s.bars, s.size, s.hook = [], {}, [], [], [], {}, 0; s.total = 0; s.kind = 'mel'; s.R = np.random.default_rng([ord(c) for c in id] + [seed or 1]); s.where = {}; s.keys = []; s.marks = []
     # ── the shape of it ──
     def section(s, name, bars, bar=None, key=None):
         """bars: how many (or a list of bar lengths). Returns the first bar's number."""
@@ -27,7 +27,9 @@ class Piece:
             if sw and abs(u - round(u)) < 1e-3 and int(round(u)) % 2 == 1: t = t + sw * s.swung
             beat = t % 1; w = 1 + accent * (.05 if beat < .02 else -.05 if abs(beat - .5) < .3 else -.02); w *= 1 + arch * (math.sin(math.pi * (((t - t0) % 16) / 16)) - .5)
             j = s.R.normal(0, .0065 * human * s.loose) * s.bpm / 60 + late * s.bpm / 60; out.append([max(0, round(t + j, 4)), int(m), round(max(.04, d), 3), round(float(np.clip(v * w * (1 + s.R.normal(0, .05 * human)), .02, 1.3)), 3)])
-        out.sort(); kind, s.kind = s.kind, 'mel'; s.parts.append(dict(l=layer, c=s.idx[ch], e=out, _k=kind, **({'g': list(g)} if g else {}), **({'f': f} if f else {}), **({'k': k} if k else {}), **({'o': o} if o is not None else {}))); return s
+        out = sorted(x for x in out if x[1] >= 0); kind, s.kind = s.kind, 'mel'         # (below nothing: a sound that's been taken out)
+        if not out: return s
+        s.parts.append(dict(l=layer, c=s.idx[ch], e=out, _k=kind, **({'g': list(g)} if g else {}), **({'f': f} if f else {}), **({'k': k} if k else {}), **({'o': o} if o is not None else {}))); return s
     # ── ways of writing ──
     def at(s, bar, layer): return s.B(bar) if layer in ('calm', 'sus') else bar * (s.bar if not isinstance(s.bar, (list, tuple)) else s.bar[0])
     def mel(s, ch, text, bar=0, up=0, vel=.7, key=None, layer='calm', arch=.18, meter=None, **k):
@@ -95,7 +97,7 @@ class Piece:
         """pats: {'kick': 'x...x...'}. x hit, X big, o soft, . nothing. Written for one bar (or more), repeated."""
         ev = []; a = s.at(bar, layer); L = meter or (s.bar if not isinstance(s.bar, (list, tuple)) else s.bar[0])
         for name, p in pats.items():
-            p = p.replace(' ', '').replace('|', ''); d = s.names.index(name); end = s.at(bar + bars, layer) if layer in ('calm', 'sus') else a + bars * L; n = int(round((end - a) / grid))
+            p = p.replace(' ', '').replace('|', ''); d = -1 if name in s.gone else s.names.index(name); end = s.at(bar + bars, layer) if layer in ('calm', 'sus') else a + bars * L; n = int(round((end - a) / grid))
             for i in range(n):
                 x = p[i % len(p)]
                 if x != '.': ev.append([a + i * grid, d, grid, vel * {'x': 1, 'X': 1.3, 'o': .55, ',': .32}[x]])

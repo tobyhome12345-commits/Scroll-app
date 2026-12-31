@@ -698,3 +698,7 @@ the same treatment until you've found the answer.
 stuck behind the Done button. Menus now measure themselves and fold up tighter until
 everything shows, and `tests/play/fits.mjs` opens every menu on 12 phone sizes, with
 their cutouts and gesture bars, to make sure it stays that way.
+
+**No more crackle (0.12.2):** Lo-fi had the crackle of an old record on every beat, and it
+was annoying. It's gone from all nine Lo-fi tracks, with every other note left exactly
+where it was. The act break leaned on it, so the band settles itself there instead.
