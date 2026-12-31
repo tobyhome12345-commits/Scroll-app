@@ -84,7 +84,7 @@ export const styles = {
       for (const s of [-1, 1]) { const X = 200 + s * (98 + fx * 80), Y = lerp(560, 418, clamp01(fx)); P.limb([200 + s * 88, 440, 200 + s * (124 + fx * 12), lerp(492, 470, clamp01(fx)), X, Y], [42, 38, 32], C.t('wood', 0.08), { ink: 4, shade: 5 }); mitt(P, X, Y + 8, 0.9, s * 0.3); }
       // The page opens down the middle first, like a coat.
       const sw = ease(seg(q, 0.03, 0.22)); if (sw < 1) { const pic = St.keep('all', Q => St.whole(Q, 1, {})), c = Math.cos(sw * Math.PI / 2); for (const s of [-1, 1]) P.at(s < 0 ? 0 : 400, 0, [Math.max(0.02, c), 1], 0, () => P.at(s < 0 ? 0 : -400, 0, 1, 0, () => { piece(P, St, pic, s < 0 ? -10 : 200, -80, 210, 1080); P.flat(poly(s < 0 ? -10 : 200, -80, s < 0 ? 200 : 410, -80, s < 0 ? 200 : 410, 1000, s < 0 ? -10 : 200, 1000), '#17111c', sw * 0.4); P.stroke([200, -80, 200, 1000], 5); })); }
-      const w = seg(k, 0.6, 0.86); if (w > 0) word(P, v, w, 166, 78, { edge: 14, lead: 0.84, by: 'me' });
+      const w = seg(k, 0.6, 0.86); if (w > 0) word(P, v, w, 158, 70, { edge: 13, lead: 0.84, by: 'me' });
     },
   },
   // Three phones, face down. Three people, outside.
