@@ -3,6 +3,7 @@
 import { lerp, rnd, seg, ease, out, back, clamp01, poly, H, TAU } from '../ink.js';
 import { held, ripline, half, parting, tag } from '../rips.js';
 import { iris } from '../folds.js';
+import { words } from '../words.js';
 import { hand, shadow, mo, eye } from '../cast.js';
 import { sign, phone } from '../props.js';
 import { phoneBack } from './found.js';
@@ -83,7 +84,7 @@ export default {
       // One phone. Two hands.
       const h = seg(k, 0.52, 0.62); if (h > 0) { const y = 706 + (1 - back(h)) * 260, dk = { ink: 3, line: C.t('sage', -0.2) }; P.limb([60, 900, 84, 800, 150, y + 34], [92, 78, 60], C.t('navy', -0.6), dk); P.limb([340, 900, 316, 800, 250, y + 34], [92, 78, 60], 'navy', { ink: 3.8, shade: 9, dark: 0.4 }); phoneBack(P, X, y, 0.98, -0.03, { noShade: true }); for (let i = 0; i < 4; i++) { P.limb([128, y - 40 + i * 26, 158, y - 38 + i * 26], [24, 20], '#2a2940', { ink: 2.8, line: C.t('sage', -0.2) }); P.limb([272, y - 40 + i * 26, 242, y - 38 + i * 26], [24, 20], C.skinP, { ink: 3 }); } }
       tag(P, 80, 268, -0.1, 'NEXT WEEK', seg(k, 0.6, 0.66), { size: 25 }); tag(P, 330, 272, 0.08, 'TODAY', seg(k, 0.66, 0.72), { size: 29, color: 'gold', side: 1 });
-      const w = seg(k, 0.68, 0.88); if (w > 0) P.letters(v.word || 'IT’S ME.', 200, 176, 118, 'cream', { by: 'shadow', write: w, edge: 16, weight: 900 });
+      const w = seg(k, 0.68, 0.88); if (w > 0) words(P, 'split', v.word || 'IT’S ME.', 200, 176, 118, w, t, { by: 'shadow', rip: L });
     },
   },
 };

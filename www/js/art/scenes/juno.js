@@ -7,6 +7,7 @@ import { you } from './feed.js';
 import { byLemon } from './found.js';
 import { held as hold } from '../rips.js';
 import { upright } from '../folds.js';
+import { words } from '../words.js';
 const fakeMe = P => you(P, 0, 8, 0.8, 0.4, { noArm: 1, look: [0, 0] });
 const S = Math.sin;
 
@@ -139,7 +140,7 @@ const K = {
     reveal(P, t, k, v, o, St) {
       const C = P.C, go = seg(k, 0.06, 0.36), turn = seg(k, 0.44, 0.62); St.pic(P, 'bg');
       P.clip(GLASS, () => { mirrorRoom(P, seg(k, 0.1, 0.3)); const x = lerp(256, 420, ease(go)), hop = Math.abs(S(go * Math.PI * 4)) * 9; if (go < 1) juno(P, x, 446 - hop, 0.86 * (1 - go * 0.12), { t, mood: go > 0 ? 'smile' : 'sad', look: [go > 0 ? 2 : 0, 0] });  P.light('190,130! 240,130! 200,480! 160,480!', 0.12, 'white'); });
-      cutout(P, 104, 566, 1.12, { turn: turn <= 0 ? 1 : Math.cos(ease(turn) * Math.PI), a: S(t * 2) * 0.02 * turn, back: 'JUNO #412\n"SINGING"' }); const T = Math.cos(ease(turn) * Math.PI); for (const [x, y, s, n, a] of [[236, 520, 0.72, 0, -0.06], [336, 556, 0.84, 1, 0.07]]) { const q = back(seg(k, 0.6 + n * 0.09, 0.7 + n * 0.09)); if (q > 0) cutout(P, x, y + (1 - q) * 330, s, { a: a + S(t * 2 + n) * 0.02, mood: 'grin', stick: false }); } St.pic(P, 'fg'); P.letters(v.word || 'CARDBOARD!', 200, 156, 92, 'cream', { by: 'me', write: seg(k, 0.7, 0.92), edge: 14, weight: 900, lead: 0.88 });
+      cutout(P, 104, 566, 1.12, { turn: turn <= 0 ? 1 : Math.cos(ease(turn) * Math.PI), a: S(t * 2) * 0.02 * turn, back: 'JUNO #412\n"SINGING"' }); const T = Math.cos(ease(turn) * Math.PI); for (const [x, y, s, n, a] of [[236, 520, 0.72, 0, -0.06], [336, 556, 0.84, 1, 0.07]]) { const q = back(seg(k, 0.6 + n * 0.09, 0.7 + n * 0.09)); if (q > 0) cutout(P, x, y + (1 - q) * 330, s, { a: a + S(t * 2 + n) * 0.02, mood: 'grin', stick: false }); } St.pic(P, 'fg'); words(P, 'cardboard', v.word || 'CARDBOARD!', 200, 160, 92, seg(k, 0.7, 0.92), t, { by: 'me' });
     },
   },
   // Clue: the strip of four photos. Four days, one face.

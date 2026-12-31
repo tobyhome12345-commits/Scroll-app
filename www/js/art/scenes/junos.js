@@ -8,6 +8,7 @@ import { lemon } from './found.js';
 import { card as ply } from '../paper.js';
 import { held } from '../rips.js';
 import { boing } from '../folds.js';
+import { words } from '../words.js';
 const S = Math.sin;
 const AT = Array.from({ length: 9 }, (_, i) => [72 + (i % 3) * 128, 262 + Math.floor(i / 3) * 158]);
 // A proper crack: wide where it starts, thin where it stops, with a torn white edge.
@@ -70,7 +71,7 @@ export default {
       const C = P.C, off = seg(k, 0.12, 0.44), up = ease(seg(k, 0.22, 0.42)); St.pic(P, 'bg'); bulbs(P, 0, 1, 0); P.wash('ink', 0.3 * up); P.at(190, lerp(900, 612, up), 1, 0, () => { mo(P, 0, 0, 1.9, { t, mood: k > 0.46 ? 'sad' : 'happy', look: [S(t * 2) * 5, 5], armL: 1, armR: 0.2, hands: true }); });
       if (off < 1) { const q = off * off; P.at(190 + S(off * 5) * 40, 470 + q * 620, 1, off * 1.6, () => cutout(P, 0, 0, 1.24, { stick: false, turn: Math.cos(off * 7), back: 'JUNO\nNo. 412' })); }
       if (k > 0.42) { const q = back(seg(k, 0.42, 0.52)); P.at(84, 380, 0.74 * q, -0.24 + S(t * 2) * 0.03, () => { P.limb([0, 80, 0, 230], [13, 13], C.t('brown', 0.3), { ink: 3 }); cutout(P, 0, 60, 1, { stick: false, mood: 'grin' }); }); }
-      const w = seg(k, 0.56, 0.86); if (w > 0) P.letters(v.word || 'NOT\nJUNO.', 214, 180, 124, 'cream', { by: 'me', write: w, edge: 16, weight: 900, lead: 0.86 });
+      const w = seg(k, 0.56, 0.86); if (w > 0) words(P, 'bulbs', v.word || 'NOT\nJUNO.', 204, 176, 104, w, t, { by: 'me' });
     },
   },
   // Your door. Somebody's put posters up.
@@ -129,7 +130,7 @@ export default {
         // GOT you.
         if (g > 0) for (const s of [-1, 1]) { const hx = lerp(46, 92, g) - sq * 0.4, hy = lerp(560, 452, g) + (s > 0 ? 14 : 0); furry(P, [200 + s * 34, py - 66, 200 + s * lerp(60, 172, g), lerp(570, 566, g), 200 + s * lerp(56, 178, g), lerp(560, 474, g), 200 + s * hx, hy], [32, 32, 30, 28], C.t('gold', 0.52), { ink: 4.4, shade: 5, tufts: 7 }); P.at(200 + s * hx, hy, [s, 1], 0, () => { P.oval(-6, 0, 25, 22, C.t('gold', 0.52), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(-22, j * 11, 4.6, C.t('red', 0.25)); }); }
       }
-      const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'IT GOT\nME TOO!', 200, 168, 100, 'cream', { by: 'juno', write: w, edge: 15, weight: 900, lead: 0.86 });
+      const w = seg(k, 0.6, 0.86); if (w > 0) words(P, 'bitten', v.word || 'IT GOT\nME TOO!', 200, 168, 104, w, t, { by: 'juno' });
     },
   },
   // "putting you through!! please hold!!" The real one, on two tin cans and a bit of string. Guess who's sat on it.
@@ -171,7 +172,7 @@ export default {
       sides.forEach(([s, draw], i) => { const u = ease(seg(q, 0.3 + i * 0.05, 0.5 + i * 0.05)); if (u > 0) P.at(s * (1 - u) * 260, 0, 1, 0, () => { P.limb([s < 0 ? 84 : 318, 620, s < 0 ? 84 : 318, 900], [15, 15], C.t('wood', 0.15), { ink: 3.2 }); draw(k); }); });
       P.at(0, (1 - box) * 260, 1, 0, () => { ply(P, poly(84, 716, 316, 714, 306, 920, 94, 920), 'red', { t: 5, lift: 10, ink: 4.4 }); P.flat(poly(94, 742, 306, 740, 305, 752, 95, 754), 'cream', 0.9); P.letters('WIND ME UP', 200, 806, 38, 'cream', { weight: 900 }); });
       const g = ease(seg(q, 0.48, 0.62)); if (g > 0) for (const s of [-1, 1]) { const X = lerp(20, 166, g) - bob * 0.4; furry(P, [200 + s * 40 + sway, y + 128, 200 + s * 100, 706, 200 + s * X, 672], [52, 48, 40], C.t('gold', 0.2), { ink: 4, shade: 7, tufts: 5, fur: 17 }); P.at(200 + s * X, 668, [s, 1], 0, () => { P.oval(0, 0, 28, 25, C.t('gold', 0.24), { ink: 3.6, shade: 4 }); for (const j of [-1, 0, 1]) P.dot(18, j * 12, 5, C.t('red', 0.25)); }); }
-      const w = seg(k, 0.6, 0.86); if (w > 0) P.letters(v.word || 'GET US\nBOTH OUT!', 200, 166, 92, 'cream', { by: 'juno', write: w, edge: 14, weight: 900, lead: 0.88 });
+      const w = seg(k, 0.6, 0.86); if (w > 0) words(P, 'blocks', (v.word || 'GET US\nBOTH OUT!').replace('BOTH ', 'BOTH\n'), 200, 128, 60, w, t, { by: 'juno', block: 60 });
     },
   },
   // How everybody ended up. o.who, o.out. Seen from about y=150 to y=690.

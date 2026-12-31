@@ -6,6 +6,7 @@ import { back } from './room.js';
 import { hid, blip, faded, there } from '../odd.js';
 import { card, cutout, shift } from '../paper.js';
 import { held } from '../rips.js';
+import { words } from '../words.js';
 const S = Math.sin;
 const stars = (P, n, y0, y1, seed = 0) => { for (let i = 0; i < n; i++) P.dot(rnd(i + seed) * 400, y0 + rnd(i * 3 + seed) * (y1 - y0), 0.9 + rnd(i * 5) * 1.3, 'cream'); };
 function moon(P, x, y, r, o = {}) { const C = P.C; if (!o.flat) { P.g.save(); P.g.globalAlpha *= 0.08; P.dot(x, y, r * 1.7, 'cream'); P.dot(x, y, r * 2.4, 'cream'); P.g.restore(); } P.oval(x, y, r, r, C.t('gold', 0.72), { ink: o.ink === undefined ? 3 : o.ink, shade: r * 0.16, dark: 0.18 }); for (const [a, b, c] of [[-0.35, -0.3, 0.2], [0.3, 0.1, 0.14], [-0.1, 0.42, 0.24], [0.36, -0.42, 0.1]]) P.oval(x + a * r, y + b * r, c * r, c * r * 0.86, C.t('gold', 0.45), { ink: 0 }); }
@@ -114,7 +115,7 @@ function hers(P, t, k, v, o, St) {
     if (op <= 0) return front(); const all = St.keep('shut', Q => { St.pic(Q, 'bg'); for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) if (j !== 2 || i !== 1) flatWindow(Q, i, j, 1, { on: false, k: o.fair ? HOMES[j * COLS + i] : undefined }); St.pic(Q, 'fg'); }), a = op * Math.PI / 2, f = Math.max(0.02, Math.cos(a)), dy = S(a) * 46;
     for (const s of [-1, 1]) { const hinge = s < 0 ? 0 : W, edge = s < 0 ? 200 * f : W - 200 * f; P.flat([[edge, T - dy, true], [edge - s * 34 * S(a), T, true], [edge - s * 34 * S(a), B, true], [edge, B + dy, true]], '#17111c', 0.35); g.save(); g.transform(f, 0, 0, 1, hinge * (1 - f), 0); for (let i = 0; i < 8; i++) { const x0 = s < 0 ? i * 25 : W - (i + 1) * 25, m = 1 + (dy * 2 / (B - T)) * ((i + 0.5) / 8); g.save(); g.translate(0, 444); g.scale(1, m); g.translate(0, -444); g.beginPath(); g.rect(x0 - 0.7, T - 40, 26.4, B - T + 80); g.clip(); St.put(P, all); g.restore(); } g.restore(); P.flat([[hinge, T - 60, true], [edge, T - 60, true], [edge, B + 60, true], [hinge, B + 60, true]], '#17111c', 0.5 * S(a)); P.stroke([edge, T - 60, edge, B + 60], 7, C.t('brown', 0.35), { flat: true }); P.stroke([edge - s * 4, T - 60, edge - s * 4, B + 60], 2.6, 'ink', { flat: true }); }
   }
-  const w = seg(k, 0.68, 0.92); if (w > 0) P.letters(v.word || 'SHE’S IN\nHERE!', 200, 158, 96, 'cream', { by: 'shadow', write: w, edge: 14, weight: 900, lead: 0.88 });
+  const w = seg(k, 0.68, 0.92); if (w > 0) words(P, 'strips', v.word || 'SHE’S IN\nHERE!', 200, 158, 96, w, t, { by: 'shadow' });
 }
 
 export default {
@@ -133,7 +134,7 @@ export default {
       if (op > 0) { const clipTo = [[x - 300, Y - 420, true], [x + 300, Y - 420, true], [x + 300, Y, true], [x + r, Y, false], [x + r * 0.7, Y + r * 0.7, false], [x, Y + r, false], [x - r * 0.7, Y + r * 0.7, false], [x - r, Y, false], [x - 300, Y, true]], pic = St.keep('lean', Q => cutout(Q, 60, 200, 300, 700, () => shadow(Q, 200, 860, 1.5, { t: 0, still: true, wake: 1, solid: 1, color: '#100e18' }), { rim: 7, torn: true, lift: 9, seed: 6 })); P.clip(clipTo, () => P.at(x, Y + r * 2.1 + (1 - out) * 170, 0.96 * sc / 2.62, S(seg(q, 0.62, 0.8) * TAU) * 0.05, () => { P.at(-200, -860, 1, 0, () => St.put(P, pic)); for (const s of [-1, 1]) P.stroke([s * 13, -412, s * 15, -388, s * 14, -366 + (s > 0 ? 30 : 0) * out], 6, 'cream', { flat: true }); P.dot(-14, -362, 5, 'red'); P.dot(14, -332 + (out - 1) * 30, 5, 'red'); }));
         // the door itself, on its hinge
         const f = Math.cos(op * Math.PI * 0.86), X0 = x - r * 1.04; P.at(X0, Y, [Math.abs(f) < 0.04 ? 0.04 : f, 1], 0, () => { const rr = [r * 1.04, 0], d = Array.from({ length: 12 }, (_, i) => [rr[0] + Math.cos(i / 12 * TAU) * r * 1.1, S(i / 12 * TAU) * r * 1.1]), h = Array.from({ length: 12 }, (_, i) => [rr[0] + Math.cos(i / 12 * TAU) * r * 0.8, S(i / 12 * TAU) * r * 0.8]); P.flat(shift(d, 0, 12), '#17111c', 0.3); P.shape(d, C.t('stone', 0.3), { ink: 5, shade: 8 }); P.shape(h, C.t('teal', 0.35), { ink: 4 }); P.stroke([rr[0] - r * 0.5, -r * 0.3, rr[0] - r * 0.24, -r * 0.56], 8, 'white', { flat: true }); P.oval(rr[0] + r * 0.95, 0, 8, 17, 'red', { ink: 3 }); }); }
-      const w = seg(k, 0.7, 0.93); P.letters(v.word || 'THAT’S MY\nHOODIE!', 200, 128, 70, 'cream', { by: 'me', write: w, edge: 11, weight: 900, lead: 0.9 });
+      const w = seg(k, 0.7, 0.93); words(P, 'pegs', v.word || 'THAT’S MY\nHOODIE!', 200, 128, 66, w, t, { by: 'me' });
     },
   },
   'roof-moons': {

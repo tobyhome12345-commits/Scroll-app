@@ -6,6 +6,7 @@ import { cloud, rain, phone, sign, roofs, mug } from '../props.js';
 import { card, cutout, crease, stitches, under, shift } from '../paper.js';
 import { held, tag } from '../rips.js';
 import { piece } from '../folds.js';
+import { words } from '../words.js';
 import * as toy from './toypier.js';
 const S = Math.sin;
 
@@ -187,7 +188,7 @@ export default {
       const c = seg(k, 0.52, 0.68); if (c > 0) { const pts = []; for (let i = 0; i <= 16 * c; i++) { const w = i / 16 * TAU * 1.04 - 1; pts.push(200 + Math.cos(w) * 128, 650 + S(w) * 78); } if (pts.length > 4) P.stroke(pts, 11, 'red', { flat: true }); }
       // four little corners, one, two, three, four
       [[-34, 46, 1, 1], [434, 44, -1, 1], [436, 838, -1, -1], [-32, 842, 1, -1]].forEach(([x, y, sx, sy], i) => { const u = seg(q, 0.4 + i * 0.035, 0.46 + i * 0.035); if (u > 0) P.at(x - sx * (12 + (1 - u) * 60), y - sy * (12 + (1 - u) * 60), [sx, sy], 0, () => card(P, [[0, 0, true], [86, 0, true], [0, 86, true]], 'red', { t: 0, lift: 5, ink: 5 })); }); g.restore();
-      const w = seg(k, 0.68, 0.9); if (w > 0) P.letters(v.word || 'I TOOK\nTHIS!', 200, 172, 104, 'cream', { by: 'me', write: w, edge: 15, weight: 900, lead: 0.88 });
+      const w = seg(k, 0.68, 0.9); if (w > 0) words(P, 'label', v.word || 'I TOOK\nTHIS!', 200, 164, 84, w, t, { by: 'me' });
     },
   },
   // Real Juno would be under the table by now.
@@ -243,7 +244,7 @@ export default {
       P.shape([[40, 716, false], [52, 710], [296, 708], [306, 714], [296, 721], [52, 723]], '#17111c', { ink: 2.6, line: C.t('cream', 0.1) }); lying(P); P.at(sx, 718, 1.12 / 1.66, jog, () => P.at(-200, -850, 1, 0, () => St.put(P, pic))); g.restore();
       // the tab
       const px = lerp(0, -92, seg(q, 0.06, 0.42)) + (P.still ? 0 : S(seg(q, 0.42, 0.5) * 9) * 3), ty = Math.min((P.low || H) - 190, 664); P.at(px, ty, 1, 0, () => { card(P, poly(384, -13, 520, -14, 520, 14, 384, 13), 'cream', { t: 3, lift: 6, ink: 3.4 }); for (let i = 0; i < 7; i++) P.stroke([398 + i * 17, -9, 398 + i * 17, 9], 2.2, 'red', { flat: true }); card(P, [[290, -25, false], [388, -26, false], [390, 26, false], [290, 25, false], [276, 0, false]], 'red', { t: 4, lift: 7, ink: 3.6 }); P.shape('284,0! 302,-15! 302,-6! 318,-6! 318,6! 302,6! 302,15!', 'cream', { ink: 0 }); P.letters('PULL', 352, 9, 27, 'cream', { weight: 900 }); });
-      P.letters('FOR YOU', 214, 190, 104, 'cream', { by: 'shadow', write: seg(k, 0.6, 0.82), edge: 14, weight: 900 }); const a = seg(q, 0.82, 0.94); if (a > 0) P.at(322, lerp(120, 392, back(a)) + (a >= 1 && !P.still ? S(t * 5) * 6 : 0), 1, 0.34, () => card(P, '-15,-86! 15,-86! 15,-6! 36,-8! 0,40! -36,-8! -15,-6!', 'red', { t: 4, lift: 8, ink: 4 }));
+      words(P, 'gift', 'FOR YOU', 218, 150, 74, seg(k, 0.6, 0.84), t, { by: 'shadow' }); const a = seg(q, 0.82, 0.94); if (a > 0) P.at(322, lerp(120, 392, back(a)) + (a >= 1 && !P.still ? S(t * 5) * 6 : 0), 1, 0.34, () => card(P, '-15,-86! 15,-86! 15,-6! 36,-8! 0,40! -36,-8! -15,-6!', 'red', { t: 4, lift: 8, ink: 4 }));
     },
   },
   // Somebody else's phone, close up. It won't stop.
@@ -285,7 +286,7 @@ export default {
     reveal(P, t, k, v, o, St) {
       const C = P.C, z = ease(seg(k, 0.02, 0.34)), g = P.g, s = lerp(1, 1.8, z); g.save(); g.translate(200, 420); g.scale(s, s); g.translate(-200, -lerp(420, 380, z)); St.pic(P, 'bg'); St.def.live(P, t, {}, o, St); g.restore();
       if (k > 0.3) { const q = seg(k, 0.3, 0.4); P.wash('ink', 0.12 * q); const pic = ease(seg(k, 0.32, 0.46)); P.at(lerp(-240, 104, pic), 566, 1, -0.09, () => { P.shape(poly(-92, -104, 92, -106, 94, 116, -90, 118), 'white', { ink: 4, shade: 6 }); const d = poly(-78, -90, 78, -92, 78, 66, -78, 68); P.shape(d, C.t('sage', 0.4), { ink: 3 }); P.clip(d, () => { P.flat(poly(-80, 20, 80, 18, 80, 90, -80, 90), C.t('teal', 0.1)); juno(P, 8, 34, 0.86, { eyes: 1, t: 1, mood: 'grin', armsFront: () => lemon(P, 48, 14, 0.52, 0.1) }); }); P.letters('a lemon for a Lemon', 0, 100, 21, 'ink'); }); }
-      const w = seg(k, 0.5, 0.74); if (w > 0) P.letters('IT’S\nMINE.', 200, 196, 132, 'cream', { by: 'me', write: w, edge: 16, weight: 900, lead: 0.86 });
+      const w = seg(k, 0.5, 0.74); if (w > 0) words(P, 'slap', 'IT’S\nMINE.', 200, 190, 122, w, t, { by: 'me' });
     },
   },
 };
