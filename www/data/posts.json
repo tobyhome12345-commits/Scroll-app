@@ -104,6 +104,9 @@
   "art": {
    "scene": "mo-selfie",
    "banner": "GUESS WHO",
+   "top": 100,
+   "low": 560,
+   "how": "guess",
    "color": "teal",
    "big": 2.2
   },
@@ -1030,7 +1033,9 @@
   "caption": "hi!! i’m more! i’m the feed! i’ve got posts for EVER! swipe up!!",
   "art": {
    "scene": "mo-selfie",
-   "banner": "HI! I’M MORE!"
+   "banner": "HI! I’M MORE!",
+   "top": 100,
+   "low": 560
   },
   "tags": [
    "mo"
@@ -2134,6 +2139,9 @@
   "art": {
    "scene": "mo-selfie",
    "banner": "WHEEEE!",
+   "top": 100,
+   "low": 560,
+   "how": "swirl",
    "color": "teal",
    "big": 2.2
   },
@@ -2163,6 +2171,9 @@
   "art": {
    "scene": "mo-selfie",
    "banner": "ME!",
+   "top": 100,
+   "low": 560,
+   "how": "frames",
    "color": "gold"
   },
   "tags": [
@@ -2191,6 +2202,9 @@
   "art": {
    "scene": "mo-selfie",
    "banner": "OOPS!",
+   "top": 100,
+   "low": 560,
+   "how": "crumbs",
    "color": "red",
    "big": 1.5
   },

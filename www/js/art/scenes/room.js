@@ -6,6 +6,7 @@ import { hid, blip, faded } from '../odd.js';
 import { cutout } from '../paper.js';
 import { held } from '../rips.js';
 import { punched } from '../folds.js';
+import { HOW } from '../party.js';
 const S = Math.sin;
 
 // o.time: dusk, night, late, dawn. The same room, watched for a week.
@@ -114,10 +115,14 @@ export default {
   },
   // Hi! It's me! The feed!
   'mo-selfie': {
-    bg(P, o) { const C = P.C, c = o.color || 'pink'; P.fill(C.t(c, 0.18)); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; if (i % 2) P.flat([[200, 420, true], [200 + Math.cos(a) * 700, 420 + S(a) * 700, true], [200 + Math.cos(a + 0.314) * 700, 420 + S(a + 0.314) * 700, true]], C.t(c, 0.38)); } const flag = () => { P.shape(poly(0, 0, 320, -8, 322, 78, -2, 86), 'cream', { shade: 5, ink: 4 }); P.letters(o.banner || 'HI FRIEND!!!', 160, 56, 54, 'red', { weight: 900 }); }; if (o.banner !== '') { P.stroke([40, 118, -10, 40], 3); if (o.tear) { P.stroke('410,34 392,60 398,88 384,104 390,122', 3); P.at(40, 118, 1, 0.2, flag); } else { P.stroke([360, 110, 410, 40], 3); P.at(40, 118, 1, 0, flag); } } for (let i = 0; i < 26; i++) { const x = rnd(i) * 400, y = 220 + rnd(i * 2) * 420; P.at(x, y, 1, i, () => P.flat(poly(-6, -3, 6, -3, 6, 3, -6, 3), ['red', 'gold', 'teal', 'cream'][i % 4])); } P.flat(poly(-10, 640, 410, 632, 410, 900, -10, 900), C.t(c, -0.12)); P.stroke('-10,640 410,632', 4); P.dark('70,700 200,672 330,700 200,728', 0.3); if (o.tear) { P.dark(poly(...TEAR.map(([x, y]) => [x - 9, y + 11]).flat(), 420, 640, 420, 260), 0.25); P.shape([...TEAR.map(([x, y], n) => [x - 7 - rnd(n) * 5, y, true]), [420, 640, true], [420, 204, true]], 'white', { ink: 3.4 }); P.shape([...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 204, true]], 'ink', { ink: 0 }); P.shape([[334, 560, true], [300, 548, true], [286, 580, true], [306, 604, true], [330, 596, true]], 'white', { ink: 3, shade: 4 }); } },
-    live(P, t, v, o) {
+    bg(P, o) { const c = o.color || 'pink'; HOW[o.how || 'party'].bg(P, o, c); if (o.tear) { P.dark(poly(...TEAR.map(([x, y]) => [x - 9, y + 11]).flat(), 420, 640, 420, 260), 0.25); P.shape([...TEAR.map(([x, y], n) => [x - 7 - rnd(n) * 5, y, true]), [420, 640, true], [420, 204, true]], 'white', { ink: 3.4 }); P.shape([...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 204, true]], 'ink', { ink: 0 }); P.shape([[334, 560, true], [300, 548, true], [286, 580, true], [306, 604, true], [330, 596, true]], 'white', { ink: 3, shade: 4 }); } },
+    live(P, t, v, o, St) {
       if (o.tear === 1) { const C = P.C; P.clip([...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 204, true]], () => { garden(P, t); P.at(384, 560, 1, 0, () => nana(P, 0, 0, 0.62, { t, mood: 'smile', armsFront: () => { P.limb([-52, 40, -84, 10, -76, -40 + S(t * 6) * 8], [30, 26, 22], 'teal', { ink: 3, shade: 5 }); hand(P, -76, -54 + S(t * 6) * 8, -1.6, C.skinN, 'open', 1.1); } })); }); }
-      if (!o.tear) return mo(P, 200, 706, o.big || 1.95, { t, mood: o.mood || 'happy', want: o.want || 0, armL: 0.75, armR: 1, hands: true, look: [S(t * 0.9) * 3, 0], tilt: S(t * 1.7) * 0.04 });
+      if (!o.tear) {
+        const h = HOW[o.how || 'party'], c = o.color || 'pink', q = P.still, z = o.big || 1.95, tilt = h.tilt ? h.tilt(t, q) : S(t * 1.7) * 0.04; if (h.back) h.back(P, t, q, o, c, St);
+        if (h.self) h.self(P, t, q); else mo(P, 200, 706, z, { t, mood: h.mood || o.mood || 'happy', want: o.want || 0, armL: 0.75, armR: 1, hands: true, look: h.look && !q ? h.look(t) : [S(t * 0.9) * 3, 0], tilt });
+        if (h.hat) P.at(200, 706, z, tilt, () => P.at(4, -148 + S(t * 3.4) * 4, 1, 0.1, () => h.hat(P))); if (h.front) h.front(P, t, q, o, c); return;
+      }
       const C = P.C, u = t % 5, glance = u > 3.2 && u < 4.3; if (o.tear !== 1) P.clip([...TEAR.map(([x, y]) => [x, y, true]), [420, 640, true], [420, 204, true]], () => shadow(P, 372, 716, 0.92, { t, wake: 1, solid: 0.95, color: C.t('navy', -0.05), up: 0, wave: glance ? 0 : 1 }));
       mo(P, 158, 700, 1.62, { t, mood: glance ? 'sad' : 'happy', want: 0.25, bald: 0.3, armL: 0.75, armR: glance ? 0.1 : 1, hands: true, look: glance ? [6, -2] : [S(t * 0.9) * 2, 0], tilt: S(t * 1.7) * 0.03 });
     },

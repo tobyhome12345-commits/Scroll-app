@@ -40,12 +40,22 @@ function card(P, i, t, v, C) {
 }
 const bubble = (P, x, y, w, h, text, tail, o = {}) => P.at(x, y, o.s || 1, o.a || 0, () => { const C = P.C; P.shape([[-w / 2, -h / 2 + 10], [-w / 2 + 12, -h / 2], [w / 2 - 12, -h / 2 - 2], [w / 2, -h / 2 + 12], [w / 2, h / 2 - 12], [w / 2 - 12, h / 2], [tail + 20, h / 2, true], [tail + 2, h / 2 + 34, true], [tail - 8, h / 2, true], [-w / 2 + 12, h / 2], [-w / 2, h / 2 - 12]], o.bg || 'white', { ink: 4.4, shade: 5, dark: 0.18 }); const L = text.split('\n'), z = o.z || 30; P.letters(text, 0, z * 0.34 - (L.length - 1) * z * 0.5, z, o.color || 'ink', { weight: 900 }); });
 
+// The bulbs go out as it gets caught out. (Not before! c: how much of it you've seen through.)
+const ARCH = [200, 330];
+function bulbs(P, t, c, f) {
+  const C = P.C, n = 11, left = Math.round(n * (1 - c)), q = P.still ? 0 : Math.floor(t * 3); for (let i = 0; i < n; i++) { const a = Math.PI * (1 + (i + 0.5) / n), x = ARCH[0] + Math.cos(a) * 128, y = ARCH[1] + S(a) * 162, r = (i * 5) % n, on = r < left, hi = on && (i + q) % 3 === 0, pop = !on && f > 0 && r < left + Math.ceil(n / 3); if (on) P.oval(x, y, hi ? 17 : 14, hi ? 17 : 14, C.t('gold', 0.5), { ink: 0, alpha: 0.4 }); P.oval(x, y, 8.6, 9, on ? (hi ? C.t('gold', 0.55) : 'gold') : C.t('stone', -0.3), { ink: 2.6 }); if (on) P.dot(x - 2.6, y - 3, 2.2, 'white'); else P.stroke([x - 4, y - 3, x - 1, y + 1, x + 1, y - 3, x + 4, y + 2], 1.6); if (pop) for (let j = 0; j < 5; j++) { const b = j * 1.257 + i, l = 12 + (1 - f) * 12; P.stroke([x + Math.cos(b) * l, y + S(b) * l, x + Math.cos(b) * (l + 7 * f), y + S(b) * (l + 7 * f)], 3, 'gold', { flat: true }); } }
+}
+
 export default {
   // "say hi!! i'm definitely juno!!"
   'juno-chat': {
-    bg(P, o) { const C = P.C; P.fill(C.t('pink', 0.12)); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; if (i % 2) P.flat([[200, 330, true], [200 + Math.cos(a) * 700, 330 + S(a) * 700, true], [200 + Math.cos(a + 0.39) * 700, 330 + S(a + 0.39) * 700, true]], C.t('pink', 0.3)); } P.flat(poly(-10, 560, 410, 556, 410, 900, -10, 900), C.t('teal', -0.1)); P.shape(poly(-10, 548, 410, 543, 410, 566, -10, 570), 'cream', { ink: 3.6 }); gerald(P, 346, 520, 0.9, {}); warm(P, 'juno', 'juno:grin'); },
+    bg(P, o) { const C = P.C; P.fill(C.t('pink', 0.12)); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; if (i % 2) P.flat([[200, 330, true], [200 + Math.cos(a) * 700, 330 + S(a) * 700, true], [200 + Math.cos(a + 0.39) * 700, 330 + S(a + 0.39) * 700, true]], C.t('pink', 0.3)); } P.flat(poly(-10, 560, 410, 556, 410, 900, -10, 900), C.t('teal', -0.1)); for (let i = -4; i < 9; i++) P.stroke([200 + (i - 2) * 62, 560, 200 + (i - 2) * 118, 900], 2.2, C.t('teal', -0.24)); P.flat([[60, 640, false], [200, 604, false], [340, 640, false], [340, 700, false], [200, 730, false], [60, 700, false]], C.t('teal', 0.06)); P.shape(poly(-10, 548, 410, 543, 410, 566, -10, 570), 'cream', { ink: 3.6 });
+      // The arch the bulbs go in, and a pair of curtains.
+      const arch = []; for (let i = 0; i <= 22; i++) { const a = Math.PI * (1 + i / 22); arch.push([ARCH[0] + Math.cos(a) * 142, ARCH[1] + S(a) * 176]); } const inn = arch.map(([x, y]) => [ARCH[0] + (x - ARCH[0]) * 0.8, ARCH[1] + (y - ARCH[1]) * 0.84]).reverse(); ply(P, [[58, 548, true], ...arch, [342, 548, true], [314, 548, true], ...inn, [86, 548, true]], 'cream', { t: 4, lift: 9, ink: 3.6, shade: 5 });
+      for (const sd of [-1, 1]) { const X = q => 200 + sd * (200 - q); for (let i = 0; i < 4; i++) { const a = -14 + i * 17, w = 22 - i, tie = 396 + i * 5, d = [[X(a), -10, true], [X(a + w), -10, true], [X(a * 0.62 + w * 0.7), tie, false], [X(a * 0.9 + w * 1.15), 566, true], [X(a * 0.9), 566, true], [X(a * 0.62 - 2), tie, false]]; P.shape(d, C.t('red', i % 2 ? -0.06 : 0.1), { ink: 3, shade: [sd * 4, 0] }); } P.limb([X(-8), 402, X(20), 410, X(46), 398], [11, 11], 'gold', { ink: 2.8 }); P.limb([X(38), 404, X(40), 424, X(36), 446], [9, 13], 'gold', { ink: 2.8 }); for (const q of [-4, 0, 4]) P.stroke([X(36) + q, 436, X(35) + q * 1.4, 454], 2, C.t('gold', -0.3)); }
+      gerald(P, 312, 536, 0.62, {}); warm(P, 'juno', 'juno:grin'); },
     live(P, t, v, o) {
-      const C = P.C, c = v.crack || 0, f = v.flash || 0, talk = v.talk && t * 6 % 2 < 1, j = f > 0 ? S(t * 60) * 7 * f : 0; P.light('200,130 330,230 330,440 200,560 70,440 70,230', 0.22, 'white');
+      const C = P.C, c = v.crack || 0, f = v.flash || 0, talk = v.talk && t * 6 % 2 < 1, j = f > 0 ? S(t * 60) * 7 * f : 0; P.light('200,190 296,270 300,440 200,548 100,440 104,270', 0.22, 'white'); bulbs(P, t, c, f);
       cutout(P, 190 + j, 470, 1.24, { stick: false, mood: talk ? 'grin' : 'smile', rim: 1 + c * 0.5, a: S(t * 1.4) * 0.014 + (f > 0 ? S(t * 30) * 0.03 : 0) });
       if (c > 0.2) crack(P, [146 + j, 322, 170 + j, 348, 158 + j, 370, 182 + j, 392, 172 + j, 412, 190 + j, 436], 8); if (c > 0.5) { crack(P, [250 + j, 318, 228 + j, 346, 244 + j, 368, 222 + j, 392, 232 + j, 410, 214 + j, 428], 8); P.at(262 + j, 402, 1, 0.4 + S(t * 2) * 0.04, () => { P.shape(poly(-14, -16, 22, -10, 14, 22, -10, 14), C.t('gold', -0.1), { ink: 3 }); }); }
       if (c >= 0.99) for (const [x, y, a] of [[150, 372, -0.3], [236, 440, 0.2]]) P.at(x + j, y, 1, a, () => P.oval(0, 0, 15, 11, 'gold', { ink: 3 }));
@@ -53,7 +63,7 @@ export default {
     fg() {},
     // The face comes off.
     reveal(P, t, k, v, o, St) {
-      const C = P.C, off = seg(k, 0.12, 0.44), up = ease(seg(k, 0.22, 0.42)); St.pic(P, 'bg'); P.wash('ink', 0.3 * up); P.at(190, lerp(900, 612, up), 1, 0, () => { mo(P, 0, 0, 1.9, { t, mood: k > 0.46 ? 'sad' : 'happy', look: [S(t * 2) * 5, 5], armL: 1, armR: 0.2, hands: true }); });
+      const C = P.C, off = seg(k, 0.12, 0.44), up = ease(seg(k, 0.22, 0.42)); St.pic(P, 'bg'); bulbs(P, 0, 1, 0); P.wash('ink', 0.3 * up); P.at(190, lerp(900, 612, up), 1, 0, () => { mo(P, 0, 0, 1.9, { t, mood: k > 0.46 ? 'sad' : 'happy', look: [S(t * 2) * 5, 5], armL: 1, armR: 0.2, hands: true }); });
       if (off < 1) { const q = off * off; P.at(190 + S(off * 5) * 40, 470 + q * 620, 1, off * 1.6, () => cutout(P, 0, 0, 1.24, { stick: false, turn: Math.cos(off * 7), back: 'JUNO\nNo. 412' })); }
       if (k > 0.42) { const q = back(seg(k, 0.42, 0.52)); P.at(84, 380, 0.74 * q, -0.24 + S(t * 2) * 0.03, () => { P.limb([0, 80, 0, 230], [13, 13], C.t('brown', 0.3), { ink: 3 }); cutout(P, 0, 60, 1, { stick: false, mood: 'grin' }); }); }
       const w = seg(k, 0.56, 0.86); if (w > 0) P.letters(v.word || 'NOT\nJUNO.', 214, 180, 124, 'cream', { by: 'me', write: w, edge: 16, weight: 900, lead: 0.86 });
