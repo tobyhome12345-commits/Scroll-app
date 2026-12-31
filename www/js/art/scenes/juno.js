@@ -6,6 +6,7 @@ import { hid, blip, faded } from '../odd.js';
 import { you } from './feed.js';
 import { byLemon } from './found.js';
 import { held as hold } from '../rips.js';
+import { upright } from '../folds.js';
 const fakeMe = P => you(P, 0, 8, 0.8, 0.4, { noArm: 1, look: [0, 0] });
 const S = Math.sin;
 
@@ -200,7 +201,7 @@ const K = {
     reveal(P, t, k, v, o, St) {
       const C = P.C; if (k < 0.62) { St.pic(P, 'bg'); junoAt(P, t, { mood: 'grin' }); } const open = seg(k, 0.36, 0.62); if (k < 0.36) { St.pic(P, 'fg'); } else { const g = P.g, y = lerp(-20, 900, ease(open)); P.clip([-20, -60, 420, -60, 420, y, 330, y + 14, 240, y - 10, 150, y + 12, 60, y - 8, -20, y + 6], () => St.pic(P, 'under')); if (open < 1) { P.clip([-20, y, 60, y - 8, 150, y + 12, 240, y - 10, 330, y + 14, 420, y, 420, 960, -20, 960], () => { St.pic(P, 'bg'); junoAt(P, t, { mood: 'grin' }); St.pic(P, 'fg'); }); P.shape([-20, y, 60, y - 8, 150, y + 12, 240, y - 10, 330, y + 14, 420, y, 420, y + 40, 330, y + 62, 200, y + 44, 80, y + 60, -20, y + 38], 'white', { shade: [0, 9], ink: 3.4 }); } }
       for (let i = 0; i < STICK.length; i++) { const f = seg(k, 0.02 + i * 0.055, 0.2 + i * 0.055); if (f < 1) sticker(P, i, t, f, 1); }
-      const L = ['Lemon! It had my hands!', 'I let go. It BEGGED me.', 'I only did NINE seconds.', 'Do one more than me! J x']; L.forEach((l, i) => P.text(l, 40, 482 + i * 34, 23, 'ink', { align: 'left', write: seg(k, 0.62 + i * 0.09, 0.7 + i * 0.09), weight: 700 }));
+      const L = ['Lemon! It had my hands!', 'I let go. It BEGGED me.', 'I only did NINE seconds.', 'Do one more than me! J x']; upright(P, () => L.forEach((l, i) => P.text(l, 40, 482 + i * 34, 23, 'ink', { align: 'left', write: seg(k, 0.62 + i * 0.09, 0.7 + i * 0.09), weight: 700 })));
     },
   },
   // Sunshine everywhere, except in the puddle.

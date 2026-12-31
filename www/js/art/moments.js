@@ -5,7 +5,7 @@ import { hand, shadow, pell, nana, dez, soup } from './cast.js';
 import { card, spring, under, shift } from './paper.js';
 import { theirs } from './quirks.js';
 import { cloud } from './props.js';
-import { concertina } from './folds.js';
+import { concertina, upright } from './folds.js';
 import { held } from './rips.js';
 const S = Math.sin, cos = Math.cos, DARK = '#15131f';
 const round = (x, y, r, n = 26, wob = 0) => Array.from({ length: n }, (_, i) => { const a = i / n * TAU, q = r + (i % 2 ? wob : 0); return [x + cos(a) * q, y + S(a) * q]; });
@@ -100,7 +100,7 @@ const GLASS = [[-10, 36, true], [410, 36, true], [410, 640, true], [-10, 640, tr
 const fog = P => { const C = P.C, g = P.g; P.clip(GLASS, () => { g.save(); g.globalAlpha *= 0.76; P.flat(poly(-10, 30, 410, 30, 410, 650, -10, 650), C.t('sage', 0.5)); g.restore(); P.brush(null, 'white', { n: 34, a: 0.12, len: 210, w: 26, alpha: 0.2, seed: 8, box: [0, 40, 400, 600] }); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU; P.brush(null, 'white', { n: 1, a: a + Math.PI / 2, len: 190, w: 46, alpha: 0.2, seed: i * 3, box: [200 + cos(a) * 190 - 20, 340 + S(a) * 290 - 20, 40, 40] }); } for (let i = 0; i < 70; i++) P.dot(rnd(i) * 400, 50 + rnd(i + 0.4) * 580, 1 + rnd(i + 0.7) * 2.2, i % 3 ? 'white' : C.t('sage', 0.1)); }); };
 export function steamed(P, t, k, text, St, under0) {
   // (some posts get drawn the other way round. The writing never does.)
-  const back = P.flip < 0, g = P.g, f = P.flip; if (back) { g.save(); g.translate(400, 0); g.scale(-1, 1); P.flip = 1; } try { steam(P, t, k, text, St, under0); } finally { if (back) { g.restore(); P.flip = f; } }
+  upright(P, () => steam(P, t, k, text, St, under0));
 }
 function steam(P, t, k, text, St, under0) {
   const C = P.C, T = (P.top || 0) > 3 ? P.top : 0, q = held(P, k, 3.6, 14), b = seg(q, 0.52, 0.63), wr = seg(k, 0.64, 0.87), sm = seg(k, 0.86, 0.95), hole = seg(q, 0.93, 0.99); if (b <= 0) return;
@@ -135,6 +135,7 @@ function dial(P, a) {
   });
 }
 export function nextweek(P, t, k, v, o, St) {
+  if (P.flip < 0) return upright(P, () => nextweek(P, t, k, v, o, St)); const asis = fn => o.flip ? P.at(400, 0, [-1, 1], 0, fn) : fn();
   const C = P.C, q = held(P, k, 3.6, 14), T = (v.today || 'WED 6 JAN').split(' '), N = (v.then || 'WED 13 JAN').split(' '), turn = P.still ? 1 : ease(seg(k, 0.28, 0.68)), z = ease(seg(q, 0.02, 0.2)), low = (P.low || 888) < 860, sag = low ? 26 : 84, sway = P.still || k < 1 ? 0 : S(t * 1.3) * 0.012; dial(P, turn * TAU - 0.12 + sway * 2);
   // a string, from today to then, with the days in between on it
   const at = u => low ? [lerp(26, 224, u), 562 + S(u * Math.PI) * sag] : [lerp(58, 344, u), 572 + S(u * Math.PI) * sag], len = seg(q, 0.28, 0.6); if (len > 0) { const d = []; for (let i = 0; i <= 14 * len; i++) d.push(at(i / 14)); if (d.length > 1) { P.stroke(d.map(([x, y]) => [x + 3, y + 7]), 3, 'rgba(23,17,28,.3)', { flat: true }); P.stroke(d, 3.4, 'ink', { flat: true }); P.stroke(d, 1.6, 'cream', { flat: true }); } }
@@ -144,7 +145,7 @@ export function nextweek(P, t, k, v, o, St) {
   // this post: it shrinks till you can see what it's printed on
   const s = lerp(1, 0.4, z), pic = St.keep('all', Q => St.whole(Q, 1, {})), y0 = lerp(-60, 146, z), y1 = lerp(960, 470, z), cy = 420; P.at(lerp(200, 294, z), lerp(420, 446, z), s, (P.still ? 0.05 : 0.05 + (1 - z) * S(z * 9) * 0.05) * z + sway, () => P.at(-200, -cy, 1, 0, () => {
     const L = lerp(-60, -20, z), R = 400 - L, top = y0 - 118 * z, bot = Math.max(y1 + 262 * z, z > 0.02 ? y1 + 250 : 0); if (z > 0.02) { stack(P, L, top, R, bot, 3, 11); P.shape(poly(L, top, R, top - 4, R + 2, bot, L, bot + 4), 'white', { ink: 9 }); P.shape(poly(L, top, R, top - 4, R, y0 - 12, L, y0 - 9), 'red', { ink: 8 }); P.letters(N[0], 200, y0 - 30, 104, 'cream', { neat: true, weight: 900 }); }
-    P.clip(poly(L + 26 * z, y0 + 8 * z, R - 26 * z, y0 + 6 * z, R - 26 * z, y1, L + 26 * z, y1), () => St.put(P, pic)); if (z > 0.02) { P.pen(P.line(poly(L + 26, y0 + 8, R - 26, y0 + 6, R - 26, y1, L + 26, y1), true), 7); P.letters(N[1], N[1].length > 1 ? 132 : 122, y1 + 212, 246, 'ink', { neat: true, weight: 900 }); P.letters(N[2], 298, y1 + 184, 112, C.t('red', -0.08), { neat: true, weight: 900 }); P.at(200, top, 2.5, 0, () => rings(P, 50, 0)); }
+    P.clip(poly(L + 26 * z, y0 + 8 * z, R - 26 * z, y0 + 6 * z, R - 26 * z, y1, L + 26 * z, y1), () => asis(() => St.put(P, pic))); if (z > 0.02) { P.pen(P.line(poly(L + 26, y0 + 8, R - 26, y0 + 6, R - 26, y1, L + 26, y1), true), 7); P.letters(N[1], N[1].length > 1 ? 132 : 122, y1 + 212, 246, 'ink', { neat: true, weight: 900 }); P.letters(N[2], 298, y1 + 184, 112, C.t('red', -0.08), { neat: true, weight: 900 }); P.at(200, top, 2.5, 0, () => rings(P, 50, 0)); }
     if (z > 0.9) P.letters('THIS POST', 200, top - 52, 92, 'cream', { edge: 24, weight: 900 });
   }));
   const away = P.still ? seg(q, 0.66, 0.7) : [0, 1.5, 1.14, 0.95, 1][Math.floor(seg(q, 0.66, 0.74) * 4)]; if (away > 0) P.at(low ? 306 : 296, low ? 582 : 592, away, -0.07, () => { const d = [[-82, -20, true], [80, -22, true], [72, -11, true], [82, 0, true], [73, 11, true], [82, 21, true], [-82, 22, true], [-73, 11, true], [-83, 1, true], [-74, -9, true]]; P.flat(shift(d, 4, 7 + (away - 1) * 30), '#17111c', 0.34); P.shape(d, 'gold', { ink: 3.6 }); P.letters('7 DAYS AWAY!', 0, 11, 31, 'ink', { neat: true, weight: 900 }); });

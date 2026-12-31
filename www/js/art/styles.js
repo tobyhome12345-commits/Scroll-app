@@ -7,7 +7,7 @@ import { nextweek, putdown } from './moments.js';
 import { theirs } from './quirks.js';
 import { card, cutout, spring } from './paper.js';
 import { held } from './rips.js';
-import { outline, piece, rolled, tiles } from './folds.js';
+import { outline, piece, rolled, tiles, upright } from './folds.js';
 const S = Math.sin, DARK = '#15131f';
 const word = (P, v, k, y, size, o = {}) => { const L = (v.word || '').split('\n'); P.letters(v.word || '', 200, y - (L.length - 1) * size * 0.42, size, o.color || 'cream', Object.assign({ write: k, edge: 9, lead: 0.92, weight: 900 }, o)); };
 
@@ -16,7 +16,7 @@ const scissors = (P, x, y, s, open) => P.at(x, y, s, Math.PI / 2 + 0.2, () => { 
 
 // Words on typewriter keys, banged down one at a time.
 const keycaps = (P, text, y, k) => {
-  if (k <= 0) return; const L0 = text.split('\n'), rows = L0.some(l => l.length > 6) ? text.split(/\s/) : L0, wide = Math.max(...rows.map(l => [...l].reduce((a, c) => a + (c === ' ' ? 0.55 : 1), 0))), w = Math.min(59, 380 / wide), rad = w * 0.46, n = text.replace(/\s/g, '').length; let i = 0; y = Math.max(y, (P.top || 0) + 78 + rad);
+  if (k <= 0) return; if (P.flip < 0) return upright(P, () => keycaps(P, text, y, k)); const L0 = text.split('\n'), rows = L0.some(l => l.length > 6) ? text.split(/\s/) : L0, wide = Math.max(...rows.map(l => [...l].reduce((a, c) => a + (c === ' ' ? 0.55 : 1), 0))), w = Math.min(59, 380 / wide), rad = w * 0.46, n = text.replace(/\s/g, '').length; let i = 0; y = Math.max(y, (P.top || 0) + 78 + rad);
   rows.forEach((l, ri) => { let x = 200 - [...l].reduce((a, c) => a + (c === ' ' ? 0.55 : 1), 0) * w / 2; for (const c of l) { if (c === ' ') { x += w * 0.55; continue; } const u = P.still ? 1 : clamp01((k * (n + 3) - i) / 3), f = u >= 1 ? 0 : 1 - Math.ceil(u * 3) / 3; if (u > 0) P.at(x + w / 2, y + ri * w * 1.18 + (rnd(i * 7) - 0.5) * 6, 1 + f * 0.6, (rnd(i * 3) - 0.5) * 0.16, () => { P.dot(2, 7 + f * 20, rad * 1.04, 'rgba(23,17,28,.4)'); P.oval(0, 3, rad * 1.02, rad * 1.02, P.C.t('stone', -0.3), { ink: 3.4 }); P.oval(0, 0, rad, rad * 0.98, 'cream', { ink: 2.6 }); P.oval(0, 0, rad * 0.8, rad * 0.78, 'ink', { ink: 0 }); P.letters(c, 0, rad * 0.45, rad * 1.32, i % 4 === 2 ? 'gold' : 'cream', { weight: 900 }); }); x += w; i++; } });
 };
 const mitt = (P, x, y, s = 1, a = 0) => P.at(x, y, s, a, () => { const C = P.C; P.oval(0, 0, 25, 23, C.t('gold', -0.06), { ink: 3.6, shade: 4 }); P.shape('-11,9 -9,-1 0,-5 9,-1 11,9 0,14', C.t('red', 0.25), { ink: 0 }); for (const [i, j] of [[-15, -8], [-5, -15], [7, -15], [16, -7]]) P.dot(i, j, 4.4, C.t('red', 0.25)); });
