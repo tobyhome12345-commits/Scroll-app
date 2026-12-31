@@ -13,6 +13,8 @@ import { Card, stamp, dateOf, words } from './ui/card.js';
 import { Calendar, Pop } from './ui/hud.js';
 import { makePlay } from './play/index.js';
 import { makeView } from './ui/distractview.js';
+import { Heave } from './ui/heave.js';
+import { Shout } from './ui/shout.js';
 import { logo } from './ui/skins.js';
 import { Dangle } from './ui/lurk.js';
 import { Frame } from './ui/frame.js';
@@ -28,7 +30,7 @@ export class Game {
   // hooks: menu(), notes(), debug(), ended(kind)
   constructor(posts, hooks) {
     this.posts = posts; this.hooks = hooks; this.root = $('#feed'); this.over = $('#over'); this.ringEl = $('#ring'); this.ringI = $('#ring i'); this.ringB = $('#ring b'); this.ringA = $('#ring u'); this.ringS = $('#ring em'); this.ringT = $('#ring span');
-    this.ghost = $('#ghost'); this.markEl = $('#mark'); this.mark = $('#mark canvas'); this.peek = $('#peek'); this.strikeEl = $('#strikes'); this.tipEl = $('#tip'); this.begEl = $('#beg'); this.toastEl = $('#toast'); this.stripEl = $('#strip'); this.bookEl = $('#book'); this.today = new Calendar($('#today')); this.mo = new Pop($('#mo')); this.edge = new Frame($('#edge')); this.dangle = new Dangle(this);
+    this.ghost = $('#ghost'); this.markEl = $('#mark'); this.mark = $('#mark canvas'); this.peek = $('#peek'); this.strikeEl = $('#strikes'); this.tipEl = $('#tip'); this.begEl = $('#beg'); this.big = new Shout(this.begEl); this.toastEl = $('#toast'); this.stripEl = $('#strip'); this.bookEl = $('#book'); this.today = new Calendar($('#today')); this.mo = new Pop($('#mo')); this.edge = new Frame($('#edge')); this.dangle = new Dangle(this);
     this.cards = [0, 1, 2, 3].map(() => new Card(this.root)); this.views = []; this.calm = false;
     this.rng = new Rng((Date.now() & 0xffff) + 1); this.time = 0; this.last = 0; this.paused = false; this.scale = null; this.slow = 0; this.log = []; this.ended = true;
     this.scroller = new Scroller({ canGo: i => i >= 0 && !this.ended && this.feed.ensure(i), target: (i, from) => this.onTarget(i, from), land: i => this.onLand(i), pass: i => { this.feed.ensure(i); this.arrived = i; this.since = 0; sound.pass(); }, dragStart: () => { this.idle = 0; } });
@@ -52,7 +54,7 @@ export class Game {
     feed.ensure(index); this.scroller.jump(index); this.scroller.locked = false; music.begin(feed.mode, (feed.born || 1) % 65521 + feed.run * 17, this.feed.entries[index].act || 0, this.known()); this.layout(); const c = this.cardFor(index); c.stage.finish(); this.shown(c); this.onLand(index);
   }
   empty() { for (const c of this.cards) { c.drop(); c.move(this.H * 2, 2); } }
-  calmDown() { this.watch.clear(); this.finale.clear(); this.stay = this.watch; this.begEl.style.opacity = '0'; this.begEl.textContent = ''; }
+  calmDown() { this.watch.clear(); this.finale.clear(); this.stay = this.watch; this.begEl.style.opacity = '0'; this.big.set(''); }
   store() { if (!this.ended && this.feed) save.setGame(this.feed.serialize(this.scroller.index)); }
   stop() { this.store(); this.ended = true; this.calmDown(); this.unview(); this.unplay(); this.empty(); this.hint(''); this.mo.hide(); this.strikeEl.classList.remove('on'); this.today.clear(); this.touch.clear(); haptics.stop(); }
 
@@ -164,7 +166,7 @@ export class Game {
   // Death wish. Right back to the start of the act.
   fall() { music.lost(true); const e = this.entry, i = this.scroller.index; this.note('fall', e.id); this.unplay(); if (e.live) this.feed.lose(e, i); this.haul = { t: -0.75, down: true, from: this.scroller.pos }; this.shout('BACK TO THE START', 2.2); }
   updateHaul(dt) {
-    const H = this.haul, sc = this.scroller; if (this.shoutT && this.time > this.shoutT) { this.shoutT = 0; this.begEl.style.opacity = '0'; } if ((this.stackN = (this.stackN || 0) + 1) % 5 === 0) this.stack(); if (!H) return; H.t += dt;
+    const H = this.haul, sc = this.scroller; if (this.shoutT && this.time > this.shoutT) { this.shoutT = 0; this.begEl.style.opacity = '0'; } if ((this.stackN = (this.stackN || 0) + 1) % 5 === 0) this.stack(); this.big.frame(dt); if (H && !this.heave) this.heave = new Heave(this, H.down); if (this.heave) this.heave.frame(dt); if (!H) return; H.t += dt;
     if (H.down) {
       if (H.t < 0) return; if (!H.go) { H.go = true; sc.mode = 'held'; sc.snap = null; sound.lose(-1); haptics.send([60, 40, 90, 40, 140], [.8, 0, .9, 0, 1]); }
       const k = Math.min(1, H.t / 0.8); sc.pos = Math.max(-0.4, H.from - 1.7 * k * k); if (k < 1) return;
@@ -286,7 +288,7 @@ export class Game {
   // ── the last post ────────────────────────────────────
   onBeg(on) { music.beg(on); this.begLine = -1; if (on) { this.begs = (this.begs || 0) + 1; this.say('...', 11); sound.begin(); haptics.stop(); } else { this.begEl.style.opacity = '0'; sound.begOff(); } }
   onOver() { this.note('let go', this.entry.id); this.feed.won = true; this.scroller.locked = true; this.overT = 0.001; this.name(''); this.said = 0; sound.letGo(); music.over(this.hooks.over()); haptics.thud(0.5, 200); }
-  shout(s, secs, you) { this.begEl.className = you ? 'you' : this.play && this.play.enc && this.play.enc.type === 'freeze' && !this.play.enc.twist ? 'fur' : ''; text(this.begEl, s); this.begEl.style.opacity = '1'; this.shoutT = this.time + secs; this.stack(); }
+  shout(s, secs, you) { this.begEl.className = you ? 'you' : this.play && this.play.enc && this.play.enc.type === 'freeze' && !this.play.enc.twist ? 'fur' : ''; const F = this.level.finale.beg, low = this.stay && this.stay.def && this.stay.state === 'beg' ? this.begLine / (F.length - 1) : 0; this.big.set(s, { kind: this.begEl.className, aside: this.stay && this.stay.state === 'beg' && this.begLine < 3, line: low > 0 && this.begLine > 2, low: Math.round(low * 20) / 20, mean: /[A-Z]{3}/.test(s) && !low, calm: this.calm }); this.begEl.style.opacity = '1'; this.shoutT = this.time + secs; this.stack(); }
   begging(dt) {
     const s = this.stay, F = this.level.finale; if (!s.def) return;
     if (s.state === 'beg') {

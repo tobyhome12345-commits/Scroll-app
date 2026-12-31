@@ -6,6 +6,7 @@ import { cloud, rain, phone, sign, roofs, mug } from '../props.js';
 import { card, cutout, crease, stitches, under, shift } from '../paper.js';
 import { held, tag } from '../rips.js';
 import { piece } from '../folds.js';
+import * as toy from './toypier.js';
 const S = Math.sin;
 
 // The lemon. If you see this, it's yours.
@@ -118,12 +119,12 @@ export default {
   },
   // Before all this. v.step says which bit we're up to.
   pier: {
-    bg(P, o) { boards(P, {}); },
-    live(P, t, v, o) {
-      if (o.photo) return snapped(P, t, v, o); const C = P.C, st = v.step || 'chip', k = v.k || 0, D = v.done ? v.doneT || 0 : 0, gone = st === 'phone', last = gone ? 1 : st === 'bye' ? 0.6 : 0; if (last) { P.wash('red', 0.1 * last); P.light('0,0! 400,0! 400,520! 0,520!', 0.12 * last, C.t('red', 0.4)); }
-      P.shape(poly(38, 352, 74, 350, 77, 560, 35, 562), C.t('brown', 0.1), { ink: 3.6, shade: 7 }); P.shape(poly(34, 344, 78, 342, 78, 358, 34, 360), C.t('brown', 0.3), { ink: 3.2 });
+    bg(P, o) { if (o.photo) boards(P, {}); else toy.backdrop(P); },
+    live(P, t, v, o, St) {
+      if (o.photo) return snapped(P, t, v, o); const C = P.C, st = v.step || 'chip', k = v.k || 0, D = v.done ? v.doneT || 0 : 0, gone = st === 'phone', last = gone ? 1 : st === 'bye' ? 0.6 : 0; toy.behind(P, t, v, St); if (last) P.flat('-40,506! 440,506! 440,960! -40,960!', C.t('red', 0.1), 0.16 * last);
       // the gull
-      const shoo = st === 'gull' && v.done ? ease(D / 0.9) : 0, here = st === 'chip' || st === 'snap' || st === 'gull'; if (here) { const hop = st === 'gull' ? Math.abs(S((v.hit || 0) * 6)) * 26 : 0; P.at(56 - shoo * 130, 350 - hop - shoo * 250, 1, shoo * -0.4, () => { gull(P, 0, 0, 0.86, st === 'gull' ? 1 + S(t * 5) * 0.4 : t, { fly: shoo > 0 || hop > 8 ? t : 0 }); }); }
+      const shoo = st === 'gull' && v.done ? ease(D / 0.9) : 0, here = st === 'chip' || st === 'snap' || st === 'gull'; if (here) { const hop = st === 'gull' ? Math.abs(S((v.hit || 0) * 6)) * 26 : 0; P.at(56 - shoo * 130, 350 - hop - shoo * 250, 1, shoo * -0.4, () => { toy.stick(P); gull(P, 0, 0, 0.86, st === 'gull' ? 1 + S(t * 5) * 0.4 : t, { fly: shoo > 0 || hop > 8 ? t : 0 }); }); }
+      card(P, poly(38, 352, 74, 350, 77, 560, 35, 562), C.t('brown', 0.1), { t: 5, lift: 9, ink: 3.6, shade: 7 }); card(P, poly(32, 342, 80, 340, 80, 358, 32, 360), C.t('brown', 0.3), { t: 4, lift: 6, ink: 3.2 }); toy.valance(P, t, v);
       if (!gone) {
         const out0 = st === 'bye' && v.done ? ease(clamp01((D - 0.1) / 1.2)) : 0, X = 206 - out0 * 420, scared = st === 'gull' && !v.done, talk = v.say ? Math.abs(S(t * 11)) : 0, mood = scared ? 'o' : st === 'snap' ? 'grin' : st === 'bye' ? 'smile' : talk > 0.5 ? 'grin' : 'smile', jit = scared ? S(t * 38) * 2 : 0, bye = st === 'bye';
         const armsFront = br => {
