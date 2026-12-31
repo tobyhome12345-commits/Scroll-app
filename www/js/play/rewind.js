@@ -14,7 +14,10 @@ export class Rewind extends Play {
     super(...a); const E = this.enc, v = E.when[(this.e.v || 0) % E.when.length]; this.u = 0; this.when = v; this.len = E.loop || 6; this.wide = this.R.moment * (1 + this.help) / this.len / 2; this.y = E.bar || 640; this.v = 0; this.still = 0; this.k = 0; this.shown = 0; this.odd = E.odd || [];
     this.fight = E.twist === 'pull' ? cfg.play.tapeFight * [0.45, 0.8, 1.1, 1.5][this.level] * (1 - this.help) : 0;
   }
-  begin() { this.u = (this.when + 0.35) % 1; }
+  begin() {
+    this.u = (this.when + 0.35) % 1; const T = this.c.el.querySelector('.tags'), b = T && T.getBoundingClientRect(), o = this.c.el.getBoundingClientRect();   // (on a short phone, keep clear of the date)
+    if (b && b.height) this.y = Math.min(this.y, this.G.spotAt(this.W / 2, (b.top - o.top) * this.H / o.height)[1] - 29);
+  }
   get busy() { return !!this.f || this.moved > 0; }
   // Is this the wrong moment? (If you can SEE it, it counts, however mean the mode is: that's what `seen` is for.)
   get right() { const s = this.enc.seen; return gap(this.u, this.when) < this.wide || !!s && this.u >= s[0] && this.u <= s[1]; }

@@ -109,7 +109,7 @@ export class Game {
   boop(f) { const c = this.cardFor(this.scroller.index); if (!this.stay.still || !c || c.entry.revealed) return; const k = c.stage.w / this.W; c.prod = { x: f.x * k, y: f.y * k, t: 0, who: null }; c.next = 0; }
   // Each of them says their own things, in their own voice.
   prodded(c, dt) {
-    const p = c.prod; p.t += dt; if (p.t > 0.85) { c.prod = null; return; } if (!p.who || p.said) return; p.said = true; const k = c.stage.w / this.W, w = this.level.prod[p.who], n = this.boops = (this.boops || 0) + 1; if (!w) return;
+    const p = c.prod; p.t += dt; c.jolt(p); if (p.t > 0.85) { c.prod = null; return; } if (!p.who || p.said) return; p.said = true; const k = c.stage.w / this.W, w = this.level.prod[p.who], n = this.boops = (this.boops || 0) + 1; if (!w) return;
     this.pop('boop', Math.max(84, Math.min(this.W - 84, p.x / k)), Math.max(110, p.y / k - 58), w[n % w.length]); sound.prod(p.who, n); haptics.tick(p.who === 'juno' ? 0.5 : 0.3);
   }
   like(on) {
@@ -225,7 +225,7 @@ export class Game {
   }
   toast(s, ms = 1700, low = this.play && this.play.low) { text(this.toastEl, s); const L = this.toastEl.classList; L.toggle('low', !!low); L.toggle('mid', low === 2); L.add('on'); this.tipEl.classList.toggle('hush', !!(low || this.play && this.play.swap)); this.stack(); clearTimeout(this.toastT); this.toastT = setTimeout(() => { L.remove('on'); this.tipEl.classList.remove('hush'); }, ms); }
   // The feed pops up in person. (Not while you're in the middle of something.)
-  pipe(s, secs) { if (!s) return; this.mo.say(this.fill(s), secs); this.moAt = this.time + 9; }
+  pipe(s, secs) { if (!s) return; this.mo.say(this.fill(s), secs, this.entry.act || 0); this.moAt = this.time + 9; }
   // It has something to say about whatever just happened. kind: see "mo" in the level.
   muse(kind) {
     const M = this.level.mo, mood = this.level.acts[this.entry.act || 0].mood, L = M[mood][kind] || M[kind]; if (!L || this.time < this.moAt && kind !== 'start' || this.haul) return; const k = mood + kind, n = this.told[k] = (this.told[k] === undefined ? this.feed.run : this.told[k]) + 1; this.pipe(L[(n - 1) % L.length]);

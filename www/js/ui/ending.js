@@ -10,7 +10,8 @@ import { House, Moon } from './house.js';
 import { backing, calm, drop, popUp, slap } from './motion.js';
 import { Marquee } from './marquee.js';
 import { Turns } from './turns.js';
-import { ripped } from '../art/paper.js';
+import { ripped, under } from '../art/paper.js';
+import { rnd } from '../art/ink.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -61,6 +62,13 @@ export class Ending {
   end() { this.scene.end(); this.who = this.who0 = null; const R = this.root; R.onpointerdown = R.onpointermove = R.onpointerup = R.onpointercancel = R.onpointerleave = null; R.className = 'native'; R.innerHTML = ''; }
 }
 
+// A paper cloud, hung in the night with a hint on it.
+function puff(P, w, h, s) {
+  const d = [], bump = (x0, y0, x1, y1, n, out) => { const nx = (y1 - y0), ny = -(x1 - x0), l = Math.hypot(nx, ny); for (let i = 0; i < n; i++) { const u = i / n, v = (i + 0.5) / n, o = out * (0.75 + rnd(s * 9 + i + n) * 0.5); d.push([x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, true], [x0 + (x1 - x0) * (v - 0.26 / n) + nx / l * o, y0 + (y1 - y0) * (v - 0.26 / n) + ny / l * o], [x0 + (x1 - x0) * (v + 0.26 / n) + nx / l * o, y0 + (y1 - y0) * (v + 0.26 / n) + ny / l * o]); } };
+  for (const x of [w * 0.2, w * 0.8]) { P.stroke([x, -16, x, 2], 3.4, 'ink', { flat: true }); P.stroke([x, -16, x, 2], 1.2, P.C.t('sage', 0.2), { flat: true }); }
+  const n = Math.round(w / 46); bump(6, 5, w - 6, 5, n, 7); bump(w - 6, 5, w - 6, h - 4, 1, 9); bump(w - 6, h - 4, 6, h - 4, n + 1, 4); bump(6, h - 4, 6, 5, 1, 9); under(P, d, 5); P.shape(d.map(([x, y, c]) => [x + 1, y + 3.4, c]), P.C.t('cream', -0.3), { ink: 2.6 }); P.shape(d, 'cream', { ink: 2.6 });
+}
+
 // The big clues. The ones that got away stay blank, with a hint.
 const keeps = [];
 export function showRecap(F, posts, progress, kind, { mode = 'easy', death } = {}, go) {
@@ -69,7 +77,7 @@ export function showRecap(F, posts, progress, kind, { mode = 'easy', death } = {
   if (miss.length && !neat) E.append(toy(new Moon())); E.append(badge(mode, death ? ', BEATEN' : '')); E.append(el('h2', { textContent: miss.length ? `${keys.length - miss.length} of ${keys.length} secret clues` : 'You saved everybody!' }));
   if (miss.length) p.append('That was one ending. Find ', el('b', { textContent: 'every secret clue' }), ' and you can save everybody.'); else p.textContent = 'You found every secret clue, and everybody’s outside. Go and join them.'; E.append(p);
   // Hints for the ones that got away, on strips torn off a notebook.
-  if (miss.length) { const ul = el('ul', { className: 'clues' }), few = miss.length > 4 ? 3 : miss.length; miss.slice(0, few).forEach((b, i) => { const [, a, rest] = b.clue.match(/^(Act \d+)\. (.*)$/) || [0, '', b.clue], li = slips[b.id] = el('li', {}, el('b', { textContent: a }), el('span', { textContent: rest })); ul.append(li); requestAnimationFrame(() => backing(li, (P, w, h) => ripped(P, 0, 0, w, h, 'cream', { torn: neat ? '-' : 'r', amp: 2.4, step: 8, seed: i + 4, lift: 4, rim: 3, ink: 2.4 }), { over: 14 })); }); if (few < miss.length) ul.append(el('li', { className: 'more' }, `…and ${miss.length - few} more`)); E.append(ul); }
+  if (miss.length) { const ul = el('ul', { className: 'clues' }), few = miss.length > 4 ? 3 : miss.length; miss.slice(0, few).forEach((b, i) => { const [, a, rest] = b.clue.match(/^(Act \d+)\. (.*)$/) || [0, '', b.clue], li = slips[b.id] = el('li', {}, el('b', { textContent: a }), el('span', { textContent: rest })); ul.append(li); requestAnimationFrame(() => backing(li, (P, w, h) => neat ? ripped(P, 0, 0, w, h, 'cream', { torn: '-', seed: i + 4, lift: 4, ink: 2.4 }) : puff(P, w, h, i), { over: 14 })); }); if (few < miss.length) ul.append(el('li', { className: 'more' }, `…and ${miss.length - few} more`)); E.append(ul); }
   // The block of flats: one floor each.
   const list = T.flatMap(t => keys.filter(b => b.thread === t).slice(0, 4).map(b => ({ id: b.id, who: t, on: !!found[b.id], name: b.name, best: MODES[best[b.id]] && MODES[best[b.id]].id !== mode ? MODES[best[b.id]] : null, snap: () => snap(posts[b.post], Object.assign(b.style ? { style: b.style } : {}, posts[b.post].art), { r: 1, wake: 1, word: b.word ? words(b.word, F.born) : '', today: '', then: '', grip: [200, 400] }, b.id) })));
   E.append(el('div', { className: 'flats' }, toy(new House(list, T.map(t => L0.threads[t].name), { all: !miss.length, neat, tapped: i => { const li = slips[list[i].id]; if (li) { li.classList.remove('now'); void li.offsetWidth; li.classList.add('now'); li.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } } }))));

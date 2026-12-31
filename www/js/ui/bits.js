@@ -30,4 +30,16 @@ export function bits(set) {
   set('word-gold', pic(96, 96, 3, (P, C) => { const d = [[6, 6, true], [40, 4], [90, 5, true], [91, 50], [90, 86, true], [46, 88], [5, 87, true], [4, 40]]; P.at(1.6, 5, 1, 0, () => P.flat(d, '#17111c', 0.42)); P.shape(d, 'gold', { ink: 3.6 }); }));
   set('wire', pic(120, 34, 3, P => { for (const [w, c] of [[4.4, 'ink'], [1.9, 'cream']]) P.stroke([6, 33, 32, 17, 60, 3, 90, 18, 114, 33], w, c, { flat: true }); }));
   set('line', pic(120, 14, 3, P => { const d = []; for (let i = 0; i <= 12; i++) d.push(i * 10, 6 + S(i / 12 * 6.283) * 1.2); P.stroke(d, 4.4, 'ink', { flat: true }); P.stroke(d, 1.9, 'cream', { flat: true }); }));
+  // The feed's boards. Smart to begin with; then chewed, torn, and stuck back together.
+  const board = n => pic(96, 96, 3, (P, C) => {
+    const r = (i, a) => (rnd(i * 1.7 + n) - 0.5) * a, top = n < 3 ? [[8, 5, true], [48, 4], [88, 5, true]] : run(9, i => [6 + i * 10.6, 5 + r(i, 6), true]), rt = n === 2 ? [[91, 30, true], [80, 40, false], [91, 52, true]] : n > 2 ? run(5, i => [i % 2 ? 84 : 91, 20 + i * 14, true]) : [[92, 46]], bot = n < 2 ? [[88, 89, true], [48, 90], [8, 89, true]] : run(n > 2 ? 9 : 5, i => [90 - i * (n > 2 ? 10.4 : 20.6), 88 + r(i + 20, n > 2 ? 7 : 3.4), true]), d = [...top, ...rt, ...bot];
+    P.at(1.6, 5, 1, 0, () => P.flat(d, '#17111c', 0.42)); P.shape(d, n > 1 ? 'white' : C.t('gold', -0.36), { ink: 3.8 }); P.shape(n > 1 ? d.map(([x, y, c]) => [48 + (x - 48) * 0.93, 47 + (y - 47) * 0.93, c]) : d.map(([x, y, c]) => [x, y > 60 ? y - 5 : y, c]), n > 3 ? C.t('gold', -0.1) : 'gold', { ink: n > 1 ? 0 : 2.6 });
+  });
+  for (const n of [1, 2, 3, 4]) set('mo' + n, board(n));
+  // The date on every post: a swing tag, with a hole and a bit of thread.
+  const tag = c => pic(110, 96, 3, (P, C) => { const d = [[20, 5, true], [70, 6], [105, 5, true], [105.6, 48], [105, 88, true], [60, 89], [20, 88, true], [4, 64, true], [4, 30, true]]; P.at(1.5, 5, 1, 0, () => P.flat(d, '#17111c', 0.42)); P.shape(d, c, { ink: 4.2, shade: [0, 4] }); P.oval(20, 47, 7.4, 10.4, C.t(c, 0.72), { ink: 0 }); P.oval(20, 47, 4.6, 6.6, 'ink', { ink: 0 }); });
+  set('tag-red', tag('red')); set('tag-teal', tag('teal')); set('thread', pic(30, 24, 3, P => { for (const [w, c] of [[4, 'ink'], [1.8, 'cream']]) P.stroke([26, 17, 15, 11, 4, 3], w, c, { flat: true }); for (const [w, c] of [[4, 'ink'], [1.8, 'cream']]) P.stroke([26, 18, 14, 18, 5, 14], w, c, { flat: true }); }));
+  // A sign held up from under the stage, on two sticks.
+  set('sign', pic(96, 96, 3, (P, C) => { const d = [[5, 6, true], [30, 4], [62, 5], [91, 4, true], [92, 46], [91, 82, true], [50, 84], [5, 83, true], [4, 44]]; P.at(1.4, 7, 1, 0, () => P.shape(d, C.t('wood', -0.1), { ink: 4 })); P.shape(d, C.t('cream', 0.1), { ink: 3.4 }); for (const [x, y] of [[12, 12], [84, 12], [12, 76], [84, 76]]) { P.dot(x, y, 2.6, 'ink'); P.dot(x - 0.6, y - 0.7, 1, 'stone'); } }));
+  set('stick', pic(16, 60, 3, (P, C) => { P.shape(poly(3, -4, 13, -4, 13, 64, 3, 64), 'wood', { ink: 3 }); P.stroke([6.4, 0, 6, 60], 1.4, C.t('wood', -0.3), { flat: true }); }));
 }
