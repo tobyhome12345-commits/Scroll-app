@@ -17,7 +17,7 @@ export class Compare extends Play {
   dress(a) { return Object.assign({ style: this.enc.style }, a); }
   get caption() { return this.pairs[0].capA; }
   begin() {
-    this.pic = this.c.el.querySelector('.pic'); this.two = el('div', 'two'); this.pic.after(this.two); this.kids.push(this.two); this.dots = this.add(el('div', 'dots')); for (const [i, w] of (this.enc.tabs || ['1', '2']).entries()) this.dots.append(el('i', i ? '' : 'on', w)); this.arrow = this.add(el('div', 'flick')); this.load();
+    this.pic = this.c.el.querySelector('.pic'); this.two = el('div', 'two'); this.pic.after(this.two); this.kids.push(this.two); this.dots = this.add(el('div', 'dots')); this.tabs = (this.enc.tabs || ['1', '2']).map((w, i) => el('i', i ? '' : 'on', w)); this.dots.classList.toggle('wide', !!this.enc.tabs); this.dots.append(el('s'), ...this.tabs); this.arrow = this.add(el('div', 'flick')); this.load();
   }
   // Pair number i, being drawn a little at a time behind the scenes.
   ahead(i) {
@@ -29,22 +29,24 @@ export class Compare extends Play {
     const p = this.pair, q = this.next || this.ahead(this.n); if (this.scene) this.scene.end(); if (q.a) { this.c.stage.set(this.dress(p.a), this.c.stage.wrong || 0); this.c.stage.take(q.a); this.c.art = this.dress(p.a); this.c.dirty = true; }
     this.scene = q.b; q.b.el.style.visibility = ''; this.next = this.n + 1 < this.pairs.length ? this.ahead(this.n + 1) : null; this.side = 0; this.x = 0; this.clock = 0; this.write(); this.place();
   }
-  write() { const p = this.pair; this.c.cap.textContent = (this.side ? p.capB : p.capA) || this.c.cap.textContent; if (this.dots) [...this.dots.children].forEach((d, i) => d.classList.toggle('on', i === this.side)); }
-  place() { const X = -this.x * this.W; this.pic.style.transform = `translate3d(${X.toFixed(1)}px,0,0)`; const s = this.x < 0 ? -1 : 1; this.two.style.transform = `translate3d(${(X + s * this.W).toFixed(1)}px,0,0)`; }
+  write() { const p = this.pair; this.c.cap.textContent = (this.side ? p.capB : p.capA) || this.c.cap.textContent; if (this.dots) this.tabs.forEach((d, i) => d.classList.toggle('on', i === this.side)); }
+  place() { const X = -this.x * this.W; this.pic.style.transform = `translate3d(${X.toFixed(1)}px,0,0)`; if (this.dots) this.dots.style.setProperty('--x', clamp(Math.abs(this.x), 0, 1).toFixed(3)); const s = this.x < 0 ? -1 : 1; this.two.style.transform = `translate3d(${(X + s * this.W).toFixed(1)}px,0,0)`; }
   get busy() { return !!this.f; }
   // Their phone, to pull down on to the table.
   get grab() { return this.enc.put && !this.side && Math.abs(this.x) < 0.05; }
-  down(f) { if (this.done || this.fin || f.target && f.target.closest && f.target.closest('[data-tap]')) return false; this.f = f; this.axis = null; this.x0 = this.x; this.on = this.grab && hit(this.pair.spots, ...this.at(f)); return 'maybe'; }
+  down(f) { if (this.done || this.fin || f.target && f.target.closest && f.target.closest('[data-tap]')) return false; this.tab = !!(f.target && f.target.closest && f.target.closest('.dots')); if (this.tab) this.dots.classList.add('held'); this.f = f; this.axis = null; this.x0 = this.x; this.on = this.grab && hit(this.pair.spots, ...this.at(f)); return 'maybe'; }
   move(f) {
     if (this.f !== f) return; const dx = f.x - f.x0, dy = f.y - f.y0; if (!this.axis) { if (Math.hypot(dx, dy) < cfg.play.slop) return; this.axis = Math.abs(dx) > Math.abs(dy) * 0.8 ? 'x' : 'y'; if (this.axis === 'y') { if (this.on && dy > 0) { this.axis = 'put'; this.G.keep(f); sound.pick(); haptics.tick(0.4); return; } this.f = null; return; } this.G.keep(f); this.dir = -Math.sign(dx); }
     if (this.axis === 'put') { this.put = clamp(dy / (this.W * 0.3), 0, 1); return; }
     let x = this.x0 - dx / this.W; if (this.side === 0) x = clamp(x, -1, 1); else x = this.x0 > 0 ? clamp(x, 0, 1.18) : clamp(x, -1.18, 0); this.x = x; this.place();
   }
   up(f) {
-    if (this.f !== f) return; this.f = null; if (this.axis === 'put') { if (this.put > 0.6) this.laid(); else sound.boing(); return; } if (this.axis !== 'x') return; const d = this.x - this.x0; let to = this.x0; if (Math.abs(d) > 0.14) { if (this.side === 0) to = Math.sign(this.x); else if (Math.sign(d) !== Math.sign(this.x0) || Math.abs(this.x) > 1.05) to = Math.abs(this.x) > 1.05 ? this.x0 : 0; }
+    if (this.f !== f) return; this.f = null; this.dots.classList.remove('held'); if (this.tab && !this.axis) return this.flip();   // (it looks like a switch, so it is one)
+    if (this.axis === 'put') { if (this.put > 0.6) this.laid(); else sound.boing(); return; } if (this.axis !== 'x') return; const d = this.x - this.x0; let to = this.x0; if (Math.abs(d) > 0.14) { if (this.side === 0) to = Math.sign(this.x); else if (Math.sign(d) !== Math.sign(this.x0) || Math.abs(this.x) > 1.05) to = Math.abs(this.x) > 1.05 ? this.x0 : 0; }
     if (this.side && Math.abs(this.x) > 1.05) { to = 0; this.x -= Math.sign(this.x) * 2; }   // (keep flicking the same way: round it goes)
     if ((to !== 0) !== (this.side === 1)) { this.side = to ? 1 : 0; this.flicks++; this.write(); sound.swipe(0.6, 1); haptics.tick(0.35); } this.to = to;
   }
+  flip() { this.side = this.side ? 0 : 1; this.to = this.side; this.flicks++; this.write(); sound.swipe(0.6, 1); haptics.tick(0.35); }
   frame(dt) {
     if (!this.scene) return; if (!this.scene.draw(cfg.look.bite) && this.next) { const a = this.next.a; if (!this.next.b.draw(cfg.look.bite) && a.jobs.length) a.work(cfg.look.bite); }
     if (!this.f && this.to !== undefined && this.x !== this.to) { this.x += (this.to - this.x) * Math.min(1, dt * 17); if (Math.abs(this.x - this.to) < 0.002) this.x = this.to; this.place(); }

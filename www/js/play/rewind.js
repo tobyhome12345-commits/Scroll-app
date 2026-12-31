@@ -4,8 +4,8 @@ import { cfg } from '../config.js';
 import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 import { Play, clamp } from './base.js';
-import { poly, lerp } from '../art/ink.js';
-const S = Math.sin;
+import { winder } from './winders.js';
+const S = Math.sin, KIND = { bench: 'sea', prints: 'sand', machine: 'thread' };
 
 const gap = (a, b) => { const d = Math.abs(a - b) % 1; return Math.min(d, 1 - d); };
 
@@ -42,11 +42,10 @@ export class Rewind extends Play {
   // The ring that closes while you keep still.
   get ring() { return this.f && this.k > 0 ? { x: this.f.x, y: this.f.y, k: this.k } : null; }
   look(v) { v.u = this.u; v.v0 = this.when; v.touch = !!this.f; v.paint = (P, t) => this.bar(P, t); }
-  // A knob on a wavy line: where you are in the loop.
+  // What you wind it with: where you are in the loop.
   bar(P, t) {
-    if (this.done) return; const y = this.y, C = P.C, x0 = 46, x1 = 354, x = lerp(x0, x1, this.u), on = this.f ? 1 : 0; P.shape(poly(x0 - 22, y - 17, x1 + 22, y - 19, x1 + 20, y + 17, x0 - 21, y + 18), 'cream', { ink: 3, shade: [0, 4], dark: 0.2 });
-    for (let i = 0; i <= 14; i++) { const X = lerp(x0, x1, i / 14); P.stroke([X, y - (i % 7 ? 5 : 9), X, y + (i % 7 ? 5 : 9)], i % 7 ? 2 : 3, C.t('ink', 0.35), { flat: true }); }
-    if (this.fight && on) for (const k of [0, 1, 2]) { const q = (t * 1.6 + k / 3) % 1; P.stroke([x + 26 + q * 22, y - 8, x + 34 + q * 22, y, x + 26 + q * 22, y + 8], 3.4, 'red', { flat: true }); }
-    P.oval(x, y, 17 + on * 3, 19 + on * 3, on ? 'gold' : 'red', { shade: 4, lit: 3 }); for (const k of [-1, 1]) P.stroke([x + k * 4, y - 6, x + k * 9, y, x + k * 4, y + 6], 2.8, 'ink', { flat: true });
+    if (this.done) return; const on = !!this.f, now = this.seenAt === undefined ? t : this.seenAt, dt = Math.min(0.1, Math.max(0, t - now)); this.seenAt = t; if (this.drag) this.had = true;
+    this.tugK = clamp((this.tugK || 0) + (this.fight && on ? dt * 5 : -dt * 4), 0, 1); this.freshK = clamp((this.freshK === undefined ? 1 : this.freshK) - (on || this.had ? dt * 6 : -dt * 3 * (this.had ? 0 : 1)), 0, 1);
+    winder(P, KIND[this.enc.id] || 'thread', this.y, { u: this.u, on, t, tug: this.tugK, fresh: this.freshK });
   }
 }

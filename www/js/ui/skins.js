@@ -4,6 +4,7 @@ import { Ink, poly, rnd, TAU } from '../art/ink.js';
 import { hand } from '../art/cast.js';
 import { lipArt } from './frame.js';
 import { scraps } from './papers.js';
+import { bits } from './bits.js';
 import { tape } from '../art/paper.js';
 
 const S = Math.sin;
@@ -38,7 +39,7 @@ export function skins() {
   set('back', pic(150, 130, 2, P => { const c = C.t('teal', 0.24); P.stroke([14, 24, 22, 14, 30, 26, 38, 14, 46, 24], 4, c, { flat: true }); P.stroke([92, 34, 92, 12, 106, 8, 106, 28], 4, c, { flat: true }); P.oval(87, 35, 5, 4, c, { ink: 0 }); P.oval(101, 30, 5, 4, c, { ink: 0 }); P.at(36, 80, 1, 0.2, () => { P.stroke([-14, 0, 14, 0], 4, c, { flat: true }); P.stroke([-8, -12, 8, 12], 4, c, { flat: true }); P.stroke([8, -12, -8, 12], 4, c, { flat: true }); }); P.oval(110, 92, 15, 14, 'teal', { ink: 4, line: c }); P.dot(105, 90, 2.4, c); P.dot(115, 90, 2.4, c); P.stroke([104, 97, 110, 101, 116, 97], 3, c, { flat: true }); }));
   set('btn-gold', btn('gold')); set('btn-red', btn('red')); set('btn-stone', btn(C.t('cream', -0.16))); set('btn-teal', btn('teal'));
   set('heart', pic(84, 84, 3, P => P.at(42, 41, 1, -0.05, () => drawHeart(P, false)))); set('heart-on', pic(84, 84, 3, P => P.at(42, 41, 1, -0.05, () => drawHeart(P, true))));
-  set('stamp', pic(84, 84, 3, P => P.at(42, 42, 1, -0.1, () => stampHeart(P)))); scraps(set);
+  set('stamp', pic(84, 84, 3, P => P.at(42, 42, 1, -0.1, () => stampHeart(P)))); scraps(set); bits(set);
   set('dots', pic(54, 50, 3, P => { for (const [x, y, r] of [[11, 26, 5.4], [27, 24, 5.8], [43, 26, 5.2]]) P.oval(x, y, r, r * 1.05, 'cream', { ink: 3.4 }); }));
   // Strikes: paper counters, and the feed's scribble through them.
   const scrib = (P, r, w) => { P.stroke([-r, -r * 0.9, -r * 0.1, 0, r * 0.95, r], w, 'red', { flat: true }); P.stroke([r * 0.9, -r, 0, r * 0.1, -r * 0.9, r * 0.95], w, 'red', { flat: true }); };
