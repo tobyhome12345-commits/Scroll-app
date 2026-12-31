@@ -410,13 +410,14 @@
      "kind": "sticker",
      "at": [
       200,
-      470
+      464
      ],
      "size": [
-      196,
-      84
+      190,
+      68
      ],
      "text": "NOTHING HERE!",
+     "cut": "zig",
      "color": "gold",
      "tilt": -0.06,
      "hides": 1,
@@ -645,6 +646,7 @@
        82
       ],
       "text": "NO CALLS!!",
+      "cut": "zig",
       "color": "red",
       "tilt": 0.05,
       "hides": 1,
@@ -661,6 +663,7 @@
        70
       ],
       "text": "BORING",
+      "cut": "flag",
       "color": "teal",
       "tilt": -0.05,
       "face": false,
@@ -677,6 +680,7 @@
        74
       ],
       "text": "SWIPE!",
+      "cut": "wavy",
       "color": "gold",
       "tilt": 0.04,
       "face": false,
@@ -693,6 +697,7 @@
        66
       ],
       "text": "hi!!",
+      "cut": "talk",
       "color": "navy",
       "tilt": -0.03,
       "face": false,
@@ -711,6 +716,7 @@
        82
       ],
       "text": "NOTHING!!",
+      "cut": "zig",
       "color": "gold",
       "tilt": 0.05,
       "hides": 1,
@@ -727,6 +733,7 @@
        70
       ],
       "text": "SHH!",
+      "cut": "flag",
       "color": "red",
       "tilt": -0.05,
       "face": false,
@@ -743,6 +750,7 @@
        74
       ],
       "text": "LOOK UP!",
+      "cut": "talk",
       "color": "teal",
       "tilt": 0.04,
       "face": false,
@@ -759,6 +767,7 @@
        66
       ],
       "text": "hi!!",
+      "cut": "talk",
       "color": "navy",
       "tilt": -0.03,
       "face": false,
@@ -1667,6 +1676,7 @@
        90
       ],
       "text": "JAM",
+      "cut": "wavy",
       "color": "red",
       "tilt": 0.05,
       "say": "a jar of sun. for photos",
@@ -1683,6 +1693,7 @@
        90
       ],
       "text": "MORE JAM",
+      "cut": "zig",
       "color": "gold",
       "tilt": -0.05,
       "say": "a jar of steam. for mugs",
@@ -1699,6 +1710,7 @@
        80
       ],
       "text": "CLOCKS",
+      "cut": "talk",
       "color": "navy",
       "tilt": 0.04,
       "say": "they all say ten past four",

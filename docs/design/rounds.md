@@ -680,7 +680,7 @@ so it doesn't all look the same. (**Spoilers below!**)
 | 2 | Puzzle controls: grey knobs, plain boxes, a two-way switch | A ship's wheel, a beach ball and a button on a thread. Speech balloons. Words pegged on strings. A sliding card that follows your finger. |
 | 3 | Pop-up messages, pier captions, date tags, the hints at the end | The feed leans in holding its own sign (and it gets chewed). Signs on sticks. Swing tags. Paper clouds. Posts knock apart when you prod them. |
 | 4 | The tug of war, the handshake, the empty sky on the clue page | Cords and clips that get nastier every act, stitches that pop one at a time, torn black paper closing in, somebody behind the mirror. A torn-paper shadow in a tunnel. One star for every clue. |
-| 5 | The very end just went dark | Every finger the shadow counts, posts drop off the wall and the morning comes through the holes. |
+| 5 | The very end just went dark. The feed's own posts all looked the same. Plain rectangle stickers. Two doors in empty rooms | Every finger the shadow counts, posts drop off the wall and the morning comes through the holes. Five different parties. A stage for the chat, with bulbs that pop. Stickers in proper shapes that curl as you peel. Planks, padlocks and a posh rope on the secret cupboard. |
 
 **Two switches:** *Less flashing* turns off the choppy movement, the tilt and the big
 transitions. *Tidy menus* keeps every screen's own look with fewer bits lying about.
