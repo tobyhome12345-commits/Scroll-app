@@ -72,7 +72,7 @@ export class Card {
     const live = [...T.children].filter(c => !c.classList.contains('go')); if (live.length > 1) { if (seek) live[0].style.display = 'none'; live[0].classList.add('go'); setTimeout(() => live[0].remove(), 500); }
     this.sayAt = 1.9 + t.length * 0.05; return 1;
   }
-  dim(v) { v = v < 0.004 ? 0 : v; if (Math.abs(v - this.darkO) > 0.003 || v === 0 && this.darkO) { this.darkO = v; this.dark.style.opacity = (this.calm ? v : Math.min(1, v * 2.6)).toFixed(3); const k = Math.round(Math.min(1, v / cfg.look.vignette) * 10) / 10; if (k !== this.darkK) { this.darkK = k; this.dark.style.setProperty('--k', k); } } }
+  dim(v) { v = v < 0.004 ? 0 : v; if (Math.abs(v - this.darkO) > 0.003 || v === 0 && this.darkO) { this.darkO = v; this.dark.style.visibility = v ? 'visible' : 'hidden'; this.dark.style.opacity = (this.calm ? v : Math.min(1, v * 2.6)).toFixed(3); const k = Math.round(Math.min(1, v / cfg.look.vignette) * 10) / 10; if (k !== this.darkK) { this.darkK = k; this.dark.style.setProperty('--k', k); } } }
   // It's a pile of cards. The top one goes wherever your finger goes, and the
   // next one down is already lying there. d: how many cards down the pile (0 is the top).
   move(y, d = y / this.h) { if (y === this.y) return; this.y = y; const u = Math.max(0, Math.min(1, d)), off = Math.abs(d) > 1.2; if (this.z !== this.index) { this.z = this.index; this.el.style.zIndex = 9000 - this.index; } this.el.style.transform = off ? `translate3d(0,${y.toFixed(2)}px,0)` : d > 0.0004 ? `translate3d(0,${(y * 0.045).toFixed(2)}px,0) scale(${(1 - 0.05 * u).toFixed(4)})${this.slip ? ` rotate(${(this.slip * u * (this.index % 2 ? 1 : -1)).toFixed(2)}deg)` : ''}` : `translate3d(0,${y.toFixed(2)}px,0)`; const f = -Math.max(-1, Math.min(1, y / this.h)) * this.h * 0.075 * cfg.look.slideLook; if (f !== this.fgY) { this.fgY = f; this.fg.style.transform = f ? `translate3d(0,${(-f).toFixed(1)}px,0)` : ''; } }
@@ -81,8 +81,8 @@ export class Card {
     if (this.calm) return; const n = p.t > 0.62 ? -1 : Math.floor(p.t * 14); if (n === p.pose) return; p.pose = n; const e = n < 0 ? 0 : (1 - n / 9) * Math.cos(n * 1.9), w = this.stage.w, dx = (0.5 - p.x / w) * 2, dy = (0.5 - p.y / this.stage.h) * 2, u = this.w / 400;
     const go = (c, k) => { c.style.translate = e ? `${(dx * k * e * u).toFixed(1)}px ${((dy * 0.7 + 0.4) * k * e * u).toFixed(1)}px` : ''; }; go(this.bg, -3); go(this.fg, 6);
   }
-  rip(k) { const n = Math.round(k * 22) / 22; if (n === this.torn) return; this.torn = n; const c = this.tear, s = 1.25, w = Math.round(this.w * s), h = Math.round(this.h * s); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); if (!n) return; g.setTransform(w / 400, 0, 0, h / 888, 0, 0); c.style.opacity = '1'; tears(new Ink(g, 0), n); }
-  clearTears() { if (!this.torn) return; this.torn = 0; const c = this.tear; c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+  rip(k) { const n = Math.round(k * 22) / 22; if (n === this.torn) return; this.torn = n; const c = this.tear, s = 1.25, w = Math.round(this.w * s), h = Math.round(this.h * s); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); c.classList.toggle('on', !!n); if (!n) return; g.setTransform(w / 400, 0, 0, h / 888, 0, 0); c.style.opacity = '1'; tears(new Ink(g, 0), n); }
+  clearTears() { if (!this.torn) return; this.torn = 0; const c = this.tear; c.classList.remove('on'); c.getContext('2d').setTransform(1, 0, 0, 1, 0, 0); c.getContext('2d').clearRect(0, 0, c.width, c.height); }
   paint(v) { v.calm = this.calm; if (this.entry.revealed && v.r === undefined) v.r = 1; this.stage.paint(this.t, v); this.dirty = false; }
 }
 // It starts out helpful. It doesn't stay that way.

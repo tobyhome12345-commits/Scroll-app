@@ -9,7 +9,7 @@ import { calm } from './motion.js';
 import { sound } from '../audio.js';
 import { haptics } from '../haptics.js';
 
-const S = Math.sin, W = 400, T = 9;   // T: how much of each strip you can see
+const S = Math.sin, W = 400, T = 9, DEEP = 40;   // T: how much of each strip you can see. DEEP: nothing reaches further in than this
 // Where the bites go, in the order they're taken. [side, height on an 888 screen, how big]
 const SPOTS = [[1, 212, 23], [-1, 470, 22], [1, 497, 21], [-1, 526, 19], [1, 262, 19], [-1, 420, 18], [1, 168, 17], [-1, 142, 15], [1, 538, 15]];
 // Same sum the pictures use to fit a short phone, so the bites stay off the same things.
@@ -43,14 +43,19 @@ function jaws(P, open, o = {}) {
 }
 
 export class Frame {
-  constructor(root) { this.root = root; this.c = document.createElement('canvas'); this.c.className = 'edge'; root.appendChild(this.c); this.key = null; this.o = {}; this.fx = []; }
+  constructor(root) { this.root = root; this.bits = [0, 1, 2, 3].map(() => root.appendChild(Object.assign(document.createElement('canvas'), { className: 'edge' }))); this.key = null; this.o = {}; this.fx = []; }
   get h() { return this.root.clientHeight / (this.root.clientWidth / 400); }
   // o: act, gone (strikes used), death, neat. hurt: the last one's just happened.
   set(o, hurt) {
     this.o = Object.assign({}, this.o, o); const q = this.o, w = this.root.clientWidth, key = [q.act, q.gone, q.death, q.neat, w, this.root.clientHeight].join(); if (key === this.key) return; const first = this.key === null; this.key = key;
     if (hurt && !first && q.gone > 0 && !calm()) this.chomp(q.gone - 1); else this.paint();
   }
-  paint(hide) { const k = this.root.clientWidth / 400 * Math.min(2, window.devicePixelRatio || 1), h = this.h, c = this.c; if (c.width !== Math.round(400 * k) || c.height !== Math.round(h * k)) { c.width = Math.round(400 * k); c.height = Math.round(h * k); } const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(k, 0, 0, k, 0, 0); frameArt(new Ink(g, 0), h, Object.assign({ hide }, this.o)); }
+  // Drawn in one go, then cut into four thin strips: one see-through sheet over
+  // the whole screen would have to be painted again for every frame of a swipe.
+  paint(hide) {
+    const d = Math.min(2, window.devicePixelRatio || 1), k = this.root.clientWidth / 400 * d, h = this.h, w1 = Math.round(400 * k), h1 = Math.round(h * k), c = document.createElement('canvas'); c.width = w1; c.height = h1; const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); frameArt(new Ink(g, 0), h, Object.assign({ hide }, this.o));
+    const a = Math.round(DEEP * k); [[0, 0, w1, a], [0, h1 - a, w1, a], [0, a, a, h1 - a * 2], [w1 - a, a, a, h1 - a * 2]].forEach(([x, y, w, H], i) => { const b = this.bits[i]; b.width = w; b.height = H; Object.assign(b.style, { left: x / d + 'px', top: y / d + 'px', width: w / d + 'px', height: H / d + 'px' }); b.getContext('2d').drawImage(c, -x, -y); }); c.width = c.height = 0;
+  }
   // In from the side, jaws open. CHOMP. Off again, chewing.
   chomp(i) {
     this.paint(i); const [sd, y0, r] = SPOTS[i % SPOTS.length], y = place(y0, this.h), s = new Sheet(this.root, 170, 180, { fps: 60, k: 2, cls: 'chomp' }); s.move(sd > 0 ? 400 - 170 : 0, y - 90); let t = 0, n = -1, bit = false; const seed = i;

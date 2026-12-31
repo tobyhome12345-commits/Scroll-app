@@ -23,8 +23,8 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 .sheet.dangle { position: absolute; left: 0; top: 100%; z-index: -1; pointer-events: none; }
 /* captions: corners curl, and they won't stay straight */
 .label { position: relative; } .act2 .label::after, .act3 .label::after, .act4 .label::after { content: ''; position: absolute; right: -14px; bottom: -14px; width: 32px; height: 32px; background: var(--curl2) center / 100% 100%; pointer-events: none; } .act3 .label::after { background-image: var(--curl3); } .act4 .label::after { background-image: var(--curl4); } .act2 .label { --z: 15px; } .act3 .label { --z: 21px; } .act4 .label { --z: 26px; } :is(.act2, .act3, .act4) .label { clip-path: polygon(-30px -50px, calc(100% + 40px) -50px, calc(100% + 40px) calc(100% - var(--z) - 42px), calc(100% - var(--z) - 32px) calc(100% + 30px), -30px calc(100% + 30px)); } body.tidy .label::after { display: none; } body.tidy #app .label { clip-path: none; }
-#feed { overflow: hidden; isolation: isolate; } #edge { position: absolute; inset: 0; pointer-events: none; } .edge { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .chomp { position: absolute; left: 0; top: 0; }
-.tear { pointer-events: none; transition: opacity .22s; }
+#feed { overflow: hidden; isolation: isolate; } #edge { position: absolute; inset: 0; pointer-events: none; } .edge { position: absolute; } .chomp { position: absolute; left: 0; top: 0; }
+.tear { pointer-events: none; transition: opacity .22s; visibility: hidden; } .tear.on { visibility: visible; }
 .foot { position: absolute; left: 12px; right: 12px; bottom: calc(14px + var(--bottom)); transition: opacity .3s; }
 .row { display: flex; align-items: flex-end; }
 .label { flex: 1 1 auto; min-width: 0; margin-right: 8px; border: 15px solid transparent; border-image: var(--box) 72 fill / 15px; padding: 0 3px 2px 4px; transform: rotate(var(--c1)); }
@@ -65,7 +65,7 @@ body { font-family: 'Shantell Sans', sans-serif; font-weight: 500; color: var(--
 .boop { position: absolute; width: 160px; height: 60px; margin: -30px 0 0 -80px; white-space: nowrap; pointer-events: none; font: 900 32px/60px Londrina; color: var(--cream); text-align: center; text-shadow: 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink), 2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink); animation: burst .8s ease-out forwards; }
 
 /* ── tension ─────────────────────────── */
-#feed .dark { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; will-change: opacity; background: radial-gradient(ellipse 72% 64% at 50% 48%, rgba(24,18,24,0) 52%, rgba(24,18,24,.5) 100%); }
+#feed .dark { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; visibility: hidden; will-change: opacity; background: radial-gradient(ellipse 72% 64% at 50% 48%, rgba(24,18,24,0) 52%, rgba(24,18,24,.5) 100%); }
 #feed .dark::before, #feed .dark::after { content: ''; position: absolute; inset: 0; background: var(--gloom-b) center / 100% 100% no-repeat; transform: scale(calc(1.34 - .34 * var(--k, 0))); } #feed .dark::after { background-image: var(--gloom-a); transform: scale(calc(1.22 - .22 * var(--k, 0))); }
 /* (its ragged sides. You only see them if something's pulling it out sideways.) */
 .shoved .pic::before, .shoved .pic::after { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; left: -2px; width: 27px; background: var(--rag) center / 100% 100% no-repeat; } .shoved .pic::after { left: auto; right: -2px; transform: scaleX(-1); }
